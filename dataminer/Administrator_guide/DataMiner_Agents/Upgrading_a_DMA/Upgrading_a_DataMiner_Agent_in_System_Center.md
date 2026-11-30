@@ -5,6 +5,8 @@ description: "Follow these instructions to upgrade a DataMiner Agent in System C
 
 # Upgrading a DataMiner Agent in System Center
 
+This page describes the Classic upgrade flow. To use the Orchestrator workflow, see [Upgrading a DataMiner System with Orchestrator](xref:Upgrading_a_DataMiner_System).
+
 Proceed as follows to upgrade your DataMiner Agent(s) in System Center:
 
 1. Go to *Apps* > *System Center*.

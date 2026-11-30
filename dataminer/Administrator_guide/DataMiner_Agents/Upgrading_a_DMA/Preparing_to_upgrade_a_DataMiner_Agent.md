@@ -17,17 +17,29 @@ Make sure you also check the [Breaking changes page](xref:Breaking_changes) to s
 
 ### Upload upgrade packages before an upgrade
 
-We highly recommend that you upload the upgrade package before the actual maintenance window, as this is low risk and does not require a restart of your system, but it will indicate whether all conditions and requirements to upgrade your DataMiner Agent are met, vastly reducing the chance of problems occurring during the eventual upgrade.
+We highly recommend that you upload the upgrade package before the actual maintenance window. This is low risk and does not require a restart of your System. Uploading the package stages it on the Agents, whether you use the Classic or Orchestrator flow. The Classic flow also runs prerequisite checks during upload, while the Orchestrator flow handles these checks as a separate, optional action.
 
-To upload an upgrade package:
+For more information, see [Prerequisite checks](#prerequisite-checks).
+
+#### Using an uploaded package with another upgrade flow
+
+The *Source* column in the upgrade window indicates how a package was uploaded. *Orchestrator* indicates an Orchestrator upload, while *SLNet* indicates an upload through the Classic flow.
+
+- A package uploaded with the Classic flow cannot be used to start an upgrade with the Orchestrator flow. Upload the package again using Orchestrator.
+- A package uploaded with Orchestrator can be used for a Classic upgrade. In this case, the original upload entry remains in the *Ready* state, and the upgrade overview displays a separate entry for the executed upgrade.
+
+#### Upload an upgrade package
 
 1. Open DataMiner Cube.
 
-1. Follow the upgrade procedure described in [Upgrading a DataMiner Agent in System Center](xref:Upgrading_a_DataMiner_Agent_in_System_Center).
+1. Select the upgrade flow:
 
-1. During the final step of the upgrade procedure, instead of clicking *Upgrade*, select *Upload only*.
+   - For the Classic flow, follow the upgrade procedure described in [Upgrading a DataMiner Agent in System Center](xref:Upgrading_a_DataMiner_Agent_in_System_Center).
+   - For the Orchestrator flow, follow the procedure described in [Upgrading a DataMiner System with Orchestrator](xref:Upgrading_a_DataMiner_System).
 
-   ![Upload only](~/dataminer/images/Upload_Only.png)
+1. Instead of clicking *Upgrade*, select *Upload only*.
+
+   ![DataMiner Cube upgrade window showing the package source and the Upload only button](~/dataminer/images/Upload_Only.png)
 
 1. If the upload was successful, you should receive the following upload report:
 
@@ -35,9 +47,6 @@ To upload an upgrade package:
    Upload report
    Upload has been completed successfully.
    ```
-
-> [!NOTE]
-> When you upload a package, several [prerequisite checks](#prerequisite-checks) will be executed, so that you will immediately get informed if certain conditions or requirements for the update are not met yet.
 
 > [!TIP]
 > We recommend that you upload the package a few days before you execute the upgrade. This will allow you extra time to perform corrective actions in case any of the prerequisite checks fail.
@@ -130,7 +139,11 @@ To upgrade from DataMiner 9.6.0 to DataMiner 10.3.0:
 
 ## Prerequisite checks
 
-When you upload a DataMiner upgrade, several prerequisite checks are automatically executed. These will verify whether all the necessary conditions for upgrading DataMiner to the selected version and all requirements for the DataMiner Agent to run are met. If the prerequisite checks detect that this is not the case, the upgrade will be canceled.
+The way prerequisite checks are started depends on the selected upgrade flow:
+
+- In the Classic flow, uploading a DataMiner upgrade automatically executes several prerequisite checks. These verify whether all the necessary conditions for upgrading DataMiner to the selected version and all requirements for the DataMiner Agent to run are met. If the checks detect a problem, you will be informed and the upgrade will be canceled.
+
+- In the Orchestrator flow, uploading a package only distributes it to the Agents. You can optionally select the uploaded package under *Available packages* and click *Check prerequisites* to run a separate check. You can repeat this action after correcting reported problems without uploading the package again. Whether or not you run this separate check, Orchestrator runs the prerequisite phase when you start the actual upgrade, before the other upgrade phases.
 
 > [!IMPORTANT]
 > We recommend running the prerequisite checks well in advance of the actual upgrade activity, so that you have time to carry out any actions that are required as reported by the checks.

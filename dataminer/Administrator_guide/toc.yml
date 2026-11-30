@@ -61,18 +61,27 @@ items:
             topicUid: DataMiner_MR_vs_FR
           - name: Preparing to upgrade a DataMiner Agent
             topicUid: Preparing_to_upgrade_a_DataMiner_Agent
-          - name: Upgrading a DataMiner Agent in the Update Center
-            topicUid: Upgrading_a_DataMiner_Agent_in_the_Update_Center
-          - name: Upgrading a DataMiner Agent using DataMiner Taskbar Utility
-            topicUid: Upgrading_a_DataMiner_Agent_using_DataMiner_Taskbar_Utility
-          - name: Upgrading a DataMiner Agent in System Center
-            topicUid: Upgrading_a_DataMiner_Agent_in_System_Center
+          - name: Orchestrator upgrades
+            topicUid: Upgrading_a_DataMiner_System
+            items:
+              - name: Using a rolling upgrade script
+                topicUid: Using_a_rolling_upgrade_script
+              - name: Troubleshooting Orchestrator upgrades
+                topicUid: Troubleshooting_Orchestrator_upgrades
+          - name: Classic upgrade
+            items:
+              - name: Upgrading a DataMiner Agent in the Update Center
+                topicUid: Upgrading_a_DataMiner_Agent_in_the_Update_Center
+              - name: Upgrading a DataMiner Agent using DataMiner Taskbar Utility
+                topicUid: Upgrading_a_DataMiner_Agent_using_DataMiner_Taskbar_Utility
+              - name: Upgrading a DataMiner Agent in System Center
+                topicUid: Upgrading_a_DataMiner_Agent_in_System_Center
+              - name: Configuring the default upgrade options
+                topicUid: Configuring_the_default_upgrade_options
           - name: Upgrading the DataMiner web apps
             topicUid: Upgrading_Downgrading_Webapps
           - name: Checking the upgrade history of a DataMiner Agent
             topicUid: Checking_the_upgrade_history_of_a_DataMiner_Agent
-          - name: Configuring the default upgrade options
-            topicUid: Configuring_the_default_upgrade_options
       - name: Obtaining a DataMiner license
         topicUid: DataminerLicenses
         items:

@@ -8,6 +8,8 @@ description: "Follow these instructions to upgrade a DataMiner Agent using DataM
 > [!TIP]
 > See also: [DataMiner Taskbar Utility](xref:DataMiner_Taskbar_Utility)
 
+This page describes the Classic upgrade flow. To select the Orchestrator upgrade flow, use the *New upgrades* switch in the upgrade window and see [Upgrading a DataMiner System with Orchestrator](xref:Upgrading_a_DataMiner_System).
+
 ## Before upgrading your DataMiner System
 
 If you intend to upgrade your entire DataMiner System (i.e., all DMAs in the cluster), first log on to the DataMiner System with administrative privileges:
@@ -38,7 +40,7 @@ Proceed as follows to upgrade your DataMiner Agent(s) to the latest version. Not
    > [!WARNING]
    > To make sure the system functions correctly, **all DMAs** in a cluster must run the **same DataMiner version**.
    >
-   > This also means that, aside from the Failover options mentioned below, **rolling upgrades are not supported**. Upgrading a local DMA in the DMS while other non-upgraded DMAs remain running is not supported and can potentially cause severe data corruption.
+   > This also means that, aside from the Failover options mentioned below, **rolling upgrades are not supported in the Classic flow**. Upgrading a local DMA in the DMS while other non-upgraded DMAs remain running is not supported and can potentially cause severe data corruption. For the Orchestrator Rolling upgrade workflow, see [Upgrading a DataMiner System with Orchestrator](xref:Upgrading_a_DataMiner_System).
 
 1. If you do not want to use the [default upgrade options](xref:Configuring_the_default_upgrade_options) settings, expand the *Upgrade options* section and select the necessary upgrade options.
 
