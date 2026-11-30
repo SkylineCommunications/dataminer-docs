@@ -145,6 +145,8 @@ The following prerequisite checks are currently available:
 
 - [Verify Cloud DxM Version](xref:Verify_Cloud_DxM_Version): Verifies whether the minimum required version is installed for all DxMs in the system. From DataMiner 10.2.0 [CU6]/10.2.8 onwards, this prerequisite is available by default and runs automatically when you upgrade.
 
+- [Verify Communication Gateway Version](xref:Verify_Communication_Gateway_Version): Verifies whether the installed CommunicationGateway DxM is version 5.3.5 or higher. From DataMiner 10.7.1/10.8.0 onwards<!-- RN 46798 -->, this prerequisite is available by default and runs automatically when you upgrade.
+
 - Verify Cluster Ports: Verifies whether the ports used by DataMiner can be reached in between DataMiner Agents. If this check fails, you will need to install the [VerifyClusterPorts.dmupgrade](xref:VerifyClusterPortsdmupgrade) package. From DataMiner 10.2.0 [CU2]/10.2.5 onwards, this prerequisite is available by default and runs automatically when you upgrade.
 
 - [Verify Crowd End of Support](xref:VerifyCrowdEndOfSupport): Verifies whether the DataMiner Agent uses Atlassian Crowd for authentication or user and group management. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46984 -->, this prerequisite is available by default and runs automatically when you upgrade.
