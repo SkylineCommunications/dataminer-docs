@@ -4,7 +4,7 @@ uid: UD_APIs_Objects_ApiDefinition
 
 # ApiDefinition object
 
-An `ApiDefinition` is an object that defines an API, including which tokens have access, the URL route, and which action should be triggered.
+An `ApiDefinition` is an object that defines an API, including which tokens or DataMiner security groups can trigger it, the URL route, and which action should be triggered.
 
 ## Properties
 
@@ -47,11 +47,12 @@ From DataMiner 10.6.8/10.7.0 onwards<!-- RN 45681 -->, a route can include **dyn
 
 ### SecuritySettings
 
-The `SecuritySettings` property can be used to describe which tokens can be used to access the API. It has the following property:
+The `SecuritySettings` property defines which tokens can trigger the API and which DataMiner security groups can trigger it in a user context. It has the following properties:
 
 |Property         |Type                      |Description|
 |-----------------|--------------------------|-----------|
 |AllowedTokens    |HashSet&lt;ApiTokenId&gt; |Collection of token IDs that have access to the API.|
+|AllowedGroups    |HashSet&lt;string&gt;     |Collection of DataMiner security groups whose members can trigger the API in a user context. The user must belong to at least one listed group. An empty or missing collection does not allow user-context access. Available from DataMiner 10.6.0 [CU11]/10.7.0/10.7.2 onwards<!-- RN 47268 -->.|
 
 ### Actions
 
