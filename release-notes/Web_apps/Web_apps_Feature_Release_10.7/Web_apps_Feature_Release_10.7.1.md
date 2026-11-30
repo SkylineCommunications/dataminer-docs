@@ -217,6 +217,16 @@ Changes take effect immediately, without reloading the page. Disabling DataMiner
 
 The *Specialized agents* setting in the Assistant app now also saves changes immediately, without reloading the page. The chat, agent overview, and agent editor update right away. If the selected agent becomes unavailable, the chat switches to the default agent. Changing this setting requires the *Admin tools* permission.
 
+#### DataMiner Intelligence: Conversation history [ID 47090]
+
+<!-- MR 10.6.0 [CU10] - FR 10.7.1 -->
+
+The Assistant app now keeps a history of your conversations in the sidebar, with the most recently active conversation at the top. You can search conversations by title, open or continue a saved conversation, and rename or delete it from its actions menu.
+
+When you open a saved conversation, its messages, tool steps and durations, approval decisions, cards, and latest follow-up suggestions are restored. Older messages are loaded as you scroll up. If an answer is still running or waiting for approval, it continues when you open the conversation.
+
+The list updates automatically when conversations are created, renamed, or deleted, and indicates when a conversation is being answered or requires approval. Each conversation has its own link, which you can use to open it directly or in another browser tab. If an answer is already running in another tab, attempting to send another question results in an error.
+
 #### DataMiner apps: Custom header buttons and menus for uploaded apps [ID 47099]
 
 <!-- MR 10.6.0 [CU10] - FR 10.7.1 -->
