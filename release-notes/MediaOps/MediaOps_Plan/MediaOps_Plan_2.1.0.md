@@ -11,7 +11,7 @@ uid: MediaOps_Plan_2.1.0
 > This version requires:
 >
 > - DataMiner 10.7.2/10.8.0 or higher.
-> - [Standard Data Model Registration](https://catalog.dataminer.services/details/52173e49-9185-4772-9b60-c186ee365a81) 2.1.3 or higher.
+> - [Standard Data Model Registration](https://catalog.dataminer.services/details/52173e49-9185-4772-9b60-c186ee365a81) 2.2.0 or higher.
 > - [Categories](https://catalog.dataminer.services/details/c9666f3a-be26-42fd-83f2-6ee7fab4f11e) 1.3.0 or higher.
 
 > [!TIP]
@@ -79,6 +79,22 @@ Operations on a system capability now fail with a `CapabilitySystemCapabilityErr
 
 > [!IMPORTANT]
 > Creating a system capability through the *Capabilities* repository is no longer allowed. Any external script that creates `RST_ResourceType` through the *Capabilities* repository must switch to `SystemCapabilities.ResourceType`. The setup script already uses this.
+
+### Properties can now be set on recurring jobs [ID 47275]
+
+You can now add, set, and remove standard and custom properties directly on a `RecurringJob` object. Previously, recurring job properties were read-only and could not be supplied when creating a recurring job.
+
+Use `AddProperty`, `SetProperties`, and `RemoveProperty` to manage standard properties. Use `AddCustomProperty`, `SetCustomProperties`, and `RemoveCustomProperty` to manage custom properties.
+
+Properties set on a recurring job are saved when it is created, validated (an invalid value blocks creation), and copied to every job generated from it. Recurring jobs cannot be updated after creation, so you can set properties only when creating them.
+
+### Minimum SDM requirement raised to Registration 2.2.0 [ID 47277]
+
+MediaOps Plan now requires SDM DevPack 1.1.0, which is installed with SDM Registration 2.2.0. MediaOps Plan relies on the partial-read interfaces provided by this DevPack version.
+
+The full solution installer now checks that SDM DevPack 1.1.0 is present and reports SDM Registration 2.2.0 as the minimum required version. Upgrade SDM before installing this release if your system is running an older version.
+
+This check applies only to the full solution installer. The scripts-only package does not run prerequisite checks.
 
 ## Fixes
 
