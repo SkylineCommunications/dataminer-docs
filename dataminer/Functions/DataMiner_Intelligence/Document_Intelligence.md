@@ -119,7 +119,7 @@ ADDITIONAL INFORMATION:
 
 From DataMiner 10.6.0/10.6.1 onwards, you can integrate Document Intelligence directly into [DataMiner Automation](xref:automation).
 
-For the API reference and code examples, see the [Document Intelligence developer documentation](xref:DocumentIntelligence).
+For the API reference and code examples, refer to the [Document Intelligence API reference](xref:Skyline.DataMiner.Net.Apps.DocumentIntelligence).
 
 <div style="display: flex; align-items: center; justify-content: space-between; margin: 0 auto; max-width: 100%;">
   <div style="border: 1px solid #ccc; border-radius: 10px; padding: 10px; flex-grow: 1; background-color: #DEF7FF; margin-right: 20px; color: #000000;">

@@ -22,4 +22,4 @@ Use an Intelligence SDK project to author and validate artifacts before packagin
 
 ## Document Intelligence
 
-[Document Intelligence](xref:DocumentIntelligence) provides an API for analyzing documents with custom instructions through the DataMiner Assistant DxM. Its existing API reference remains available under this section.
+The [Document Intelligence API](xref:Skyline.DataMiner.Net.Apps.DocumentIntelligence) can be used to analyze documents with custom instructions through the DataMiner Assistant DxM.
