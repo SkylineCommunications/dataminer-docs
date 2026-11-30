@@ -182,8 +182,6 @@ This option enabled the Virtual Functions module in Cube. The module and related
 
 Provides access to additional data sources and operators for GQI in the Dashboards app and Low-Code Apps.
 
-This option is enabled by default when DataMiner is deployed in the cloud ([DaaS](xref:Creating_a_DMS_in_the_cloud)).
-
 > [!IMPORTANT]
 > Requires an IIS and DataMiner restart.
 
@@ -334,6 +332,8 @@ From DataMiner 10.5.0 [CU20]/10.6.0 [CU8]/10.6.11 onwards<!-- 46535+46536 -->, e
 ### Swarming
 
 Enables [Swarming](xref:Swarming) support for eligible systems.
+
+This option is enabled by default when DataMiner is deployed in the cloud ([DaaS](xref:Creating_a_DMS_in_the_cloud)).
 
 - **Minimum version**: 10.3.11
 - **Release version**: DataMiner 10.5.1/10.6.0<!-- RN 41490 -->
