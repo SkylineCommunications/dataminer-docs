@@ -265,7 +265,7 @@ This validation does not affect full DataMiner upgrades.
 
 #### Scheduler: Removed unnecessary DMAObjects dependency from SLNetTypes [ID 46914]
 
-<!-- MR 10.8.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 -->
 
 The `ScheduledTaskDetails` class, which is used only to migrate scheduled tasks from local storage to database storage, has been moved from SLNetTypes to SLNet.
 

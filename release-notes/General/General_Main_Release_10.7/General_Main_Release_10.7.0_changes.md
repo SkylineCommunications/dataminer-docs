@@ -907,6 +907,14 @@ If an element explicitly lists a client's IP address as allowed, elements that d
 
 From now on, SLScripting will no longer be able to run as a service. It will always run as a server instead.
 
+#### Scheduler: Removed unnecessary DMAObjects dependency from SLNetTypes [ID 46914]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+The `ScheduledTaskDetails` class, which is used only to migrate scheduled tasks from local storage to database storage, has been moved from SLNetTypes to SLNet.
+
+As a result, SLNetTypes no longer depends on *Skyline.DataMiner.Core.DMAObjects.Config.dll*.
+
 #### GQI: GQI via SLHelper disabled by default [ID 46927]
 
 <!-- MR 10.8.0 - FR 10.7.1 -->
