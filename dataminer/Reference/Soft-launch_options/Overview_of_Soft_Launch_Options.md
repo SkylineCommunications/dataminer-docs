@@ -182,6 +182,8 @@ If you are upgrading to DataMiner 10.7.0/10.7.1 or higher, the [Verify MySQL End
 
 ### EndOfSupport.RADIUS
 
+Allows temporarily using [RADIUS](xref:Configuring_RADIUS_settings) authentication. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47018 -->, a DataMiner Agent configured to use RADIUS for external authentication will not start unless this option is set to *true*. If the option is missing or not set to *true*, DataMiner stops and logs an error. Saving RADIUS external authentication settings is also blocked without this option.
+
 Allows upgrading to DataMiner 10.7.0/10.7.1 or higher while RADIUS authentication is configured<!-- RN 46984 -->. Otherwise, the [Verify RADIUS End of Support](xref:VerifyRadiusEndOfSupport) prerequisite blocks the upgrade.
 
 > [!CAUTION]
