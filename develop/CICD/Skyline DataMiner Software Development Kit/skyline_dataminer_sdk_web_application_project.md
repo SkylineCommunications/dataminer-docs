@@ -51,6 +51,24 @@ Optionally, you can also specify fields such as *Description*, *DefaultDocument*
 
 When a package is created, the SDK validates that the *App.info.json* file is present, that the mandatory fields have a value, and that the ID is a valid GUID. If this is not the case, the build of the package project fails.
 
+## Application framework integration
+
+From DataMiner 10.6.0 [CU10]/10.7.0/10.7.1 onwards<!-- RN 47153 -->, an uploaded app can make authenticated API requests and receive live updates through the application framework. The framework uses the signed-in session and provides an HTTP and WebSocket bridge through a connected `MessagePort`. The bridge supports HTTP requests and aborts, WebSocket open, send, and close operations, correlated replies, and binary transfers.
+
+Requests use the framework's cookie context. For JSON ASMX calls, the framework supplies `connection: Guid.EMPTY`.
+
+Bridge requests are restricted to same-origin URLs under `/API/v1/`. `ChangePassword`, connection methods, and Bulk calls are blocked. SOAP and redirect restrictions, quotas, and timeouts also apply. Opening a second WebSocket connection to the same endpoint returns `InvalidStateError`; reuse the original socket ID instead.
+
+An app can also send URL messages to the framework using `postMessage`:
+
+- `{ header: { set: items } }`: Replaces the custom header items. `[]` clears them. 
+- `{ header: { update: changes } }` | Updates existing buttons or menu entries by `identifier`. 
+- `{ url: { set: url } }` | Replaces the wrapper’s address bar entry without navigating the iframe or adding a history entry. Only same-origin URLs within the current app’s published or draft route are allowed. 
+- `{ url: { open: url, target? } }` | Opens an HTTP(S) URL from the wrapper with `noopener`. `target` is `_blank` (default) or `_self`. Cross-origin destinations are allowed. Browser popup rules still apply. 
+- `{ storage: { write: { key, data } } }` | Stores JSON-serializable `data` in host browser storage under `custom-app-<app-id>-<key>`. `key` is a string; `null` stores null rather than deleting the key. 
+- `{ storage: { read: { key } } }` | Replies with `{ storage: { key, data } }`. `data` is `null` if the key is missing or storage is unavailable.
+- `{ network: { action: 'connect' } }` | Transfers exactly one `MessagePort`. All further network traffic uses that port.
+
 ## Custom header controls
 
 From DataMiner 10.6.0 [CU10]/10.7.1 onwards<!--RN 47099-->, an uploaded web application can add buttons, nested menus, spacers, and separators to the app's header bar through the `postMessage` API. In earlier versions, this API is not available.
