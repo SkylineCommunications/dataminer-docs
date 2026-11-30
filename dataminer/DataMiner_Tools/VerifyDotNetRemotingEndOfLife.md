@@ -11,7 +11,7 @@ If .NET Remoting is explicitly enabled, the upgrade is blocked.
 
 ## Fixing a failing prerequisite check
 
-Make sure gRPC is used instead of .NET Remoting, as explained in [Disabling .NET Remoting](xref:Configuration_of_DataMiner_processes#disabling-net-remoting). Then try upgrading again.
+Make sure .NET Remoting is not explicitly enabled, then try upgrading again. For details, see [Disabling .NET Remoting](xref:Configuration_of_DataMiner_processes#disabling-net-remoting).
 
 > [!TIP]
 > See also: [DataMiner Agent hardening](xref:DataMiner_hardening_guide#dataminer-agent-hardening)
