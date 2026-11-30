@@ -23,7 +23,7 @@ When you open the app, a welcome screen is displayed with the following elements
 
 ![Assistant app welcome screen, including suggestion cards, agent selector, model selector, and chat input box](~/dataminer/images/Assistant.png)<br>*DataMiner Assistant welcome screen in DataMiner Web 10.7.1*
 
-- **Left sidebar**: Allows you to start a new session at any time by clicking *+ New session*. Below that, you can access your sessions, [agents](xref:Intelligence_Agents), [skills](xref:Intelligence_Skills), and [tools](xref:Intelligence_Tools).
+- **Left sidebar**: Allows you to start a new conversation at any time by clicking *+ New session*. Below that, you can access your [saved conversations](#conversation-history), [agents](xref:Intelligence_Agents), [skills](xref:Intelligence_Skills), and [tools](xref:Intelligence_Tools).
 
   > [!NOTE]
   > The *Agents* button is always visible in the sidebar. However, you can only create a new agent on that page if the *Specialized agents* setting is enabled. See [specialized agents](xref:Intelligence_Specialized_Agents).
@@ -49,3 +49,26 @@ When you open the app, a welcome screen is displayed with the following elements
   - **Model selector**: In the lower-right corner, you can choose which model answers your question (e.g., GPT-5.6 Luna). The last selected model is remembered across sessions.
 
   - **Speech-to-text**: A microphone button next to the chat input that allows you to use speech-to-text for entering your questions.
+
+## Conversation history
+
+The Assistant app keeps a history of your conversations<!--RN 47090-->.
+
+Saved conversations are listed in the left sidebar, with the most recently active conversation at the top.
+
+You can:
+
+- Search for a conversation by its title.
+
+- Open a saved conversation to review its messages. The conversation also includes information such as the tools that were used and how long they took, approval decisions, cards, and the latest follow-up suggestions. When you scroll up, older messages are loaded automatically.
+
+- Continue a saved conversation by entering a new question. If the agent was still generating an answer or waiting for your approval when you left the conversation, processing resumes when you reopen it.
+
+- Rename or delete a conversation from its actions menu.
+
+The conversation list updates automatically when a conversation is created, renamed, or deleted. It also indicates when an answer is still being generated or when your approval is required.
+
+Each conversation has a unique link, which you can use to open it directly or in another browser tab.
+
+> [!NOTE]
+> If a question is already being processed for the same conversation in another tab, you cannot submit another question in that conversation until processing is complete.

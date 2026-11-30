@@ -32,7 +32,7 @@ Additionally, data at rest is encrypted using Azure-managed encryption keys, ens
 
 The Azure models used by the agent framework are **stateless**: the models do not store prompts or completions during inference. Prompts and completions are not used to train, retrain, or improve base models.
 
-The DataMiner Assistant module running on the DataMiner server stores conversation history in memory so you can continue the current chat. Later, the conversation details will also be stored in the DataMiner database so you can resume previous conversations and read earlier chat history. When this is available, you will be able to delete conversations in DataMiner Assistant.
+The DataMiner Assistant module running on the DataMiner server stores conversation history so you can continue the current chat. You can also resume previous conversations and read earlier chat history in the DataMiner Assistant app, and you can delete conversations from the app. See [Conversation history](xref:Intelligence_Assistant_app#conversation-history)<!--RN 47090-->.
 
 In the cloud, Microsoft Azure applies the following data handling practices:
 
