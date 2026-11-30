@@ -7,7 +7,7 @@ description: "Use C# QActions to implement custom connector logic, define trigge
 
 Quick Actions (often referred to as "QActions") are used to implement custom functionality that cannot be implemented by other protocol constructs (for example, parsing a JSON response received from the device, etc.).
 
-In the past, QActions were written in C#, JScript, or VBScript. However, recent protocols are written exclusively in C# (and VBScript is [no longer supported](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement)), so this section only considers C# QActions.
+In the past, QActions were written in C#, JScript, or VBScript. However, recent protocols are written exclusively in C# (and JScript and VBScript are [no longer supported](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement)<!--RN 47010-->), so this section only considers C# QActions.
 
 A QAction is defined in a connector using the [QAction](xref:Protocol.QActions.QAction) tag.
 
