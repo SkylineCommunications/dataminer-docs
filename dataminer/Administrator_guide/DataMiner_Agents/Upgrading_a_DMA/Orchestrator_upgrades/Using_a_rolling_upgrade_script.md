@@ -1,13 +1,13 @@
 ---
 uid: Using_a_rolling_upgrade_script
-description: "Configure and use the Automation script that runs before and after each Agent in an Orchestrator Rolling upgrade."
+description: "Configure and use the Automation script that runs before and after each Agent in a New upgrades Rolling upgrade."
 ---
 
 # Using a rolling upgrade script
 
-During an Orchestrator Rolling upgrade, you can run an Automation script before and after each Agent's offline upgrade. This lets you perform actions such as swarming elements away from an Agent before that Agent is upgraded.
+During a New upgrades Rolling upgrade, you can run an Automation script before and after each Agent's offline upgrade. This lets you perform actions such as swarming elements away from an Agent before that Agent is upgraded.
 
-For the complete upgrade procedure, see [Upgrading a DataMiner System with Orchestrator](xref:Upgrading_a_DataMiner_System).
+For the complete upgrade procedure, see [Upgrading a DataMiner System with New upgrades](xref:Upgrading_a_DataMiner_System).
 
 ## How the script works
 
@@ -61,10 +61,10 @@ The script runs only with rolling upgrades.
 
 The script is used only when all of the following conditions apply:
 
-- The Orchestrator flow is selected.
+- The New upgrades flow is selected.
 - Rolling is selected for at least two Agents.
 - The upgrade package contains an offline phase.
-- The configured Automation script is available in the DataMiner System.
+- The configured Automation script is available in the DataMiner System. The default script is optional; if it is not installed, Orchestrator skips it.
 
 If any of these conditions is not met, the script is skipped or is not applicable.
 
@@ -86,7 +86,7 @@ Restart the Orchestrator DxM on every Orchestrator after changing this setting.
 
 Install the Automation script in the DataMiner System using the normal Automation script installation procedure. In Cube, the Rolling options show the configured script when it is available. If no configured script is found, Cube provides a link to this documentation.
 
-For an example that moves services to the next Agent, see the [swarming script in the DataMiner Catalog](https://catalog.dataminer.services/details/2c1c3d86-b4c1-4dd8-8b88-4df002b9df35).
+For an example Automation script that swarms elements away from the Agent being upgraded and back, see the [swarming script in the DataMiner Catalog](https://catalog.dataminer.services/details/2c1c3d86-b4c1-4dd8-8b88-4df002b9df35).
 
 ## Automation entry point
 

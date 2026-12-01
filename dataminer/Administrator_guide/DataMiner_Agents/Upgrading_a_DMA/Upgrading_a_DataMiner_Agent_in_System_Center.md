@@ -5,9 +5,46 @@ description: "Follow these instructions to upgrade a DataMiner Agent in System C
 
 # Upgrading a DataMiner Agent in System Center
 
-This page describes the Classic upgrade flow. To use the Orchestrator workflow, see [Upgrading a DataMiner System with Orchestrator](xref:Upgrading_a_DataMiner_System).
+This page describes how to start a DataMiner upgrade from System Center. Select the tab for the upgrade flow you want to use.
 
-Proceed as follows to upgrade your DataMiner Agent(s) in System Center:
+From DataMiner 10.7.0/10.7.1 onwards, the *New upgrades* option is available by default on eligible DataMiner Systems when Orchestrator DxM 1.11.0 or later is available. You still need to turn on the *New upgrades* toggle to use this flow. For more information, see the [New upgrades](#tab/new-upgrades) tab below. If the option is not shown, the Classic flow is used.
+
+## Performing a DataMiner upgrade
+
+### [New upgrades](#tab/new-upgrades)
+
+1. Go to *Apps* > *System Center*.
+
+1. Select the *Agents* page.
+
+1. Click *Upgrade...*.
+
+   You do not need to select an Agent before opening the upgrade window.
+
+1. Turn on *New upgrades* if this isn't the case already.
+
+1. Under *Upgrade package*, select an available package. If the package is not listed, select *New package* and choose the upgrade package file.
+
+1. If you want to stage the package before the maintenance window, click *Upload only*.
+
+   This only uploads the package. Upgrade options are not applied during the upload. After the upload, select the package under *Available packages* before continuing with the upgrade. To check the staged package separately, click *Check prerequisites*.
+
+1. Under *Upgrade DataMiner Agents*, leave *All Agents in cluster* selected.
+
+   Upgrading the full System is recommended. Select individual Agents only when you have a specific operational reason and the package supports a partial upgrade.
+
+1. Review the available upgrade options.
+
+   For a Rolling upgrade, select *Rolling*. For more information, see [Upgrading a DataMiner System with New upgrades](xref:Upgrading_a_DataMiner_System).
+
+1. Click *Execute* or *Upgrade* to start the upgrade procedure.
+
+   The upgrade will run its prerequisite phase even if you did not run a separate check.
+
+> [!NOTE]
+> The New upgrades flow is not available yet when you connect to Cube through a Remote Cube relay or when the DataMiner System contains a DataMiner Probe (DMP).
+
+### [Classic](#tab/classic)
 
 1. Go to *Apps* > *System Center*.
 
@@ -55,6 +92,8 @@ Proceed as follows to upgrade your DataMiner Agent(s) in System Center:
    - *Upgrade backup Agent first, switch over, upgrade main, then switch back again* (legacy, and not recommended as it may lead to issues caused by different software versions within the cluster)
 
 1. Click *Upgrade* to start the upgrade procedure.
+
+***
 
 The upgrade process can take several minutes, depending on the network properties, the type of upgrade, and the size and complexity of your DataMiner System. You can follow the progress of the update in the *Progress* tab. From DataMiner 10.5.0 [CU20]/10.6.0 [CU8]/10.6.11 onwards<!--RN 46504/46843-->, the status of a cluster upgrade is also displayed next to the cluster name in the Cube header (*Updating*, *Update done*, or *Update failed*). Note that the *Update failed* status is only shown to users who have permission to view and launch upgrades.
 

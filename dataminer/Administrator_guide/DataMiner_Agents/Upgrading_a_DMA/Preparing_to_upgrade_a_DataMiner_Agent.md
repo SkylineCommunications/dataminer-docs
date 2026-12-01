@@ -17,7 +17,7 @@ Make sure you also check the [Breaking changes page](xref:Breaking_changes) to s
 
 ### Upload upgrade packages before an upgrade
 
-We highly recommend that you upload the upgrade package before the actual maintenance window. This is low risk and does not require a restart of your System. Uploading the package stages it on the Agents, whether you use the Classic or Orchestrator flow. The Classic flow also runs prerequisite checks during upload, while the Orchestrator flow handles these checks as a separate, optional action.
+We highly recommend that you upload the upgrade package before the actual maintenance window. This is low risk and does not require a restart of your System. Uploading the package stages it on the Agents, whether you use the Classic or New upgrades flow. The Classic flow also runs prerequisite checks during upload, while the New upgrades flow handles these checks as a separate, optional action.
 
 For more information, see [Prerequisite checks](#prerequisite-checks).
 
@@ -25,8 +25,8 @@ For more information, see [Prerequisite checks](#prerequisite-checks).
 
 The *Source* column in the upgrade window indicates how a package was uploaded. *Orchestrator* indicates an Orchestrator upload, while *SLNet* indicates an upload through the Classic flow.
 
-- A package uploaded with the Classic flow cannot be used to start an upgrade with the Orchestrator flow. Upload the package again using Orchestrator.
-- A package uploaded with Orchestrator can be used for a Classic upgrade. In this case, the original upload entry remains in the *Ready* state, and the upgrade overview displays a separate entry for the executed upgrade.
+- A package uploaded with the Classic flow cannot be used to start an upgrade with New upgrades. Upload the package again using New upgrades.
+- A package uploaded with New upgrades can be used for a Classic upgrade. In this case, the original upload entry remains in the *Ready* state, and the upgrade overview displays a separate entry for the executed upgrade.
 
 #### Upload an upgrade package
 
@@ -35,7 +35,7 @@ The *Source* column in the upgrade window indicates how a package was uploaded. 
 1. Select the upgrade flow:
 
    - For the Classic flow, follow the upgrade procedure described in [Upgrading a DataMiner Agent in System Center](xref:Upgrading_a_DataMiner_Agent_in_System_Center).
-   - For the Orchestrator flow, follow the procedure described in [Upgrading a DataMiner System with Orchestrator](xref:Upgrading_a_DataMiner_System).
+   - For New upgrades, follow the procedure described in [Upgrading a DataMiner System with New upgrades](xref:Upgrading_a_DataMiner_System).
 
 1. Instead of clicking *Upgrade*, select *Upload only*.
 
@@ -143,7 +143,7 @@ The way prerequisite checks are started depends on the selected upgrade flow:
 
 - In the Classic flow, uploading a DataMiner upgrade automatically executes several prerequisite checks. These verify whether all the necessary conditions for upgrading DataMiner to the selected version and all requirements for the DataMiner Agent to run are met. If the checks detect a problem, you will be informed and the upgrade will be canceled.
 
-- In the Orchestrator flow, uploading a package only distributes it to the Agents. You can optionally select the uploaded package under *Available packages* and click *Check prerequisites* to run a separate check. You can repeat this action after correcting reported problems without uploading the package again. Whether or not you run this separate check, Orchestrator runs the prerequisite phase when you start the actual upgrade, before the other upgrade phases.
+- In the New upgrades flow, uploading a package only distributes it to the Agents. You can optionally select the uploaded package under *Available packages* and click *Check prerequisites* to run a separate check. You can repeat this action after correcting reported problems without uploading the package again. Whether or not you run this separate check, Orchestrator runs the prerequisite phase when you start the actual upgrade, before the other upgrade phases.
 
 > [!IMPORTANT]
 > We recommend running the prerequisite checks well in advance of the actual upgrade activity, so that you have time to carry out any actions that are required as reported by the checks.
