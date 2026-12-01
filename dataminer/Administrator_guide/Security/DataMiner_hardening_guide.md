@@ -42,7 +42,7 @@ After you have run a BPA test, it will provide an overview of the detected issue
 
 By default, the latest Cube versions use gRPC over HTTPS to communicate with DataMiner, which means no further action is needed to secure this communication.
 
-In older versions, .NET Remoting may still be used. This communication is encrypted using the Rijndael algorithm using a 256-bit key, which is negotiated over a 1024-bit RSA encrypted communication channel. However, .NET Remoting is a legacy technology and is widely considered insecure, so we highly recommend that you ensure gRPC is used instead.
+In older versions, .NET Remoting may still be used. This communication is encrypted using the Rijndael algorithm using a 256-bit key, which is negotiated over a 2048-bit RSA encrypted communication channel. However, .NET Remoting is a legacy technology and is widely considered insecure, so we highly recommend that you ensure gRPC is used instead.
 
 The following behavior applies across the different DataMiner versions:
 
