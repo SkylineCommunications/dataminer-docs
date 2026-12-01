@@ -73,6 +73,16 @@ The information pane below an EPM topology diagram did not use the correct backg
 
 The pane will now use the correct colors in both light and dark mode.
 
+#### System Center: Upgrade button did not open ongoing upgrade progress [ID 47173]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Up to now, when you clicked *Upgrade* in *System Center > Agents* when an Orchestrator-based upgrade was in progress would incorrectly opened the window to start a new upgrade. Attempting to start another upgrade would then fail with the error "Failed to start upgrade execution because an execution is already in progress".
+
+From now on, while an Orchestrator-based upgrade is in progress, the *Upgrade* button will be replaced by an *Updating* button that will open the progress of the ongoing upgrade. After the upgrade finishes, the normal *Upgrade* button will be restored.
+
+This requires a DataMiner Agent running DataMiner 10.5.0 [CU20]/10.6.0 [CU8]/10.6.11 or higher and Orchestrator DxM 1.13.0 or higher. On older servers, the *Upgrade* button will retain its existing behavior.
+
 #### EPM: Histogram windows did not match the Cube theme [ID 47179]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
