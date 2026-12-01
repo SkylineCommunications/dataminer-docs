@@ -7,7 +7,7 @@ description: "Follow these instructions to upgrade a DataMiner Agent in System C
 
 This page describes how to start a DataMiner upgrade from System Center. Select the tab for the upgrade flow you want to use.
 
-From DataMiner 10.7.0/10.7.1 onwards, the *New upgrades* option is available by default on eligible DataMiner Systems when Orchestrator DxM 1.11.0 or later is available. You still need to turn on the *New upgrades* toggle to use this flow. For more information, see the [New upgrades](#tab/new-upgrades) tab below. If the option is not shown, the Classic flow is used.
+From DataMiner 10.7.0/10.7.1 onwards, the *New upgrades* option is available by default on eligible DataMiner Systems when Orchestrator DxM 1.11.0 or later is available. You still need to turn on the *New upgrades* toggle to use this flow. Select the *New upgrades* tab below for the procedure. If the option is not shown, the Classic flow is used.
 
 ## Performing a DataMiner upgrade
 
