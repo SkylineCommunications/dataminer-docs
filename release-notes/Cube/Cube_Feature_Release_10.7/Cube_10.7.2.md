@@ -57,6 +57,14 @@ In *System Center > Backup*, up to now, you could not leave the *Indexing Engine
 
 From now on, this field can be left empty.
 
+#### System Center: Agent names missing from upgrade monitoring tabs [ID 47030]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When, in DataMiner Cube, you clicked the *Monitor* button or the upgrade banner while an Orchestrator-based upgrade was in progress, up to now, the tabs would display IP addresses or node IDs instead of DataMiner Agent names.
+
+From now on, the tabs will display Agent names when available. This requires Orchestrator DxM 1.15.2 or higher. With older Orchestrator versions, the existing tab labels will still be used.
+
 #### EPM: Information pane below topology diagrams did not match the Cube theme [ID 47171]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
