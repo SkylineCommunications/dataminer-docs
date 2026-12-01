@@ -97,6 +97,12 @@ During a DataMiner upgrade, the web backup tool could incorrectly log "Version f
 
 The web backup tool will now skip uploaded DataMiner apps instead of logging these unnecessary warnings. Low-code apps will still be backed up as before.
 
+#### Low-Code Apps: Unwanted border below the header bar [ID 47238]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+An unwanted one-pixel border could appear between the header bar and the content of a low-code app. This border has now been removed.
+
 #### GQI DxM: Query failure when aggregate columns were not used [ID 47246]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
