@@ -12,8 +12,8 @@ A DataMiner web application is a standalone (static) website that fully runs in 
 
 - Use Skyline DataMiner **SDK 2.8.1 or higher** for the package project. The web application template is available starting from **Skyline.DataMiner.VisualStudioTemplates 2.10.0**.
 - The JavaScript template requires **Node.js** and **npm** on the development machine and on any build machine.
-- To install web applications through the package installer's default ZIP flow, the installation Agent must run **DataMiner 10.7.1.0 build 17902 or higher**, and the package project must use **Skyline.DataMiner.Core.AppPackageInstaller 4.5.0 or higher**. An older installation Agent causes the installer to skip the web application and log a message; other package content can still be installed.
-- The target system must use **DataMiner Web 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1<!--RN 45878--> or higher**. The installer version check above applies to the Agent's core version even if its web components have been upgraded separately.
+- To install web applications through the package installer’s default ZIP flow, the installation Agent must run **DataMiner 10.7.1 | 10.6.0 CU10 or higher**, and the package project must use **Skyline.DataMiner.Core.AppPackageInstaller 4.5.0 or higher**. An older installation Agent causes the installer to skip the web application and log a message; other package content can still be installed.
+- The target system must use **DataMiner Web 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1<!--RN 45878--> or higher**.
 
 To prevent installation on an unsupported Agent, set [MinimumRequiredDmVersion](xref:skyline_dataminer_sdk_project_properties#minimumrequireddmversion) in the package project:
 
