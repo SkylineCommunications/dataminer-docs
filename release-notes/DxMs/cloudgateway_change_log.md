@@ -5,7 +5,7 @@ description: "Release notes for the DataMiner Cloud Gateway DxM, covering new fe
 
 # Cloud Gateway change log
 
-#### 1 December 2026 - Fix - CloudGateway 4.1.1 - DataMiner Assistant for Microsoft 365 security improvements
+#### 1 December 2026 - Fix - CloudGateway 4.2.0 - DataMiner Assistant for Microsoft 365 security improvements
 
 The endpoints used for the Assistant integration now take into account what user is calling them to apply improved security rules.
 
