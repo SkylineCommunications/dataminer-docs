@@ -153,6 +153,8 @@ The following prerequisite checks are currently available:
 
 - [Verify .NET Version](xref:Verify_ASP_Net_Version): Verifies whether the required Microsoft .NET versions are installed, necessary for guaranteeing DataMiner's access to all requisite security updates. From DataMiner 10.3.0 [CU12]/10.4.0/10.4.3 onwards<!--RN 37969-->, this prerequisite is available by default and runs automatically when you upgrade.
 
+- [Verify End of Support Connectors](xref:VerifyEndOfSupportConnectors): Verifies whether the connector versions on the DataMiner Agent use the *dllName* QAction option, logger tables of type DirectConnection, or JScript or VBScript QActions. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47028 -->, this prerequisite is available by default and runs automatically when you upgrade.
+
 - [Verify Elastic End of Support](xref:VerifyElasticEndOfSupport): Verifies whether the DataMiner Agent uses Elasticsearch as its indexing database. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46984 -->, this prerequisite is available by default and runs automatically when you upgrade.
 
 - [Verify EMCO End of Life](xref:VerifyEMCOEndOfLife): Verifies whether the DataMiner Agent uses a two-site redundant indexing cluster (EMCO). From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46984 -->, this prerequisite is available by default and runs automatically when you upgrade. If such a cluster is configured, the upgrade is blocked.
