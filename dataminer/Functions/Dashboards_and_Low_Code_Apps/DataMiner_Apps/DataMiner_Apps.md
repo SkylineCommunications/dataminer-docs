@@ -1,19 +1,11 @@
 ---
 uid: DataMiner_Apps
-description: Learn what DataMiner Apps are, which types of apps you can use, how to open an app, and which settings apply to all Low-Code Apps and New Apps.
+description: Learn how to open DataMiner apps, navigate between them, adjust your settings, and find information on creating and managing apps.
 ---
 
 # DataMiner Apps
 
-DataMiner Apps are the apps that you can open from the DataMiner landing page, from DataMiner Cube, and from within the DataMiner web apps. DataMiner Apps are available in two types:
-
-- [Low-Code Apps](xref:Application_framework): Apps that you create and edit directly in DataMiner, in the low-code editor.
-
-- [New Apps](xref:New_apps): Apps that are built outside DataMiner, for example with AI-assisted tooling, and then uploaded to your DataMiner System. Available from DataMiner 10.6.0 [CU10]/10.7.0 [CU0]/10.7.1 onwards<!-- RN 45878 -->.
-
-Apps of both types share a similar experience. You can access them from the Surveyor in DataMiner Cube, and find or remove them on the DataMiner landing page. You can use the same sign-in for both.
-
-To decide which type of app best suits your needs, see [Choosing between New Apps and Low-Code Apps](xref:Dashboards_and_Low_Code_Apps#choosing-between-new-apps-and-low-code-apps).
+DataMiner apps provide access to functionality and data tailored to your needs. You can open them from the DataMiner landing page, DataMiner Cube, or another DataMiner web app, using your DataMiner sign-in.
 
 ## Opening an app
 
@@ -40,20 +32,24 @@ To open a DataMiner app, do any of the following:
 
 ## Header bar, theme, and embedding
 
-DataMiner apps can use the standard [web app header bar](xref:Accessing_the_web_apps#web-app-header-bar). A new app can also use its own header bar or hide the standard header bar. The following points apply to the standard header bar:
+DataMiner apps can use the standard [web app header bar](xref:Accessing_the_web_apps#web-app-header-bar). Depending on the app, the header bar may use the app's accent color or your selected theme. An app can also use its own header bar or hide the standard header bar.
 
-- For apps created in the low-code editor, the header bar uses the accent color of the app.
-
-- For new apps, the theme you select in your user settings (*Light*, *Dark*, or *System*) is applied to the header bar and to any app content that supports both a light and a dark color scheme<!--RN 46917-->.
-
-If an app manages its own theme, the user settings will show the message "Theme setting is managed by the app.", and your selected theme will not affect that app<!--RN 46973-->.
+From DataMiner 10.6.0 [CU10]/10.7.1 onwards<!--RN 46917-->, the theme you select in your user settings (*Light*, *Dark*, or *System*) can also apply to app content that supports both light and dark color schemes. If an app manages its own theme, the user settings will show the message "Theme setting is managed by the app.", and your selected theme will not affect that app<!--RN 46973-->.
 
 > [!TIP]
 > If you add `?embed` to the URL of an app, the header bar is hidden. This is useful when you want to embed the app in another page.
 
-## Managing DataMiner Apps
+## Creating apps
 
-The following topics apply to all DataMiner Apps:
+There are different ways to create an app:
+
+- Build and edit an app directly in the [low-code editor](xref:Creating_custom_apps) by configuring pages, components, and actions. This is useful when you want to build and adjust apps in DataMiner without writing code.
+
+- [Build an integrated app](xref:Creating_an_integrated_app) outside DataMiner, for example with the DataMiner App agent or by developing it yourself, and upload it to your system. This can be useful for apps that need a custom look and feel or functionality beyond what the low-code editor offers.
+
+## Managing apps
+
+The following topics apply to DataMiner apps:
 
 - [Configuring app security](xref:LowCodeApps_security_config): Specify which users can view or edit an app.
 

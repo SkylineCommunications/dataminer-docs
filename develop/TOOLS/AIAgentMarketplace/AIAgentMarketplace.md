@@ -16,7 +16,7 @@ The marketplace supports GitHub Copilot, Claude Code, Cursor, and OpenAI Codex. 
 
 | Agent | Description |
 |---|---|
-| DataMiner App Builder | Builds static frontend applications that can be deployed in DataMiner. It provides reusable skills for DataMiner APIs, data discovery, GQI queries, automation scripts, interactive automation scripts, frontend design, testing, and debugging. |
+| DataMiner App agent | Builds static frontend applications that can be deployed in DataMiner. It provides reusable skills for DataMiner APIs, data discovery, GQI queries, automation scripts, interactive automation scripts, frontend design, testing, and debugging. |
 
 ## Prerequisites
 
@@ -26,7 +26,7 @@ To use the AI Agent marketplace, you need:
 - The account or license required by your chosen AI client.
 - Access to GitHub to retrieve the marketplace and its plugins.
 
-To use the DataMiner App Builder, you also need:
+To use the DataMiner App agent, you also need:
 
 - A DataMiner System running DataMiner 10.5.0 or higher.
 - [Node.js](https://nodejs.org/en/download)

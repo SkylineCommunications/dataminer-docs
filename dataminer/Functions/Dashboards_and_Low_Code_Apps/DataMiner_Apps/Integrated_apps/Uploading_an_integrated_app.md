@@ -1,19 +1,19 @@
 ---
-uid: Uploading_a_new_app
-description: Learn how to upload a new app to your DataMiner System from the landing page, and how to publish it so that other users can open it.
+uid: Uploading_an_integrated_app
+description: Learn how to upload an integrated app to your DataMiner System from the landing page and publish it so that other users can open it.
 ---
 
-# Uploading and publishing a new app
+# Uploading and publishing an integrated app
 
-From DataMiner 10.6.0 [CU10]/10.7.0/10.7.1 onwards<!-- RN 45878 -->, you can upload a new app to your DataMiner System from the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page). New apps are always uploaded as a draft. Once you have checked the app, you can publish it.
+From DataMiner 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 onwards<!-- RN 45878 -->, you can upload an integrated app to your DataMiner System from the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page). Integrated apps are always uploaded as a draft. Once you have checked the app, you can publish it.
 
-## Uploading a new app
+## Uploading an integrated app
 
-To upload a new app:
+To upload an integrated app:
 
 1. Make sure you have a ZIP file containing the app.
 
-   If you do not have an app yet, see [Creating a new app](xref:Creating_a_new_app).
+   If you do not have an app yet, see [Creating an integrated app](xref:Creating_an_integrated_app).
 
 1. On the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page), click the arrow next to the *Add* button.
 
@@ -33,7 +33,7 @@ To upload a new app:
 
 The *Add* menu also allows you to browse the Catalog, so you can deploy an app from there, and to create an app in the low-code editor.
 
-## Publishing a new app
+## Publishing an integrated app
 
 Draft apps are not shown by default on the DataMiner landing page. After you close the app, you will only find it on the landing page if you show draft apps. See [Opening an app](xref:DataMiner_Apps#opening-an-app).
 

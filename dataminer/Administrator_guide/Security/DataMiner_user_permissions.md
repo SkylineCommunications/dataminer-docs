@@ -1392,7 +1392,7 @@ Permission to view DataMiner apps, such as apps created using the [DataMiner Low
 
 #### Modules \> User-definable apps \> Add
 
-Permission to add DataMiner apps, such as apps created using the [DataMiner Low-Code Apps](xref:Application_framework), or [New Apps](xref:New_apps) that you upload.
+Permission to add DataMiner apps, such as apps created using [DataMiner Low-Code Apps](xref:Application_framework) or [integrated apps](xref:Integrated_apps) that you upload.
 
 #### Modules \> User-definable apps \> Edit
 

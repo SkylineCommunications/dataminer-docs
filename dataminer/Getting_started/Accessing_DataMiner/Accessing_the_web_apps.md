@@ -1,5 +1,6 @@
 ---
 uid: Accessing_the_web_apps
+description: Learn how to access DataMiner web apps from the landing page, switch between apps, and use the header bar and user settings.
 ---
 
 # Accessing the web apps
@@ -49,15 +50,15 @@ The landing page provides access to the following web apps:
 
 - (2) [Monitoring app](xref:Working_with_the_Monitoring_app): Access a web-based interface similar to DataMiner Cube, with more limited functionality but broader accessibility.
 
-- (3) [Low-Code Apps](xref:Application_framework): Build and use custom apps to interact with data from a DMS or from external sources.
+- (3) [DataMiner Apps](xref:DataMiner_Apps): Open apps that provide functionality and data tailored to your needs.
 
-  - You can access any of the available low-code apps by clicking the relevant app icon, or [create a new low-code app](xref:Creating_custom_apps).
+  - To open an app, click its icon.
 
   - Draft apps are not shown by default. To view them, enable the *Show drafts* toggle next to the search bar. Prior to DataMiner 10.4.0 [CU21]/10.5.0 [CU9]/10.5.12<!--RN 43966-->, click the cogwheel button and activate *Show draft applications*.
 
-  - From DataMiner 10.4.0 [CU18]/10.5.0 [CU6]/10.5.9 onwards<!--RN 43226-->, you can use the quick filter box in the upper-left corner of the Low-Code Apps section to quickly search for apps by name.
+  - From DataMiner 10.4.0 [CU18]/10.5.0 [CU6]/10.5.9 onwards<!--RN 43226-->, you can use the quick filter box in the upper-left corner of the apps section to search for apps by name.
 
-  - From DataMiner 10.6.0 [CU10]/10.7.0 [CU0]/10.7.1 onwards<!--RN 45878-->, apps created in the low-code editor and apps added through the [New DataMiner Apps experience](xref:New_apps) are both shown here and are both part of DataMiner Apps. To add an app, click the arrow next to the *Add* button. The menu allows you to [upload a new app](xref:Uploading_a_new_app), browse the Catalog, or create an app in the low-code editor. Clicking the *Add* button itself will create a low-code app.
+  - To create or add an app, see [Creating apps](xref:DataMiner_Apps#creating-apps).
 
 ## Web app header bar
 
@@ -77,7 +78,7 @@ The header bar contains the following items, from left to right:
 
 - **App name**: Many web apps display their name in the header bar. Click it to return to the app's main page. In a low-code app or the Comparison tool, clicking the name instead removes any arguments from the app URL.
 
-- **App-specific items**: Depending on the app, the header bar can contain additional buttons and menus, for example to edit or publish the app, or a search box. A [new app](xref:New_apps) can also add its own buttons and menus.
+- **App-specific items**: Depending on the app, the header bar can contain additional buttons and menus, for example to edit or publish the app, or a search box.
 
 - ![Help](~/dataminer/images/Landing_page_help_icon.png) **Help icon**: Provides access to several handy pages (from DataMiner web 10.4.0 [CU20]/10.5.0 [CU8]/10.5.11 onwards<!-- 43583 -->):
 

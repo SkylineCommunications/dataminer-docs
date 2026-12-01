@@ -1,23 +1,25 @@
 ---
 uid: Dashboards_and_Low_Code_Apps
-description: With the Dashboards app, Low-Code Apps, and New Apps, you can consolidate any data from your monitored system, so you can access it on any device.
+description: Use DataMiner dashboards and apps to explore information about your monitored system and interact with data from a web browser.
 ---
 
 # Dashboards and Apps
 
-With the [Dashboards app](xref:newR_D), [Low-Code Apps](xref:Application_framework), and [New Apps](xref:New_apps), you can consolidate any data from your monitored system, so you can access it on any device.
+DataMiner Dashboards and Apps bring together data and functionality from your DataMiner System, so you can access them through a web browser on your computer, tablet, or mobile device.
 
-Apps created using the Low-Code Apps module and apps added through the New DataMiner Apps experience are both part of [DataMiner Apps](xref:DataMiner_Apps). You can access both types of apps from the same place, and they share sign-in and user permissions.
+## Dashboards
 
-## New Apps
+Use the [Dashboards app](xref:newR_D) to view dashboards that bring together selected data from your monitored system. A dashboard can be as simple or complex as you need, using [components](xref:Available_visualizations) to display and interact with data.
 
-From DataMiner 10.6.0 [CU10]/10.7.0 [CU0]/10.7.1 onwards<!-- RN 45878 -->, you can also add apps using the [New DataMiner Apps experience](xref:New_apps). These apps are built outside DataMiner, for example with AI-assisted tooling, and are uploaded to your system. Low-Code Apps remain fully available, so you can choose the type of app that best suits your needs. See [Choosing between New Apps and Low-Code Apps](#choosing-between-new-apps-and-low-code-apps).
+You can also [share a dashboard](xref:Sharing_a_dashboard) with others, including third parties, without giving them access to your entire system.
 
-## Dashboards and Low-Code Apps
+## DataMiner Apps
 
-Dashboards and low-code apps can be as simple or complex as you want, using [components](xref:Available_visualizations) that are configured in the same way across both modules. They are particularly useful for selectively [sharing specific data with third parties](xref:Sharing_a_dashboard), without the need to grant access to your entire system.
+Use [DataMiner Apps](xref:DataMiner_Apps) to access functionality and interact with data tailored to your needs. An app can bring together multiple pages and provide interactive controls and actions to support your workflows.
 
-The main difference between a dashboard and a low-code app is that the latter can combine multiple "dashboards" in one application, with additional functionality: [actions can be triggered based on specific events](xref:LowCodeApps_event_config) (e.g., a user clicks a button, a page is loaded, a panel is closed, etc.), you can [configure panels](xref:LowCodeApps_panel_config) that can for instance be shown as a pop-up window or an overlay, and you can [incorporate menus and submenus into the header bar](xref:LowCodeApps_header_config).
+You can open apps from the DataMiner landing page, DataMiner Cube, or another web app.
+
+For information on creating apps, see [Creating apps](xref:DataMiner_Apps#creating-apps).
 
 <div style="display: flex; align-items: center; justify-content: space-between; margin: 0 auto; max-width: 100%;">
   <div style="border: 1px solid #ccc; border-radius: 10px; padding: 10px; flex-grow: 1; background-color: #DEF7FF; margin-right: 20px; color: #000000;">
@@ -26,15 +28,3 @@ The main difference between a dashboard and a low-code app is that the latter ca
   </div>
   <img src="~/images/Skye.svg" alt="Skye" style="width: 100px; flex-shrink: 0;">
 </div>
-
-## Choosing between New Apps and Low-Code Apps
-
-|  | Low-Code Apps | New Apps |
-|---|---|---|
-| **How to create them** | In the DataMiner low-code editor, by configuring pages, components, and actions. | Describe the app you want to the DataMiner App Builder, or build it yourself. Then upload it to your DataMiner System. See [Creating a new app](xref:Creating_a_new_app). |
-| **Typical use** | Apps that you want to build and adjust directly in DataMiner, without writing code. | Apps that need a custom look and feel or functionality that goes beyond what the low-code editor offers. |
-| **Editing** | In the low-code editor in DataMiner. | Outside DataMiner. You upload the updated app again. |
-
-Low-Code Apps remain fully supported. New Apps are an additional option, not a replacement.
-
-For more information, see [DataMiner Apps](xref:DataMiner_Apps), [Low-Code Apps](xref:Application_framework), and [New Apps](xref:New_apps).
