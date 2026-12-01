@@ -102,6 +102,8 @@ items:
         topicUid: Verify_Elastic_Storage_Type
       - name: Verify EMCO End of Life
         topicUid: VerifyEMCOEndOfLife
+      - name: Verify End of Support Connectors
+        topicUid: VerifyEndOfSupportConnectors
       - name: Verify NATS Cluster
         topicUid: VerifyNatsCluster
       - name: Verify NATS is Running

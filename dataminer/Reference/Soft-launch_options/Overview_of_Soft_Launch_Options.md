@@ -156,6 +156,28 @@ Allows upgrading to DataMiner 10.7.0/10.7.1 or higher while Atlassian Crowd auth
 
 - **Minimum version**: 10.7.0/10.7.1
 
+### EndOfSupport.DirectConnection
+
+Allows connectors that use logger tables of type DirectConnection to start. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47028 -->, elements running a connector with such a logger table will not start unless this option is set to *true*. In that case, a "Start Element Failed" error alarm is generated.
+
+If you are upgrading to DataMiner 10.7.0/10.7.1 or higher, the [Verify End of Support Connectors](xref:VerifyEndOfSupportConnectors) prerequisite blocks the upgrade if connector versions with logger tables of type DirectConnection are detected, unless this option is set to *true*.
+
+> [!CAUTION]
+> [Logger tables of type DirectConnection](xref:AdvancedLoggerTablesDefiningDirectConnectionTable) have reached [End of Support](xref:Software_support_life_cycles). Only use this option temporarily, and switch to a connector version that does not use them as soon as possible.
+
+- **Minimum version**: 10.7.0/10.7.1
+
+### EndOfSupport.DllName
+
+Allows connectors that use the [dllName option](xref:Protocol.QActions.QAction-options#dllnamenamedll) in the *options* attribute of a QAction to start. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47028 -->, elements running a connector that uses this option will not start unless this option is set to *true*. In that case, a "Start Element Failed" error alarm is generated.
+
+If you are upgrading to DataMiner 10.7.0/10.7.1 or higher, the [Verify End of Support Connectors](xref:VerifyEndOfSupportConnectors) prerequisite blocks the upgrade if connector versions that use the dllName option are detected, unless this option is set to *true*.
+
+> [!CAUTION]
+> The dllName option has reached [End of Support](xref:Software_support_life_cycles). Only use this option temporarily, and switch to a connector version that does not use it as soon as possible.
+
+- **Minimum version**: 10.7.0/10.7.1
+
 ### EndOfSupport.Elastic
 
 Allows a DataMiner Agent that uses Elasticsearch as its indexing database to start. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47033 -->, a DataMiner Agent with Elasticsearch as its indexing database will not start unless this option is set to *true*. If the option is missing or not set to *true*, DataMiner stops and logs an error. Creating a migration target that uses Elasticsearch as its indexing database is also blocked without this option.
