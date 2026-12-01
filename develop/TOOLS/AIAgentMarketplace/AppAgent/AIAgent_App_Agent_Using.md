@@ -82,7 +82,7 @@ The agent can use [Playwright](https://playwright.dev/) to open pages of your Da
 
 - Take screenshots of every page and panel, in different states.
 - Click through the screen to see how it behaves, e.g., which panel opens when a row is selected.
-- Capture the network requests and WebSocket messages, to see which data the screen requests, e.g., the GQI queries of a low-code app, and which Automation scripts it executes.
+- Capture the network requests and WebSocket messages, to see which data the screen requests, e.g., the GQI queries of a low-code app, and which automation scripts it executes.
 
 To let the agent inspect your system:
 
@@ -93,7 +93,7 @@ To let the agent inspect your system:
 1. Tell the agent what to inspect and what to deliver, e.g., an inventory file with screenshots.
 
 > [!IMPORTANT]
-> The agent acts with the permissions of the account you signed in with. Use a non-production DataMiner System whenever possible, and tell the agent explicitly not to click anything that changes data, e.g., buttons that execute Automation scripts, or the *Save* and *Publish* buttons of a low-code app in edit mode.
+> The agent acts with the permissions of the account you signed in with. Use a non-production DataMiner System whenever possible, and tell the agent explicitly not to click anything that changes data, e.g., buttons that execute automation scripts, or the *Save* and *Publish* buttons of a low-code app in edit mode.
 
 > [!NOTE]
 > Your AI client must have a browser tool that the agent can control, such as the integrated browser of Visual Studio Code or a Playwright MCP server. If the agent cannot open a browser, it tells you so.

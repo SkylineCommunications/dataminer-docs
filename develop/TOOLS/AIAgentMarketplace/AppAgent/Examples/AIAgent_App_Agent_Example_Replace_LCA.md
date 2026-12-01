@@ -144,5 +144,5 @@ Users keep opening the app from the same place on the landing page, with the sam
 When the new app has been in use for a while without issues:
 
 - Delete the duplicate of the original low-code app, if you created one.
-- Check whether the Automation scripts and ad hoc data sources the original app used are still needed.
+- Check whether the automation scripts and ad hoc data sources the original app used are still needed.
 - Store the source workspace of the new app, including `plan.md` and the `reference` folder, in a repository, so that it can be maintained later.

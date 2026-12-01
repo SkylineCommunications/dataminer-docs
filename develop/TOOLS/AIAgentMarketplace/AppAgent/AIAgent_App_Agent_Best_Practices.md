@@ -41,7 +41,7 @@ A typical order is:
 1. The layout and navigation, with read-only data on the main page.
 1. The interactions on that page, e.g., selection, filtering, and detail panels.
 1. The other pages.
-1. Actions that change data in DataMiner, e.g., running Automation scripts.
+1. Actions that change data in DataMiner, e.g., running automation scripts.
 1. Polish: empty states, error messages, responsiveness, and wall screen or mobile layouts.
 
 ### Build one milestone at a time
@@ -87,7 +87,7 @@ For each milestone:
 
 - **Check the discovered queries.** If the app shows unexpected data, ask the agent which query it uses for that part of the app, and verify the query in a low-code app or dashboard with the [query builder](xref:About_GQI).
 
-- **Use Automation scripts for actions.** For anything that changes data in DataMiner, prefer an existing, tested Automation script. The app then only starts the script and shows its result. Creating the script itself is outside the scope of the App Agent.
+- **Use automation scripts for actions.** For anything that changes data in DataMiner, prefer an existing, tested Automation script. The app then only starts the script and shows its result. Creating the script itself is outside the scope of the App Agent.
 
 ## Security
 

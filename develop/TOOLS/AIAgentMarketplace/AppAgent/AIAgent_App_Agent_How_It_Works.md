@@ -17,7 +17,7 @@ flowchart LR
 
 ## A static app hosted by DataMiner
 
-The app is a React application built with [Vite](https://vite.dev/). The production build only contains static files: an `index.html` file and the JavaScript, CSS, font, and image files it uses.
+The app is usually a React application built with [Vite](https://vite.dev/) (but other technologies that do not rely on server-side rendering can also be used). The production build only contains static files: an `index.html` file and the JavaScript, CSS, font, and image files it uses.
 
 The DataMiner web server hosts these files from the `C:\Skyline DataMiner\Webpages\Public` folder. Because the app is served from the same address as DataMiner itself, it can call the DataMiner Web Services API directly with relative URLs, e.g., `/API/v1/Json.asmx/...`. There is no backend, proxy, or middleware.
 
@@ -45,7 +45,7 @@ All communication between the app and DataMiner goes through the [DataMiner Web 
 |---|---|
 | Session | Checking the session of the signed-in user with [IsConnectionAlive](xref:IsConnectionAlive). |
 | Reading data | Running [GQI](xref:About_GQI) queries through the query session methods of the Web Services API. |
-| Changing data | Executing Automation scripts with [ExecuteAutomationScriptWithOutput](xref:ExecuteAutomationScriptWithOutput). |
+| Changing data | Executing automation scripts with [ExecuteAutomationScriptWithOutput](xref:ExecuteAutomationScriptWithOutput). |
 
 GQI is therefore not a separate API: it is the way the app *reads* data through the Web Services API. The agent deliberately does not use the older Web Services methods that retrieve specific objects directly, e.g., methods to get elements, parameters, or alarms. With GQI, one consistent mechanism covers all data sources, including elements, parameter tables, alarms, services, and DOM instances.
 
@@ -59,7 +59,7 @@ This means that the app shows the same data as a low-code app with the same quer
 
 ### Performing actions
 
-When the app needs to change something in DataMiner, it executes an Automation script with the [ExecuteAutomationScriptWithOutput](xref:ExecuteAutomationScriptWithOutput) method of the Web Services API and shows the result. For interactive Automation scripts, the app can render the script's dialogs in its own user interface and send the user's input back to the script.
+When the app needs to change something in DataMiner, it executes an Automation script with the [ExecuteAutomationScriptWithOutput](xref:ExecuteAutomationScriptWithOutput) method of the Web Services API and shows the result. For interactive automation scripts, the app can render the script's dialogs in its own user interface and send the user's input back to the script.
 
 ## Testing
 

@@ -14,13 +14,14 @@ The agent is included in the `dataminer-apps` plugin. In your AI client, it is l
 
 ## What the agent builds
 
-The agent builds **static frontend applications**: React apps that consist only of HTML, CSS, and JavaScript files. These apps:
+The agent builds **static frontend applications**:
 
-- Are hosted by the DataMiner web server itself, so no extra server, backend, proxy, or Node.js runtime is needed on the DataMiner Agent.
-- Use the existing DataMiner sign-in page and the permissions of the signed-in user.
-- Retrieve data with [GQI queries](xref:About_GQI) and can perform actions by executing Automation scripts, including interactive Automation scripts.
-- Use DataMiner styling, so that they look and feel like other DataMiner apps.
-- Come with automated end-to-end tests.
+- These are usually React apps (but other technologies that do not rely on server-side rendering can also be used), consisting only of HTML, CSS, and JavaScript files.
+- The DataMiner web server hosts these apps, so no extra server, backend, proxy, or Node.js runtime is needed on the DataMiner Agent.
+- The apps use the existing DataMiner sign-in page and the permissions of the signed-in user.
+- The apps can retrieve data from the DataMiner System and perform actions by executing automation scripts, including interactive automation scripts.
+- The apps use DataMiner styling, so that they look and feel like other DataMiner apps.
+- The apps come with automated end-to-end tests.
 
 Typical use cases are operator screens, overviews with a very specific layout or interaction, wizards, and apps that combine data from several sources in one view. The following detailed walkthroughs are available:
 
@@ -32,30 +33,10 @@ Typical use cases are operator screens, overviews with a very specific layout or
 > [!TIP]
 > If a [low-code app](xref:Application_framework) can meet your needs, that is often the easier option to build and maintain. Use the App Agent when you need a layout, interaction, or user experience that is hard to achieve with the low-code tools.
 
-## Skills
-
-The agent uses the following skills, which are installed together with the plugin. You do not need to select them yourself: the agent loads the relevant skills for each task.
-
-| Skill | Purpose |
-|---|---|
-| `dataminer-create-new-app` | Gathers requirements, sets up the project, implements, tests, and builds a new app, and provides deployment instructions. |
-| `dataminer-api` | Implements DataMiner Web Services calls, session handling, authorization checks, and WebSocket connections. |
-| `dataminer-data-discovery` | Finds the DataMiner data the app needs and turns it into a GQI query, using AI-assisted query generation. |
-| `dataminer-execute-query` | Executes GQI queries in the app, including paging and real-time updates. |
-| `dataminer-execute-automation-script` | Executes Automation scripts from the app and reads their output. |
-| `dataminer-headless-ias` | Drives interactive Automation scripts from a custom user interface. |
-| `dataminer-performing-actions` | Performs write operations in DataMiner using supported mechanisms. |
-| `dataminer-frontend` | Creates user interfaces in the DataMiner style. |
-| `dataminer-e2e-testing` | Creates and runs Playwright end-to-end tests against mocked DataMiner responses. |
-| `dataminer-debug-issues` | Investigates problems by inspecting the running app, its network requests, and WebSocket messages. |
-
 ## Prerequisites
 
-To use the DataMiner App Agent, you need:
-
 - A supported AI client with the `dataminer-apps` plugin installed. See [Installing the agent](#installing-the-agent).
-- A DataMiner System running DataMiner 10.5.0 or higher.
-- The [Assistant DxM](xref:Intelligence_Assistant_DxM) installed on the DataMiner System. The agent uses it to discover the data your app needs.
+- A DataMiner System running DataMiner 10.7.0/10.7.1 or higher, with DataMiner Intelligence enabled. See [Getting started with DataMiner Intelligence](xref:Intelligence_Getting_Started).
 - [Node.js](https://nodejs.org/en/download) (LTS version) and [Git](https://git-scm.com/install/) installed on the machine where you run the AI client.
 - A DataMiner user account that the agent can use to discover data.
 - Access to the file system of the DataMiner Agent, so that you can [deploy the app](xref:AIAgent_App_Agent_Deploying).

@@ -7,9 +7,6 @@ description: "Deploy an app built with the DataMiner App Agent to your DataMiner
 
 When the [DataMiner App Agent](xref:AIAgent_App_Agent) has finished a build, it tells you the name of the **build folder** in your workspace, e.g., `site-overview`. That folder contains everything the app needs. This page explains how to add it to your DataMiner System.
 
-> [!NOTE]
-> At present, deploying an app is a manual procedure: there is no upload button in DataMiner, and apps do not automatically appear on the DataMiner landing page. See [Current limitations](#current-limitations).
-
 ## Step 1: Check the build folder
 
 Before you deploy, check the build folder in your workspace:
