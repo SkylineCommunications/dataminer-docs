@@ -10,10 +10,10 @@ A DataMiner web application is a standalone (static) website that fully runs in 
 
 ## Prerequisites
 
-- Use Skyline DataMiner SDK 2.8.1 or later for the package project. The web application template is available from Skyline.DataMiner.VisualStudioTemplates 2.10.0.
-- The JavaScript template requires Node.js and npm on the development machine and on any build machine.
-- To install web applications through the package installer's default ZIP flow, the installation Agent must run DataMiner 10.7.1.0 build 17902 or later, and the package project must use Skyline.DataMiner.Core.AppPackageInstaller 4.5.0 or later. An older installation Agent causes the installer to skip the web application and log a message; other package content can still be installed.
-- The target system must also support uploaded web applications. This feature is planned for DataMiner web 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1<!--RN 45878-->. See the [preview release notes](xref:Web_apps_Feature_Release_10.7.1#dataminer-apps-support-for-uploading-web-applications-id-45878). The installer version check above applies to the Agent's core version even if its web components have been upgraded separately.
+- Use Skyline DataMiner **SDK 2.8.1 or higher** for the package project. The web application template is available starting from **Skyline.DataMiner.VisualStudioTemplates 2.10.0**.
+- The JavaScript template requires **Node.js** and **npm** on the development machine and on any build machine.
+- To install web applications through the package installer's default ZIP flow, the installation Agent must run **DataMiner 10.7.1.0 build 17902 or higher**, and the package project must use **Skyline.DataMiner.Core.AppPackageInstaller 4.5.0 or higher**. An older installation Agent causes the installer to skip the web application and log a message; other package content can still be installed.
+- The target system must use **DataMiner Web 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1<!--RN 45878--> or higher**. The installer version check above applies to the Agent's core version even if its web components have been upgraded separately.
 
 To prevent installation on an unsupported Agent, set [MinimumRequiredDmVersion](xref:skyline_dataminer_sdk_project_properties#minimumrequireddmversion) in the package project:
 
@@ -118,7 +118,7 @@ The root *App.info.json* from the project is used even if the output folder cont
 > [!NOTE]
 > Previously, web applications were deployed by placing the built website in the *PackageContent/CompanionFiles* folder of the package project and registering it with `installerHelper.WebApplications.RegisterStaticApp()`. Use a web application project to package and deploy the app as described on this page.
 
-## Installing web applications during installation
+## Installing web applications during package installation
 
 The standard package installation script calls `AppInstaller.InstallDefaultContent()`, which installs the included ZIP content, including web applications. You do not need to call `AppInstaller.InstallZipFiles()` separately if you use `InstallDefaultContent()`.
 
