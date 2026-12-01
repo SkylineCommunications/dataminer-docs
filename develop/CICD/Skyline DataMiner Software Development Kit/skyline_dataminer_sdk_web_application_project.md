@@ -120,8 +120,15 @@ The root *App.info.json* from the project is used even if the output folder cont
 
 ## Installing web applications during package installation
 
-The standard package installation script calls `AppInstaller.InstallDefaultContent()`, which installs the included ZIP content, including web applications. You do not need to call `AppInstaller.InstallZipFiles()` separately if you use `InstallDefaultContent()`.
+To install all supported package content, including web applications, create an `AppInstaller` instance and call `InstallDefaultContent()`:
 
-If you have custom installation code that installs content separately, call `AppInstaller.InstallZipFiles()` to install all ZIP content, not just web applications. Make sure an existing package project uses a compatible version of the installer package and does not rely on an older custom installation script that omits ZIP content.
+```csharp
+var installer = new AppInstaller(Engine.SLNetRaw, context);
+installer.InstallDefaultContent();
+```
+
+If your custom installation code installs content separately, call `installer.InstallZipFiles()` to install ZIP content, including web applications. Do not call it separately when you use `InstallDefaultContent()`.
+
+For more information about application package installation scripts, see [Creating application package scripts](xref:Creating_app_package_scripts).
 
 You can access the app from the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page), depending on your DataMiner and app permissions.
