@@ -5,7 +5,7 @@ description: "Learn how the DataMiner UserDefinableApiEndpoint DxM routes API re
 
 # DataMiner UserDefinableApiEndpoint DxM
 
-*DataMiner UserDefinableApiEndpoint* is an extension module that runs an ASP.NET Core web API. It handles incoming API triggers and sends requests to DataMiner Agents in a round-robin manner.
+*DataMiner UserDefinableApiEndpoint* is an extension module that runs an ASP.NET Core web API and handles incoming API triggers. For token-based triggers, it sends requests to DataMiner Agents in a round-robin manner. User-context triggers are handled locally by the DataMiner Agent that receives the request and are not load balanced across the DataMiner System.
 
 > [!CAUTION]
 > Although [rate limiting](xref:UD_APIs_Objects_ApiToken#ratelimit) is available, it is not a complete protection against unwanted traffic. You should also protect the endpoint with a firewall or other network security measure that allows requests only from trusted IP addresses or networks.
