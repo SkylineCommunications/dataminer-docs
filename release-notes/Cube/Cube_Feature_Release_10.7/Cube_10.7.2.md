@@ -33,6 +33,20 @@ This Feature Release of the DataMiner Cube client application contains the same 
 
 A number of security enhancements have been made.
 
+#### Service & Resource Management: Reservation definitions no longer retrieved in Cube [ID 47086]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+DataMiner Cube will no longer retrieve reservation definitions for the following components:
+
+- The Bookings app.
+- The timeline, dynamic list, and service chain components in Visual Overview.
+- The *Occupancy* tab in the Resources app.
+
+This allows these components to work with server versions that no longer support reservation definitions.
+
+See also: [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086]](xref:General_Feature_Release_10.7.2#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086)
+
 ### Fixes
 
 #### System Center: Indexing engine backup location would incorrectly be mandatory for external databases [ID 47026]

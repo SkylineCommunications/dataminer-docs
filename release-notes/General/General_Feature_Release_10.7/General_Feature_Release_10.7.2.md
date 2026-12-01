@@ -33,6 +33,8 @@ Before you upgrade to this DataMiner version:
 
 ## Important changes
 
+- [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086]](#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086)
+
 ## Highlights
 
 *No highlights have been selected yet.*
@@ -42,6 +44,29 @@ Before you upgrade to this DataMiner version:
 *No new features have been added yet.*
 
 ## Changes
+
+### Breaking changes
+
+#### Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Support for reservation definitions (`ReservationDefinition`) and parent/child reservations has been removed. These features reached End of Life in DataMiner 10.5.0.
+
+SLNet will now throw a `DataMinerException` for reservation definition requests and for calls to `ResourceManagerHelper` methods that add or remove child reservations.
+
+The related methods, classes, and properties remain available in SLNetTypes so existing projects can still compile, but they are marked as obsolete and hidden from IntelliSense. On reservation instance objects, properties related to reservation definitions and parent/child reservations will be ignored by the resource manager, cloning, and equality comparisons.
+
+In the GQI booking adapter, the following columns are now marked as legacy and hidden when creating a new query:
+
+- `OccurrenceID`
+- `ParentID`
+- `DerivedFrom`
+- `IsOverride`
+
+Existing queries will still display these columns.
+
+See also: [Service & Resource Management: Reservation definitions no longer retrieved in Cube [ID 47086]](xref:Cube_Feature_Release_10.7.2#service--resource-management-reservation-definitions-no-longer-retrieved-in-cube-id-47086)
 
 ### Enhancements
 
