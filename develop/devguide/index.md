@@ -1,9 +1,11 @@
 ---
 uid: DevelopmentGuide
-description: Learn how to create DataMiner connectors & automation scripts, and how to work with the DataMinerSystem library & InterApp framework.
+description: "Develop for DataMiner so you can build apps and connectors, automate tasks, and integrate with the DataMiner platform."
 ---
 
 # Development Guide
+
+To build a web application hosted by DataMiner, see [Create a DataMiner app](xref:DataMiner_Apps).
 
 <div class="row"> 
   <div class="column">
