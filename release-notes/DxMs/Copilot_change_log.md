@@ -4,6 +4,14 @@ uid: DataMinerAssistant_change_log
 
 # DataMiner Assistant change log
 
+#### 22 January 2026 - DataMiner Assistant 4.3.17 - User-facing visibility flag for agents [ID 47194]
+
+Agent front matter now supports an optional `userFacing` flag in schema version 1.2. This flag defaults to `true` and is returned in agent list and info responses, allowing clients to hide agents with `userFacing: false` from agent selectors.
+
+The service does not filter agents based on this flag. Agents marked as non-user-facing remain available for direct chat through `AgentChatHelper`, for example for automation via the Web API, and for delegation.
+
+For custom agents, you can set the flag when creating, updating, or importing an agent. Omitting the flag, including when updating an agent, makes the agent user-facing. The field is always written when an agent is saved. You cannot change this flag for built-in DataMiner agents.
+
 #### 21 January 2026 - DataMiner Assistant 2.1.21 - Issues when loading the configuration file [ID 44448]
 
 A number of issues related to loading the DataMiner Assistant configuration file have been resolved:
