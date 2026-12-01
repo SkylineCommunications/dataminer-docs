@@ -33,6 +33,20 @@ This Feature Release of the DataMiner Cube client application contains the same 
 
 A number of security enhancements have been made.
 
+#### Service & Resource Management: Reservation definitions no longer retrieved in Cube [ID 47086]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+DataMiner Cube will no longer retrieve reservation definitions for the following components:
+
+- The Bookings app.
+- The timeline, dynamic list, and service chain components in Visual Overview.
+- The *Occupancy* tab in the Resources app.
+
+This allows these components to work with server versions that no longer support reservation definitions.
+
+See also: [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086]](xref:General_Feature_Release_10.7.2#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086)
+
 ### Fixes
 
 #### System Center: Indexing engine backup location would incorrectly be mandatory for external databases [ID 47026]
@@ -43,6 +57,14 @@ In *System Center > Backup*, up to now, you could not leave the *Indexing Engine
 
 From now on, this field can be left empty.
 
+#### System Center: Agent names missing from upgrade monitoring tabs [ID 47030]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When, in DataMiner Cube, you clicked the *Monitor* button or the upgrade banner while an Orchestrator-based upgrade was in progress, up to now, the tabs would display IP addresses or node IDs instead of DataMiner Agent names.
+
+From now on, the tabs will display Agent names when available. This requires Orchestrator DxM 1.15.2 or higher. With older Orchestrator versions, the existing tab labels will still be used.
+
 #### EPM: Information pane below topology diagrams did not match the Cube theme [ID 47171]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
@@ -50,6 +72,16 @@ From now on, this field can be left empty.
 The information pane below an EPM topology diagram did not use the correct background and foreground colors for the DataMiner Cube theme.
 
 The pane will now use the correct colors in both light and dark mode.
+
+#### System Center: Upgrade button did not open ongoing upgrade progress [ID 47173]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Up to now, when you clicked *Upgrade* in *System Center > Agents* when an Orchestrator-based upgrade was in progress would incorrectly opened the window to start a new upgrade. Attempting to start another upgrade would then fail with the error "Failed to start upgrade execution because an execution is already in progress".
+
+From now on, while an Orchestrator-based upgrade is in progress, the *Upgrade* button will be replaced by an *Updating* button that will open the progress of the ongoing upgrade. After the upgrade finishes, the normal *Upgrade* button will be restored.
+
+This requires a DataMiner Agent running DataMiner 10.5.0 [CU20]/10.6.0 [CU8]/10.6.11 or higher and Orchestrator DxM 1.13.0 or higher. On older servers, the *Upgrade* button will retain its existing behavior.
 
 #### EPM: Histogram windows did not match the Cube theme [ID 47179]
 

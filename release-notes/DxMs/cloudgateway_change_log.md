@@ -9,6 +9,12 @@ description: "Release notes for the DataMiner Cloud Gateway DxM, covering new fe
 
 The endpoints used for the Assistant integration now take into account what user is calling them to apply improved security rules.
 
+#### 1 December 2026 - Fix - CloudGateway 4.2.0 - Service could start silently with invalid configuration [ID 46886]
+
+Previously, the CloudGateway service could start silently with default values when its configuration was invalid or could not be loaded, for example because *appsettings.json* contained invalid JSON.
+
+Now, configuration errors are logged and the service will not start if its configuration is invalid or cannot be loaded.
+
 #### 5 November 2026 - Enhancement - CloudGateway 4.1.0 - Improved memory usage
 
 An underlying dependency was updated to improve CloudGateway memory usage.

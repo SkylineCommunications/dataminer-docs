@@ -713,6 +713,16 @@ After a Failover switch, IP address recreation, or a network interface card (NIC
 
 The previous listener will now be released before its replacement binds to the configured SNMP port, preventing an internal UDP port conflict.
 
+#### SLScripting: Outdated SLNetTypes.dll could cause authentication errors [ID 47212]
+
+<!-- MR 10.7.0 - FR 10.7.1 [CU0] -->
+
+After SLScripting was moved to a dedicated folder, it could use an older version of *SLNetTypes.dll* than the one in `C:\Skyline DataMiner\Files`. This could slow down its login to other server processes and cause authentication errors.
+
+The version of *SLNetTypes.dll* in `C:\Skyline DataMiner\Files\SLScripting\x86` will now match the version in `C:\Skyline DataMiner\Files`.
+
+In addition, the old *SLScripting.exe* executable and its dependency files left in `C:\Skyline DataMiner\Files` will be removed during an upgrade.
+
 #### Cassandra Cluster migration could fail to finalize [ID 47230]
 
 <!-- MR 10.6.0 [CU10] - FR 10.7.1 [CU0] -->
