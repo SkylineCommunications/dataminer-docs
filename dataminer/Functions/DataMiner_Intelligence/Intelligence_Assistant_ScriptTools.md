@@ -68,14 +68,71 @@ You can create script tools on the *Tools* page of the Assistant app with the *+
 
 When you create or edit a script tool, configure the following fields:
 
-- **Name**: A unique identifier using lowercase letters, digits, and single hyphens, with a maximum of 128 characters.
-- **Type**: *Script*.
-- **Description**: A description of when to use the script. The maximum length is 1,024 characters.
-- **Script**: The automation script to execute.
-- **Parameters**: Input arguments whose names match script parameters. Each parameter can have an example and description, each with a maximum length of 1,024 characters.
-- **Context**: Instructions about the script's purpose, prerequisites, side effects, expected result, and likely errors. The maximum length is 8,192 characters.
-- **User confirmation**: Whether the user must confirm before the script runs.
+- **Name**: A unique identifier for the tool, which must meet the following restrictions:
 
-## Authoring script tools as files
+  - Must be lowercase and may only contain letters, digits, and hyphens.
+  - Cannot start or end with a hyphen.
+  - Cannot contain consecutive hyphens (`--`).
+  - Maximum 128 characters.
+
+- **Type**: *Script*. For information about the *Data* type, refer to [Data tools](xref:Intelligence_DataTools).
+
+- **Description**: A brief description of when to use the script. This helps the agent decide when to pick this tool. Maximum 1,024 characters.
+
+- **Script**: The automation script to execute. Select the appropriate script from the dropdown list.
+
+- **Parameters**: Input arguments for the script. For each parameter, the following fields are available:
+
+  - **Name**: The parameter name. It must match a script parameter.
+  - **Example**: An example value that helps the agent determine the appropriate input. Maximum 1,024 characters.
+  - **Description**: A description that helps the agent determine the appropriate input value. Maximum 1,024 characters.
+
+- **Context**: Additional instructions for the agent about the script's purpose, prerequisites, side effects, expected result, and likely errors. Maximum 8,192 characters.
+
+- **User confirmation**: Determines whether the user must confirm before the script runs. Select *Confirm* to require confirmation, or *None* to run without an additional confirmation.
+
+## Configuring script tool files
+
+Instead of using the Assistant app, you can also add or edit script tools directly as Markdown files in the following folder:
+
+`C:\ProgramData\Skyline Communications\DataMiner Assistant\Synced Documents\Context\Custom\Scripts`
+
+These files are automatically discovered and synchronized across the cluster.
+
+The files must be configured as follows:
+
+- The file must have YAML front matter.
+- The Markdown body can contain up to 8,192 characters and must explain when to use the script, when not to use it, its prerequisites and side effects, the expected result, and likely errors.
+- Each file must define one script tool.
+
+### Script tool file YAML front matter
+
+The front matter must include the following fields:
+
+- `name`: Required. A unique identifier for the tool. It must follow the same naming restrictions as the **Name** field in the Assistant app.
+- `description`: Required. A brief description of the script that helps the agent decide when to pick this tool. Maximum 1,024 characters.
+- `scriptName`: Required. The automation script to execute.
+- `sync`: Optional. Controls execution behavior. It defaults to `true` when omitted. Set it to `false` for trigger-and-forget execution.
+- `requiresUserValidation`: Optional. Controls whether the agent prompts for confirmation. It defaults to `true` when omitted.
+- `inputArguments`: Optional. A list of input arguments. Each argument must include a `name` and can include an `example` and `description`, each with a maximum length of 1,024 characters.
+
+For example:
+
+```markdown
+---
+name: maintenance
+description: Perform maintenance on a specified device.
+scriptName: Maintenance.AS
+sync: true
+requiresUserValidation: true
+inputArguments:
+  - name: elementName
+    example: MyComputer
+---
+
+Perform maintenance only on the element specified by the operator.
+```
+
+## Authoring script tools through an Intelligence project
 
 For script tools managed in source control or deployed through an Intelligence project, see [Authoring tools](xref:Adding_tools_to_an_intelligence_agent).

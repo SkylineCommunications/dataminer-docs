@@ -8,6 +8,8 @@ description: "Explore DataMiner Intelligence, the AI capabilities in DataMiner, 
 
 **DataMiner Intelligence** is the umbrella term for AI capabilities in DataMiner. It includes the agent framework, the DataMiner Assistant chat interfaces, and features such as natural language to GQI and Document Intelligence.
 
+The [DataMiner Assistant app](xref:Intelligence_Assistant_app) is the primary way to interact with DataMiner Intelligence agents and tools.
+
 DataMiner Intelligence is introduced in DataMiner 10.7.0/10.7.1.<!--RN 47196--> Some capabilities, such as [Document Intelligence](xref:docintel), are also available in earlier versions. The [DataMiner Assistant module](xref:DataMinerCoreModules#assistant) powers the DataMiner Intelligence capabilities.
 
 DataMiner Intelligence consists of:
@@ -57,4 +59,4 @@ DataMiner Intelligence also includes capabilities that do not require a chat int
 
 ## Developing DataMiner Intelligence
 
-To get started with file-based authoring and deployment, refer to [Getting started with Intelligence artifacts](xref:Creating_Intelligence_artifacts).
+For file-based authoring and deployment, including source control, validation, deployment automation, and companion resources, see the [DataMiner Intelligence developer documentation](xref:DataMinerIntelligence). For the Document Intelligence Automation API, see the [Document Intelligence API reference](xref:Skyline.DataMiner.Net.Apps.DocumentIntelligence).

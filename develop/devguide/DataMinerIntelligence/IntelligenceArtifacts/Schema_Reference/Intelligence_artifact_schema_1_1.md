@@ -5,7 +5,7 @@ description: "Reference the schema 1.1 YAML fields, body limits, and validation 
 
 # Schema 1.1
 
-This reference describes Intelligence artifact schema 1.1. Intelligence files require DataMiner 10.7.1 or later. Compared with [Schema 1.0](xref:Intelligence_artifact_schema_1_0), it adds the optional agent `agents` list for delegation. Other artifact fields are unchanged.
+This reference describes Intelligence artifact schema 1.1. Schema 1.1 is available from DataMiner 10.6.0 [CU10]/10.7.1 onward. Compared with [Schema 1.0](xref:Intelligence_artifact_schema_1_0), it adds the optional agent `agents` list for delegation. Other artifact fields are unchanged.
 
 For compatibility and deployment behavior, see [Intelligence artifact schemas](xref:Intelligence_artifact_schemas).
 

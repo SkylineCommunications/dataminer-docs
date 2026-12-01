@@ -12,7 +12,7 @@ Tools describe access to existing capabilities. This guide extends the agent fro
 
 ## Prerequisites
 
-- DataMiner 10.7.1 or later.
+- DataMiner 10.7.0/10.7.1 or later.
 - The official Intelligence templates from `Skyline.DataMiner.VisualStudioTemplates` installed.
 
 ## Create tool artifacts

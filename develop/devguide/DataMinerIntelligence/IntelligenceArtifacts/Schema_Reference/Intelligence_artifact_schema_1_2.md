@@ -5,7 +5,7 @@ description: "Reference the schema 1.2 YAML fields, body limits, and validation 
 
 # Schema 1.2
 
-This reference describes Intelligence artifact schema 1.2. Intelligence files require DataMiner 10.7.1 or later. Schema 1.2 additionally requires the DataMiner web upgrade package for 10.7.2 on DataMiner 10.7.1, or a full DataMiner 10.7.2 installation or later. Compared with [Schema 1.1](xref:Intelligence_artifact_schema_1_1), it adds the optional agent `userFacing` visibility field. Other artifact fields are unchanged.
+This reference describes Intelligence artifact schema 1.2. Schema 1.2 is available from DataMiner 10.6.0 [CU11]/10.7.2 onward. Compared with [Schema 1.1](xref:Intelligence_artifact_schema_1_1), it adds the optional agent `userFacing` visibility field. Other artifact fields are unchanged.
 
 For compatibility and deployment behavior, see [Intelligence artifact schemas](xref:Intelligence_artifact_schemas).
 

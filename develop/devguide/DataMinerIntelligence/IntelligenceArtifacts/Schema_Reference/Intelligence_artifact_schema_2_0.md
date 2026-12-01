@@ -5,7 +5,7 @@ description: "Reference the schema 2.0 YAML fields, kebab-case names, body limit
 
 # Schema 2.0
 
-This reference describes Intelligence artifact schema 2.0. Intelligence files require DataMiner 10.7.1 or later. Schema 2.0 additionally requires the DataMiner web upgrade package for 10.7.2 on DataMiner 10.7.1, or a full DataMiner 10.7.2 installation or later. Compared with the 1.x schemas, it uses kebab-case names for declared frontmatter fields and adds the optional agent `user-facing` visibility field.
+This reference describes Intelligence artifact schema 2.0. Schema 2.0 is available from DataMiner 10.6.0 [CU11]/10.7.2 onward. Compared with the 1.x schemas, it uses kebab-case names for declared frontmatter fields and adds the optional agent `user-facing` visibility field.
 
 For compatibility and deployment behavior, see [Intelligence artifact schemas](xref:Intelligence_artifact_schemas).
 

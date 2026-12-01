@@ -1181,17 +1181,6 @@ items:
         topicUid: Authoring_Intelligence_specialized_agents
       - name: Authoring tools
         topicUid: Adding_tools_to_an_intelligence_agent
-      - name: Schema reference
-        topicUid: Intelligence_artifact_schemas
-        items:
-          - name: Schema 1.0
-            topicUid: Intelligence_artifact_schema_1_0
-          - name: Schema 1.1
-            topicUid: Intelligence_artifact_schema_1_1
-          - name: Schema 1.2
-            topicUid: Intelligence_artifact_schema_1_2
-          - name: Schema 2.0
-            topicUid: Intelligence_artifact_schema_2_0
   - name: User-defined APIs
     topicUid: DMI_User-DefinedAPIs
     items:
@@ -1954,6 +1943,17 @@ items:
 - name: Schema reference
   topicUid: SchemaReference
   items:
+  - name: Intelligence artifact schemas
+    topicUid: Intelligence_artifact_schemas
+    items:
+    - name: Schema 1.0
+      topicUid: Intelligence_artifact_schema_1_0
+    - name: Schema 1.1
+      topicUid: Intelligence_artifact_schema_1_1
+    - name: Schema 1.2
+      topicUid: Intelligence_artifact_schema_1_2
+    - name: Schema 2.0
+      topicUid: Intelligence_artifact_schema_2_0
   - name: Protocol schema
     topicUid: SchemaProtocol
     items:
