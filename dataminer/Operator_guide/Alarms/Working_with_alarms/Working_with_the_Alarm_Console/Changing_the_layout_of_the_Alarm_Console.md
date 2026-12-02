@@ -175,6 +175,7 @@ To save your preferred configuration:
 1. Configure the visible columns, their order, widths, and alignment. See [Changing the column layout in an alarm tab](#changing-the-column-layout-in-an-alarm-tab).
 
 1. Right-click in the table header and select *Add/Remove column > Default columns > Save current columns as the new default*.
+
 New alarm tabs will automatically use your saved defaults, including tabs added through general or card-specific *Settings*. Existing tabs will retain their configuration unless you explicitly apply the defaults.
 
 > [!NOTE]
