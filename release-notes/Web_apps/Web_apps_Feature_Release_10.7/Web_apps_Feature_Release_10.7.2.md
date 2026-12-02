@@ -35,6 +35,19 @@ When using the GQI DxM, queries containing joins now retrieve only the columns n
 
 Non-default columns from joined queries are now also available for selection in the query builder.
 
+#### GQI DxM: Legacy booking columns hidden in the query builder [ID 47103]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When using the GQI DxM, the following columns in the *Get bookings* data source are now marked as legacy and hidden in the query builder:
+
+- *OccurrenceID*
+- *ParentID*
+- *DerivedFrom*
+- *IsOverride*
+
+These columns relate to reservation definitions, which have been End of Life since DataMiner 10.5.0.
+
 #### DataMiner apps: Frame styling and header button types [ID 47180]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
