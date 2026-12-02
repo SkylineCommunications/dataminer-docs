@@ -8,7 +8,7 @@ description: "Use the PROGRESS option of the ExecuteScriptMessage to receive Scr
 When you start an automation script via SLNet, you can add the `PROGRESS` option to the `ExecuteScriptMessage` to receive `ScriptProgressEventMessage` notifications about that script. This is especially useful when you run a script asynchronously using the `DEFER:TRUE` option, as it allows the client to track when the script starts and finishes.
 
 > [!NOTE]
-> From DataMiner 10.7.1/10.8.0 onwards, the `PROGRESS` option is supported for both interactive and non-interactive scripts.<!-- RN 46778 --> In earlier versions, progress notifications are only available for interactive scripts.
+> From DataMiner 10.7.0/10.7.1 onwards, the `PROGRESS` option is supported for both interactive and non-interactive scripts.<!-- RN 46778 --> In earlier versions, progress notifications are only available for interactive scripts.
 
 ## Tracking a script
 
