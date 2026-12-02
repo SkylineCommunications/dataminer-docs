@@ -90,3 +90,11 @@ This requires a DataMiner Agent running DataMiner 10.5.0 [CU20]/10.6.0 [CU8]/10.
 When you opened a histogram in an EPM environment, the histogram window did not match the DataMiner Cube theme.
 
 The window will now use the correct colors in both light and dark mode.
+
+#### Alarm templates: '#' characters missing from string thresholds [ID 47242]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When a string parameter's alarm threshold contained a `#` character, DataMiner Cube incorrectly removed it when displaying the threshold in an alarm template. For example, `JOB #00482-RSP` was shown as `JOB 00482-RSP`.
+
+Cube will now preserve `#` characters as literal text in string thresholds. A leading `#` will only be treated as the *Fixed* baseline override marker for parameters that support baselines. Existing *Fixed* thresholds on other parameters will continue to work as before.
