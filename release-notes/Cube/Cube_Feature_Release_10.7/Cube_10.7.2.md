@@ -45,7 +45,7 @@ DataMiner Cube will no longer retrieve reservation definitions for the following
 
 This allows these components to work with server versions that no longer support reservation definitions.
 
-See also: [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086]](xref:General_Feature_Release_10.7.2#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086)
+See also: [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]](xref:General_Feature_Release_10.7.2#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086-id-47103)
 
 #### DataMiner Cube start window: Runtime information included in update checks [ID 47139]
 

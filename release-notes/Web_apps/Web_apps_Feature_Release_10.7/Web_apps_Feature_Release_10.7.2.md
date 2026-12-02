@@ -48,6 +48,9 @@ When using the GQI DxM, the following columns in the *Get bookings* data source 
 
 These columns relate to reservation definitions, which have been End of Life since DataMiner 10.5.0.
 
+> [!IMPORTANT]
+> At present, the *Get bookings* data source is only available in preview, if the [GenericInterface](xref:Overview_of_Soft_Launch_Options#genericinterface) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
 #### DataMiner apps: Frame styling and header button types [ID 47180]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
