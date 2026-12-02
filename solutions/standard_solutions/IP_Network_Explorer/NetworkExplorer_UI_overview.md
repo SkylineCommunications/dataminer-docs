@@ -6,17 +6,17 @@ uid: IpNetworkExplorer_UI_overview
 
 ## Topology
 
-The **Topology** page provides an overview of your network's status, based on real-time alarm data from your DataMiner System.
+The **Topology** page provides an overview of your network status based on real-time alarm data from your DataMiner System.
 
-Both network devices and connections are color-coded to reflect their status.
+Network devices and connections are color-coded to indicate their status.
 
 Click any [device](#device-details) or [connection](#connection-details) to view more details.
 
-![Topology page](~/solutions/images/NS_manual_topology.png)
+![Topology overview showing the status of network devices and connections](~/solutions/images/NS_manual_topology.png)
 
 ### Topology selection
 
-A topology selector is available in the middle of the header bar. Use this dropdown to choose which topology to display.
+A topology selector is available on the left of the header bar. Use the dropdown list to choose which topology to display.
 
 Topologies make it possible to:
 
@@ -25,85 +25,111 @@ Topologies make it possible to:
 - Create clearer overviews for different operational needs.
 - Separate logical, geographical, or functional network structures.
 
-When a topology is selected, the view updates immediately to reflect the chosen configuration.
+When you select a topology, the view updates immediately to reflect the chosen configuration.
 
-### Metric selection
+### Topology settings
 
-When hovering over a connection, you can use the dot in the upper-right corner of the details window to choose which metric is displayed and used to color the lines.
+You can adjust the network visualization in the settings window:
 
-![Topology connection details shown when hovering over a connection](~/solutions/images/NS_manual_topology_hover.png)
+- *Link Color*: Color links according to their operational status or the output utilization of the interface.
+- *Link Labels*: Always show the interface output bitrate and utilization, or show this information only when you hover over the link.
+- *Parallel Links*: Group parallel links to keep the topology clear, or show them individually. When links are grouped, you can hover over a connection to display the individual links.
 
-You can select either interface operational status or interface output utilization.
+![Topology connection analytics showing link status and utilization](~/solutions/images/NS_manual_topology_analytics.png)
 
-![Topology connection analytics](~/solutions/images/NS_manual_topology_analytics.png)
+### Device details
 
-### Device Details
+The **Device Details** pane provides an overview of the overall health of a device.
 
-The **Device Details** pane gives an overview of the device's overall health.
+![Device details pane showing the overall health of a device](~/solutions/images/NS_manual_device-details.png)
 
-![Device details pane](~/solutions/images/NS_manual_device-details.png)
-
-### Connection Details
+### Connection details
 
 The **Connection Details** pane provides detailed insights into a connection.
 
-The **Bitrate** and **SFP** buttons at the top allow you to access interactive trend graphs.
+Click *Expand* above a trend graph to open its interactive view.
 
-![Connection details pane](~/solutions/images/NS_manual_connection-details.png)
+![Connection details pane showing information and trend graphs for a connection](~/solutions/images/NS_manual_connection-details.png)
+
+### Manage topology
+
+Use *Manage Topologies* in the topology dropdown list to create, update, or delete topologies.
+
+In the topology overview, use the pencil icon to edit a topology or the garbage can icon to delete a topology.
+
+![Manage Topologies window with options to edit or delete topologies](~/solutions/images/NS_topology_settings.png)
+
+### Creating a topology
+
+To create a topology:
+
+1. In *Manage Topologies*, click *Add Topology*.
+
+   A pop-up window will open.
+
+1. Enter a unique name in *Name*.
+
+   The name will be shown in the topology dropdown list.
+
+1. Select a view in *View filter*.
+
+   Only elements in the selected view or its subviews will be included in the topology. This allows you to create a purpose-driven network visualization based on your existing view structure.
+
+1. Click *Save*.
+
+   The new topology will appear immediately in the topology selector.
+
+![Pop-up window for creating a topology](~/solutions/images/NS_manual_add_topology.png)
+
+## Flows
+
+The **Flows** page is similar to the **Topology** page, but it is specifically used to track multicast traffic in the network.
+
+Use the filter box on the left side of the page to find a multicast flow. Multicast flows are grouped by group address, and the available source addresses are shown under each group address.
+
+To highlight a multicast route temporarily, click the multicast. To highlight a route permanently, click the pin icon.
+
+Pinned multicast routes are shown above the multicast list. You can:
+
+- Click the colored dot to change the route color.
+- Use the grid icon to the left of the colored dot to drag a route up or down when routes overlap.
+- Click the icon on the right of a pinned route to remove it.
+
+![Flows page showing multicast routes and pinned routes](~/solutions/images/NS_manual_flows.png)
 
 ## Ports
 
 The **Ports** page shows an overview of all ports for the selected network device.
 
-To switch devices, use the **dropdown box** in the upper-right corner.
+To switch devices, use the dropdown list in the upper-right corner.
 
-![Ports page](~/solutions/images/NS_manual_ports.png)
+![Ports page showing the ports of the selected network device](~/solutions/images/NS_manual_ports.png)
 
-With the *Compare* button in the header bar, you can view the ports of two devices side by side for easier analysis.
+Click *Compare* in the upper-right corner to view the ports of two devices side by side.
 
-![Side-by-side comparison of the ports of two devices](~/solutions/images/NS_manual_ports_compare.png)
+![Port comparison for two network devices](~/solutions/images/NS_manual_ports_compare.png)
 
-## Flows
+## Dashboard
 
-The **Flows** page is similar to the **Topology** page but is specifically used to track multicast traffic in the network.
+The **Dashboard** page provides an overview of the selected devices in the current topology.
 
-Use the **filter box** on the left side of the page to find a multicast flow.
+At a glance, you can see:
 
-You can filter by:
+- The number of devices.
+- The overall health status.
+- The number of alarms.
+- The devices with the highest number of active alarms.
 
-- Source IP address
-- Multicast IP address
-- Both, using the format `source-ip/multicast-ip`. For example: `10.14.1.104/239.10.20.106`.
+The alarm history shows how the number of alarms in your network has evolved over time.
 
-![Flows](~/solutions/images/NS_manual_flows.png)
+At the bottom of the page, the dashboard shows the distribution of brands, models, and operating system versions.
+
+![Dashboard showing device health, alarms, alarm history, and device distribution](~/solutions/images/NS_manual_dashboard.png)
 
 ## Application settings
 
-To open the application settings, click the cogwheel button at the bottom of the sidebar on the left.
+To open the application settings, click the cogwheel button in the upper-right corner of the header bar.
 
-In the application settings window, you can manage the different topologies, update the default IP scan range and adjust the automatic removal behavior for removed connections.
-To access the application settings, click the *About* button in the upper-right corner and then click the *Settings* button at the top of window.
+In the application settings window, you can manage topology visualization options and access the advanced settings menu. The advanced settings allow you to change the default IP scan range and adjust the automatic removal behavior for removed connections.
 
-![Application settings window](~/solutions/images/NS_manual_settings.png)
-
-### Topology settings
-
-With the *ADD* button in the upper-right corner of the application settings window, you can [create a new topology](#creating-a-topology).
-
-In the overview list of the topologies, you can use the pencil icon to edit an existing topology or the garbage can icon to delete a topology.
-
-![Topology settings within the application settings window](~/solutions/images/NS_topology_settings.png)
-
-### Creating a topology
-
-When you have clicked the *ADD* button in the application settings window, you will need to specify the following information to create a new topology:
-
-- **Name**: Each topology must have a **unique name**. This name will be shown in the topology selection dropdown.
-
-- **View filter**: You must select a view. The selected view determines which network elements are displayed in the topology.
-
-  Only elements that are present in the selected view or in its subviews will be included in the topology. This allows you to create filtered and purpose-driven network visualizations based on your existing view structure.
-
-Changes take effect immediately after you click *Save* and will be reflected in the topology selector.
-
-![Pop-up window to create a topology](~/solutions/images/NS_manual_add_topology.png)
+![Application settings window showing topology and advanced settings](~/solutions/images/NS_manual_settings.png)
