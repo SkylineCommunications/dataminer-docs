@@ -78,7 +78,6 @@ The following features currently have the "End of Support" status. They will no 
 | Logger tables with autoincrement option | See [autoincrement](xref:Protocol.Params.Param.ArrayOptions.ColumnOption-type#autoincrement). | End of Life as of DataMiner 10.8.x (Q4 2027). |
 | [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) option | This feature does not work correctly and should no longer be used. | End of Life as of DataMiner 10.7.x (Q4 2026). |
 | Query executor | Tool is being retired. | End of Life as of DataMiner 10.7.x (Q4 2026). |
-| [SLScripting as a service](xref:Configuration_of_DataMiner_processes#running-slscripting-as-a-service) | This configuration is obsolete and should not be used. | End of Life as of DataMiner 10.7.x (Q4 2026). |
 | Use of JScript in QActions | C# should be used instead. JScript in QActions cannot be used on Windows Server 2025. | End of Life as of DataMiner 10.7.x (Q4 2026). |
 | Use of VBScript in QActions | C# should be used instead. | End of Life as of DataMiner 10.7.x (Q4 2026). |
 
@@ -97,6 +96,7 @@ The following features currently have the "End of Life" status. They are no long
 | Legacy reservations | The legacy type of reservation used prior to DataMiner 9.5.3/9.6.0 is obsolete and should no longer be used<!--RN 15180-->. Legacy reservations remain available in versions prior to DataMiner 10.6.0 [CU10]/10.7.0/10.7.1, but are no longer available in later versions<!--RN 46936-->. |
 | OPC communication | OPC communication should no longer be used in DataMiner connectors. Instead, QActions should be used, for example like in the [Generic OPC Data Access](https://catalog.dataminer.services/details/f2642ea9-9eaa-42f3-880e-816470b06a61) connector. |
 | Recurring bookings | End of Life as of DataMiner 10.5.x. Recurring bookings have been retired. Instead, we suggest duplicating the previous occurrence of the booking. |
+| [SLScripting as a service](xref:Configuration_of_DataMiner_processes#running-slscripting-as-a-service) | End of Life as of DataMiner 10.7.0/10.7.1<!-- RN 46869 -->. From these versions onwards, SLScripting always runs as a server and can no longer run as a service. |
 | Ticketing app | End of Life as of DataMiner 10.6.x. Replaced by the [Ticketing Standard Solution](https://catalog.dataminer.services/details/c132decf-b918-4ee2-be25-1302f41e7705). |
 | Web Services API v0 | From DataMiner 10.1.5 onwards, version 0 of the DataMiner Web Services API is disabled. Users will be required to port any reliant applications to use Web Services API v1. |
 | Linking data to *Select* query operator | From DataMiner 10.4.0/10.4.1 onwards, it is no longer possible to link the [Select](xref:GQI_Select) query operator to data. |
@@ -202,7 +202,7 @@ The overview below shows which lifecycle changes apply for each major DataMiner 
 - **End of Support – [Radius authentication](xref:Configuring_RADIUS_settings)**: This type of authentication is deprecated and has inherent flaws. We recommend using a different type of authentication instead.
 - **End of Engineering – SLOffload tool**: This tool is obsolete and cannot be used in systems with a Cassandra general database.
 - **End of Engineering – SLNetPlugins**: These bespoke plugins for SLNet should no longer be used.
-- **End of Life – [SLScripting as a service](xref:Configuration_of_DataMiner_processes#running-slscripting-as-a-service)**: This configuration is obsolete and should not be used.
+- **End of Life - [SLScripting as a service](xref:Configuration_of_DataMiner_processes#running-slscripting-as-a-service)**: From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46869 -->, SLScripting always runs as a server and can no longer run as a service.
 - **End of Life – Two-site redundant indexing clusters**: This setup (as mentioned under [Configuring multiple Elasticsearch clusters](xref:Configuring_multiple_Elasticsearch_clusters)) should no longer be used. For optimal redundancy, we recommend switching to [Storage as a Service](xref:STaaS).
 - **End of Life – Use of JScript in QActions**: C# should be used instead. JScript in QActions cannot be used on Windows Server 2025.
 - **End of Life – Use of VBScript in QActions**: C# should be used instead.

@@ -245,9 +245,9 @@ Note that from DataMiner 10.6.0 [CU3]/10.6.3<!--RN 44420--> onwards, the default
 ## Running SLScripting as a service
 
 > [!IMPORTANT]
-> This configuration is no longer supported. See [Software support lifecycles](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement).
+> From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46869 -->, SLScripting always runs as a server and can no longer run as a service. The procedures below apply only to earlier DataMiner versions. See [Software support lifecycles](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement).
 
-By default, the SLScripting process runs as a server. However, in some cases, it needs to run as a service. It is possible to configure this in the file *DataMiner.xml*:
+In versions prior to DataMiner 10.7.0/10.7.1, the SLScripting process runs as a server by default, but you can configure it to run as a service in the file *DataMiner.xml*:
 
 ### To register SLScripting as a service
 
