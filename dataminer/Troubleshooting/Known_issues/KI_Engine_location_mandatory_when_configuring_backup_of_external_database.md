@@ -27,7 +27,7 @@ When configuring a backup for a DataMiner Agent that is using an external Elasti
 
 ## Fix
 
-Install DataMiner 10.6.0 [CU11], 10.7.0, or 10.7.2.
+Install DataMiner 10.6.0 [CU11], 10.7.0, or 10.7.2.<!-- RN 47026 -->
 
 ## Description
 
