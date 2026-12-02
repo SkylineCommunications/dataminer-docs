@@ -192,7 +192,7 @@ The incompatible connector versions reported, the message shown, and the require
 
 #### Automation: Progress notifications for non-interactive scripts [ID 46778]
 
-<!-- MR 10.8.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 -->
 
 From now on, clients can add the `PROGRESS` execution option to an `ExecuteScriptMessage` to receive progress notifications for non-interactive automation scripts. This extends the progress tracking already available for interactive scripts.
 
