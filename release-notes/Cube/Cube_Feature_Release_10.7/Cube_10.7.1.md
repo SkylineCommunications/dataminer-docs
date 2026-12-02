@@ -1,6 +1,6 @@
 ---
 uid: Cube_Feature_Release_10.7.1
-description: "Release notes for DataMiner Cube Feature Release 10.7.1, with new features, enhancements, and fixes planned for this release."
+description: "Release notes for DataMiner Cube Feature Release 10.7.1, with new features, enhancements, and fixes."
 ---
 
 # DataMiner Cube Feature Release 10.7.1 - Preview
@@ -17,7 +17,17 @@ This Feature Release of the DataMiner Cube client application contains the same 
 
 ## Highlights
 
-*No highlights have been selected yet.*
+#### System Center: Upgrade window now allows you to select one of two upgrade flows [ID 46980] [ID 47250]
+
+<!-- RN 46980 : MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
+<!-- RN 47250 : MR 10.5.0 [CU22] / 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 [CU0] -->
+
+When, in System Center, you click *Upgrade* after selecting an Agent on the *Agents* page, the *New upgrades* toggle button at the top of the upgrade window now allows you to select one of two upgrade flows:
+
+- The (default) **Classic** flow upgrades Agents using the traditional upgrade process.
+- The (optional) **Orchestrator** flow offers increased System availability during upgrades, optional separate prerequisite checks, and rolling updates.
+
+Rolling updates are only available in the Orchestrator flow. They do not guarantee uninterrupted DataMiner functionality. The availability of DataMiner functionality during an upgrade depends on your System and on any swarming performed by an automation script.
 
 ## New features
 
@@ -83,18 +93,6 @@ From now on, DataMiner Cube will handle elements used in element connections as 
 
 > [!NOTE]
 > If you change element connections while System Center is open, close and reopen System Center to update the migration list. Closing and reopening only the element migration window will not refresh this information.
-
-#### System Center: Upgrade window now allows you to select one of two upgrade flows [ID 46980] [ID 47250]
-
-<!-- RN 46980 : MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
-<!-- RN 47250 : MR 10.5.0 [CU22] / 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 [CU0] -->
-
-When, in System Center, you click *Upgrade* after selecting an Agent on the *Agents* page, the *New upgrades* toggle button at the top of the upgrade window now allows you to select one of two upgrade flows:
-
-- The (default) **Classic** flow upgrades Agents using the traditional upgrade process.
-- The (optional) **Orchestrator** flow offers increased System availability during upgrades, optional separate prerequisite checks, and rolling updates.
-
-Rolling updates are only available in the Orchestrator flow. They do not guarantee uninterrupted DataMiner functionality. The availability of DataMiner functionality during an upgrade depends on your System and on any swarming performed by an automation script.
 
 #### Security enhancements [ID 46985]
 

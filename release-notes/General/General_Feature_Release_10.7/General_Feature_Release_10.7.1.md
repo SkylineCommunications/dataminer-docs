@@ -1,6 +1,6 @@
 ---
 uid: General_Feature_Release_10.7.1
-description: "Release notes for General Feature Release 10.7.1, including prerequisites, new features, enhancements, and fixes planned for this release."
+description: "Release notes for General Feature Release 10.7.1, including prerequisites, new features, enhancements, and fixes."
 ---
 
 # General Feature Release 10.7.1 - Preview
@@ -192,7 +192,7 @@ The incompatible connector versions reported, the message shown, and the require
 
 #### Automation: Progress notifications for non-interactive scripts [ID 46778]
 
-<!-- MR 10.8.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 -->
 
 From now on, clients can add the `PROGRESS` execution option to an `ExecuteScriptMessage` to receive progress notifications for non-interactive automation scripts. This extends the progress tracking already available for interactive scripts.
 

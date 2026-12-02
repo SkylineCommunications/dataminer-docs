@@ -45,7 +45,34 @@ DataMiner Cube will no longer retrieve reservation definitions for the following
 
 This allows these components to work with server versions that no longer support reservation definitions.
 
-See also: [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086]](xref:General_Feature_Release_10.7.2#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086)
+See also: [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]](xref:General_Feature_Release_10.7.2#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086-id-47103)
+
+#### DataMiner Cube start window: Runtime information included in update checks [ID 47139]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+The DataMiner Cube start window now includes the following information when checking for Cube updates:
+
+- Its version.
+- The highest installed .NET Framework release number.
+- The installed x64 .NET Windows Desktop runtime versions.
+
+This allows the update service to select compatible Cube builds.
+
+The current runtime description and installed runtime information will also be recorded in the startup log.
+
+#### Scripted connectors: Optional script schedules [ID 47150]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Previously, any connector containing scripts required a valid Edge Node for deployment and scheduling. You can now enable or disable each script schedule individually using a checkbox under *Run Details > Schedule* in the element configuration.
+
+An Edge Node is only required when at least one script schedule is enabled. If all schedules are disabled, you can create elements and edit and save their configurations without an Edge Node. Disabling an active schedule also disables it on the Edge Node.
+
+Schedules for new elements remain enabled by default. Existing elements without schedules retain that state. If you switch such an element to a connector version that introduces new scripts, those scripts will start with their schedules disabled.
+
+> [!IMPORTANT]
+> At present, scripted connectors are only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
 ### Fixes
 
@@ -90,3 +117,19 @@ This requires a DataMiner Agent running DataMiner 10.5.0 [CU20]/10.6.0 [CU8]/10.
 When you opened a histogram in an EPM environment, the histogram window did not match the DataMiner Cube theme.
 
 The window will now use the correct colors in both light and dark mode.
+
+#### Alarm templates: '#' characters missing from string thresholds [ID 47242]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When a string parameter's alarm threshold contained a `#` character, DataMiner Cube incorrectly removed it when displaying the threshold in an alarm template. For example, `JOB #00482-RSP` was shown as `JOB 00482-RSP`.
+
+Cube will now preserve `#` characters as literal text in string thresholds. A leading `#` will only be treated as the *Fixed* baseline override marker for parameters that support baselines. Existing *Fixed* thresholds on other parameters will continue to work as before.
+
+#### DataMiner Cube start window: Configuration saves could interfere with backup creation [ID 47252]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When the DataMiner Cube start window saved its configuration several times in quick succession, a queued save could interfere with the backup copy being created for an earlier save.
+
+Configuration writes and backup creation are now synchronized within each start window, preventing its own queued saves from interfering with its backups.
