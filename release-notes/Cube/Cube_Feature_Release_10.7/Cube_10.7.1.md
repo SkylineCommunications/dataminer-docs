@@ -41,10 +41,10 @@ Both permissions are enabled by the limited administrator and full administrator
 
 You can now save a default column configuration for Alarm Console tabs and reuse it across tabs.
 
-To manage default columns, right-click a column header and select *Add/remove column > Default columns*. The following options are available:
+To manage default columns, right-click a column header and select *Add/Remove column > Default columns*. The following options are available:
 
-- *Use current columns as the new default*: Saves the visible columns, their order, widths, and alignment.
-- *Apply default column set to this list*: Applies the saved configuration to the current tab.
+- *Save current columns as the new default*: Saves the visible columns, their order, widths, and alignment.
+- *Apply default columns to this alarm tab*: Applies the saved configuration to the current tab.
 
 New alarm tabs will automatically use your saved defaults, including tabs added through general or card-specific *Settings*. Existing tabs will retain their configuration unless you explicitly apply the defaults.
 

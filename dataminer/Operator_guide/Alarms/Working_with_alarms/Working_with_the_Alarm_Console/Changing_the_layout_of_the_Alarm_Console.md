@@ -160,16 +160,42 @@ To change the alignment of a column:
 
 - Right-click in the table header, choose *Alignment*, and select *Left*, *Right*, or *Center*.
 
-### Restoring the default column layout
+## Configuring the default Alarm Console layout
 
-To return the columns to the default layout:
+- To reuse the same columns across alarm tabs, [save a default column layout](#saving-a-default-column-layout). New alarm tabs start with that layout. Existing tabs keep their columns unless you [apply the default layout](#applying-the-default-column-layout).
 
-- Right-click in the table header, choose *Add/Remove column*, and select the option *Set default columns* (at the bottom of the list of columns in the context menu).
+- To choose which tabs appear on each side of Cube for a user or group, [configure the tabs in Cube settings](#setting-the-default-alarm-tabs-and-columns-in-the-cube-settings). You can give each tab its own columns, for example, to show different columns on the *Active alarms* and *Masked alarms* tabs.
+
+### Saving a default column layout
+
+From DataMiner 10.6.0 [CU10]/10.7.0/10.7.1 onwards<!--RN 46958-->, you can save a custom default column layout and reuse it across Alarm Console tabs.
+
+To save your preferred configuration:
+
+1. Configure the visible columns, their order, widths, and alignment. See [Changing the column layout in an alarm tab](#changing-the-column-layout-in-an-alarm-tab).
+
+1. Right-click in the table header and select *Add/Remove column > Default columns > Save current columns as the new default*.
+New alarm tabs will automatically use your saved defaults, including tabs added through general or card-specific *Settings*. Existing tabs will retain their configuration unless you explicitly apply the defaults.
 
 > [!NOTE]
-> User preferences such as column order and grouping are automatically saved in the DMS. So no matter where you log on to the DMS, your personal preferences will always be applied.
+> The *Default columns* option is not available for *Information events* and *Suggestion events* tabs.
 
-## Setting the default alarm tabs and columns in the Cube settings
+### Applying the default column layout
+
+To apply the default column layout to an existing alarm tab:
+
+- **From DataMiner 10.6.0 [CU10]/10.7.0/10.7.1 onwards<!--RN 46958-->**: Right-click in the table header and select *Add/Remove column > Default columns > Apply default columns to this alarm tab*.
+
+  If you have not saved a custom default configuration, this will restore the built-in column layout.
+
+- **Older versions**: Right-click in the table header, choose *Add/Remove column*, and select the option *Set default columns* (at the bottom of the list of columns in the context menu).
+
+> [!NOTE]
+>
+> - The default column layout cannot be applied to *Information events* and *Suggestion events* tabs.
+> - User preferences such as column order and grouping are automatically saved in the DMS. So no matter where you log on to the DMS, your personal preferences will always be applied.
+
+### Setting the default alarm tabs and columns in the Cube settings
 
 It is possible to create a different default layout for the Alarm Console, which is saved across sessions. This can be done both at group level and at user level.
 
