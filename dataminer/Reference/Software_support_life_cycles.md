@@ -177,7 +177,7 @@ The overview below shows which lifecycle changes apply for each major DataMiner 
 
 - **End of Life – Annotations**: No longer available from this version onwards.
 - **End of Support – Asset Manager**: This module is being retired.
-- **End of Life - Legacy reservations**: The legacy type of reservation used prior to DataMiner 9.5.3/9.6.0  is obsolete and should no longer be used<!--RN 15180-->. Legacy reservations remain available in versions prior to DataMiner 10.6.0 [CU10]/10.7.0/10.7.1, but are no longer available in later versions<!--RN 46936-->.
+- **End of Life - Legacy reservations**: The legacy type of reservation used prior to DataMiner 9.5.3/9.6.0 is obsolete and should no longer be used<!--RN 15180-->. Legacy reservations remain available in versions prior to DataMiner 10.6.0 [CU10]/10.7.0/10.7.1, but are no longer available in later versions<!--RN 46936-->.
 - **End of Support – MySQL as local database**: Existing features will work, but some new features will require [Storage as a Service](xref:STaaS) (recommended) or [dedicated clustered storage](xref:Dedicated_clustered_storage).
 - **End of Engineering – Pivot table and Group components**: These components are being retired in the Dashboards app and Low-Code Apps.
 - **End of Support - [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) option**: This feature does not work correctly and should no longer be used.
