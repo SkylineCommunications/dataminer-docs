@@ -93,9 +93,9 @@ For supported transitions and additional requirements, see [Partial and Rolling 
 
 ### Partial upgrade
 
-You can select individual Agents instead of the whole cluster when the package and the selected flow support this. A partial upgrade can use Parallel or Rolling. Agents that are not selected remain on their current versions.
+You can select individual Agents instead of the whole cluster when the package and the selected flow support this. A partial upgrade works with both the Parallel or Rolling option. Agents that are not selected remain on their current versions.
 
-Unless you have a specific operational reason to select individual Agents, upgrade the full System.
+We strongly recommend upgrading the entire cluster at once. However, if you have a specific operational reason, you can select individual Agents instead.
 
 ## Partial and Rolling upgrade support
 
@@ -113,6 +113,9 @@ The following rules apply to full DataMiner upgrade packages. Other package type
 | All Agents run the same version | A new Main Release or another release series | Not supported | Not supported |
 
 <sup>*</sup> Partial and Rolling upgrades both require the target version to already be running on an Agent in a mixed-version System. Rolling has one additional requirement: every participating Agent must be compatible with the target release. For mixed Cumulative Updates within one Main Release, this condition is automatically met. It matters when the mixed versions include incompatible Main Release/Feature Release types or release series: Partial can target an existing version, while Rolling is blocked.
+
+> [!NOTE]
+> A full-cluster Parallel upgrade is supported regardless of the versions currently running in the System or the target version. This applies when all Agents participate in the upgrade; normal package, prerequisite, and health checks still apply.
 
 The first move from a System earlier than DataMiner 10.7.0/10.7.1 to DataMiner 10.7.0/10.7.1 cannot be performed as a Rolling upgrade.
 
