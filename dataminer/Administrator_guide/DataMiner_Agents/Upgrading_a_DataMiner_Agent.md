@@ -28,7 +28,7 @@ When it is available, the New upgrades flow is generally the better fit. Compare
 - Increased System availability during upgrades. The online upgrade phase runs in parallel across all selected Agents, and a Rolling upgrade limits the offline upgrade phase to one Agent at a time.
 - Separate prerequisite checks after the package has been uploaded. You can correct reported problems and run the checks again without uploading the package again.
 - Rolling upgrades for supported package transitions.
-- Automation scripts can run between the upgrades of individual Agents during a Rolling upgrade, for example to run automated swarming actions.
+- An automation script can run between the upgrades of individual Agents during a Rolling upgrade, for example to run automated swarming actions.
 
 The Classic flow remains available when the New upgrades flow is not supported or enabled for the System.
 

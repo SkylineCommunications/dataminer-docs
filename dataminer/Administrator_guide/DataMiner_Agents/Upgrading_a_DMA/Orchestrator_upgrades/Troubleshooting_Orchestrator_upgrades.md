@@ -21,6 +21,12 @@ After a failure, *Update failed* is shown only to users with the *Upgrade/Restor
 
 - **A prerequisite check fails**: review the failing check in the *Progress* tab, correct the reported condition, and run *Check prerequisites* again. You do not need to upload the package again.
 
+## DataMiner Agent Versions BPA
+
+The *DataMiner Agent Versions* BPA test runs daily and checks whether all DataMiner Agents in the cluster report the same DataMiner server version and build, including offline Failover Agents. You can also run it in System Center on the *Agents > BPA* tab. If version information is missing or incomplete, the test may be inconclusive instead of reporting a mixed-version state. For details about the test results, see [DataMiner Agent Versions](xref:BPA_DataMiner_Agent_Versions).
+
+The BPA reports an issue whenever Agents report different server versions or builds. This can be expected while a Partial or Rolling upgrade is in progress or after a supported staged upgrade, because not all Agents necessarily run the same target version. A mixed-version System has specific restrictions on which upgrade targets are supported. For more information, see [Partial and Rolling upgrade support](xref:Upgrading_a_DataMiner_System#partial-and-rolling-upgrade-support). If the mixed-version state is unexpected, use the BPA details and the upgrade logs to investigate which Agents are on a different version.
+
 ## If another execution is already in progress
 
 If Orchestrator reports that an execution is already in progress, an upload, prerequisite check, or upgrade execution is still active for the System. Starting another execution is blocked until the current execution reaches a terminal state.

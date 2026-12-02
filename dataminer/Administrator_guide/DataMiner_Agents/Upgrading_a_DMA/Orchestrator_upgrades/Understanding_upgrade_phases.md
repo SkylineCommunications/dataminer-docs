@@ -6,10 +6,11 @@ description: "Learn what each New upgrades phase does and how Parallel and Rolli
 # Understanding upgrade phases
 
 The New upgrades flow divides an upgrade package into phases. A package can omit phases that it does not need, so the phases shown in the *Progress* tab depend on the package.
+For example, a *Web Upgrade* package does not contain an offline phase.
 
 ## Prerequisites
 
-The prerequisite phase checks whether the participating Agents are ready for the package. All participating Agents run these checks in parallel. If a check fails, correct the reported problem before starting the upgrade.
+The prerequisite phase checks whether the participating Agents are ready for the package. All participating Agents run these checks in parallel. If a check fails, the upgrade is aborted before any upgrade steps run. Correct the reported problem before starting the upgrade again.
 
 You can also run this phase separately after uploading a package. A separate successful check does not replace the prerequisite phase at the start of the actual upgrade.
 
@@ -25,14 +26,16 @@ The Orchestrator components can restart during this phase. The upgrade execution
 
 ## Online upgrade
 
-The online phase applies package steps while the DataMiner Agents remain online. All participating Agents run this phase in parallel.
+Both *Full Upgrade* and *Web Upgrades* packages include an online phase. This phase keeps the DataMiner Agents running, but some parts of DataMiner can temporarily be in a degraded state. For example, IIS can be stopped and restarted while the DataMiner web components are updated. All participating Agents run this phase in parallel.
 
 ## Offline upgrade
 
 The offline phase applies package steps that require a DataMiner Agent to stop or restart. This is the phase that can temporarily reduce the availability of the upgraded Agents.
 
+Web upgrade packages do not contain an offline phase. Therefore, a web package does not perform a Rolling upgrade, even if the *Rolling* option is available.
+
 - In a **Parallel** upgrade, all participating Agents run the offline phase at the same time.
-- In a **Rolling** upgrade, the Orchestrator runs the offline phase one internal batch at a time. In the current Cube flow, each batch contains one Agent. The next batch starts only after the previous batch has completed.
+- In a **Rolling** upgrade, the Orchestrator runs the offline phase one internal batch at a time. In the current Cube flow, each batch contains one Agent. The next batch starts only after the previous batch has completed. When configured, an [inter-batch script](xref:Using_a_rolling_upgrade_script) runs between these internal batches, after one batch has completed and before the next batch starts.
 
 ## Illustrative timing
 

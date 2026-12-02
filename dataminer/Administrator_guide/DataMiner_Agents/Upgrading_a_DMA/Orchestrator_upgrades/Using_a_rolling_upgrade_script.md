@@ -1,11 +1,11 @@
 ---
 uid: Using_a_rolling_upgrade_script
-description: "Configure and use the Automation script that runs before and after each Agent in a New upgrades Rolling upgrade."
+description: "Configure and use the automation script that runs before and after each Agent in a New upgrades Rolling upgrade."
 ---
 
 # Using a rolling upgrade script
 
-During a New upgrades Rolling upgrade, you can run an Automation script before and after each Agent's offline upgrade. This lets you perform actions such as swarming elements away from an Agent before that Agent is upgraded.
+During a New upgrades Rolling upgrade, you can run an automation script before and after each Agent's offline upgrade. This lets you perform actions such as swarming elements away from an Agent before that Agent is upgraded.
 
 For the complete upgrade procedure, see [Upgrading a DataMiner System with New upgrades](xref:Upgrading_a_DataMiner_System).
 
@@ -64,7 +64,8 @@ The script is used only when all of the following conditions apply:
 - The New upgrades flow is selected.
 - Rolling is selected for at least two Agents.
 - The upgrade package contains an offline phase.
-- The configured Automation script is available in the DataMiner System. The default script is optional; if it is not installed, Orchestrator skips it.
+- The upgrade package target version is compatible with the DataMiner System. For more information, see [Partial and Rolling upgrade support](xref:Upgrading_a_DataMiner_System#partial-and-rolling-upgrade-support).
+- The configured automation script is available in the DataMiner System. The script is optional; if it is not installed, Orchestrator skips it.
 
 If any of these conditions is not met, the script is skipped or is not applicable.
 
@@ -84,9 +85,9 @@ To use a different script name, create or edit `appsettings.custom.json` on **ev
 
 Restart the Orchestrator DxM on every Orchestrator after changing this setting.
 
-Install the Automation script in the DataMiner System using the normal Automation script installation procedure. In Cube, the Rolling options show the configured script when it is available. If no configured script is found, Cube provides a link to this documentation.
+Install the automation script in the DataMiner System using the normal automation script installation procedure. In Cube, the Rolling options show the configured script when it is available. If no configured script is found, Cube provides a link to this documentation.
 
-For an example Automation script that swarms elements away from the Agent being upgraded and back, see the [swarming script in the DataMiner Catalog](https://catalog.dataminer.services/details/2c1c3d86-b4c1-4dd8-8b88-4df002b9df35).
+For an example automation script that swarms elements away from an Agent before it is upgraded and returns them afterward, see the [swarming script in the DataMiner Catalog](https://catalog.dataminer.services/details/2c1c3d86-b4c1-4dd8-8b88-4df002b9df35).
 
 ## Automation entry point
 
@@ -132,5 +133,5 @@ On the first call, `PreviousBatch` and `CompletedAgents` are empty. On the final
 
 - If the default script is not installed, Orchestrator skips the script and continues the upgrade.
 - If a custom script name is configured but the script does not exist, the upgrade fails before the first offline batch starts.
-- If the script returns an error or does not respond, the Rolling upgrade fails.
+- If the script returns an error or does not respond, the rolling upgrade stops and is marked as failed. Agents upgraded before the failure remain upgraded, so the cluster may be running mixed DataMiner versions. For troubleshooting and recovery guidance, see [Troubleshooting New upgrades](xref:Troubleshooting_Orchestrator_upgrades).
 - If the package has no offline phase, the script is skipped.
