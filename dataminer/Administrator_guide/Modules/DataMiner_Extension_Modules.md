@@ -43,7 +43,10 @@ At present, we support the [gNMI](xref:DSI_OpenConfig_Introduction#gnmi) service
 This DxM exists in tandem with service-specific [middleware](xref:Nuget_Communication_Middleware) that facilitates the NATS communication to the DxM. However, not all middleware require the CommunicationGateway to establish a connection with the device. The DxM is primarily used to bridge the gap between different .NET versions. This is because gRPC requires .NET 5 or higher for full functionality, while SLScripting still runs on .NET 4.6.2.
 
 > [!TIP]
-> See also: [OpenConfig Middleware](xref:DSI_OpenConfig_Middleware)
+> See also:
+>
+> - [OpenConfig Middleware](xref:DSI_OpenConfig_Middleware)
+> - [Verify Communication Gateway Version](xref:Verify_Communication_Gateway_Version)
 
 ### DataAggregator
 
