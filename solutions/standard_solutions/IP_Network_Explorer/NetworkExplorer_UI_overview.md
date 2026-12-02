@@ -81,6 +81,14 @@ To create a topology:
 
 ![Pop-up window for creating a topology](~/solutions/images/NS_manual_add_topology.png)
 
+### Refreshing the connections
+
+To refresh the connections between network devices, click *Scan connections* under the scan button in the upper right of the UI.
+
+The system will analyze the existing LLDP and CDP data from known devices and update the connection information when applicable.
+
+By default, removed connections will not be automatically deleted. You can adjust this behavior in the [application settings](xref:IpNetworkExplorer_UI_overview#application-settings).
+
 ## Flows
 
 The **Flows** page is similar to the **Topology** page, but it is specifically used to track multicast traffic in the network.
