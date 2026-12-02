@@ -151,7 +151,7 @@ In the following example, the length identifier starts at position 4, it is 2 by
 ### postPonePortInitialisation
 
 > [!IMPORTANT]
-> This option is no longer supported as of DataMiner 10.6.x.
+> This option reached End of Support in DataMiner 10.6.x, and was removed from SLProtocol in DataMiner 10.7.1/10.8.0<!-- RN 46588 -->.
 
 At DMA restart, the initialization of the ports is postponed until all elements are started. The restart of an element will then start with the port initialization (first action of the protocolThread).
 
