@@ -94,7 +94,7 @@ The following features currently have the "End of Life" status. They are no long
 | Jobs app | End of Life as of DataMiner 10.5.x. |
 | Legacy Correlation Engine | End of Life as of DataMiner 10.5.x. This only applies to the legacy System Display Correlation engine. |
 | Legacy Reporter & Dashboards | End of Life as of DataMiner 10.7.x.<!-- RN 47135+47136 --> See also: [Verify No Legacy Reports Dashboards](xref:Verify_No_Legacy_Reports_Dashboards). |
-| Legacy reservations | The legacy type of reservation used prior to DataMiner 9.5.3/9.6.0 (RN 15180) is obsolete and should no longer be used. |
+| Legacy reservations | The legacy type of reservation used prior to DataMiner 9.5.3/9.6.0 is obsolete and should no longer be used<!--RN 15180-->. Legacy reservations remain available in versions prior to DataMiner 10.6.0 [CU10]/10.7.0/10.7.1, but are no longer available in later versions<!--RN 46936-->. |
 | OPC communication | OPC communication should no longer be used in DataMiner connectors. Instead, QActions should be used, for example like in the [Generic OPC Data Access](https://catalog.dataminer.services/details/f2642ea9-9eaa-42f3-880e-816470b06a61) connector. |
 | Recurring bookings | End of Life as of DataMiner 10.5.x. Recurring bookings have been retired. Instead, we suggest duplicating the previous occurrence of the booking. |
 | Ticketing app | End of Life as of DataMiner 10.6.x. Replaced by the [Ticketing Standard Solution](https://catalog.dataminer.services/details/c132decf-b918-4ee2-be25-1302f41e7705). |
@@ -177,7 +177,7 @@ The overview below shows which lifecycle changes apply for each major DataMiner 
 
 - **End of Life – Annotations**: No longer available from this version onwards.
 - **End of Support – Asset Manager**: This module is being retired.
-- **End of Life - Legacy reservations**: The legacy type of reservation used prior to DataMiner 9.5.3/9.6.0 (RN 15180) is obsolete and should no longer be used.
+- **End of Life - Legacy reservations**: The legacy type of reservation used prior to DataMiner 9.5.3/9.6.0 is obsolete and should no longer be used<!--RN 15180-->. Legacy reservations remain available in versions prior to DataMiner 10.6.0 [CU10]/10.7.0/10.7.1, but are no longer available in later versions<!--RN 46936-->.
 - **End of Support – MySQL as local database**: Existing features will work, but some new features will require [Storage as a Service](xref:STaaS) (recommended) or [dedicated clustered storage](xref:Dedicated_clustered_storage).
 - **End of Engineering – Pivot table and Group components**: These components are being retired in the Dashboards app and Low-Code Apps.
 - **End of Support - [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) option**: This feature does not work correctly and should no longer be used.
