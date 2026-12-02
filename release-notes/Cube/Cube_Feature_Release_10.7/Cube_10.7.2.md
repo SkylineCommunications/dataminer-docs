@@ -98,3 +98,11 @@ The window will now use the correct colors in both light and dark mode.
 When a string parameter's alarm threshold contained a `#` character, DataMiner Cube incorrectly removed it when displaying the threshold in an alarm template. For example, `JOB #00482-RSP` was shown as `JOB 00482-RSP`.
 
 Cube will now preserve `#` characters as literal text in string thresholds. A leading `#` will only be treated as the *Fixed* baseline override marker for parameters that support baselines. Existing *Fixed* thresholds on other parameters will continue to work as before.
+
+#### DataMiner Cube start window: Configuration saves could interfere with backup creation [ID 47252]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When the DataMiner Cube start window saved its configuration several times in quick succession, a queued save could interfere with the backup copy being created for an earlier save.
+
+Configuration writes and backup creation are now synchronized within each start window, preventing its own queued saves from interfering with its backups.
