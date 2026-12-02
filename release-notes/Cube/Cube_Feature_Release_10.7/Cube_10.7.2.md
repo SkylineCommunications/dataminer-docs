@@ -61,6 +61,19 @@ This allows the update service to select compatible Cube builds.
 
 The current runtime description and installed runtime information will also be recorded in the startup log.
 
+#### Scripted connectors: Optional script schedules [ID 47150]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Previously, any connector containing scripts required a valid Edge Node for deployment and scheduling. You can now enable or disable each script schedule individually using a checkbox under *Run Details > Schedule* in the element configuration.
+
+An Edge Node is only required when at least one script schedule is enabled. If all schedules are disabled, you can create elements and edit and save their configurations without an Edge Node. Disabling an active schedule also disables it on the Edge Node.
+
+Schedules for new elements remain enabled by default. Existing elements without schedules retain that state. If you switch such an element to a connector version that introduces new scripts, those scripts will start with their schedules disabled.
+
+> [!IMPORTANT]
+> At present, scripted connectors are only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
 ### Fixes
 
 #### System Center: Indexing engine backup location would incorrectly be mandatory for external databases [ID 47026]
