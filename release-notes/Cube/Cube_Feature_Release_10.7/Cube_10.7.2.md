@@ -47,6 +47,20 @@ This allows these components to work with server versions that no longer support
 
 See also: [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086]](xref:General_Feature_Release_10.7.2#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086)
 
+#### DataMiner Cube start window: Runtime information included in update checks [ID 47139]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+The DataMiner Cube start window now includes the following information when checking for Cube updates:
+
+- Its version.
+- The highest installed .NET Framework release number.
+- The installed x64 .NET Windows Desktop runtime versions.
+
+This allows the update service to select compatible Cube builds.
+
+The current runtime description and installed runtime information will also be recorded in the startup log.
+
 ### Fixes
 
 #### System Center: Indexing engine backup location would incorrectly be mandatory for external databases [ID 47026]
