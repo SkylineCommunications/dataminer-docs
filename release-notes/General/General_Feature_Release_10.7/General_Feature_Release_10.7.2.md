@@ -85,7 +85,7 @@ If any of these checks fail, the Agent will not be added, and SLNet will log the
 
 #### Service & Resource Management: Reduced memory usage when serializing properties [ID 47100]
 
-<!-- MR 10.8.0 - FR 10.7.2 -->
+<!-- MR 10.7.0 - FR 10.7.2 -->
 
 Serialization of booking properties and other Service & Resource Management (SRM) property collections has been optimized. SLNet now reuses JSON serialization settings instead of recreating them for each conversion and writes property dictionaries as compact JSON, without indentation or line breaks outside string values.
 
