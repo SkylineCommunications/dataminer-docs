@@ -22,7 +22,7 @@ During a conversation, the agent initially uses only the script tool name and de
 
 ### 1. The AI agent selects the tool
 
-The agent compares your request with the script tool name and description. It does not use the parameters or context at this stage. If the tool appears relevant, it retrieves that additional information to evaluate whether the requested action matches the script's purpose.
+The agent compares your request with the script tool name and description. It does not use the parameters or context at this stage. If the tool appears relevant, the agent retrieves that additional information to evaluate whether the requested action matches the script's purpose.
 
 If the request does not provide a required value, or a value is ambiguous, the agent asks for clarification before invoking the script.
 
@@ -64,7 +64,7 @@ If a synchronous script does not finish within 30 minutes, it continues running 
 
 ## Creating or editing script tools in the Assistant app
 
-You can create script tools on the *Tools* page of the Assistant app with the *+ New tool* button or edit them using the pencil button next to a tool (see [Creating and managing tools](xref:Intelligence_Tools)).
+On the *Tools* page of the Assistant app, you can create script tools with the *+ New tool* button or edit them using the pencil button next to a tool (see [Creating and managing tools](xref:Intelligence_Tools)).
 
 When you create or edit a script tool, configure the following fields:
 
@@ -109,12 +109,24 @@ The files must be configured as follows:
 
 The front matter must include the following fields:
 
-- `name`: Required. A unique identifier for the tool. It must follow the same naming restrictions as the **Name** field in the Assistant app.
+- `name`: Required. A unique identifier for the tool. Must be lowercase and may only contain letters, digits, and hyphens. Cannot start or end with a hyphen, and cannot contain consecutive hyphens (`--`). Maximum 128 characters.
+
 - `description`: Required. A brief description of the script that helps the agent decide when to pick this tool. Maximum 1,024 characters.
+
 - `scriptName`: Required. The automation script to execute.
-- `sync`: Optional. Controls execution behavior. It defaults to `true` when omitted. Set it to `false` for trigger-and-forget execution.
-- `requiresUserValidation`: Optional. Controls whether the agent prompts for confirmation. It defaults to `true` when omitted.
-- `inputArguments`: Optional. A list of input arguments. Each argument must include a `name` and can include an `example` and `description`, each with a maximum length of 1,024 characters.
+
+- `sync`: Optional. Controls execution behavior. Defaults to `true` when omitted.
+
+  - `true`: The agent waits for the script result. The wait is limited to 30 minutes. If the script does not finish in time, it continues in the background.
+  - `false`: Trigger-and-forget execution. The Assistant returns a queued message while the script runs in the background. Execution errors are still detected and reported.
+
+- `requiresUserValidation`: When `true`, the agent prompts for confirmation in chat before the script runs. Defaults to `true` when omitted. Set this to `false` only for scripts that do not need user confirmation.
+
+- `inputArguments`: Optional. A list of input arguments. Each argument should be described by the following fields:
+
+  - `name`: The parameter name. Must match a script parameter.
+  - `example`: An example value that helps the agent determine the appropriate input. Maximum 1,024 characters.
+  - `description`: A description that helps the agent determine the appropriate input value. Maximum 1,024 characters.
 
 For example:
 
@@ -135,4 +147,4 @@ Perform maintenance only on the element specified by the operator.
 
 ## Authoring script tools through an Intelligence project
 
-For script tools managed in source control or deployed through an Intelligence project, see [Authoring tools](xref:Adding_tools_to_an_intelligence_agent).
+For script tools managed in source control or deployed through an Intelligence project, see [Authoring tools](xref:Authoring_Intelligence_tools).

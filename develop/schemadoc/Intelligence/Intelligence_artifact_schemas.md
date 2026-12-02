@@ -5,13 +5,13 @@ description: "Choose a DataMiner Intelligence artifact schema version and unders
 
 # Intelligence artifact schemas
 
-Intelligence artifacts contain YAML frontmatter followed by a Markdown body. The artifact type and schema version determine the metadata contract. Use the version-specific references below for the complete fields and body limits for agents, skills, and script, GQI, and DOM tools.
+Intelligence artifacts contain YAML front matter followed by a Markdown body. The artifact type and schema version determine the metadata contract. Use the version-specific references below for the complete fields and body limits for agents, skills, and script, GQI, and DOM tools.
 
 For a template-based example, see [Getting started with Intelligence artifacts](xref:Creating_Intelligence_artifacts).
 
-## Frontmatter and versions
+## Front matter and versions
 
-Start the file with a `---` delimiter and close its YAML frontmatter with another `---` on its own line. The remaining content is the Markdown body.
+Start the file with a `---` delimiter and close its YAML front matter with another `---` on its own line. The remaining content is the Markdown body.
 
 ```yaml
 ---
@@ -34,7 +34,7 @@ Two version fields apply to every artifact type:
 | 1.0 | Defines agent, skill, script tool, ad hoc data source tool, and DOM tool metadata. Also the compatibility fallback when `schema-version` is omitted. | DataMiner 10.6.0 [CU10]/10.7.1 or later | [Schema 1.0](xref:Intelligence_artifact_schema_1_0) |
 | 1.1 | Adds the optional agent `agents` list for delegation. Other artifact fields are unchanged. | DataMiner 10.6.0 [CU10]/10.7.1 or later | [Schema 1.1](xref:Intelligence_artifact_schema_1_1) |
 | 1.2 | Adds the optional agent `userFacing` visibility field. Other artifact fields are unchanged. | DataMiner 10.6.0 [CU11]/10.7.2 or later | [Schema 1.2](xref:Intelligence_artifact_schema_1_2) |
-| 2.0 | Uses kebab-case names for declared frontmatter fields and adds the optional agent `user-facing` visibility field. | DataMiner 10.6.0 [CU11]/10.7.2 or later | [Schema 2.0](xref:Intelligence_artifact_schema_2_0) |
+| 2.0 | Uses kebab-case names for declared front matter fields and adds the optional agent `user-facing` visibility field. | DataMiner 10.6.0 [CU11]/10.7.2 or later | [Schema 2.0](xref:Intelligence_artifact_schema_2_0) |
 
 Use the schema matching your artifact, or schema 2.0 for new artifacts. Check that the installed SDK and target Assistant support the selected schema; a schema newer than the validator's supported version is rejected. A schema version is not an SDK or Assistant release number.
 

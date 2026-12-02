@@ -1,5 +1,5 @@
 ---
-uid: Adding_tools_to_an_intelligence_agent
+uid: Authoring_Intelligence_tools
 description: "Author tool artifacts that connect Intelligence agents to existing automation scripts, GQI data sources, and DOM data."
 ---
 
@@ -15,7 +15,7 @@ Tools describe access to existing capabilities. This guide extends the agent fro
 - DataMiner 10.7.0/10.7.1 or later.
 - The official Intelligence templates from `Skyline.DataMiner.VisualStudioTemplates` installed.
 
-## Create tool artifacts
+## Creating tool artifacts
 
 > [!NOTE]
 > The CLI commands below keep the examples concise and reproducible. You can also create tools in Visual Studio: right-click the appropriate `Scripts`, `AdHoc`, or `Dom` folder and select *Add* > *New Item* > the matching DataMiner Intelligence template. To run the same artifact validation, right-click the project and select *Build*.
@@ -139,9 +139,9 @@ Retrieve incident records relevant to the request. Do not infer missing status o
 
 Replace the example module and definition with identities from your target model, and match both column names and types to the data exposed by that model. The two columns above are hypothetical, not built-in DOM fields.
 
-## Attach and verify tools
+## Attaching and verifying tools
 
-1. Add verified tool identifiers to the agent frontmatter, preserving its other metadata.
+1. Add verified tool identifiers to the agent front matter, preserving its other metadata.
 
    ```yaml
    tools:
@@ -152,16 +152,16 @@ Replace the example module and definition with identities from your target model
 
    Include only tools you created and verified. Use tool artifact identifiers, not backing script or source names.
 
-2. Check that each reference resolves exactly once to its intended tool artifact.
+1. Check that each reference resolves exactly once to its intended tool artifact.
 
-3. Update the agent's instructions to state when to use each tool and which actions require confirmation.
+1. Update the agent's instructions to state when to use each tool and which actions require confirmation.
 
-4. Build the project and resolve validation diagnostics.
+1. Build the project and resolve validation diagnostics.
 
    ```powershell
    dotnet build
    ```
 
-5. Test tool invocation, permissions, and failure cases in an authorized target environment.
+1. Test tool invocation, permissions, and failure cases in an authorized target environment.
 
-  A successful build does not prove that a backing capability exists or that its arguments bind correctly at runtime.
+   A successful build does not prove that a backing capability exists or that its arguments bind correctly at runtime.

@@ -14,7 +14,7 @@ The following data sources are supported:
 
 ## Creating or editing custom data tools in the Assistant app
 
-You can create custom data tools on the *Tools* page of the Assistant app with the *+ New tool* button or edit them using the pencil button next to a tool (see [Creating and managing tools](xref:Intelligence_Tools)).
+On the *Tools* page of the Assistant app, you can create custom data tools with the *+ New tool* button or edit them using the pencil button next to a tool (see [Creating and managing tools](xref:Intelligence_Tools)).
 
 When you create or edit a data tool, configure the following fields:
 
@@ -32,7 +32,7 @@ When you create or edit a data tool, configure the following fields:
 - **Source type**: The kind of data source the tool queries. Two options are available:
 
   - **Ad hoc**: A GQI [ad hoc data source](xref:GQI_Ad_hoc_data_sources) registered in the DataMiner System, defined by a C# class in an automation script library that implements specific interfaces.
-  - **DOM**: [DOM](xref:DOM) instances of a specific DOM definition.
+  - **DOM**: The [DOM](xref:DOM) definition whose instances the tool should query..
 
 - **Data source**: The specific GQI data source or DOM definition to query. Select the appropriate entry from the dropdown list. DOM definitions are listed in `module / definition` format.
 
@@ -50,8 +50,6 @@ When you create or edit a data tool, configure the following fields:
   - **Description**: A description that helps the agent interpret the returned data. Maximum 1,024 characters.
 
 - **Context**: Additional instructions for the agent on how to use the data source and interpret the results. Maximum 8,192 characters.
-
-For an ad hoc source, the data source must be a GQI [ad hoc data source](xref:GQI_Ad_hoc_data_sources) registered in the DataMiner System. For a DOM source, select the [DOM](xref:DOM) definition whose instances the tool should query.
 
 ## Configuring data tool files
 
@@ -121,4 +119,4 @@ For DOM files, `columns` is derived automatically from the fields defined on the
 
 ## Authoring data tools through an Intelligence project
 
-For data tools managed in source control or deployed through an Intelligence project, see [Authoring tools](xref:Adding_tools_to_an_intelligence_agent).
+For data tools managed in source control or deployed through an Intelligence project, see [Authoring tools](xref:Authoring_Intelligence_tools).

@@ -36,7 +36,9 @@ Resources are scoped to the skill folder and are not discovered automatically. R
 
 ## SKILL.md format
 
-The file must contain YAML frontmatter with the required `name` and `description` fields, followed by the skill instructions in Markdown. Declare the schema explicitly.
+The file must contain YAML front matter with the required `name` and `description` fields, followed by the skill instructions in Markdown. Declare the schema explicitly.
+
+### Example
 
 ```markdown
 ---
@@ -51,6 +53,8 @@ schema-version: '2.0'
 Include the incident identity, observed impact, evidence, and unresolved questions.
 Distinguish observations from assumptions. Do not invent causes or recovery results.
 ```
+
+### Validation
 
 The following validation rules apply:
 

@@ -16,7 +16,7 @@ Intelligence artifacts are Markdown files containing YAML frontmatter and a Mark
 Use an Intelligence SDK project to author and validate artifacts before packaging them for deployment. The metadata contract depends on the artifact type and declared schema version; a successful build does not establish that a referenced tool is available or authorized on a target system.
 
 - [Getting started with Intelligence artifacts](xref:Creating_Intelligence_artifacts): Create and validate your first agent and reusable skill.
-- [Authoring tools](xref:Adding_tools_to_an_intelligence_agent): Connect an agent to existing scripts, GQI sources, and DOM data.
+- [Authoring tools](xref:Authoring_Intelligence_tools): Connect an agent to existing scripts, GQI sources, and DOM data.
 - [Intelligence artifact schemas](xref:Intelligence_artifact_schemas): Metadata fields, version semantics, and validation constraints for each artifact type.
 
 ## Document Intelligence

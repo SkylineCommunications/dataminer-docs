@@ -1,11 +1,11 @@
 ---
-uid: Intelligence_artifact_schema_1_2
-description: "Reference the schema 1.2 YAML fields, body limits, and validation rules for DataMiner Intelligence artifacts, including agent visibility."
+uid: Intelligence_artifact_schema_1_1
+description: "Discover the YAML fields, body limits, and validation rules for DataMiner Intelligence artifact schema 1.1."
 ---
 
-# Schema 1.2
+# Schema 1.1
 
-This reference describes Intelligence artifact schema 1.2. Schema 1.2 is available from DataMiner 10.6.0 [CU11]/10.7.2 onward. Compared with [Schema 1.1](xref:Intelligence_artifact_schema_1_1), it adds the optional agent `userFacing` visibility field. Other artifact fields are unchanged.
+This reference describes Intelligence artifact schema 1.1. Schema 1.1 is available from DataMiner 10.6.0 [CU10]/10.7.1 onward. Compared with [Schema 1.0](xref:Intelligence_artifact_schema_1_0), it adds the optional agent `agents` list for delegation. Other artifact fields are unchanged.
 
 For compatibility and deployment behavior, see [Intelligence artifact schemas](xref:Intelligence_artifact_schemas).
 
@@ -14,7 +14,7 @@ For compatibility and deployment behavior, see [Intelligence artifact schemas](x
 These version fields apply to every artifact type:
 
 - `version`: Artifact revision in `MAJOR.MINOR.PATCH` format, using non-negative 32-bit integers without leading zeros. Prerelease and build suffixes are not supported. Defaults to `1.0.0` when omitted.
-- `schema-version`: Use `'1.2'` for this contract and declare it explicitly. If it is omitted in a legacy artifact, loading interprets the artifact as schema 1.0, not 1.2. Check that the installed SDK validator and target Assistant support 1.2 before using it.
+- `schema-version`: Use `'1.1'` for this contract and declare it explicitly. If it is omitted in a legacy artifact, loading interprets the artifact as schema 1.0, not 1.1. Check that the installed SDK validator and target Assistant support 1.1 before using it.
 
 ## Artifact types and body limits
 
@@ -28,9 +28,17 @@ In an Intelligence SDK project, the folder determines the artifact type:
 | Ad hoc data source tool | `AdHoc` | Instructions for querying a GQI source. | 8,192 characters |
 | DOM tool | `Dom` | Instructions for retrieving DOM data. | 8,192 characters |
 
-## Agent fields
+## Common validation rules
 
-Schema 1.2 supports the following agent frontmatter fields:
+- Required fields must be present and non-empty. The exception is `columns[].discretes[].value`, which must be present but can be an empty string.
+- Scalar fields require scalar values, object fields require mappings, and lists require the documented entry shape. Optional fields can be omitted or null; optional lists can be empty.
+- Names are trimmed before validation. Skill and tool names use kebab case: lowercase letters or digits separated by single hyphens, with no leading or trailing hyphen. Agent names do not require kebab case but cannot contain control characters.
+- `description` and input argument `example` values have a maximum length of 1,024 characters wherever those fields are supported.
+- Boolean fields accept YAML boolean values. `true` and `false` are preferred for clarity.
+- Unknown fields produce warnings and are retained. A warning does not mean that the runtime uses an unknown field.
+- Malformed YAML, cyclic aliases, nesting beyond 64 levels, and alias expansion beyond 100,000 nodes are rejected.
+
+## Agent fields
 
 | Field | Required | Shape and constraints |
 |--|--|--|
@@ -38,20 +46,9 @@ Schema 1.2 supports the following agent frontmatter fields:
 | `description` | No | Scalar description. |
 | `tools` | No | List of tool identifiers. |
 | `skills` | No | List of skill identifiers. |
-| `agents` | No | Delegation targets; list of non-empty GUID strings. |
-| `userFacing` | No | Boolean visibility metadata. Defaults to `true` when omitted. |
+| `agents` | No | Introduced in 1.1. Delegation targets; list of non-empty GUID strings. |
 
-The `userFacing` field controls whether clients show an agent in agent selectors. It does not prevent direct chat or delegation, and it cannot be changed for DataMiner-provided agents. Delegation target availability, reserved agents, self-delegation, and active delegation cycles are checked by the Assistant service, not by the field schema.
-
-## Common validation rules
-
-- Required fields must be present and non-empty. The exception is `columns[].discretes[].value`, which must be present but can be an empty string.
-- Scalar fields require scalar values, object fields require mappings, and lists require the documented entry shape. Optional fields can be omitted or null; optional lists can be empty.
-- Names are trimmed before validation. Skill and tool names use kebab-case: lowercase letters or digits separated by single hyphens, with no leading or trailing hyphen. Agent names do not require kebab-case but cannot contain control characters.
-- `description` and input argument `example` values have a maximum length of 1,024 characters wherever those fields are supported.
-- Boolean fields accept YAML boolean values. Prefer `true` and `false` for clarity.
-- Unknown fields produce warnings and are retained. A warning does not mean that the runtime uses an unknown field.
-- Malformed YAML, cyclic aliases, nesting beyond 64 levels, and alias expansion beyond 100,000 nodes are rejected.
+Tool references identify Intelligence tool artifacts, not the names of backing automation scripts or data sources. Verify that the identifiers resolve to the intended artifacts. Delegation target availability, reserved agents, self-delegation, and active delegation cycles are checked by the Assistant service, not by the field schema.
 
 ## Skill fields
 
@@ -94,7 +91,7 @@ Script input argument entries do not define a `type` field. Derive argument iden
 
 Input types are case-insensitive: `string`, `int`, `int32`, `double`, `float`, `boolean`, `bool`, `datetime`, and `dropdown`.
 
-The official item template's `dataSource` JSON contains `DataSourceInterface`, `ScriptName`, `LibraryName`, `TypeFullName`, and `TypeName`. Preserve the exact reference supplied by GQI for the deployed implementation and store it as a string, for example by enclosing the JSON in YAML single quotes. These properties identify the implementation, not its input argument values. See [Authoring tools](xref:Adding_tools_to_an_intelligence_agent) for the JSON structure and field explanations.
+The official item template's `dataSource` JSON contains `DataSourceInterface`, `ScriptName`, `LibraryName`, `TypeFullName`, and `TypeName`. Preserve the exact reference supplied by GQI for the deployed implementation and store it as a string, for example by enclosing the JSON in YAML single quotes. These properties identify the implementation, not its input argument values. See [Authoring tools](xref:Authoring_Intelligence_tools) for the JSON structure and field explanations.
 
 Match arguments and columns to the source declarations, including optional and conditional arguments. Source resolution and comparison with live GQI columns are service-side checks, not schema rules.
 

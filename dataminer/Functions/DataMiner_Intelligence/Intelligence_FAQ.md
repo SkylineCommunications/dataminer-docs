@@ -89,7 +89,7 @@ Often, yes. When context is substantial and only relevant in certain situations,
 
 ### What is the best way to make documentation available to agents?
 
-For a small documentation set, create a skill with companion resource files. For a larger documentation set, use an indexed search tool to retrieve relevant content on demand. To get started with file-based authoring, see [Getting started with Intelligence artifacts](xref:Creating_Intelligence_artifacts). For specific artifact guidance, see [Authoring skills](xref:Authoring_Intelligence_skills) and [Authoring tools](xref:Adding_tools_to_an_intelligence_agent).
+For a small documentation set, create a skill with companion resource files. For a larger documentation set, use an indexed search tool to retrieve relevant content on demand. To get started with file-based authoring, see [Getting started with Intelligence artifacts](xref:Creating_Intelligence_artifacts). For specific artifact guidance, see [Authoring skills](xref:Authoring_Intelligence_skills) and [Authoring tools](xref:Authoring_Intelligence_tools).
 
 ### Why must script input descriptions be defined in the script tool?
 

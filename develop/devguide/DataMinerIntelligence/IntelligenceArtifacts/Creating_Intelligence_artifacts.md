@@ -24,9 +24,9 @@ dotnet new install Skyline.DataMiner.VisualStudioTemplates
 > [!NOTE]
 > This guide uses .NET CLI commands to keep the steps concise and reproducible; the CLI is not required. You can also use the Visual Studio UI: select the Intelligence project template when adding a project, or right-click an artifact's destination folder and select *Add* > *New Item* > the appropriate DataMiner Intelligence template. To run the same artifact validation, right-click the project and select *Build*.
 
-## Create an Intelligence project
+## Creating an Intelligence project
 
-If you already have a project using `Skyline.DataMiner.Sdk.Intelligence` and `<DataMinerType>Intelligence</DataMinerType>`, skip to [Create an agent and skill](#create-an-agent-and-skill).
+If you already have a project using `Skyline.DataMiner.Sdk.Intelligence` and `<DataMinerType>Intelligence</DataMinerType>`, skip to [Create an agent and skill](#creating-an-agent-and-skill).
 
 1. From the directory where you want to add the project, generate it in a new folder.
 
@@ -38,29 +38,29 @@ If you already have a project using `Skyline.DataMiner.Sdk.Intelligence` and `<D
 
    The template also generates `global.json` in the parent directory to pin SDK versions. When adding to an existing solution, preview the changes with `--dry-run` and preserve existing SDK configuration; do not use `--force` to overwrite it.
 
-2. Open the generated project directory.
+1. Open the generated project directory.
 
    ```powershell
    cd IncidentIntelligence
    ```
 
-## Create an agent and skill
+## Creating an agent and skill
 
 1. Open a terminal in the directory containing the Intelligence project's `.csproj` file.
 
-2. Generate the agent in its destination folder.
+1. Generate the agent in its destination folder.
 
    ```powershell
    dotnet new dataminer-intelligence-agent-file --name incident-summary --output Agents
    ```
 
-3. Generate the skill in its destination folder.
+1. Generate the skill in its destination folder.
 
    ```powershell
    dotnet new dataminer-intelligence-skill-file --name incident-reporting --output Skills
    ```
 
-4. Replace the skill's generated content with the following example.
+1. Replace the skill's generated content with the following example.
 
    ```markdown
    ---
@@ -76,7 +76,7 @@ If you already have a project using `Skyline.DataMiner.Sdk.Intelligence` and `<D
    Distinguish observations from assumptions. Do not invent causes or recovery results.
    ```
 
-5. Update the agent's metadata and Markdown body using the following example, keeping its generated `id` field and GUID unchanged.
+1. Update the agent's metadata and Markdown body using the following example, keeping its generated `id` field and GUID unchanged.
 
    The `id` below is illustrative. Retain the GUID already in your generated file instead of copying this example value. Do not generate a new ID when editing the same agent.
 
@@ -98,7 +98,7 @@ If you already have a project using `Skyline.DataMiner.Sdk.Intelligence` and `<D
    Do not execute changes or report recovery without supporting evidence.
    ```
 
-6. Build the project to validate the artifacts.
+1. Build the project to validate the artifacts.
 
    ```powershell
    dotnet build
@@ -106,10 +106,12 @@ If you already have a project using `Skyline.DataMiner.Sdk.Intelligence` and `<D
 
    Resolve validation diagnostics before using the artifacts. The example uses schema 1.1 but does not require delegation. For supported fields and delegation metadata, see [Schema 1.1](xref:Intelligence_artifact_schema_1_1).
 
-## Test the agent
+## Testing the agent
 
-In an authorized target environment, test that the agent summarizes supplied evidence, identifies missing information, and does not invent causes or recovery results. A successful build validates metadata but does not prove the agent follows its instructions at runtime.
+In an authorized target environment, test that the agent summarizes supplied evidence, identifies missing information, and does not invent causes or recovery results. A successful build validates metadata but does not prove that the agent follows its instructions at runtime.
 
 ## Next steps
 
-Follow [Authoring tools](xref:Adding_tools_to_an_intelligence_agent) to connect the agent to existing automation scripts, GQI sources, or DOM data. Consult the [schema reference](xref:Intelligence_artifact_schemas) for version rules and supported metadata.
+To connect the agent to existing automation scripts, GQI sources, or DOM data, see [Authoring tools](xref:Authoring_Intelligence_tools).
+
+For version rules and supported metadata, consult the [schema reference](xref:Intelligence_artifact_schemas).

@@ -29,13 +29,19 @@ This progressive loading model keeps context usage efficient because only releva
 
 A skill consists of the following components:
 
-- **Name**: A unique, human-readable name that identifies the skill. It must be lowercase, may only contain letters, digits, and hyphens, and cannot start or end with a hyphen or contain consecutive hyphens. The maximum length is 64 characters.
-- **Description**: A short summary of what the skill does and when it should be used. The maximum length is 1,024 characters.
-- **Context**: The full skill instructions in Markdown format. This is the content that is loaded into the agent's context window when the skill is triggered.
-- **Companion resource files**: Optional additional text-based resources, such as scripts, templates, or reference material. These resources are not configured in the Assistant app.
+- **Name**: A unique, human-readable name that identifies the skill. It must meet the following restrictions:
+  - Must be lowercase and may only contain letters, digits, and hyphens.
+  - Cannot start or end with a hyphen or contain consecutive hyphens.
+  - Maximum 64 characters.
 
-> [!TIP]
-> The *Description* field is critical for skill discovery. Write it as a clear trigger condition that tells the agent when to activate the skill.
+- **Description**: A short summary of what the skill does and when it should be used. The maximum length is 1,024 characters.
+
+  > [!TIP]
+  > The *Description* field is critical for skill discovery. Write it as a clear trigger condition that tells the agent when to activate the skill. For example: "Use whenever questions arise around roadmap items, products, releases, teams, backlog, upcoming work, or completed work."
+
+- **Context**: The full skill instructions in Markdown format. This is the content that is loaded into the agent's context window when the skill is triggered. It typically contains workflow steps, rules, constraints, and references to companion resources.
+
+- **Companion resource files**: Optional additional text-based resources, such as scripts, templates, or reference material. Adding or editing these resource files is not supported in the Assistant app and must be done directly [in the skill files](xref:Authoring_Intelligence_skills).
 
 ## Creating and managing skills in the Assistant app
 
@@ -46,21 +52,16 @@ You can create and manage skills on the *Skills* page of the DataMiner Assistant
 From this page, you can:
 
 - **Search** for existing skills by name using the search bar.
+
 - **Create a new skill** by clicking the *+ New skill* button. You will then have to configure the necessary [skill components](#skill-components).
+
 - **Edit a skill** by clicking the pencil button next to the skill in the list.
+
 - **Duplicate or delete a skill** by clicking the ellipsis button (...) next to a skill in the list. Selecting *Duplicate* creates a copy of the skill, pre-filled with the original data and an automatically generated unique name. Selecting *Delete* removes the skill entirely.
 
 > [!NOTE]
 > The [Modules > System configuration > Tools > Admin tools](xref:DataMiner_user_permissions#modules--system-configuration--tools--admin-tools) user permission is not required to view existing skills, but it is required to create or edit skills.
 
-## Using skill files
+## Authoring skills as files
 
-To define custom skills outside the Assistant app, add a `SKILL.md` file in a skill folder under:
-
-`C:\ProgramData\Skyline Communications\DataMiner Assistant\Synced Documents\Context\Custom\Skills`
-
-These folders are automatically discovered, validated, cached, and synchronized across clusters. Each folder must contain one `SKILL.md` file with YAML front matter and the skill instructions in the Markdown body.
-
-Inside each skill folder, you can add text-based companion resources in the same folder or in nested subfolders. Resources are scoped to the skill they belong to and are not discovered automatically. To make a resource available to an agent, reference its path explicitly in `SKILL.md`, relative to the skill folder.
-
-For skills managed in source control or deployed through an Intelligence project, see [Authoring skills](xref:Authoring_Intelligence_skills).
+Instead of using the Assistant app, you can also add or edit specialized agents directly as Markdown files. For details, see [Authoring skills](xref:Authoring_Intelligence_skills).
