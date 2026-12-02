@@ -4,6 +4,31 @@ uid: DataMinerAssistant_change_log
 
 # DataMiner Assistant change log
 
+#### 22 January 2026 - DataMiner Assistant 4.4.9 - Kebab-case front matter fields in schema 2.0 [ID 47239]
+
+DataMiner Assistant now uses front matter schema 2.0 with consistent kebab-case field names. Built-in agents and skills use schema 2.0, and explicitly saving an artifact writes the canonical field names.
+
+The following fields have been renamed:
+
+| Schemas 1.x | Schema 2.0 |
+| --- | --- |
+| `userFacing` | `user-facing` |
+| `scriptName` | `script-name` |
+| `inputArguments` | `input-arguments` |
+| `requiresUserValidation` | `requires-user-validation` |
+| `dataSource` | `data-source` |
+| `columns[].strictDiscretes` | `columns[].strict-discretes` |
+| `columns[].discretes[].displayValue` | `columns[].discretes[].display-value` |
+
+Supported schema 1.x content is automatically migrated in memory when loaded or imported. Loading does not rewrite source files. Imports and explicit saves persist the normalized content. Migration preserves the artifact version and Markdown body, but front matter formatting and comments are not guaranteed to be preserved.
+
+To declare schema 2.0, specify `schema-version: '2.0'`. Omitting `schema-version` selects legacy schema 1.0, not schema 2.0. The schema version is separate from the artifact version and the DataMiner Assistant package version.
+
+Migration rejects legacy documents containing both spellings of the same field. In schema 2.0, legacy spellings generate unknown-field warnings and do not populate the renamed properties.
+
+> [!IMPORTANT]
+> Consumers that only support schema 1.x cannot read schema 2.0 content.
+
 #### 22 January 2026 - DataMiner Assistant 4.3.17 - User-facing visibility flag for agents [ID 47194]
 
 Agent front matter now supports an optional `userFacing` flag in schema version 1.2. This flag defaults to `true` and is returned in agent list and info responses, allowing clients to hide agents with `userFacing: false` from agent selectors.
