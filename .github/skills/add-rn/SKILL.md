@@ -12,14 +12,13 @@ argument-hint: 'Release note ID'
 
 1. Check if the release note is linked to one of the soft-launch options listed on the page `/dataminer/Reference/Soft-launch_options/Overview_of_Soft_Launch_Options.md`. Make sure to check the release version.
 
-1. If it is linked to one of the soft launch options, return the soft launch option it is linked to in the chat using the following specified syntax, and abort the process. Do not continue to the next step.
+1. If it is linked to one of the soft launch options, continue to the next step, but add the following preview label to the title of the release note:
 
-   ```markdown
-   RN <RELEASE_NOTE_ID> is linked to soft launch option [<SOFT_LAUNCH_OPTION>](<Link to the soft launch option>).
-   It will not be documented in the release notes.
+   ```html
+   <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
    ```
 
-1. If the release note is not linked to any of the existing soft launch options, document it in the correct Markdown file(s) under `release-notes`.
+1. Document the release note in the correct Markdown file(s) under `release-notes`.
 
    - Read `.github/instructions/release-notes-writing.instructions.md` and the applicable repository instructions before editing.
    - Use the retrieved product/component, release versions, and category to select every applicable file and section. Inspect nearby entries and previous releases for the correct format. Do not guess missing versions or destinations; ask if they cannot be determined.
