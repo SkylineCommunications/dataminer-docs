@@ -41,14 +41,11 @@ Typical use cases are operator screens, overviews with a very specific layout or
 - A DataMiner user account that the agent can use to discover data.
 - Access to the file system of the DataMiner Agent, so that you can [deploy the app](xref:AIAgent_App_Agent_Deploying).
 
-> [!NOTE]
-> To [integrate the DataMiner Assistant into an app](xref:AIAgent_App_Agent_Example_Assistant), the [DataMiner Assistant app](xref:Intelligence_Assistant_app) must also be enabled on the DataMiner System.
-
 ## Installing the agent
 
 1. Install a supported AI client, e.g., Visual Studio Code with GitHub Copilot.
 
-1. Register the following marketplace source in your AI client, as described under [Getting started](xref:AIAgentMarketplace#getting-started):
+1. Register the following marketplace source in your AI client, as described under [AI Agent marketplace - Getting started](xref:AIAgentMarketplace#getting-started):
 
    ```text
    https://github.com/SkylineCommunications/agent-marketplace.git
