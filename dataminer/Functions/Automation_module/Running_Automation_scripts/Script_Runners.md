@@ -47,7 +47,7 @@ When a script is executed, DataMiner uses hint paths to resolve the assemblies t
 
 - From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47069 -->, **scripts executed in a runner** use the following default hint paths, in the specified order:
 
-1. `C:\Skyline DataMiner\Files\SLAutomation.ScriptRunner`
+  1. `C:\Skyline DataMiner\Files\SLAutomation.ScriptRunner`
 
   1. `C:\Skyline DataMiner\Scripts\Libraries`
 
