@@ -1527,5 +1527,3 @@ In addition, the old *SLScripting.exe* executable and its dependency files left 
 Previously, when you migrated scheduled tasks from XML to database storage, the migration history in the SLNetClientTest tool always showed Cassandra as the destination, even when the DataMiner System used Storage as a Service (STaaS).
 
 The migration history will now show the actual configured destination: *CloudStorage* for STaaS or *Cassandra* for a Cassandra cluster.
-
-Migration to an unsupported storage type, such as single-node Cassandra, will now be blocked before it starts. Previously, the migration would start and fail when attempting to write to the database.
