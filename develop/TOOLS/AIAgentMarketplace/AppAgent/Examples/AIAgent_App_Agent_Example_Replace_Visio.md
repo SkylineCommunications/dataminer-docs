@@ -128,9 +128,9 @@ For the milestone with actions, such as the switchover, test the action yourself
 
 ## Milestone 7: Switch users over
 
-Depending on how users currently open the Visual Overview, choose one of the following options:
+[Upload the app](xref:Uploading_an_integrated_app) and, depending on how users currently open the Visual Overview, choose one of the following options:
 
-- **Users open the app directly**: Share the sign-in URL of the app, or [add the app to the landing page](xref:AIAgent_App_Agent_Deploying#step-4-optional-add-the-app-to-the-dataminer-landing-page).
+- **Users open the app directly**: Share URL of the app.
 
 - **Users open the Visual Overview from DataMiner Cube**: During the transition, you can show the new app inside the existing Visual Overview. Add a shape that fills the page, and [link it to a webpage](xref:Linking_a_shape_to_a_webpage) with a "#" in front of the URL, so that the page is displayed inside the shape. For example:
 

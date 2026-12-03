@@ -109,6 +109,6 @@ In the detail panel, show for each alarm how long it has been active, e.g., "12 
 
 For a larger improvement, ask the agent to add it to `plan.md` as a new milestone first.
 
-## Step 7: Add the app to the landing page
+## Step 7: Upload the app
 
-Optionally, [add the app to the DataMiner landing page](xref:AIAgent_App_Agent_Deploying#step-4-optional-add-the-app-to-the-dataminer-landing-page) by creating a low-code app that shows it full screen.
+Optionally, [upload the app](xref:Uploading_an_integrated_app) so you can check it with real data.

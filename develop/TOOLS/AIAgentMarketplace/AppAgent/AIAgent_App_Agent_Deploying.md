@@ -46,7 +46,7 @@ The app should now be available on the landing page.
 
 1. Optionally, make a copy of the current folder on the DataMiner Agent, so that you can roll back if needed.
 
-1. [Upload and publish](xref:Uploading_an_integrated_app) a ZIP file of the new build..
+1. [Upload and publish](xref:Uploading_an_integrated_app) a ZIP file that includes the new build, similar to the [first-time deployment](#first-time-deployment).
 
 1. Reload the app in the browser. If you still see the old version, clear the browser cache or press Ctrl+F5.
 

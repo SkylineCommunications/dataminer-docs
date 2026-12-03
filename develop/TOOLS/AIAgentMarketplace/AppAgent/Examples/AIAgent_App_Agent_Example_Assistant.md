@@ -65,7 +65,7 @@ For every milestone:
 
 1. Ask the agent to implement it, e.g., "Implement the chat panel milestone from plan.md". The agent implements the integration, extends the tests, and creates a new build.
 
-1. [Deploy the new build](xref:AIAgent_App_Agent_Deploying#updating-an-app) to the DataMiner Agent.
+1. [Deploy the new build](xref:AIAgent_App_Agent_Deploying) to the DataMiner Agent.
 
 1. Open the app, and try the integration with real data:
 
