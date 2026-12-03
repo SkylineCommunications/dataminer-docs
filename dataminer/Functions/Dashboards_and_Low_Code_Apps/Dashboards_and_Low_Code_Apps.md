@@ -1,15 +1,25 @@
 ---
 uid: Dashboards_and_Low_Code_Apps
-description: With the Dashboards app and Low-Code Apps module, you can consolidate any data from your monitored system, so you can access it on any device.
+description: Use DataMiner dashboards and apps to explore information about your monitored system and interact with data from a web browser.
 ---
 
-# Dashboards and Low-Code Apps
+# Dashboards and Apps
 
-With the [Dashboards app](xref:newR_D) and [Low-Code Apps](xref:Application_framework) module, you can consolidate any data from your monitored system, so you can access it on any device.
+DataMiner Dashboards and Apps bring together data and functionality from your DataMiner System, so you can access them through a web browser on your computer, tablet, or mobile device.
 
-Dashboards and low-code apps can be as simple or complex as you want, using [components](xref:Available_visualizations) that are configured in the same way across both modules. They are particularly useful for selectively [sharing specific data with third parties](xref:Sharing_a_dashboard), without the need to grant access to your entire system.
+## Dashboards
 
-The main difference between a dashboard and a low-code app is that the latter can combine multiple "dashboards" in one application, with additional functionality: [actions can be triggered based on specific events](xref:LowCodeApps_event_config) (e.g., a user clicks a button, a page is loaded, a panel is closed, etc.), you can [configure panels](xref:LowCodeApps_panel_config) that can for instance be shown as a pop-up window or an overlay, and you can [incorporate menus and submenus into the header bar](xref:LowCodeApps_header_config).
+Use the [Dashboards app](xref:newR_D) to view dashboards that bring together selected data from your monitored system. A dashboard can be as simple or complex as you need, using [components](xref:Available_visualizations) to display and interact with data.
+
+You can also [share a dashboard](xref:Sharing_a_dashboard) with others, including third parties, without giving them access to your entire system.
+
+## DataMiner Apps
+
+Use [DataMiner Apps](xref:DataMiner_Apps) to access functionality and interact with data tailored to your needs. An app can bring together multiple pages and provide interactive controls and actions to support your workflows.
+
+You can open apps from the DataMiner landing page, DataMiner Cube, or another web app.
+
+For information on creating apps, see [Creating apps](xref:DataMiner_Apps#creating-apps).
 
 <div style="display: flex; align-items: center; justify-content: space-between; margin: 0 auto; max-width: 100%;">
   <div style="border: 1px solid #ccc; border-radius: 10px; padding: 10px; flex-grow: 1; background-color: #DEF7FF; margin-right: 20px; color: #000000;">
