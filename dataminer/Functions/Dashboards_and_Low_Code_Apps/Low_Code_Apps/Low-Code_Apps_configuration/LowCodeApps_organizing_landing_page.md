@@ -7,7 +7,7 @@ description: Learn how to organize apps into sections on the DataMiner landing p
 
 It is possible to organize the apps on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page) in different sections.
 
-![Organizing apps](~/dataminer/images/Organizing_Apps.gif)<br>*DataMiner landing page in DataMiner 10.5.9*
+![Organizing apps](~/dataminer/images/Organizing_Apps.gif)<br>*DataMiner landing page in DataMiner 10.7.1*
 
 At present, it is only possible to [create new sections](#adding-an-app-to-a-new-section) by changing the configuration of the apps in JSON. However, you can [add apps to existing sections](#adding-an-app-to-an-existing-section) directly from the DataMiner landing page.
 
