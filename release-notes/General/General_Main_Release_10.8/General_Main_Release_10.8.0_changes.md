@@ -69,6 +69,18 @@ When you add a DataMiner Agent to a cluster, DataMiner will now perform the foll
 
 If any of these checks fail, the Agent will not be added, and SLNet will log the reason. The existing compatibility checks also remain in effect.
 
+#### Service & Resource Management: Excluding entire bookings from eligible resource calculations [ID 47217]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+The `GetEligibleResources` API can now exclude all resource usages from one or more bookings using the new `CompleteReservationIdsToIgnore` property on `EligibleResourceContext`.
+
+Ignored booking usages will be omitted from concurrency, capacity, range-capacity, and time-dependent capability calculations, as well as from returned usage details. Booking IDs in `CompleteReservationIdsToIgnore` that do not match an overlapping booking will be ignored.
+
+The existing `ReservationIdToIgnore` property remains dedicated to excluding the usage of one specific service node and now also works with regular `ReservationInstance` objects.
+
+You cannot combine complete-reservation and node-specific exclusions in the same context. If both properties are filled in, the context will be rejected and an error of type `ConflictingReservationExclusions` will be added to the response.
+
 ### Fixes
 
 #### SLNet: CCA initialization alarm could remain active after a successful retry [ID 47046]
