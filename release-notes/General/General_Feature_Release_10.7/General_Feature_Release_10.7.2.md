@@ -120,6 +120,23 @@ The existing `ReservationIdToIgnore` property remains dedicated to excluding the
 
 You cannot combine complete-reservation and node-specific exclusions in the same context. If both properties are filled in, the context will be rejected and an error of type `ConflictingReservationExclusions` will be added to the response.
 
+#### DataMiner upgrade: Service startup checks after module installation [ID 47281]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+After successful module installations or upgrades, DataMiner will now wait 10 seconds and check whether the services of the following modules are running:
+
+- API Gateway
+- BrokerGateway
+- StorageModule
+- Orchestrator
+
+Only modules that were successfully installed or upgraded are checked. Skipped or failed installations are excluded.
+
+If a checked service is stopped, DataMiner will log a notice and attempt to start it once. If any checked service is stopped or its status cannot be read, all eligible services will be checked again after another 10 seconds. Remaining failures will be logged as errors.
+
+These checks apply to both SLNet-based and Orchestrator-based upgrades.
+
 ### Fixes
 
 #### BrokerGateway: Applying a manual configuration could time out [ID 46939]
