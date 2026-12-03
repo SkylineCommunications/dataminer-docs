@@ -12,7 +12,7 @@ argument-hint: 'Release note ID'
 
 1. Check if the release note is linked to one of the soft-launch options listed on the page `/dataminer/Reference/Soft-launch_options/Overview_of_Soft_Launch_Options.md`. Make sure to check the release version.
 
-1. If it is linked to one of the soft-launch options, continue to the next step, but add the following preview label to the title of the release note:
+1. If it is linked to one of the soft-launch options, continue to the next step, but add the following HTML code to the title of the release note:
 
    ```html
    <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
@@ -24,6 +24,15 @@ argument-hint: 'Release note ID'
    - Use the retrieved product/component, release versions, and category to select every applicable file and section. Inspect nearby entries and previous releases for the correct format. Do not guess missing versions or destinations; ask if they cannot be determined.
    - Search for the RN ID first to avoid duplicate entries. Preserve unrelated release notes and metadata.
    - If a required release file does not exist, ask for the missing release-cycle details or confirmation before creating it. Use [new-files-for-release](../new-files-for-release/SKILL.md) when a full release-cycle scaffold is requested.
+   - If the release note is linked to a soft-launch option, add an "important" note to the release note content indicating that it is a preview feature. This note should mention the exact soft-launch option to be enabled, and refer to the list of soft-launch options.
+
+     Example:
+
+     ```markdown
+     > [!IMPORTANT]
+     > At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+     ```
+
 1. Verify the RN ID, category, version coverage, and formatting in every changed file. Summarize the files updated or explain why no change was needed.
 
 ## Collaboration MCP setup
