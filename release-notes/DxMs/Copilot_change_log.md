@@ -1,10 +1,20 @@
 ---
 uid: DataMinerAssistant_change_log
+description: "Release notes for DataMiner Assistant, covering new features, enhancements, and fixes across versions of the conversational AI module."
 ---
 
 # DataMiner Assistant change log
 
-#### 22 January 2026 - DataMiner Assistant 4.4.9 - Kebab-case front matter fields in schema 2.0 [ID 47239]
+#### 22 January 2027 - Enhancement - DataMiner Assistant 4.4.7 - More efficient request processing [ID 47231]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+DataMiner Assistant's context has been streamlined to reduce unnecessary loading and processing while preserving its existing capabilities.
+
+- Element and service guidance is now integrated into the corresponding skills, avoiding separate playbook loads.
+- Alarm-state table formatting guidance is now included in the Insights agent, avoiding separate formatting resource loads.
+
+#### 22 January 2027 - DataMiner Assistant 4.4.9 - Kebab-case front matter fields in schema 2.0 [ID 47239]
 
 DataMiner Assistant now uses front matter schema 2.0 with consistent kebab-case field names. Built-in agents and skills use schema 2.0, and explicitly saving an artifact writes the canonical field names.
 
@@ -29,7 +39,7 @@ Migration rejects legacy documents containing both spellings of the same field. 
 > [!IMPORTANT]
 > Consumers that only support schema 1.x cannot read schema 2.0 content.
 
-#### 22 January 2026 - DataMiner Assistant 4.3.17 - User-facing visibility flag for agents [ID 47194]
+#### 22 January 2027 - DataMiner Assistant 4.3.17 - User-facing visibility flag for agents [ID 47194]
 
 Agent front matter now supports an optional `userFacing` flag in schema version 1.2. This flag defaults to `true` and is returned in agent list and info responses, allowing clients to hide agents with `userFacing: false` from agent selectors.
 
