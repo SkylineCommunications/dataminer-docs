@@ -192,3 +192,13 @@ Document Intelligence will now recreate its messaging resources during reinitial
 Previously, when you migrated scheduled tasks from XML to database storage, the migration history in the SLNetClientTest tool always showed Cassandra as the destination, even when the DataMiner System used Storage as a Service (STaaS).
 
 The migration history will now show the actual configured destination: *CloudStorage* for STaaS or *Cassandra* for a Cassandra cluster.
+
+#### OpenSearch: Version 3.x incorrectly reported as unsupported [ID 47294]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When OpenSearch 3.x was used as the indexing database, *SLErrors.txt* incorrectly logged that the version was not officially supported.
+
+The version check will now correctly recognize OpenSearch 3.x as supported and will no longer log this error.
+
+The minimum supported version reported in logging has also been updated from 1.0.0 to 2.0.0 to align with the OpenSearch support lifecycle.
