@@ -134,3 +134,11 @@ The aggregation will now preserve a single row for subsequent operators, even wh
 When using the GQI DxM, a query that grouped rows and selected only the grouping columns could fail when processing more than 2,000 input rows.
 
 The query will now return one row per distinct group without including the unselected aggregate columns.
+
+#### Low-Code Apps: Unchanged app icon saved when opening a draft for editing [ID 47256]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When you opened a low-code app draft for editing, the draft could be loaded twice and the app icon could be saved even though it had not changed.
+
+From now on, the draft will be loaded only once, and opening it for editing will no longer save an unchanged app icon.
