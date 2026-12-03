@@ -1,6 +1,6 @@
 ---
 uid: Accessing_the_web_apps
-description: Learn how to access DataMiner web apps from the landing page, switch between apps, and use the header bar and user settings.
+description: "Learn how to access DataMiner web apps from the landing page, switch between apps, and use the header bar and user settings."
 ---
 
 # Accessing the web apps
@@ -36,7 +36,7 @@ To access the DataMiner landing page:
 
 1. On the landing page, select the app you want to open. See [Available web apps](#available-web-apps).
 
-   ![Landing page](~/dataminer/images/DataMiner_Landing_Page2.png)<br>*DataMiner landing page in DataMiner 10.5.11*
+   ![Landing page](~/dataminer/images/DataMiner_Landing_Page2.png)<br>*DataMiner landing page in DataMiner 10.7.1*
 
 The landing page shows the standard [web app header bar](#web-app-header-bar).
 
@@ -44,13 +44,15 @@ The landing page shows the standard [web app header bar](#web-app-header-bar).
 
 The landing page provides access to the following web apps:
 
-![Landing page](~/dataminer/images/DataMiner_Landing_Page.png)<br>*DataMiner landing page in DataMiner 10.5.11*
+![Landing page](~/dataminer/images/DataMiner_Landing_Page.png)<br>*DataMiner landing page in DataMiner 10.7.1*
 
 - (1) [Dashboards app](xref:newR_D): Use this app to create, manage, and view dashboards that provide insights into your monitored system.
 
 - (2) [Monitoring app](xref:Working_with_the_Monitoring_app): Access a web-based interface similar to DataMiner Cube, with more limited functionality but broader accessibility.
 
-- (3) [DataMiner Apps](xref:DataMiner_Apps): Open apps that provide functionality and data tailored to your needs.
+- (3) [DataMiner Assistant](xref:Intelligence_Assistant_app): The built-in chat interface for DataMiner Intelligence agents.
+
+- (4) [DataMiner Apps](xref:DataMiner_Apps): Open apps that provide functionality and data tailored to your needs.
 
   - To open an app, click its icon.
 
@@ -64,7 +66,7 @@ The landing page provides access to the following web apps:
 
 The DataMiner landing page and the DataMiner web apps all show the same header bar at the top of the page. This header bar gives you access to the same general functionality everywhere, in addition to any buttons or menus that are specific to the app you have opened.
 
-![Landing page header bar](~/dataminer/images/Landing_page_header_bar.png)<br>*Landing page header bar in DataMiner 10.5.12*
+![Landing page header bar](~/dataminer/images/Landing_page_header_bar.png)<br>*Landing page header bar in DataMiner 10.7.1*
 
 The header bar contains the following items, from left to right:
 
@@ -76,7 +78,7 @@ The header bar contains the following items, from left to right:
 
   Click this name to go to the [DataMiner landing page](#dataminer-landing-page). If you are already on the landing page, the page will be refreshed.
 
-- **App name**: Many web apps display their name in the header bar. Click it to return to the app's main page. In a low-code app or the Comparison tool, clicking the name instead removes any arguments from the app URL.
+- **App name**: Many web apps display their name in the header bar. Click it to return to the app's main page. In a low-code app or the [Comparison tool](xref:DataMinerComparisonTool), clicking the name instead removes any arguments from the app URL.
 
 - **App-specific items**: Depending on the app, the header bar can contain additional buttons and menus, for example to edit or publish the app, or a search box.
 
