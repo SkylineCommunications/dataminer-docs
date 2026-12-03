@@ -184,3 +184,13 @@ In some rare cases, the SLDataMiner process could stop working unexpectedly when
 The first Document Intelligence request after a Failover switch could fail with a "Connection is closed" error because Document Intelligence reused messaging brokers that had already been disposed of.
 
 Document Intelligence will now recreate its messaging resources during reinitialization, preventing this error on the first subsequent request.
+
+#### Scheduler: Incorrect destination in migration history [ID 47288]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Previously, when you migrated scheduled tasks from XML to database storage, the migration history in the SLNetClientTest tool always showed Cassandra as the destination, even when the DataMiner System used Storage as a Service (STaaS).
+
+The migration history will now show the actual configured destination: *CloudStorage* for STaaS or *Cassandra* for a Cassandra cluster.
+
+Migration to an unsupported storage type, such as single-node Cassandra, will now be blocked before it starts. Previously, the migration would start and fail when attempting to write to the database.
