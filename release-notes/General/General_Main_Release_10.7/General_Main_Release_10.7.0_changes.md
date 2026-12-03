@@ -29,6 +29,7 @@ The following changes may have an impact on your system, so please make sure to 
 - [Connectors: dllName and DirectConnection are no longer supported by default [ID 47028]](#connectors-dllname-and-directconnection-are-no-longer-supported-by-default-id-47028)
 - [DataMiner startup: Elasticsearch requires an explicit End of Support override [ID 47033]](#dataminer-startup-elasticsearch-requires-an-explicit-end-of-support-override-id-47033)
 - [Automation: Script Runner could load an incorrect assembly version [ID 47069]](#automation-script-runner-could-load-an-incorrect-assembly-version-id-47069)
+- [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]](#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086-id-47103)
 - [Legacy Reports and Dashboards: Upgrade prerequisite and IIS cleanup [ID 47135]](#legacy-reports-and-dashboards-upgrade-prerequisite-and-iis-cleanup-id-47135)
 
 ## Changes
@@ -96,6 +97,30 @@ Support for JScript and VBScript in QActions has reached End of Life and has bee
 The default `*.js` and `*.vbs` files in `C:\Skyline DataMiner\ProtocolScripts` are no longer included in upgrade packages and will be removed during an upgrade.
 
 In addition, the SLSite COM component will be uninstalled during an upgrade.
+
+#### Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Support for reservation definitions (`ReservationDefinition`) and parent/child reservations has been removed. These features reached End of Life in DataMiner 10.5.0.
+
+SLNet will now throw a `DataMinerException` for reservation definition requests and for calls to `ResourceManagerHelper` methods that add or remove child reservations.
+
+The related methods, classes, and properties remain available in SLNetTypes so existing projects can still compile, but they are marked as obsolete and hidden from IntelliSense. On reservation instance objects, properties related to reservation definitions and parent/child reservations will be ignored by the resource manager, cloning, and equality comparisons.
+
+When using the GQI DxM, the following columns in the *Get bookings* data source are now marked as legacy and hidden in the query builder:
+
+- *OccurrenceID*
+- *ParentID*
+- *DerivedFrom*
+- *IsOverride*
+
+These columns relate to reservation definitions, which have been End of Life since DataMiner 10.5.0.
+
+> [!IMPORTANT]
+> At present, the *Get bookings* data source is only available in preview, if the [GenericInterface](xref:Overview_of_Soft_Launch_Options#genericinterface) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
+See also: [Service & Resource Management: Reservation definitions no longer retrieved in Cube [ID 47086]](xref:Cube_Feature_Release_10.7.2#service--resource-management-reservation-definitions-no-longer-retrieved-in-cube-id-47086)
 
 #### Legacy Reports and Dashboards: Upgrade prerequisite and IIS cleanup [ID 47135]
 
@@ -891,6 +916,42 @@ Error messages returned when saving an automation script now provide more detail
 
 For example, when you import a script in DataMiner Cube and a dummy references an unavailable protocol or protocol version, the error message will now identify the dummy, protocol, and version instead of showing a generic error.
 
+#### Automation: Progress notifications for non-interactive scripts [ID 46778]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+From now on, clients can add the `PROGRESS` execution option to an `ExecuteScriptMessage` to receive progress notifications for non-interactive automation scripts. This extends the progress tracking already available for interactive scripts.
+
+This is especially useful when scripts are executed asynchronously using the `DEFER:TRUE` option, as clients can track when a script starts and finishes.
+
+Before sending the `ExecuteScriptMessage`, the client must subscribe to `ScriptProgressEventMessage` events. Use the returned `ScriptID` and the DataMiner ID to identify events associated with that script execution.
+
+For example:
+
+```csharp
+var executeMessage = new ExecuteScriptMessage("MyScript")
+{
+    DataMinerID = dmaId,
+    Options = new SA(new[] { "DEFER:TRUE", "PROGRESS" })
+};
+
+var response = (ExecuteScriptResponseMessage)connection.HandleSingleResponseMessage(executeMessage);
+var scriptId = response.ScriptID;
+```
+
+For scripts executed with `PROGRESS`, SLAutomation can send the following `ScriptProgressEventMessage` notifications:
+
+- `Started`: The script has started executing.
+- `Completed`: The script has finished executing. The notification includes the execution result.
+- `RunStatus` or `DelayInfo`: Additional execution status information, for example, when the script is waiting for locked resources or an error occurs.
+- `Progress`: Progress explicitly communicated by the script.
+
+The existing behavior for interactive scripts remains unchanged. Scripts executed with the `INTERACTIVE` option can additionally receive the following notifications:
+
+- `InteractiveUI`: The script is paused and requires input from the client.
+- `Detached`: The client has detached from the script.
+- `Hidden`: The client interface should be hidden.
+
 #### TCP server ports: Multiple elements can now receive data from the same allowed IP address [ID 46784]
 
 <!-- MR 10.7.0 - FR 10.6.12 -->
@@ -906,6 +967,14 @@ If an element explicitly lists a client's IP address as allowed, elements that d
 <!-- MR 10.7.0 - FR 10.7.1 -->
 
 From now on, SLScripting will no longer be able to run as a service. It will always run as a server instead.
+
+#### Scheduler: Removed unnecessary DMAObjects dependency from SLNetTypes [ID 46914]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+The `ScheduledTaskDetails` class, which is used only to migrate scheduled tasks from local storage to database storage, has been moved from SLNetTypes to SLNet.
+
+As a result, SLNetTypes no longer depends on *Skyline.DataMiner.Core.DMAObjects.Config.dll*.
 
 #### GQI: GQI via SLHelper disabled by default [ID 46927]
 
@@ -1094,6 +1163,19 @@ Requests are routed to the DataMiner Agent hosting the element and support syste
 
 This update also fixes an issue where an element's *EPMConfig.xml* configuration was not imported during a DELT import on systems with Swarming enabled.
 
+#### Service & Resource Management: Reduced memory usage when serializing properties [ID 47100]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Serialization of booking properties and other Service & Resource Management (SRM) property collections has been optimized. SLNet now reuses JSON serialization settings instead of recreating them for each conversion and writes property dictionaries as compact JSON, without indentation or line breaks outside string values.
+
+These changes reduce temporary memory usage when bookings are created, updated, exchanged between DataMiner Agents, or read from or written to the database, especially during bursts of booking property updates.
+
+Property values, JSON structure, and type information remain unchanged. Existing data, including data written by earlier DataMiner versions, remains readable. No data migration is required.
+
+> [!NOTE]
+> Custom scripts or integrations that compare the exact JSON text returned by `JSONSerializableDictionary.ToJson()` or `ToElasticJson()` may need to account for the removed whitespace.
+
 #### User-Defined APIs: Requests now routed through API Gateway [ID 47107]
 
 <!-- MR 10.7.0 [CU0] / 10.6.0 [CU10] - FR 10.7.1 -->
@@ -1128,6 +1210,15 @@ The API Gateway request inactivity timeout is set to the configured NATS timeout
 The following remaining reference to the legacy Annotations module, which has reached end of life, have been removed:
 
 - ISAPI filtering no longer takes `/annotations/` into account.
+
+#### DataMiner upgrade: Cleanup of DIS Inject folders [ID 47149]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+During a DataMiner upgrade, the following folders used by DIS Inject will now be cleared:
+
+- `Scripts\DISInject`, which contains injected automation script assemblies.
+- `ProtocolScripts\DISInject`, which contains injected protocol QActions.
 
 ### Fixes
 
@@ -1365,6 +1456,14 @@ Both online and offline Agents will now keep their XML-based services in memory 
 
 During a DataMiner upgrade, the `<runtime>` section of *SLNet.exe.config* was replaced with the version from the upgrade package. This could overwrite the machine-specific `gcServer` and `GCHeapCount` settings.
 
+#### BrokerGateway: Applying a manual configuration could time out [ID 46939]
+
+<!-- MR 10.7.0 [CU0] / 10.6.0 [CU11] - FR 10.7.2 -->
+
+On large clusters, applying a manual BrokerGateway configuration using `applymanualconfig` could time out because too many `ForceRemoveNode` calls were sent. Each call notified all known nodes that the calling node should be removed.
+
+From now on, only added, removed, or inconsistent nodes will call `ForceRemoveNode`. These actions will also be logged.
+
 #### API Gateway: Missing proxy routes after a restart could cause persistent HTTP 404 errors [ID 46956]
 
 <!-- MR 10.7.0 [CU0] / 10.6.0 [CU10] - FR 10.6.12 -->
@@ -1393,3 +1492,24 @@ From now on, Script Runner will no longer add `C:\Skyline DataMiner\ProtocolScri
 
 > [!IMPORTANT]
 > If a script executed by Script Runner needs a DLL from either protocol scripts folder, you must add an explicit reference to that DLL in the script. These folders will no longer be searched automatically.
+
+#### SLNet: Element deletion could leave schedules on offline Edge Nodes [ID 47080]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+When an element was deleted while its Edge Node was offline, its schedule could remain on that node. SLNet will now block element deletion until the Edge Node is reachable again.
+
+If you move a scripted connector to another Edge Node while the original Edge Node is offline, an error will now be returned. The element change will still be saved, but the schedule will not be deployed on the new Edge Node.
+
+> [!IMPORTANT]
+> At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
+#### SLScripting: Outdated SLNetTypes.dll could cause authentication errors [ID 47212]
+
+<!-- MR 10.7.0 - FR 10.7.1 [CU0] -->
+
+After SLScripting was moved to a dedicated folder, it could use an older version of *SLNetTypes.dll* than the one in `C:\Skyline DataMiner\Files`. This could slow down its login to other server processes and cause authentication errors.
+
+The version of *SLNetTypes.dll* in `C:\Skyline DataMiner\Files\SLScripting\x86` will now match the version in `C:\Skyline DataMiner\Files`.
+
+In addition, the old *SLScripting.exe* executable and its dependency files left in `C:\Skyline DataMiner\Files` will be removed during an upgrade.

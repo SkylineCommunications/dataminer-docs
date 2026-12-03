@@ -33,6 +33,8 @@ Before you upgrade to this DataMiner version:
 
 ## Important changes
 
+- [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]](#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086-id-47103)
+
 ## Highlights
 
 *No highlights have been selected yet.*
@@ -42,6 +44,32 @@ Before you upgrade to this DataMiner version:
 *No new features have been added yet.*
 
 ## Changes
+
+### Breaking changes
+
+#### Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Support for reservation definitions (`ReservationDefinition`) and parent/child reservations has been removed. These features reached End of Life in DataMiner 10.5.0.
+
+SLNet will now throw a `DataMinerException` for reservation definition requests and for calls to `ResourceManagerHelper` methods that add or remove child reservations.
+
+The related methods, classes, and properties remain available in SLNetTypes so existing projects can still compile, but they are marked as obsolete and hidden from IntelliSense. On reservation instance objects, properties related to reservation definitions and parent/child reservations will be ignored by the resource manager, cloning, and equality comparisons.
+
+When using the GQI DxM, the following columns in the *Get bookings* data source are now marked as legacy and hidden in the query builder:
+
+- *OccurrenceID*
+- *ParentID*
+- *DerivedFrom*
+- *IsOverride*
+
+These columns relate to reservation definitions, which have been End of Life since DataMiner 10.5.0.
+
+> [!IMPORTANT]
+> At present, the *Get bookings* data source is only available in preview, if the [GenericInterface](xref:Overview_of_Soft_Launch_Options#genericinterface) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
+See also: [Service & Resource Management: Reservation definitions no longer retrieved in Cube [ID 47086]](xref:Cube_Feature_Release_10.7.2#service--resource-management-reservation-definitions-no-longer-retrieved-in-cube-id-47086)
 
 ### Enhancements
 
@@ -60,7 +88,7 @@ If any of these checks fail, the Agent will not be added, and SLNet will log the
 
 #### Service & Resource Management: Reduced memory usage when serializing properties [ID 47100]
 
-<!-- MR 10.8.0 - FR 10.7.2 -->
+<!-- MR 10.7.0 - FR 10.7.2 -->
 
 Serialization of booking properties and other Service & Resource Management (SRM) property collections has been optimized. SLNet now reuses JSON serialization settings instead of recreating them for each conversion and writes property dictionaries as compact JSON, without indentation or line breaks outside string values.
 
@@ -73,7 +101,7 @@ Property values, JSON structure, and type information remain unchanged. Existing
 
 #### DataMiner upgrade: Cleanup of DIS Inject folders [ID 47149]
 
-<!-- MR 10.8.0 - FR 10.7.2 -->
+<!-- MR 10.7.0 - FR 10.7.2 -->
 
 During a DataMiner upgrade, the following folders used by DIS Inject will now be cleared:
 
@@ -81,6 +109,14 @@ During a DataMiner upgrade, the following folders used by DIS Inject will now be
 - `ProtocolScripts\DISInject`, which contains injected protocol QActions.
 
 ### Fixes
+
+#### BrokerGateway: Applying a manual configuration could time out [ID 46939]
+
+<!-- MR 10.7.0 [CU0] / 10.6.0 [CU11] - FR 10.7.2 -->
+
+On large clusters, applying a manual BrokerGateway configuration using `applymanualconfig` could time out because too many `ForceRemoveNode` calls were sent. Each call notified all known nodes that the calling node should be removed.
+
+From now on, only added, removed, or inconsistent nodes will call `ForceRemoveNode`. These actions will also be logged.
 
 #### SLGlobal: Process crash when stopping an asynchronous notification queue [ID 47131]
 
@@ -97,3 +133,17 @@ From now on, stopping the queue will also stop its processing thread. DataMiner 
 When SLAnalytics received a DVE child element before its parent element, it would keep the child element on hold until the parent arrived. If the parent then arrived but had not yet been stored, SLAnalytics could stop working while processing the child elements.
 
 This could happen, for example, during the weekly alarm template cache cleanup.
+
+#### Factory reset tool: Web version information was deleted [ID 47226]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When you ran the factory reset tool *SLReset.exe* using the default reset settings, the `C:\Skyline DataMiner\Upgrades\VersionInfoWeb.json` file containing the web version information was incorrectly deleted.
+
+The default whitelist now preserves this file. Existing *ResetConfig.txt* files are not updated automatically.
+
+#### SLDataMiner: Problem when deleting or disabling DVE elements or virtual functions [ID 47228]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+In some rare cases, the SLDataMiner process could stop working unexpectedly when a DVE element or virtual function was deleted or disabled.

@@ -42,7 +42,7 @@ Permission to access the DataMiner web apps.
 
 #### General \> DataMiner Intelligence \> Access
 
-Available from DataMiner 10.7.0/10.7.1 onward<!--RN 46765-->. Permission to use DataMiner Intelligence capabilities, including [Document Intelligence](xref:docintel) and [natural language to GQI](xref:Intelligence_NL2GQI). On earlier DataMiner versions supporting Document Intelligence, this permission is not yet required to use Document Intelligence.
+Available from DataMiner 10.7.0/10.7.1 onward<!--RN 46765 + 46803-->. Permission to use DataMiner Intelligence capabilities, including [Document Intelligence](xref:docintel) and [natural language to GQI](xref:Intelligence_NL2GQI). On earlier DataMiner versions supporting Document Intelligence, this permission is not yet required to use Document Intelligence.
 
 To use the [DataMiner Assistant app](xref:Intelligence_Assistant_app), this permission is required together with the [General \> DataMiner Intelligence \> Assistant app](#general--dataminer-intelligence--assistant-app) permission.
 
@@ -50,7 +50,7 @@ This permission is also required, together with the [Modules > System configurat
 
 #### General \> DataMiner Intelligence \> Assistant app
 
-Available from DataMiner 10.7.0/10.7.1 onward<!--RN 46817-->. Permission to access the [DataMiner Assistant app](xref:Intelligence_Assistant_app) from the landing page. To use AI capabilities in the app, you also need the [Access](#general--dataminer-intelligence--access) permission, and the system-wide *DataMiner Intelligence* web apps setting must be enabled.
+Available from DataMiner 10.7.0/10.7.1 onward<!--RN 46817 + 46803-->. Permission to access the [DataMiner Assistant app](xref:Intelligence_Assistant_app) from the landing page. To use AI capabilities in the app, you also need the [Access](#general--dataminer-intelligence--access) permission, and the system-wide *DataMiner Intelligence* web apps setting must be enabled.
 
 ### General \> Elements
 

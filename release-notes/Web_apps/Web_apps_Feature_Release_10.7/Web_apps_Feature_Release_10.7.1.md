@@ -1,6 +1,6 @@
 ---
 uid: Web_apps_Feature_Release_10.7.1
-description: "Release notes for DataMiner web apps Feature Release 10.7.1, with new features, enhancements, and fixes planned for this release."
+description: "Release notes for DataMiner web apps Feature Release 10.7.1, with new features, enhancements, and fixes."
 ---
 
 # DataMiner web apps Feature Release 10.7.1 - Preview
@@ -15,13 +15,9 @@ This Feature Release of the DataMiner web applications contains the same new fea
 > - For release notes related to the general DataMiner release, see [General Feature Release 10.7.1](xref:General_Feature_Release_10.7.1).
 > - For release notes related to DataMiner Cube, see [DataMiner Cube Feature Release 10.7.1](xref:Cube_Feature_Release_10.7.1).
 
-## Highlights
-
-*No highlights have been selected yet.*
-
 ## New features
 
-### DataMiner apps: Support for uploading web applications [ID 45878]
+#### DataMiner apps: Support for uploading web applications [ID 45878]
 
 <!-- MR 10.5.0 [CU22] / 10.6.0 [CU10] - FR 10.7.1 -->
 
@@ -29,7 +25,7 @@ You can now upload web applications to a DataMiner System and manage them alongs
 
 On the DataMiner landing page, the *Add* menu now contains the options to upload an app, browse the Catalog, and create an app in the low-code editor. Clicking the *Add* button itself will create an app in the low-code editor.
 
-#### Uploading and publishing an app
+##### Uploading and publishing an app
 
 To upload an app, select *Add* > *Upload App* on the landing page and provide a ZIP file containing:
 
@@ -49,7 +45,7 @@ Uploaded apps are always deployed in staging. Use the *Publish* button to publis
 
 DataMiner apps share the same header bar, authentication, and DataMiner security permissions. You can access them from the landing page, the Surveyor in DataMiner Cube, and the app navigation in the web apps. They support per-user permissions, versioning, deletion, deployment from the Catalog, and export and import through DIS. Adding `?embed` to an app URL hides the header bar.
 
-#### Hosting and app integration
+##### Hosting and app integration
 
 Uploaded apps are deployed in `C:\Skyline DataMiner\applications` and hosted through symbolic links in `C:\Skyline DataMiner\WebPages\proxy\apps`.
 
@@ -63,7 +59,7 @@ The app assets run in an iframe with an isolated, opaque origin, which restricts
 > [!IMPORTANT]
 > Content in `C:\Skyline DataMiner\WebPages\proxy` can only be accessed through an iframe. Opening this content directly in a browser will display an HTTP 403 error page.
 
-#### Authentication changes
+##### Authentication changes
 
 The Web API now uses an HttpOnly session cookie: `__Http-webapi-sid` for HTTPS connections or `webapi-sid` for HTTP connections. Only the authentication app can use this cookie to request access tokens for apps.
 
@@ -89,7 +85,7 @@ You can configure the flow per app by setting the `SLAuthStrategy` cookie in *we
 </system.webServer>
 ```
 
-#### Related fixes
+##### Related fixes
 
 This update also resolves the following issues:
 
@@ -408,6 +404,14 @@ Unnecessary duplication in table updates has now been removed, reducing the amou
 When a real-time update affected multiple rows, values from an earlier row could be copied into subsequent rows, overwriting cells that had not changed. This could cause incorrect values in live query results or in rows retrieved on later pages.
 
 Real-time updates will now preserve unchanged cells in each row.
+
+#### DataMiner Intelligence: Teaser could appear when Assistant was unavailable [ID 47146]
+
+<!-- MR 10.6.0 [CU10] / 10.7.0 - FR 10.7.1 -->
+
+The DataMiner Intelligence teaser on the DataMiner landing page could be displayed when the Assistant DxM was unavailable, even though DataMiner Intelligence was already enabled in *System settings*.
+
+The teaser will now also check the value of the *DataMiner Intelligence* setting and will no longer be displayed when the setting is enabled. The existing behavior when the setting is disabled remains unchanged.
 
 #### Web API: GQI heartbeats could prevent idle connections from timing out [ID 47164]
 
