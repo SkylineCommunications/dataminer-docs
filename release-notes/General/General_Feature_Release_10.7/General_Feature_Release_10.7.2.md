@@ -108,6 +108,12 @@ During a DataMiner upgrade, the following folders used by DIS Inject will now be
 - `Scripts\DISInject`, which contains injected automation script assemblies.
 - `ProtocolScripts\DISInject`, which contains injected protocol QActions.
 
+#### MessageBroker: OpenSSL updated to version 3.5.4 [ID 47169]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+The OpenSSL libraries used by MessageBroker (`libssl-3` and `libcrypto-3`) have been updated from version 3.5.0 to version 3.5.4.
+
 #### Service & Resource Management: Excluding entire bookings from eligible resource calculations [ID 47217]
 
 <!-- MR 10.8.0 - FR 10.7.2 -->
