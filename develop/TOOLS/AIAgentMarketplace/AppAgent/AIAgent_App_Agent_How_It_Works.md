@@ -51,7 +51,7 @@ GQI is therefore not a separate API: it is the way the app *reads* data through 
 
 ### Retrieving data
 
-- **While the app is being built**, the agent signs in to your DataMiner System and asks the DataMiner Assistant to generate a GQI query for each data need. This requires the [Assistant DxM](xref:DataMinerCoreModules#assistant).
+- **While the app is being built**, the agent signs in to your DataMiner System and asks the DataMiner Assistant to generate a GQI query for each data need. This requires [DataMiner Intelligence](xref:DataMiner_Intelligence).
 
 - **In the app**, the generated queries are embedded as fixed query definitions. The app opens a query session via the Web Services API, retrieves the rows page by page over the WebSocket connection, and, for live data, keeps the session open to receive updates when rows are added, changed, or removed. No AI is used at runtime.
 
