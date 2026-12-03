@@ -40,17 +40,7 @@ For automation scripts (which get executed by the SLAutomation process), the fol
 
 1. The directory of an assembly mentioned in the [Param type="ref"](xref:DMSScript.Script.Exe.Param-type) tags of the automation scripts.
 
-For automation scripts executed in a [script runner](xref:Script_Runners) (a separate `SLAutomation.ScriptRunner` process), the following folders will be searched instead, from DataMiner 10.7.0/10.7.1 onwards<!-- RN 47069 -->:
-
-1. `C:\Skyline DataMiner\Files\SLAutomation.ScriptRunner`
-
-1. `C:\Skyline DataMiner\Scripts\Libraries`
-
-1. The folders of the assemblies referenced via the [Param type="ref"](xref:DMSScript.Script.Exe.Param-type) tags of all scripts executed in the runner.
-
-1. `C:\Skyline DataMiner\Files`
-
-Prior to DataMiner 10.7.0/10.7.1<!-- RN 47069 -->, script runners also added `C:\Skyline DataMiner\ProtocolScripts` and `C:\Skyline DataMiner\ProtocolScripts\DllImport` as default hint paths, which meant that an assembly located in one of these folders could be loaded instead of the version explicitly referenced by a script. For more information, see [Script runners](xref:Script_Runners).
+Scripts that run in a separate script runner use a different search order. See [Default assembly hint paths](xref:Script_Runners#default-assembly-hint-paths).
 
 As mentioned under [Compilation-time assembly binding](xref:Compilation_Time_Assembly_Binding), the manifest of a compiled assembly denotes the name and version of any assemblies it has a direct dependency on. At runtime, when the .NET runtime is about to execute code from such a referenced assembly, the runtime will try to find and load that assembly.
 
