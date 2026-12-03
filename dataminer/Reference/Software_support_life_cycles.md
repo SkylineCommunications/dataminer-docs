@@ -94,7 +94,7 @@ The following features currently have the "End of Life" status. They are no long
 | Legacy Reporter & Dashboards | End of Life as of DataMiner 10.7.x.<!-- RN 47135+47136 --> See also: [Verify No Legacy Reports Dashboards](xref:Verify_No_Legacy_Reports_Dashboards). |
 | Legacy reservations | The legacy type of reservation used prior to DataMiner 9.5.3/9.6.0 is obsolete and should no longer be used<!--RN 15180-->. Legacy reservations remain available in versions prior to DataMiner 10.6.0 [CU10]/10.7.0/10.7.1, but are no longer available in later versions<!--RN 46936-->. |
 | OPC communication | OPC communication should no longer be used in DataMiner connectors. Instead, QActions should be used, for example like in the [Generic OPC Data Access](https://catalog.dataminer.services/details/f2642ea9-9eaa-42f3-880e-816470b06a61) connector. |
-| [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) option | This feature does not work correctly and should no longer be used. End of Life as of DataMiner 10.7.1/10.8.0<!-- RN 46588 -->. |
+| [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) option | This feature does not work correctly and should no longer be used. End of Life as of DataMiner 10.7.0/10.7.1<!-- RN 46588 -->. |
 | Recurring bookings | End of Life as of DataMiner 10.5.x. Recurring bookings have been retired. Instead, we suggest duplicating the previous occurrence of the booking. |
 | [SLScripting as a service](xref:Configuration_of_DataMiner_processes#running-slscripting-as-a-service) | End of Life as of DataMiner 10.7.0/10.7.1<!-- RN 46869 -->. From these versions onwards, SLScripting always runs as a server and can no longer run as a service. |
 | Ticketing app | End of Life as of DataMiner 10.6.x. Replaced by the [Ticketing Standard Solution](https://catalog.dataminer.services/details/c132decf-b918-4ee2-be25-1302f41e7705). |
@@ -196,7 +196,7 @@ The overview below shows which lifecycle changes apply for each major DataMiner 
 - **End of Engineering – Oracle offload database**: As an alternative, use file offloads together with a bespoke script or tool that offloads these to an Oracle database.
 - **End of Support – Pivot table and Group components**: These components are being retired in the Dashboards app and Low-Code Apps.
 - **End of Engineering – Polling of data in DataMiner web apps**: WebSockets will be used instead.
-- **End of Life - [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) option**: This feature does not work correctly and should no longer be used. Removed from SLProtocol in DataMiner 10.7.1/10.8.0<!-- RN 46588 -->.
+- **End of Life - [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) option**: This feature does not work correctly and should no longer be used. Removed from SLProtocol in DataMiner 10.7.0/10.7.1<!-- RN 46588 -->.
 - **End of Life - Query executor**: No longer available from this version onwards.
 - **End of Support – [Radius authentication](xref:Configuring_RADIUS_settings)**: This type of authentication is deprecated and has inherent flaws. We recommend using a different type of authentication instead.
 - **End of Engineering – SLOffload tool**: This tool is obsolete and cannot be used in systems with a Cassandra general database.
