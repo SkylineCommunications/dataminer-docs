@@ -11,7 +11,7 @@ Expected duration: 1 to 2 hours, depending on the number of milestones.
 
 ## Prerequisites
 
-- The App agent is [installed](xref:AIAgent_App_Agent#installing-the-agent), and you meet all [prerequisites](xref:AIAgent_App_Agent#prerequisites).
+- The App agent is [installed](xref:AIAgent_App_Agent_Getting_Started#installing-the-agent), and you meet all [prerequisites](xref:AIAgent_App_Agent_Getting_Started#prerequisites).
 - Your DataMiner System has a view per site, e.g., below a view named *Sites*, with elements in each site view. If your system is organized differently, adapt the prompt.
 - You have a DataMiner user account for the agent with read access to these views.
 

@@ -7016,6 +7016,8 @@ items:
             - name: DataMiner App agent
               topicUid: AIAgent_App_Agent
               items:
+                - name: Getting started with the DataMiner App agent
+                  topicUid: AIAgent_App_Agent_Getting_Started
                 - name: Using the App agent
                   topicUid: AIAgent_App_Agent_Using
                 - name: How App agent apps work

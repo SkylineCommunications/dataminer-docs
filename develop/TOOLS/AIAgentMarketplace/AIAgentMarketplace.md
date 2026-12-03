@@ -26,7 +26,7 @@ To use the AI Agent marketplace, you need:
 - The account or license required by your chosen AI client.
 - Access to GitHub to retrieve the marketplace and its plugins.
 
-Individual agents can have additional prerequisites. For example, for the DataMiner App agent, see [DataMiner App agent prerequisites](xref:AIAgent_App_Agent#prerequisites).
+Individual agents can have additional prerequisites. For example, for the DataMiner App agent, see [DataMiner App agent prerequisites](xref:AIAgent_App_Agent_Getting_Started#prerequisites).
 
 ## Getting started
 
