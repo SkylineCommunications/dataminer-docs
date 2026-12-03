@@ -12,7 +12,7 @@ argument-hint: 'Release note ID'
 
 1. Check if the release note is linked to one of the soft-launch options listed on the page `/dataminer/Reference/Soft-launch_options/Overview_of_Soft_Launch_Options.md`. Make sure to check the release version.
 
-1. If it is linked to one of the soft launch options, continue to the next step, but add the following preview label to the title of the release note:
+1. If it is linked to one of the soft-launch options, continue to the next step, but add the following preview label to the title of the release note:
 
    ```html
    <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
