@@ -7,7 +7,7 @@ uid: UD_APIs_Define_New_API
 To create a new API, follow these steps as detailed below:
 
 1. [Create the API automation script](#creating-the-api-automation-script)
-1. [Create the API definition(s) and token(s)](#creating-an-api-and-tokens-in-dataminer-automation)
+1. [Create the API definition(s) and any required token(s)](#creating-an-api-and-tokens-in-dataminer-automation)
 1. [Configure the UserDefinableApiEndpoint extension module](#configuring-the-userdefinableapiendpoint-extension-module)
 
 > [!NOTE]
@@ -68,6 +68,9 @@ The entry point method has two parameters.
   | Property | Type | Description |
   |--|--|--|
   | TokenId | `Guid` | Contains the ID of the [ApiToken](xref:UD_APIs_Objects_ApiToken) with which the API is triggered. Available from DataMiner 10.3.9/10.4.0 onwards<!-- RN 36856 --><!-- RN 37015 -->. |
+
+> [!NOTE]
+> From DataMiner 10.6.0 [CU11]/10.7.0/10.7.2 onwards<!-- RN 47268 -->, `TokenId` is empty (`Guid.Empty`) when the API is triggered in a user context, because no API token is used.
 
 #### RequestMethod
 
@@ -311,7 +314,7 @@ The headers listed below are **blocked** and will result in an error if you try 
 
    > [!NOTE]
    >
-   > - At least one token has to be linked before the API will be usable.
+   > - At least one token has to be linked before the API can be triggered using token-based authentication. For user-context triggering, see [User-context triggering](xref:UD_APIs_Triggering_an_API#user-context-triggering).
    > - A configured rate limit restricts the number of requests a client can make within a specified time window. However, it does not guarantee that the server can process all requests up to that limit. Actual throughput depends on several factors, including the execution time of the API script, the number of concurrently active tokens, and overall server load.
 
    > [!CAUTION]
