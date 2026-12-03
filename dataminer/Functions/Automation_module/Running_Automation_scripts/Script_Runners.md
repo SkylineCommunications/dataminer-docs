@@ -1,5 +1,6 @@
 ---
 uid: Script_Runners
+description: Learn how automation scripts can be grouped per solution and executed in a separate script runner process, and which default hint paths are used.
 ---
 
 # Script runners
@@ -36,6 +37,25 @@ The following maximum limits apply:
 - A maximum of 10 runners can be active at the same time for a single solution.
 
 > [!NOTE]
->
-> - A script executed in a runner can run for a maximum of 12 hours. When a script exceeds this duration, its execution is stopped.
-> - Scripts executed in a runner do not have the `C:\Skyline DataMiner\Files` hint path added by default. If your script references DLLs located in that folder, you must explicitly add the hint path in the script. However, avoid referencing DLLs from this folder or adding the hint path, as this can lead to conflicts with dependencies from DataMiner.
+> A script executed in a runner can run for a maximum of 12 hours. When a script exceeds this duration, its execution is stopped.
+
+## Default assembly hint paths
+
+When a script is executed, DataMiner uses hint paths to resolve the assemblies the script depends on. The default hint paths differ between scripts executed in a runner and scripts executed in the main SLAutomation process.
+
+Scripts executed in the main SLAutomation process use the default hint paths listed under [Runtime assembly binding](xref:Run_Time_Assembly_Binding): `C:\Skyline DataMiner\ProtocolScripts\DllImport`, `C:\Skyline DataMiner\Files`, and `C:\Skyline DataMiner\ProtocolScripts`, as well as the folders of the assemblies referenced in the script.
+
+From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47069 -->, a script runner uses the following default hint paths, in the following order:
+
+1. `C:\Skyline DataMiner\Files\SLAutomation.ScriptRunner`
+
+1. `C:\Skyline DataMiner\Scripts\Libraries`
+
+1. The folders of the assemblies referenced via the [Param type="ref"](xref:DMSScript.Script.Exe.Param-type) tags of all scripts executed in the runner.
+
+1. `C:\Skyline DataMiner\Files`
+
+Unlike the main SLAutomation process, a script runner does not search the protocol scripts folders (`C:\Skyline DataMiner\ProtocolScripts` and `C:\Skyline DataMiner\ProtocolScripts\DllImport`) by default. This way, the assemblies explicitly referenced by a script take priority, and an assembly located in one of the protocol scripts folders can no longer be loaded instead of the referenced version.
+
+> [!IMPORTANT]
+> If a script executed in a runner needs a DLL from one of the protocol scripts folders, you must add an explicit reference to that DLL in the script. These folders are no longer searched automatically. Though adding a reference to a DLL in the protocol scripts folders is not recommended as it may lead to version conflicts, it is still possible to do so.
