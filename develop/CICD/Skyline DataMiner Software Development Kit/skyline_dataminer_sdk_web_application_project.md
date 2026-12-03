@@ -42,6 +42,9 @@ You can also use an existing *.esproj* or *.csproj* project that builds a static
 
 Make sure the project builds the site into the [output folder](#output-folder) and that asset paths work when the app is hosted under an app-specific path. For example, the Vite template uses `base: './'` for relative asset paths.
 
+> [!TIP]
+> For information on how to upload the resulting web application to a DataMiner System, see [Uploading and publishing an integrated app](xref:Uploading_an_integrated_app). For an overview of the ways to get an integrated app, see [Creating an integrated app](xref:Creating_an_integrated_app).
+
 ## App.info.json
 
 Each web application project needs an *App.info.json* file in the root of the project. The template creates this file and generates a unique ID. For example:
