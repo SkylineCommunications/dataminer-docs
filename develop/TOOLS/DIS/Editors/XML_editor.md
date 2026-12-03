@@ -1,5 +1,6 @@
 ---
 uid: XML_editor
+description: "Use the DIS XML editor in Visual Studio to edit protocol and automation script files, insert XML snippets, and open related code."
 ---
 
 # XML editor
@@ -397,12 +398,12 @@ If the *DIS Validator* tool window is not displayed, choose *Tool Windows \> DIS
 
 ### Inserting snippets
 
-DataMiner Integration Studio comes with a number of custom XML snippets.
+DIS includes XML snippets for protocols and automation scripts. From DIS 3.1.28 onwards, you can use a snippet to insert a [Credential element](xref:DMSScript.Credentials.Credential) in an automation script targeting DataMiner 10.6.10/10.7.0 or later.
 
 To insert a snippet while working in the XML editor:
 
 1. Press Ctrl+K, followed by Ctrl+X.
-1. Open the *DIS \> Protocol* folder, and select a snippet. You may have to open an additional folder.
+1. In the *DIS* folder, select the snippet for your XML element. For protocol snippets, look under *Protocol*.
 
 > [!NOTE]
 > If you want to insert a particular snippet without having to go through the above-mentioned snippet folder and all its subfolders, use the following shortcut:

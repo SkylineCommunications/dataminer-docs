@@ -1,8 +1,44 @@
 ---
 uid: DIS_3.1
+description: "Find new features, fixes, and NuGet package updates for each release of DataMiner Integration Studio (DIS) 3.1."
 ---
 
 # DIS 3.1
+
+## DIS 3.1.28
+
+### New features
+
+#### Credential snippet for automation scripts [ID 46383]
+
+You can now insert a `Credential` element in your automation script XML with a snippet instead of writing the element by hand. This element links the script to credentials in the Credentials Library and is supported from DataMiner 10.6.10/10.7.0 onwards.
+
+#### clGetDms snippet uses the script runner's permissions [ID 47060]
+
+In automation scripts, the `clGetDms` snippet now inserts `engine.GetDmsAsUser()` instead of `engine.GetDms()`. Operations that use this connection run with the permissions of the person running the script rather than those of the System account.
+
+#### DIS menu links to connector resources [ID 47132]
+
+From the *Administration* menu, you can now open the connector notes and, when `catalog.yml` contains a Catalog ID, the matching pages in the Catalog and Skyline Admin. If the local Git configuration points to a GitHub repository, you can also open that repository from the menu. These links replace the DCP, Jenkins, and SonarQube links.
+
+#### Faster DIS startup [ID 47134]
+
+DIS now checks for updates and downloads templates and XML schemas in separate processes, keeping Visual Studio responsive during startup. DIS also waits until you use the Ericsson or Snell Wilcox plugin before loading it.
+
+#### Compare connector versions released after a move to GitHub [ID 47143]
+
+In the *DIS Comparer* window, the *Previous release* option now uses the Cloud API to list and download connector versions. You can compare your protocol with versions released after the connector moved to GitHub, which were not available through the Skyline API.
+
+#### Updated NuGet package dependencies
+
+- [Skyline.DataMiner.Core.ArtifactDownloader](https://www.nuget.org/packages/Skyline.DataMiner.Core.ArtifactDownloader) version 4.5.0
+- [Skyline.DataMiner.CICD.DMApp.Automation](https://www.nuget.org/packages/Skyline.DataMiner.CICD.DMApp.Automation) version 6.7.0
+- [Skyline.DataMiner.CICD.DMProtocol](https://www.nuget.org/packages/Skyline.DataMiner.CICD.DMProtocol) version 6.7.0
+- [Skyline.DataMiner.CICD.Parsers.Common](https://www.nuget.org/packages/Skyline.DataMiner.CICD.Parsers.Common) version 6.7.0
+- [Skyline.DataMiner.Dev.Common](https://www.nuget.org/packages/Skyline.DataMiner.Dev.Common) version 10.6.12.0
+- [Skyline.DataMiner.Dev.Automation](https://www.nuget.org/packages/Skyline.DataMiner.Dev.Automation) version 10.6.12.0
+- [Skyline.DataMiner.Dev.Protocol](https://www.nuget.org/packages/Skyline.DataMiner.Dev.Protocol) version 10.6.12.0
+- [Skyline.DataMiner.XmlSchemas](https://www.nuget.org/packages/Skyline.DataMiner.XmlSchemas) version 1.1.12
 
 ## DIS 3.1.27
 

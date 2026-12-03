@@ -1,5 +1,6 @@
 ---
 uid: C_editor
+description: "Use the DIS C# editor in Visual Studio to edit QActions and automation script code, insert snippets, and work with temporary projects."
 ---
 
 # C# editor
@@ -66,7 +67,7 @@ In both cases, you can also specify a step size in *Step*.
 
 ### Inserting snippets
 
-DataMiner Integration Studio comes with a number of custom C# snippets.
+In an automation script, use the `clGetDms` snippet to connect to the DataMiner System. From DIS 3.1.28 onwards, the snippet inserts `engine.GetDmsAsUser()`, so operations on that connection use the permissions of the person running the script.
 
 To insert a snippet while working in the C# editor:
 
