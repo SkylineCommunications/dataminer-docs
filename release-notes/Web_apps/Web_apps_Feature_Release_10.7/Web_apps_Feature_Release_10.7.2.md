@@ -150,3 +150,11 @@ From now on, the draft will be loaded only once, and opening it for editing will
 In a *Node edge graph* component, in some rare cases, connections could incorrectly disappear during data refreshes.
 
 Data refreshes will no longer cause connections to disappear unexpectedly.
+
+#### Dashboards/Low-Code Apps - Node edge graph component: Duplicate connections after node data refreshes [ID 47291]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Restoring a connection in a *Node edge graph* component after the node data had refreshed could display the same connection more than once.
+
+The component will now display a single edge for that connection.
