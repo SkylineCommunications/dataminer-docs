@@ -1,17 +1,17 @@
 ---
 uid: AIAgent_App_Agent_Example_From_Scratch
-description: "Step-by-step example: build a site health overview app from scratch with the DataMiner App Agent and deploy it to DataMiner."
+description: "Step-by-step example: build a site health overview app from scratch with the DataMiner App agent and deploy it to DataMiner."
 ---
 
 # Building an app from scratch
 
-In this example, you use the [DataMiner App Agent](xref:AIAgent_App_Agent) to build a new app from scratch: a **site health overview** for a network operations center (NOC). The app shows all sites with their worst active alarm, and lets operators drill down to the elements and alarms of a site.
+In this example, you use the [DataMiner App agent](xref:AIAgent_App_Agent) to build a new app from scratch: a **site health overview** for a network operations center (NOC). The app shows all sites with their worst active alarm, and lets operators drill down to the elements and alarms of a site.
 
 Expected duration: 1 to 2 hours, depending on the number of milestones.
 
 ## Prerequisites
 
-- The App Agent is [installed](xref:AIAgent_App_Agent#installing-the-agent), and you meet all [prerequisites](xref:AIAgent_App_Agent#prerequisites).
+- The App agent is [installed](xref:AIAgent_App_Agent#installing-the-agent), and you meet all [prerequisites](xref:AIAgent_App_Agent#prerequisites).
 - Your DataMiner System has a view per site, e.g., below a view named *Sites*, with elements in each site view. If your system is organized differently, adapt the prompt.
 - You have a DataMiner user account for the agent with read access to these views.
 
@@ -21,7 +21,7 @@ Expected duration: 1 to 2 hours, depending on the number of milestones.
 
 1. Open the folder in Visual Studio Code (*File > Open Folder*).
 
-1. Open the Copilot Chat panel, and select *DataMiner App Agent* in the agent picker.
+1. Open the Copilot Chat panel, and select *DataMiner App agent* in the agent picker.
 
 ## Step 2: Describe the app
 

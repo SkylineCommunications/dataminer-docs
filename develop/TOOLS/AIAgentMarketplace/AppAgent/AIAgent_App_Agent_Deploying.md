@@ -1,11 +1,11 @@
 ---
 uid: AIAgent_App_Agent_Deploying
-description: "Deploy an app built with the DataMiner App Agent to your DataMiner System, add it to the landing page, and learn about the current limitations."
+description: "Deploy an app built with the DataMiner App agent to your DataMiner System, add it to the landing page, and learn about the current limitations."
 ---
 
-# Deploying a DataMiner App Agent app
+# Deploying a DataMiner App agent app
 
-When the [DataMiner App Agent](xref:AIAgent_App_Agent) has finished a build, it tells you the name of the **build folder** in your workspace, e.g., `site-overview`. That folder contains everything the app needs. This page explains how to add it to your DataMiner System.
+When the [DataMiner App agent](xref:AIAgent_App_Agent) has finished a build, it tells you the name of the **build folder** in your workspace, e.g., `site-overview`. That folder contains everything the app needs. This page explains how to add it to your DataMiner System.
 
 ## Step 1: Check the build folder
 
@@ -53,7 +53,7 @@ In this URL, `%2F` is the encoded form of `/`. After you sign in, DataMiner open
 
 ## Step 4 (optional): Add the app to the DataMiner landing page
 
-Apps built with the App Agent do not appear on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page) by themselves. As a workaround, you can create a low-code app that shows your app full screen. That low-code app then appears on the landing page like any other app, and you can use its security settings to control who sees it.
+Apps built with the App agent do not appear on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page) by themselves. As a workaround, you can create a low-code app that shows your app full screen. That low-code app then appears on the landing page like any other app, and you can use its security settings to control who sees it.
 
 1. On the DataMiner landing page, [create a new low-code app](xref:Creating_custom_apps), and give it the same name as your app.
 
@@ -93,7 +93,7 @@ Users can now open your app from the landing page. To place it in a specific sec
 
 ## Current limitations
 
-The App Agent is available now so you can start building apps while these limitations are addressed in upcoming updates. Planned improvements include Model Context Protocol (MCP) tools for automatic deployment and better data discovery. Until these improvements are available, follow the current deployment steps and limitations below.
+The App agent is available now so you can start building apps while these limitations are addressed in upcoming updates. Planned improvements include Model Context Protocol (MCP) tools for automatic deployment and better data discovery. Until these improvements are available, follow the current deployment steps and limitations below.
 
 - **Manual deployment**: There is no built-in way to upload or publish an app from DataMiner or from the agent. You need file system access to each DataMiner Agent to copy the build folder.
 

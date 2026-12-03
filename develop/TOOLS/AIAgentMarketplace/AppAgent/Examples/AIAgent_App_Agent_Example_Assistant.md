@@ -1,28 +1,28 @@
 ---
 uid: AIAgent_App_Agent_Example_Assistant
-description: "Step-by-step example: integrate a DataMiner Assistant agent into an app with the DataMiner App Agent, from a chat panel to contextual actions."
+description: "Step-by-step example: integrate a DataMiner Assistant agent into an app with the DataMiner App agent, from a chat panel to contextual actions."
 ---
 
 # Integrating the DataMiner Assistant into an app
 
-In this example, you use the [DataMiner App Agent](xref:AIAgent_App_Agent) to add a [DataMiner Assistant](xref:Intelligence_Assistant_app) agent to an existing app. The Assistant agent can then answer questions, analyze alarms, or make suggestions directly in the context of your app, instead of in a separate chat window.
+In this example, you use the [DataMiner App agent](xref:AIAgent_App_Agent) to add a [DataMiner Assistant](xref:Intelligence_Assistant_app) agent to an existing app. The Assistant agent can then answer questions, analyze alarms, or make suggestions directly in the context of your app, instead of in a separate chat window.
 
 > [!IMPORTANT]
 > The app communicates with the Assistant through the same API calls as the DataMiner Assistant app. These calls are not yet part of the documented [Web Services API](xref:Using_the_Web_Services_v1) and can change in future versions of the Assistant DxM. Test the integration again after you upgrade the Assistant DxM.
 
 ## Prerequisites
 
-- The App Agent is [installed](xref:AIAgent_App_Agent#installing-the-agent), and you meet all [prerequisites](xref:AIAgent_App_Agent#prerequisites).
-- An app that was built with the App Agent, e.g., the app from [Building an app from scratch](xref:AIAgent_App_Agent_Example_From_Scratch).
-- The [Assistant DxM](xref:Intelligence_Assistant_DxM), with the [DataMiner Assistant app](xref:Intelligence_Assistant_app) enabled.
+- The App agent is [installed](xref:AIAgent_App_Agent#installing-the-agent), and you meet all [prerequisites](xref:AIAgent_App_Agent#prerequisites).
+- An app that was built with the App agent, e.g., the app from [Building an app from scratch](xref:AIAgent_App_Agent_Example_From_Scratch).
+- The [Assistant DxM](xref:DataMinerCoreModules#assistant), with the [DataMiner Assistant app](xref:Intelligence_Assistant_app) enabled.
 - The users of the app have access to the DataMiner Assistant.
 
 ## Step 1: Choose or create the Assistant agent
 
-The app connects to one Assistant [agent](xref:Intelligence_Assistant_Agents). You can use:
+The app connects to one Assistant [agent](xref:Intelligence_Agents). You can use:
 
-- A **native agent**, e.g., the [DataMiner Insights agent](xref:Intelligence_Assistant_InsightsAgent).
-- A **[specialized agent](xref:Intelligence_Assistant_Specialized_Agents)** that you create for this app, with instructions, tools, and skills tailored to its purpose, e.g., an agent that knows the escalation rules of your NOC.
+- A **native agent**, e.g., the [DataMiner Insights agent](xref:Intelligence_InsightsAgent).
+- A **[specialized agent](xref:Intelligence_Specialized_Agents)** that you create for this app, with instructions, tools, and skills tailored to its purpose, e.g., an agent that knows the escalation rules of your NOC.
 
 Test the agent in the Assistant app first, with the questions you plan to ask from your app. If the answers are not good in the Assistant app, they will not be good in your app either. Note the exact name of the agent: the app looks up the agent by name, because agent IDs differ between systems.
 
@@ -43,7 +43,7 @@ Start with the chat panel or a contextual action: these are the easiest for user
 
 ## Step 3: Plan the integration in milestones
 
-1. Open the workspace of your app in your AI client, and select *DataMiner App Agent*.
+1. Open the workspace of your app in your AI client, and select *DataMiner App agent*.
 
 1. Describe the integration you want, and ask for a plan first. Replace the agent name and items with your own. For example, for a chat panel and a contextual action:
 

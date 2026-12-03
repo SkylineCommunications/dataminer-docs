@@ -1,11 +1,11 @@
 ---
 uid: AIAgent_App_Agent_Example_Replace_LCA
-description: "Step-by-step example: let the DataMiner App Agent analyze an existing low-code app in the browser, plan the rebuild in milestones, and switch users over."
+description: "Step-by-step example: let the DataMiner App agent analyze an existing low-code app in the browser, plan the rebuild in milestones, and switch users over."
 ---
 
 # Replacing an existing low-code app
 
-In this example, you use the [DataMiner App Agent](xref:AIAgent_App_Agent) to rebuild an existing [low-code app](xref:Application_framework) as a custom web app. As an example, an *Order Tracker* low-code app is used, with an *Orders* page, a *Planning* page, a details panel, and a *Cancel order* button that executes an Automation script.
+In this example, you use the [DataMiner App agent](xref:AIAgent_App_Agent) to rebuild an existing [low-code app](xref:Application_framework) as a custom web app. As an example, an *Order Tracker* low-code app is used, with an *Orders* page, a *Planning* page, a details panel, and a *Cancel order* button that executes an Automation script.
 
 Instead of documenting the low-code app yourself, you let the agent open it in a browser and analyze it. The agent sees the app as users see it, and captures the GQI queries and Automation script calls the app makes. You then review the analysis, let the agent plan the rebuild in milestones, and build and validate it one milestone at a time.
 
@@ -14,7 +14,7 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
 
 ## Prerequisites
 
-- The App Agent is [installed](xref:AIAgent_App_Agent#installing-the-agent), and you meet all [prerequisites](xref:AIAgent_App_Agent#prerequisites).
+- The App agent is [installed](xref:AIAgent_App_Agent#installing-the-agent), and you meet all [prerequisites](xref:AIAgent_App_Agent#prerequisites).
 - Your AI client has a browser tool the agent can use. See [Letting the agent inspect your DataMiner System](xref:AIAgent_App_Agent_Using#letting-the-agent-inspect-your-dataminer-system).
 - The low-code app is available on a non-production DataMiner System, with representative data. If the app only exists on a production system, make a copy of it available on a test system first.
 - You have access to the low-code app, and preferably edit rights.
@@ -35,7 +35,7 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
 
 1. Create an empty workspace folder, e.g., `C:\Apps\order-tracker`, and open it in your AI client.
 
-1. Select *DataMiner App Agent*.
+1. Select *DataMiner App agent*.
 
 1. Enter a prompt that asks for an analysis only. For example:
 

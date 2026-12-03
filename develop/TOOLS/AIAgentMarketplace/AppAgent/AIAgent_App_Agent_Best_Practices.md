@@ -1,11 +1,11 @@
 ---
 uid: AIAgent_App_Agent_Best_Practices
-description: "Get better and more reliable results from the DataMiner App Agent with these best practices for prompting, data, security, and maintenance."
+description: "Get better and more reliable results from the DataMiner App agent with these best practices for prompting, data, security, and maintenance."
 ---
 
-# DataMiner App Agent best practices
+# DataMiner App agent best practices
 
-The following best practices help you get better and more reliable results from the [DataMiner App Agent](xref:AIAgent_App_Agent).
+The following best practices help you get better and more reliable results from the [DataMiner App agent](xref:AIAgent_App_Agent).
 
 ## Make a plan and work in milestones
 
@@ -87,7 +87,7 @@ For each milestone:
 
 - **Check the discovered queries.** If the app shows unexpected data, ask the agent which query it uses for that part of the app, and verify the query in a low-code app or dashboard with the [query builder](xref:About_GQI).
 
-- **Use automation scripts for actions.** For anything that changes data in DataMiner, prefer an existing, tested Automation script. The app then only starts the script and shows its result. Creating the script itself is outside the scope of the App Agent.
+- **Use automation scripts for actions.** For anything that changes data in DataMiner, prefer an existing, tested Automation script. The app then only starts the script and shows its result. Creating the script itself is outside the scope of the App agent.
 
 ## Security
 

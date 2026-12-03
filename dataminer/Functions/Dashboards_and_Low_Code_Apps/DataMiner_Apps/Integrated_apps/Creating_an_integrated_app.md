@@ -17,28 +17,7 @@ You can get an integrated app in the following ways:
 
 With the DataMiner App agent, you can describe the app you want, and the agent will build it for you. It builds static frontend applications that can be deployed in DataMiner. It knows how apps connect to DataMiner and how to retrieve the data you want to show.
 
-> [!IMPORTANT]
-> The DataMiner App agent is experimental. You remain responsible for reviewing and testing the generated app before you use it in a production environment.
-
-To create an app with the DataMiner App agent:
-
-1. Install the DataMiner App agent in a supported AI client.
-
-   For the prerequisites and installation steps, see [AI Agent marketplace](xref:AIAgentMarketplace).
-
-1. Select the DataMiner App agent.
-
-1. Describe the app you want, for example which data it should show and how you want it to look.
-
-   Do not include passwords, API keys, or other secrets in your description.
-
-1. Review and test the generated app.
-
-1. Make sure the app is packaged as a ZIP file with an *App.info.json* file at its root.
-
-   If you cannot create the ZIP file yourself, ask the agent to do so.
-
-You can then [upload the ZIP file to your DataMiner System](xref:Uploading_an_integrated_app).
+For detailed information on how to use the App agent, refer to [DataMiner App agent](xref:AIAgent_App_Agent).
 
 ## Deploying an app from the Catalog
 

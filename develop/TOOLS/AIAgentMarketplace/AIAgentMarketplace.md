@@ -26,7 +26,7 @@ To use the AI Agent marketplace, you need:
 - The account or license required by your chosen AI client.
 - Access to GitHub to retrieve the marketplace and its plugins.
 
-Individual agents can have additional prerequisites. For example, for the DataMiner App Agent, see [DataMiner App Agent prerequisites](xref:AIAgent_App_Agent#prerequisites).
+Individual agents can have additional prerequisites. For example, for the DataMiner App agent, see [DataMiner App agent prerequisites](xref:AIAgent_App_Agent#prerequisites).
 
 ## Getting started
 
@@ -60,7 +60,7 @@ Individual agents can have additional prerequisites. For example, for the DataMi
 - Review generated code for correctness, security, and compatibility with your DataMiner System.
 - Do not include passwords, API keys, tokens, or other secrets in prompts. If an agent needs to connect to a DataMiner System, use a non-production system and a dedicated account with only the rights the agent needs.
 
-For agent-specific guidance, see the best practices of the agent you are using, e.g., [DataMiner App Agent best practices](xref:AIAgent_App_Agent_Best_Practices).
+For agent-specific guidance, see the best practices of the agent you are using, e.g., [DataMiner App agent best practices](xref:AIAgent_App_Agent_Best_Practices).
 
 ## Releases
 

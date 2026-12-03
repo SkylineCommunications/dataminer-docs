@@ -7013,17 +7013,17 @@ items:
         - name: AI Agent marketplace
           topicUid: AIAgentMarketplace
           items:
-            - name: DataMiner App Agent
+            - name: DataMiner App agent
               topicUid: AIAgent_App_Agent
               items:
-                - name: Using the App Agent
+                - name: Using the App agent
                   topicUid: AIAgent_App_Agent_Using
-                - name: Best practices
-                  topicUid: AIAgent_App_Agent_Best_Practices
-                - name: How it works
+                - name: How App agent apps work
                   topicUid: AIAgent_App_Agent_How_It_Works
                 - name: Deploying an app
                   topicUid: AIAgent_App_Agent_Deploying
+                - name: Best practices
+                  topicUid: AIAgent_App_Agent_Best_Practices
                 - name: Practical examples
                   items:
                     - name: Building an app from scratch

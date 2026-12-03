@@ -1,11 +1,11 @@
 ---
 uid: AIAgent_App_Agent_How_It_Works
-description: "A short technical explanation of how apps built with the DataMiner App Agent sign in, retrieve data, and perform actions in DataMiner."
+description: "A short technical explanation of how apps built with the DataMiner App agent sign in, retrieve data, and perform actions in DataMiner."
 ---
 
-# How DataMiner App Agent apps work
+# How DataMiner App agent apps work
 
-This page gives a short technical overview of the apps built by the [DataMiner App Agent](xref:AIAgent_App_Agent). You do not need this knowledge to use the agent, but it helps to understand the behavior of the apps and the [deployment limitations](xref:AIAgent_App_Agent_Deploying#current-limitations).
+This page gives a short technical overview of the apps built by the [DataMiner App agent](xref:AIAgent_App_Agent). You do not need this knowledge to use the agent, but it helps to understand the behavior of the apps and the [deployment limitations](xref:AIAgent_App_Agent_Deploying#current-limitations).
 
 ```mermaid
 flowchart LR
@@ -51,7 +51,7 @@ GQI is therefore not a separate API: it is the way the app *reads* data through 
 
 ### Retrieving data
 
-- **While the app is being built**, the agent signs in to your DataMiner System and asks the DataMiner Assistant to generate a GQI query for each data need. This is the AI-assisted part, and it requires the [Assistant DxM](xref:Intelligence_Assistant_DxM).
+- **While the app is being built**, the agent signs in to your DataMiner System and asks the DataMiner Assistant to generate a GQI query for each data need. This is the AI-assisted part, and it requires the [Assistant DxM](xref:DataMinerCoreModules#assistant).
 
 - **In the app**, the generated queries are embedded as fixed query definitions. The app opens a query session via the Web Services API, retrieves the rows page by page over the WebSocket connection, and, for live data, keeps the session open to receive updates when rows are added, changed, or removed. No AI is used at runtime.
 

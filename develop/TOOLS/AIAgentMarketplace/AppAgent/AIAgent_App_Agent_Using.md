@@ -1,11 +1,11 @@
 ---
 uid: AIAgent_App_Agent_Using
-description: "Learn how a session with the DataMiner App Agent works, from describing your app to receiving a tested, deployable build."
+description: "Learn how a session with the DataMiner App agent works, from describing your app to receiving a tested, deployable build."
 ---
 
-# Using the DataMiner App Agent
+# Using the DataMiner App agent
 
-A session with the [DataMiner App Agent](xref:AIAgent_App_Agent) follows a fixed workflow. Knowing this workflow helps you give the right input at the right time.
+A session with the [DataMiner App agent](xref:AIAgent_App_Agent) follows a fixed workflow. Knowing this workflow helps you give the right input at the right time.
 
 ```mermaid
 flowchart LR
@@ -23,7 +23,7 @@ flowchart LR
 
 1. Open the folder as the workspace in your AI client, e.g., via *File > Open Folder* in Visual Studio Code.
 
-1. Open the chat, and select *DataMiner App Agent* in the agent picker.
+1. Open the chat, and select *DataMiner App agent* in the agent picker.
 
 1. Describe what you want to build or change.
 
@@ -58,7 +58,7 @@ The discovered queries are then embedded in the app. The app itself does not use
 
 ### 4. Implementing the app
 
-The agent creates a React project in a dedicated subfolder of your workspace, and implements the requested features in the DataMiner style. Before it changes code, it reads the relevant [skills](xref:AIAgent_App_Agent#skills), e.g., the API skill for DataMiner integration and the frontend skill for the user interface.
+The agent creates a React project in a dedicated subfolder of your workspace, and implements the requested features in the DataMiner style. Before it changes code, it reads the relevant skills, e.g., the API skill for DataMiner integration and the frontend skill for the user interface.
 
 The agent can run commands in your workspace, e.g., `npm install` or `npm run build`. Your AI client may ask you to allow these commands.
 

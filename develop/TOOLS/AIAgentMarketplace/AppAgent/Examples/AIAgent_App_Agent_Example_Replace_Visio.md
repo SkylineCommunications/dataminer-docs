@@ -1,11 +1,11 @@
 ---
 uid: AIAgent_App_Agent_Example_Replace_Visio
-description: "Step-by-step example: let the DataMiner App Agent analyze a Visual Overview, plan the rebuild in milestones, and replace it with a web app."
+description: "Step-by-step example: let the DataMiner App agent analyze a Visual Overview, plan the rebuild in milestones, and replace it with a web app."
 ---
 
 # Replacing a Visual Overview
 
-In this example, you use the [DataMiner App Agent](xref:AIAgent_App_Agent) to rebuild a [Visual Overview](xref:About_Visual_Overview) as a custom web app. As an example, a Visual Overview of a signal chain is used: a background drawing with shapes that show the alarm state of devices, a few key parameter values, buttons to switch between a primary and a backup chain, and a button that executes a switchover script.
+In this example, you use the [DataMiner App agent](xref:AIAgent_App_Agent) to rebuild a [Visual Overview](xref:About_Visual_Overview) as a custom web app. As an example, a Visual Overview of a signal chain is used: a background drawing with shapes that show the alarm state of devices, a few key parameter values, buttons to switch between a primary and a backup chain, and a button that executes a switchover script.
 
 A web app can offer a responsive layout that works on any screen size, and it can be maintained without Microsoft Visio.
 
@@ -19,7 +19,7 @@ The agent analyzes the Visual Overview from two sources, so that you do not have
 
 ## Prerequisites
 
-- The App Agent is [installed](xref:AIAgent_App_Agent#installing-the-agent), and you meet all [prerequisites](xref:AIAgent_App_Agent#prerequisites).
+- The App agent is [installed](xref:AIAgent_App_Agent#installing-the-agent), and you meet all [prerequisites](xref:AIAgent_App_Agent#prerequisites).
 - Your AI client has a browser tool the agent can use. See [Letting the agent inspect your DataMiner System](xref:AIAgent_App_Agent_Using#letting-the-agent-inspect-your-dataminer-system).
 - The Visual Overview is available on a non-production DataMiner System with representative data.
 - You have the Visio file (.vsdx) of the Visual Overview, e.g., by opening it in edit mode in DataMiner Cube and saving a copy.
@@ -45,7 +45,7 @@ The agent analyzes the Visual Overview from two sources, so that you do not have
 
 1. Optionally, add an SVG export of the background, e.g., `reference/background.svg`, if the drawing has a background you want to keep, such as a floor plan or a signal chain diagram. In Visio, remove the DataMiner shapes from a copy of the page, and save the page as SVG via *File > Save As*.
 
-1. Open the workspace folder in your AI client, and select *DataMiner App Agent*.
+1. Open the workspace folder in your AI client, and select *DataMiner App agent*.
 
 1. Enter a prompt that asks for an analysis only. For example:
 
