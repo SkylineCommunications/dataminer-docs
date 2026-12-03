@@ -100,7 +100,7 @@ From now on, DataMiner Cube will handle elements used in element connections as 
 
 A number of security enhancements have been made.
 
-#### Element wizard: Improved selection of local Edge Nodes [ID 47043]
+#### Element wizard: Improved selection of local Edge Nodes [ID 47043] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
 
 <!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
 
@@ -208,7 +208,7 @@ When you viewed a longer period, such as the last month, in a trend graph with *
 
 These curves will now be drawn correctly.
 
-#### System Center: Edge module could become unavailable on supported servers [ID 47058]
+#### System Center: Edge module could become unavailable on supported servers [ID 47058] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
 
 <!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
 

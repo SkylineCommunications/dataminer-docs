@@ -879,6 +879,12 @@ All STaaS traffic from DataGateway will now pass through a single endpoint per r
 
 If this single endpoint is not reachable, DataMiner will continue to use the existing endpoints.
 
+#### SLProtocol: Support for postPonePortInitialisation option removed [ID 46588]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+Support for the [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) communication option has been removed from SLProtocol.
+
 #### SLLogCollector now collects additional Elasticsearch and OpenSearch cluster information [ID 46618]
 
 <!-- MR 10.7.0 - FR 10.6.12 -->
@@ -1513,3 +1519,11 @@ After SLScripting was moved to a dedicated folder, it could use an older version
 The version of *SLNetTypes.dll* in `C:\Skyline DataMiner\Files\SLScripting\x86` will now match the version in `C:\Skyline DataMiner\Files`.
 
 In addition, the old *SLScripting.exe* executable and its dependency files left in `C:\Skyline DataMiner\Files` will be removed during an upgrade.
+
+#### Scheduler: Incorrect destination in migration history [ID 47288]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Previously, when you migrated scheduled tasks from XML to database storage, the migration history in the SLNetClientTest tool always showed Cassandra as the destination, even when the DataMiner System used Storage as a Service (STaaS).
+
+The migration history will now show the actual configured destination: *CloudStorage* for STaaS or *Cassandra* for a Cassandra cluster.

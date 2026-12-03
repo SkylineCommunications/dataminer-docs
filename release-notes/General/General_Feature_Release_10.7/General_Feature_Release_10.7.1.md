@@ -168,7 +168,7 @@ In preparation of service swarming, all load, save, and delete actions for servi
 
 #### SLProtocol: Support for postPonePortInitialisation option removed [ID 46588]
 
-<!-- MR 10.8.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 -->
 
 Support for the [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) communication option has been removed from SLProtocol.
 

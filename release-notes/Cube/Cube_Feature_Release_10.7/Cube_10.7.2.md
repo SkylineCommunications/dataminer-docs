@@ -118,6 +118,14 @@ When you opened a histogram in an EPM environment, the histogram window did not 
 
 The window will now use the correct colors in both light and dark mode.
 
+#### Scheduler: Changes to swarmed tasks could fail [ID 47210]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+In the Scheduler app in DataMiner Cube, saving changes to a swarmed task could fail because Cube sent the update to the original DataMiner Agent instead of the Agent currently hosting the task.
+
+Once Scheduler has retrieved the updated task information, edits and enable/disable updates will now be sent to the Agent currently hosting the task. The *Edit* dialog will also show the current host instead of the original host.
+
 #### Alarm templates: '#' characters missing from string thresholds [ID 47242]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
@@ -133,3 +141,13 @@ Cube will now preserve `#` characters as literal text in string thresholds. A le
 When the DataMiner Cube start window saved its configuration several times in quick succession, a queued save could interfere with the backup copy being created for an earlier save.
 
 Configuration writes and backup creation are now synchronized within each start window, preventing its own queued saves from interfering with its backups.
+
+#### Trending: Diagonal lines across gaps in data [ID 47284]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+In some cases, a trend graph could incorrectly connect the values before and after a gap in the trend data, displaying a diagonal line instead of a blank interval.
+
+This could occur when the start of the gap had the same timestamp as the preceding value. Cube could then incorrectly discard the marker indicating where the line should stop.
+
+Cube will now preserve this marker and correctly display the gap.

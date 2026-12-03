@@ -17,11 +17,13 @@ This Feature Release of the DataMiner web applications contains the same new fea
 
 ## New features
 
-#### DataMiner apps: Support for uploading web applications [ID 45878]
+#### DataMiner apps: Web apps built outside DataMiner can now be integrated into DataMiner [ID 45878]
 
 <!-- MR 10.5.0 [CU22] / 10.6.0 [CU10] - FR 10.7.1 -->
 
-You can now upload web applications to a DataMiner System and manage them alongside apps created in the low-code editor. Both types of apps are now referred to as **DataMiner apps**.
+Web applications built outside DataMiner (for example, using AI-assisted coding and frontend frameworks) can now fully be integrated into the DataMiner ecosystem. Build them, upload them, and then manage them alongside apps created in the low-code editor.
+
+Both types of apps, which will now collectively be referred to as **DataMiner apps**, will be deployable directly from the DataMiner Catalog, DataMiner Integration Studio (DIS), the user interface, or even your coding agent. In a later iteration, they will also be deployable via the DataMiner MCP. This means that relying on file transfers or companion files for deployment will become a thing of the past.
 
 On the DataMiner landing page, the *Add* menu now contains the options to upload an app, browse the Catalog, and create an app in the low-code editor. Clicking the *Add* button itself will create an app in the low-code editor.
 
