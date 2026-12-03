@@ -245,9 +245,9 @@ Note that from DataMiner 10.6.0 [CU3]/10.6.3<!--RN 44420--> onwards, the default
 ## Running SLScripting as a service
 
 > [!IMPORTANT]
-> This configuration is no longer supported. See [Software support lifecycles](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement).
+> From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46869 -->, SLScripting always runs as a server and can no longer run as a service. The procedures below apply only to earlier DataMiner versions. See [Software support lifecycles](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement).
 
-By default, the SLScripting process runs as a server. However, in some cases, it needs to run as a service. It is possible to configure this in the file *DataMiner.xml*:
+In versions prior to DataMiner 10.7.0/10.7.1, the SLScripting process runs as a server by default, but you can configure it to run as a service in the file *DataMiner.xml*:
 
 ### To register SLScripting as a service
 
@@ -724,6 +724,8 @@ Example:
 
 .NET Remoting is used by default for communication between DMAs prior to DataMiner 10.5.10/10.6.0<!-- RN 43506 -->. From 10.5.10/10.6.0 onwards, gRPC is used by default.
 
+From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47004 -->, .NET Remoting is no longer available. The configuration below only applies to older DataMiner versions.
+
 If you are using a DataMiner version between 10.3.2/10.3.0 and 10.5.10/10.6.0, you can make gRPC the default for communication between DMAs by either [adding Redirect tags in DMS.xml](xref:DMS_xml#redirects-subtag) or disabling .NET Remoting in *MaintenanceSettings.xml*. However, note that the latter is **only recommended from DataMiner 10.3.6/10.3.0 [CU3] onwards**, as prior to this there is no support for DataMiner upgrades over gRPC.
 
 To do the latter, add an *\<EnableDotNetRemoting>* tag in the *\<SLNet>* section of the *MaintenanceSettings.xml* file, and set this tag to "false".<!-- RN 31498+36023 -->
@@ -804,7 +806,7 @@ If you do want information events to be generated when scripts are triggered by 
 
 ## Configuring the port for .NET Remoting
 
-On a DMA, you can specify the port to be used for .NET Remoting.
+In DataMiner versions prior to 10.7.0/10.7.1<!-- RN 47004 -->, you can specify the port to be used for .NET Remoting on a DMA.
 
 1. Go to the `C:\Skyline DataMiner\Files` directory of the DMA.
 
@@ -827,3 +829,49 @@ On a DMA, you can specify the port to be used for .NET Remoting.
 1. Save and close the file.
 
 1. Restart DataMiner.
+
+## Configuring .NET runtime settings for SLNet
+
+In the `runtime` section of the file [SLNet.exe.config](xref:SLNet_exe_config), you can configure .NET runtime settings for the SLNet process, such as the garbage collection settings below. These settings can improve SLNet performance on some servers, but the optimal configuration depends on the hardware and workload, so evaluate the effect of any change on the system.
+
+> [!NOTE]
+> Prior to DataMiner 10.7.0/10.7.1<!-- RN 46905 -->, DataMiner upgrades will overwrite these settings, so any changes you make in the `runtime` section are lost after an upgrade. With later DataMiner versions, customized [gcServer](#gcserver) and [GCHeapCount](#gcheapcount) settings in *SLNet.exe.config* are retained when you upgrade.
+
+### gcServer
+
+The *gcServer* element in *SLNet.exe.config* determines whether SLNet uses server or workstation garbage collection. Garbage collection itself is always active; this setting only selects the mode. The *enabled* attribute defaults to *false*, which selects workstation garbage collection.
+
+Server garbage collection uses one heap and one dedicated garbage collection thread for each processor available to the process. This can improve performance on multiprocessor systems, but can also use more memory and CPU.
+
+To enable server garbage collection, set the *enabled* attribute to *true*:
+
+```xml
+<runtime>
+    ...
+    <gcServer enabled="true" />
+    ...
+</runtime>
+```
+
+After you have made changes to *SLNet.exe.config*, restart DataMiner for the changes to take effect.
+
+For more information, refer to [gcServer element](https://learn.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/runtime/gcserver-element).
+
+### GCHeapCount
+
+The *GCHeapCount* element in *SLNet.exe.config* limits the number of heaps and garbage collection threads used by server garbage collection. It only applies when *gcServer* is enabled. The actual number of heaps is the lower of the configured value and the number of processors the process is allowed to use.
+
+Despite its name, the *enabled* attribute of this element takes the number of heaps. For example, to enable server garbage collection and use at most eight heaps:
+
+```xml
+<runtime>
+    ...
+    <gcServer enabled="true" />
+    <GCHeapCount enabled="8" />
+    ...
+</runtime>
+```
+
+After you have made changes to *SLNet.exe.config*, restart DataMiner for the changes to take effect.
+
+For more information, refer to [GCHeapCount element](https://learn.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/runtime/gcheapcount-element).

@@ -5,6 +5,16 @@ description: "Release notes for the DataMiner Cloud Gateway DxM, covering new fe
 
 # Cloud Gateway change log
 
+#### 1 December 2026 - Fix - CloudGateway 4.2.0 - DataMiner Assistant for Microsoft 365 security improvements
+
+The endpoints used for the Assistant integration now take into account what user is calling them to apply improved security rules.
+
+#### 1 December 2026 - Fix - CloudGateway 4.2.0 - Service could start silently with invalid configuration [ID 46886]
+
+Previously, the CloudGateway service could start silently with default values when its configuration was invalid or could not be loaded, for example because *appsettings.json* contained invalid JSON.
+
+Now, configuration errors are logged and the service will not start if its configuration is invalid or cannot be loaded.
+
 #### 5 November 2026 - Enhancement - CloudGateway 4.1.0 - Improved memory usage
 
 An underlying dependency was updated to improve CloudGateway memory usage.
@@ -19,11 +29,11 @@ After downgrading CloudGateway, the application could be installed without being
 
 #### 28 October 2026 - Fix - CloudGateway 4.0.3 - DataMiner Assistant for Microsoft 365 endpoint fixes
 
-Several issues with the communication between the CloudGateway and Assistant DxM have been fixed. Errors during Assistant DxM startup are no longer cached, and all sessions are now properly disposed of and recreated on reset.
+Several issues with the communication between the CloudGateway and Assistant modules have been fixed. Errors during Assistant startup are no longer cached, and all sessions are now properly disposed of and recreated on reset.
 
 #### 5 October 2026 - Fix - CloudGateway 4.0.0 - DataMiner Assistant for Microsoft 365 unable to communicate with CloudGateway
 
-Because of communication issues between the CloudGateway and the Assistant DxM included in DataMiner Web 10.6.10, the Microsoft 365 version of DataMiner Assistant could no longer be used. This issue has now been resolved.
+Because of communication issues between the CloudGateway and the Assistant modules included in DataMiner Web 10.6.10, the Microsoft 365 version of DataMiner Assistant could no longer be used. This issue has now been resolved.
 
 As a consequence of this fix, the Microsoft 365 version of DataMiner Assistant is now no longer supported on software versions prior to DataMiner Web 10.6.10 and CloudGateway 4.0.0.0.
 

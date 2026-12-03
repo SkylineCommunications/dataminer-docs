@@ -14,11 +14,9 @@ The marketplace supports GitHub Copilot, Claude Code, Cursor, and OpenAI Codex. 
 
 ## Currently included agents
 
-| Plugin | Agent | Description |
-|---|---|---|
-| `dataminer-apps` | [DataMiner App Agent](xref:AIAgent_App_Agent) | Builds static frontend applications that can be deployed in DataMiner. It provides reusable skills for DataMiner APIs, data discovery, GQI queries, Automation scripts, interactive Automation scripts, frontend design, testing, and debugging. |
-
-Each agent has its own section in this documentation, with information on how to use it, best practices, and practical examples.
+| Agent | Description |
+|---|---|
+| [DataMiner App agent](xref:AIAgent_App_Agent) | Builds static frontend applications that can be deployed in DataMiner. It provides reusable skills for DataMiner APIs, data discovery, GQI queries, automation scripts, interactive automation scripts, frontend design, testing, and debugging. |
 
 ## Prerequisites
 

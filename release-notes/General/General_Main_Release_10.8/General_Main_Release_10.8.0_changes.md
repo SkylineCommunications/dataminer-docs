@@ -8,32 +8,7 @@ description: "Changes in DataMiner General Main Release 10.8.0, including breaki
 > [!IMPORTANT]
 > We are still working on this release. Some release notes may still be modified or moved to a later release. Check back soon for updates!
 
-## Important changes
-
-- [Service & Resource Management: Support for legacy reservations removed [ID 46931]](#service--resource-management-support-for-legacy-reservations-removed-id-46931)
-
 ## Changes
-
-### Breaking changes
-
-#### Service & Resource Management: Support for legacy reservations removed [ID 46931]
-
-<!-- MR 10.8.0 - FR 10.7.1 -->
-
-Support for legacy Resource Manager reservations has been removed from the DataMiner server. From now on, use `ReservationInstance` objects instead of legacy reservations.
-
-The related types remain available in SLNetTypes so existing projects can still compile. However, the following API members have been marked as obsolete:
-
-- The create, read, update, and delete (CRUD) methods for all three features in `ResourceManagerHelper`.
-- The error data related to these features in `ResourceManagerErrorData`.
-- The messages for the CRUD operations.
-- The `ResourceManagerConfigInfoMessage.ConfigInfoType.ForceCleanup` enum value, which was only used to clean up reservation-related files.
-
-SLNet will now throw a `DataMinerException` for CRUD requests related to these features or for a `ForceCleanup` request.
-
-For compatibility with older DataMiner server versions, the legacy reservation methods in `ResourceManagerHelper` will still send requests to SLNet.
-
-See also: [Service & Resource Management: Legacy reservation support removed for DataMiner 10.6.0 and later [ID 46936]](xref:Cube_Feature_Release_10.7.1#service--resource-management-legacy-reservation-support-removed-for-dataminer-1060-and-later-id-46936)
 
 ### Enhancements
 
@@ -42,42 +17,6 @@ See also: [Service & Resource Management: Legacy reservation support removed for
 <!-- MR 10.8.0 - FR 10.7.1 -->
 
 Support for the [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) communication option has been removed from SLProtocol.
-
-#### Automation: Progress notifications for non-interactive scripts [ID 46778]
-
-<!-- MR 10.8.0 - FR 10.7.1 -->
-
-From now on, clients can add the `PROGRESS` execution option to an `ExecuteScriptMessage` to receive progress notifications for non-interactive automation scripts. This extends the progress tracking already available for interactive scripts.
-
-This is especially useful when scripts are executed asynchronously using the `DEFER:TRUE` option, as clients can track when a script starts and finishes.
-
-Before sending the `ExecuteScriptMessage`, the client must subscribe to `ScriptProgressEventMessage` events. Use the returned `ScriptID` and the DataMiner ID to identify events associated with that script execution.
-
-For example:
-
-```csharp
-var executeMessage = new ExecuteScriptMessage("MyScript")
-{
-    DataMinerID = dmaId,
-    Options = new SA(new[] { "DEFER:TRUE", "PROGRESS" })
-};
-
-var response = (ExecuteScriptResponseMessage)connection.HandleSingleResponseMessage(executeMessage);
-var scriptId = response.ScriptID;
-```
-
-For scripts executed with `PROGRESS`, SLAutomation can send the following `ScriptProgressEventMessage` notifications:
-
-- `Started`: The script has started executing.
-- `Completed`: The script has finished executing. The notification includes the execution result.
-- `RunStatus` or `DelayInfo`: Additional execution status information, for example, when the script is waiting for locked resources or an error occurs.
-- `Progress`: Progress explicitly communicated by the script.
-
-The existing behavior for interactive scripts remains unchanged. Scripts executed with the `INTERACTIVE` option can additionally receive the following notifications:
-
-- `InteractiveUI`: The script is paused and requires input from the client.
-- `Detached`: The client has detached from the script.
-- `Hidden`: The client interface should be hidden.
 
 #### DataMiner upgrade: Prerequisite check for Communication Gateway DxM version [ID 46798]
 
@@ -104,14 +43,6 @@ For example, before installing a 10.7.x web-only upgrade on a DataMiner Agent ru
 
 This validation does not affect full DataMiner upgrades.
 
-#### Scheduler: Removed unnecessary DMAObjects dependency from SLNetTypes [ID 46914]
-
-<!-- MR 10.8.0 - FR 10.7.1 -->
-
-The `ScheduledTaskDetails` class, which is used only to migrate scheduled tasks from local storage to database storage, has been moved from SLNetTypes to SLNet.
-
-As a result, SLNetTypes no longer depends on *Skyline.DataMiner.Core.DMAObjects.Config.dll*.
-
 #### Automation: Clearer error messages when script compilation fails [ID 46989]
 
 <!-- MR 10.8.0 - FR 10.7.1 -->
@@ -131,13 +62,20 @@ DataMiner upgrades will now remove the following unused DLL files from `C:\Skyli
 
 These files are no longer required following changes to the dependencies of SLNetTypes. They will be removed during both legacy and orchestrator upgrades.
 
+#### Clustering: Additional compatibility checks when adding a DataMiner Agent [ID 47019]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+When you add a DataMiner Agent to a cluster, DataMiner will now perform the following additional compatibility checks:
+
+- The Agent must be standalone, i.e., not already part of another cluster.
+- The Agent must not be part of a Failover pair.
+- All Agents already in the cluster must run the same DataMiner version.
+- The Agent being added must run the same DataMiner version as the cluster.
+
+If any of these checks fail, the Agent will not be added, and SLNet will log the reason. The existing compatibility checks also remain in effect.
+
 ### Fixes
-
-#### DataMiner upgrade: SLNet garbage collection settings could be overwritten [ID 46905]
-
-<!-- MR 10.8.0 - FR 10.7.1 -->
-
-During a DataMiner upgrade, the `<runtime>` section of *SLNet.exe.config* was replaced with the version from the upgrade package. This could overwrite the machine-specific `gcServer` and `GCHeapCount` settings.
 
 #### SLNet: CCA initialization alarm could remain active after a successful retry [ID 47046]
 
@@ -146,3 +84,11 @@ During a DataMiner upgrade, the `<runtime>` section of *SLNet.exe.config* was re
 When initialization of `CCAEndpointManager` failed, the initialization alarm could remain active even after a subsequent retry succeeded.
 
 An initialization alarm will now only be generated if all initialization retries fail.
+
+#### SLAnalytics: Problem when processing delayed DVE child elements [ID 47157]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+When SLAnalytics received a DVE child element before its parent element, it would keep the child element on hold until the parent arrived. If the parent then arrived but had not yet been stored, SLAnalytics could stop working while processing the child elements.
+
+This could happen, for example, during the weekly alarm template cache cleanup.

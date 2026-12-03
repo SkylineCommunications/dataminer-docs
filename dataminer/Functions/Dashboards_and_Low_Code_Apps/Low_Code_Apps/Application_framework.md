@@ -1,10 +1,15 @@
 ---
 uid: Application_framework
+description: Learn how to create and edit DataMiner low-code apps that interact with data from your DataMiner System or an external source.
 ---
 
 # DataMiner Low-Code Apps
 
-With the DataMiner Low-Code Apps module, you can create custom applications that interact with data from a DataMiner System or from an external source.
+With the DataMiner Low-Code Apps module, you can create custom applications that interact with data from a DataMiner System or from an external source, directly in the DataMiner low-code editor.
+
+Low-code apps can combine multiple pages and use the same [components](xref:Available_visualizations) as dashboards. You can also configure [actions triggered by events](xref:LowCodeApps_event_config), [panels](xref:LowCodeApps_panel_config), and [header bar menus](xref:LowCodeApps_header_config).
+
+Low-code apps are managed alongside other [DataMiner apps](xref:DataMiner_Apps). For an overview of the ways to build apps, see [Creating apps](xref:DataMiner_Apps#creating-apps).
 
 The DataMiner Low-Code Apps module is fully available from DataMiner 10.2.5/10.3.0 onwards. Prior to this, you can preview it if the *Applications* [soft-launch option](xref:SoftLaunchOptions) is enabled.
 
