@@ -1388,7 +1388,7 @@ Permission to delete API definitions for [user-defined APIs](xref:UD_APIs).
 
 #### Modules \> User-definable apps \> View apps
 
-Permission to view DataMiner apps, such as apps created using the [DataMiner Low-Code Apps](xref:Application_framework) and to access the framework itself. You need to have this permission to be able to use any of the other "User-definable apps" permissions.
+Permission to view DataMiner apps, such as apps created using [DataMiner Low-Code Apps](xref:Application_framework) or [integrated apps](xref:Integrated_apps). You need to have this permission to be able to use any of the other "User-definable apps" permissions.
 
 #### Modules \> User-definable apps \> Add
 
