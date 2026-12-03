@@ -58,7 +58,7 @@ Saved conversations are listed in the left sidebar, with the most recently activ
 
 You can:
 
-- Search for a conversation by its title.
+- Search for a conversation by title or by text in your messages or the assistant's replies. When a message matches, the search results show a short excerpt containing the matching text.
 
 - Open a saved conversation to review its messages. The conversation also includes information such as the tools that were used and how long they took, approval decisions, cards, and the latest follow-up suggestions. When you scroll up, older messages are loaded automatically.
 
@@ -69,6 +69,3 @@ You can:
 The conversation list updates automatically when a conversation is created, renamed, or deleted. It also indicates when an answer is still being generated or when your approval is required.
 
 Each conversation has a unique link, which you can use to open it directly or in another browser tab.
-
-> [!NOTE]
-> If a question is already being processed for the same conversation in another tab, you cannot submit another question in that conversation until processing is complete.
