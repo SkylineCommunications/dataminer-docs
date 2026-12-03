@@ -3,11 +3,11 @@ uid: DataMiner_Apps
 description: "Build and deploy a DataMiner app so you can bring your own web interface into DataMiner and use it alongside other apps."
 ---
 
-# Create a DataMiner app
+# Creating a DataMiner app
 
-If you want to build your own frontend rather than use the low-code editor, you can upload a static website as a DataMiner app. For example, you could build an operations console that shows the elements in a view and puts a refresh button in the DataMiner header bar.
+If you want to build your own frontend rather than use the [low-code editor](xref:Application_framework), you can upload a static website as a DataMiner app. For example, you could build an operations console that shows the elements in a view and puts a refresh button in the DataMiner header bar.
 
-## Create and deploy the app
+## Creating and deploying the app
 
 1. Build your frontend as a static site. Relative asset paths let it run under the path DataMiner assigns to the app.
 1. Package the built assets in a ZIP file with an *App.info.json* file at the root. This file describes the app, including its name, color, and icon. Keep the same app ID when you package an update.
