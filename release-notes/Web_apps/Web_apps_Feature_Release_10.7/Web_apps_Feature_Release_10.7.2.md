@@ -142,3 +142,11 @@ The query will now return one row per distinct group without including the unsel
 When you opened a low-code app draft for editing, the draft could be loaded twice and the app icon could be saved even though it had not changed.
 
 From now on, the draft will be loaded only once, and opening it for editing will no longer save an unchanged app icon.
+
+#### Dashboards/Low-Code Apps - Node edge graph component: Connections could disappear during data refreshes [ID 47285]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+In a *Node edge graph* component, in some rare cases, connections could incorrectly disappear during data refreshes.
+
+Data refreshes will no longer cause connections to disappear unexpectedly.
