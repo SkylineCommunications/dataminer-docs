@@ -13,10 +13,10 @@ The most important best practice is to **plan before you build**. An agent that 
 
 ### Let the agent write the plan first
 
-Start every new app, and every large change, by asking for a plan instead of code. For example:
+Start every new app, and every large change, by asking for a plan instead of code. This can be done in plan mode. For example:
 
 ```text
-Do not write any code yet. Based on my description and the reference material, create plan.md with:
+/plan Based on my description and the reference material, create plan.md with:
 - The goal of the app and its users.
 - The pages, panels, and main interactions.
 - The data each part needs, and where it comes from in DataMiner.
