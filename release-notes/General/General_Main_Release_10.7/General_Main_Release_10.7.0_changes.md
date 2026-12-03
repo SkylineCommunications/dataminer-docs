@@ -879,6 +879,12 @@ All STaaS traffic from DataGateway will now pass through a single endpoint per r
 
 If this single endpoint is not reachable, DataMiner will continue to use the existing endpoints.
 
+#### SLProtocol: Support for postPonePortInitialisation option removed [ID 46588]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+Support for the [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) communication option has been removed from SLProtocol.
+
 #### SLLogCollector now collects additional Elasticsearch and OpenSearch cluster information [ID 46618]
 
 <!-- MR 10.7.0 - FR 10.6.12 -->

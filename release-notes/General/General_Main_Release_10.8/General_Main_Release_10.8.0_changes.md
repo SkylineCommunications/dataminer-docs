@@ -12,12 +12,6 @@ description: "Changes in DataMiner General Main Release 10.8.0, including breaki
 
 ### Enhancements
 
-#### SLProtocol: Support for postPonePortInitialisation option removed [ID 46588]
-
-<!-- MR 10.8.0 - FR 10.7.1 -->
-
-Support for the [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) communication option has been removed from SLProtocol.
-
 #### DataMiner upgrade: Prerequisite check for Communication Gateway DxM version [ID 46798]
 
 <!-- MR 10.8.0 - FR 10.7.1 -->
