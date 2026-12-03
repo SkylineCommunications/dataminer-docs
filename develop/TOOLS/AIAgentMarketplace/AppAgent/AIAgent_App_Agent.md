@@ -9,12 +9,12 @@ The DataMiner App agent is an AI agent from the [AI Agent marketplace](xref:AIAg
 
 The agent is included in the `dataminer-apps` plugin. In your AI client, it is listed as *DataMiner App agent* (agent ID `dataminer-app-builder`).
 
-The agent builds **static frontend applications**:
+The agent builds **static frontend applications** that consist of HTML, CSS, JavaScript, and other static assets:
 
-- These are usually React apps (but other technologies that do not rely on server-side rendering can also be used), consisting only of HTML, CSS, and JavaScript files.
+- These are usually React apps, but you can use other client-side technologies, such as Vue, Svelte, or vanilla JavaScript, provided they do not rely on server-side rendering.
 - The DataMiner web server hosts these apps, so no extra server, backend, proxy, or Node.js runtime is needed on the DataMiner Agent.
 - The apps use the existing DataMiner sign-in page and the permissions of the signed-in user.
-- The apps can retrieve data from the DataMiner System and perform actions by executing automation scripts, including interactive automation scripts.
+- The apps can retrieve data from the DataMiner System and perform actions by executing automation scripts, including interactive automation scripts. They can also query [custom ad hoc data sources](xref:GQI_Ad_hoc_data_sources), allowing access to additional data sources.
 - The apps use DataMiner styling, so that they look and feel like other DataMiner apps.
 - The apps come with automated end-to-end tests.
 

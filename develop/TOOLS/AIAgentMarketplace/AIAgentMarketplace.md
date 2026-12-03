@@ -7,7 +7,7 @@ description: "Discover the AI Agent marketplace, its available DataMiner AI agen
 
 The [Skyline Agent Marketplace](https://github.com/SkylineCommunications/agent-marketplace) is Skyline Communications' public marketplace for AI agents and reusable skills. It packages specialized DataMiner knowledge and workflows so that supported AI clients can help you perform DataMiner development tasks.
 
-The marketplace supports GitHub Copilot, Claude Code, Cursor, and OpenAI Codex. The available agents and their behavior may evolve as the marketplace is updated.
+The marketplace supports GitHub Copilot (including in Visual Studio Code), Claude Code, Cursor, and OpenAI Codex. The available agents and their behavior may evolve as the marketplace is updated.
 
 > [!IMPORTANT]
 > The agents are experimental. You remain responsible for reviewing and testing all generated work before you use it in a production environment.
@@ -58,7 +58,7 @@ Individual agents can have additional prerequisites. For example, for the DataMi
 
 - Give the agent clear requirements and open the relevant project or workspace before you start.
 - Review generated code for correctness, security, and compatibility with your DataMiner System.
-- Do not include passwords, API keys, tokens, or other secrets in prompts. If an agent needs to connect to a DataMiner System, use a non-production system and a dedicated account with only the rights the agent needs.
+- Do not include passwords, API keys, tokens, or other secrets in prompts. If an agent needs to connect to a DataMiner System, use a non-production system if possible, with a dedicated account that only has the rights the agent needs. For production access, make sure to follow the [best practices](xref:AIAgent_App_Agent_Best_Practices#security).
 
 For agent-specific guidance, see the best practices of the agent you are using, e.g., [DataMiner App agent best practices](xref:AIAgent_App_Agent_Best_Practices).
 

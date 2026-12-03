@@ -17,7 +17,7 @@ flowchart LR
 
 ## A static app hosted by DataMiner
 
-The app is usually a React application built with [Vite](https://vite.dev/) (but other technologies that do not rely on server-side rendering can also be used). The production build only contains static files: an `index.html` file and the JavaScript, CSS, font, and image files it uses.
+By default, the agent builds a React application with [Vite](https://vite.dev/). You can also use other client-side technologies that do not rely on server-side rendering. The production build contains static files: an `index.html` file and the JavaScript, CSS, font, and image files it uses.
 
 The DataMiner web server hosts these files from the `C:\Skyline DataMiner\Webpages\Public` folder. Because the app is served from the same address as DataMiner itself, it can call the DataMiner Web Services API directly with relative URLs, e.g., `/API/v1/Json.asmx/...`. There is no backend, proxy, or middleware.
 
@@ -25,17 +25,7 @@ The agent configures the build so that all files are loaded from `/public/<app-n
 
 ## Signing in
 
-The app does not have a login page of its own:
-
-1. The user opens the app via the DataMiner sign-in page, `/auth/?url=...`.
-
-1. After sign-in, DataMiner sets a session cookie, `DMAConnection`, which contains the ID of the user's connection.
-
-1. When the app loads, it reads this ID and checks that the session is still valid with the [IsConnectionAlive](xref:IsConnectionAlive) method.
-
-1. If the session is missing or no longer valid, the app redirects the user back to the sign-in page.
-
-All calls then use the session and permissions of the signed-in user. When the user signs out in the app, they are redirected to `/auth/logout`.
+The app does not have a login page of its own. Authentication happens in the same way as for other DataMiner apps.
 
 ## Communicating with DataMiner
 
@@ -47,7 +37,7 @@ All communication between the app and DataMiner goes through the [DataMiner Web 
 | Reading data | Running [GQI](xref:About_GQI) queries through the query session methods of the Web Services API. |
 | Changing data | Executing automation scripts with [ExecuteAutomationScriptWithOutput](xref:ExecuteAutomationScriptWithOutput). |
 
-GQI is therefore not a separate API: it is the way the app *reads* data through the Web Services API. The agent deliberately does not use the older Web Services methods that retrieve specific objects directly, e.g., methods to get elements, parameters, or alarms. With GQI, one consistent mechanism covers all data sources, including elements, parameter tables, alarms, services, and DOM instances.
+GQI is therefore not a separate API: it is the way the app *reads* data through the Web Services API. The agent deliberately does not use the older Web Services methods that retrieve specific objects directly, e.g., methods to get elements, parameters, or alarms. GQI covers data sources including elements, parameter tables, alarms, services, DOM instances, and [custom ad hoc data sources](xref:GQI_Ad_hoc_data_sources).
 
 ### Retrieving data
 

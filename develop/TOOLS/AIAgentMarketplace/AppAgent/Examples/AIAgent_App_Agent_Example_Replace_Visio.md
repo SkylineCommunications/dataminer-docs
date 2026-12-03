@@ -95,7 +95,8 @@ The agent analyzes the Visual Overview from two sources, so that you do not have
    | Session variables (SetVar) | Application state, e.g., a selected item. |
    | Background drawing | An SVG or image, with the indicators positioned on top of it. |
 
-   Some Visual Overview features have no direct equivalent and need extra effort, e.g., dynamically generated shapes based on filters, connectivity lines based on DCF connections, or embedded DataMiner Cube components such as trend graphs. Make sure the plan states how these are handled.
+   > [!IMPORTANT]
+   > Some Visual Overview features have no direct equivalent and need extra effort, e.g., dynamically generated shapes based on filters, connectivity lines based on DCF connections, or embedded DataMiner Cube components such as trend graphs. Make sure the plan states how these are handled.
 
 1. Answer the open questions in the plan, and let the agent update it until you agree with it.
 
@@ -105,7 +106,9 @@ Repeat the following for every build milestone in `plan.md`:
 
 1. Ask the agent to implement the next milestone, e.g., "Implement milestone 3 from plan.md".
 
-1. When the agent asks for the URL and credentials of your DataMiner System to discover the queries, provide the details of the non-production system.
+1. When the agent asks to access your DataMiner System to discover the queries, use the non-production system and an approved secure authentication method.
+
+   Do not share credentials in chat.
 
 1. Let the agent finish the implementation, the tests, and the build. [Deploy the build](xref:AIAgent_App_Agent_Deploying) to the DataMiner Agent.
 

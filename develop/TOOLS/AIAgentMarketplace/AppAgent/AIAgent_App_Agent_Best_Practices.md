@@ -13,16 +13,18 @@ The most important best practice is to **plan before you build**. An agent that 
 
 ### Let the agent write the plan first
 
-Start every new app, and every large change, by asking for a plan instead of code. This can be done in plan mode. For example:
+Start every new app and large change in your AI client's Plan mode, such as Plan mode in GitHub Copilot or Claude Code. Ask for a plan before implementing it. For example:
 
 ```text
-/plan Based on my description and the reference material, create plan.md with:
+Do not write any code yet. Based on my description and the reference material, create plan.md with:
 - The goal of the app and its users.
 - The pages, panels, and main interactions.
 - The data each part needs, and where it comes from in DataMiner.
 - The actions that change data in DataMiner.
-- Open questions and assumptions.
+- Open questions.
 - The milestones to build it, with for each milestone what I can review when it is done.
+
+Do not assume anything. If something in my request is not clear, please ask me so I can refine until everything is clear.
 ```
 
 Review the plan carefully. This is the cheapest moment to correct a misunderstanding: changing a line in `plan.md` takes seconds, while changing a finished app takes a lot more effort. Answer the open questions, correct the assumptions, and ask the agent to update the plan until it describes exactly what you want.
@@ -54,8 +56,11 @@ For each milestone:
 1. Report what is wrong, and let the agent fix it before you continue.
 1. Commit the workspace to Git, and ask the agent to mark the milestone as done in `plan.md`.
 
-> [!TIP]
-> Keep `plan.md` in the workspace. When you continue the next day, or start a new chat session, the agent can read the plan to see what has been done and what comes next. Starting a new chat session per milestone also keeps the conversation short and focused.
+### New milestone, new chat
+
+Start a fresh chat for each milestone. Keep `plan.md` in the workspace and give the agent the plan and any hand-off context, such as completed work, decisions, and known issues.
+
+When starting out, it is tempting to keep everything in one massive prompt or chat thread. As the context grows, the agent can lose track of details or hallucinate, and repeatedly processing the long history can consume significantly more tokens. A focused chat helps avoid this.
 
 ## Before you start
 
@@ -63,7 +68,7 @@ For each milestone:
 
 - **Know your data.** Find out where the data lives in DataMiner: which views, elements, protocols, parameters, services, or DOM modules. Use the exact names as they appear in DataMiner in your prompt.
 
-- **Use a test system.** Develop against a non-production DataMiner System with representative data. Create a dedicated DataMiner user account for the agent with only the permissions it needs.
+- **Use a test system.** Use a dedicated lab or staging DataMiner System with representative data if possible. If only a production system can be used, see [Security](#security).
 
 ## Writing prompts
 
@@ -90,6 +95,8 @@ For each milestone:
 - **Use automation scripts for actions.** For anything that changes data in DataMiner, prefer an existing, tested automation script. The app then only starts the script and shows its result. Creating the script itself is outside the scope of the App agent.
 
 ## Security
+
+- Use a dedicated lab or staging system if possible. If your team must build against production, verify that the AI model and service configuration use a Zero Data Retention (ZDR) policy, and use a dedicated DataMiner account with strictly scoped permissions. Check your organization's policies and the provider's actual retention terms; ZDR alone does not grant permission to share production data.
 
 - Do not put passwords, API keys, tokens, or other secrets in prompts or in the app code. The app uses the session of the signed-in user and does not need any credentials of its own.
 

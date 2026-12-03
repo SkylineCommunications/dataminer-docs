@@ -22,9 +22,21 @@ When the [DataMiner App agent](xref:AIAgent_App_Agent) has finished a build, it 
    > [!IMPORTANT]
    > If the folder name on the DataMiner Agent and the `base` setting do not match, the app loads a blank page because the browser cannot find its JavaScript and CSS files. Do not rename the folder after the build. To change the name, ask the agent to rebuild the app with the new name.
 
-1. Create a ZIP file of the build folder.
+1. Create a ZIP file containing the following:
 
-1. Upload and publish the app as detailed under [Uploading and publishing an integrated app](xref:Uploading_an_integrated_app).
+   - All assets required to run the app, such as HTML, JavaScript, and CSS files.
+   - An *App.info.json* file at the root of the ZIP file, containing the following metadata:
+
+     - `Name` (required): The display name of the app.
+     - `Color` (required): The accent color, specified as a hexadecimal or RGB string.
+     - `Icon` (required): An icon name prefixed with `ms-Icon--`, or a relative path to an image in the app assets.
+     - `ID` (optional): A GUID identifying the app. If it identifies an existing app, uploading the package will deploy or overwrite a staging version of that app.
+     - `Description` (optional): A summary of the app's functionality.
+     - `DefaultDocument` (optional): The relative or virtual path to the home page in the assets folder.
+     - `Manifest` (optional): The relative path to the web app manifest in the assets folder.
+     - `Sections` (optional): A list of section names for the landing page. If this list is empty, the app will be placed in the section where it was uploaded.
+
+1. Upload and publish the ZIP file as detailed under [Uploading and publishing an integrated app](xref:Uploading_an_integrated_app).
 
 The app should now be available on the landing page.
 
@@ -41,8 +53,6 @@ The app should now be available on the landing page.
 ## Current limitations
 
 The improvements that are currently planned for this agent include Model Context Protocol (MCP) tools for automatic deployment and better data discovery. At present, the following limitations still apply:
-
-- **Public folder**: All files in the `Public` folder can be downloaded without signing in. The data the app shows is protected by the user's session, but the app code itself is not. Never put secrets or sensitive data in the app code.
 
 - **No version management**: DataMiner does not keep track of versions of the app. Use version control for the source, and keep a copy of the previous build folder if you want to be able to roll back.
 

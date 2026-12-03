@@ -21,7 +21,9 @@ flowchart LR
 
 1. Create an empty folder for your app, or open the folder of an existing app that was built with the agent.
 
-1. Open the folder as the workspace in your AI client, e.g., via *File > Open Folder* in Visual Studio Code.
+1. Open the folder as the workspace in your AI client, such as Visual Studio Code with GitHub Copilot, Claude Code, Cursor, or OpenAI Codex.
+
+   In Visual Studio Code, for example, use *File > Open Folder*.
 
 1. Open the chat, and select *DataMiner App agent* in the agent picker.
 
@@ -45,20 +47,20 @@ The agent always asks what the app should do, or what should change. For a new a
 The agent does not add features you did not ask for. The more complete your initial description, the fewer questions it needs to ask. See [Best practices](xref:AIAgent_App_Agent_Best_Practices).
 
 > [!TIP]
-> For anything larger than a small app, ask the agent to [write a plan with milestones](xref:AIAgent_App_Agent_Best_Practices#make-a-plan-and-work-in-milestones) before it writes any code, and review that plan first.
+> For anything larger than a small app, use your client's Plan mode to [write a plan with milestones](xref:AIAgent_App_Agent_Best_Practices#make-a-plan-and-work-in-milestones), and review it before the agent writes code.
 
 ### 3. Data discovery
 
-To find the data your app needs, the agent asks for the URL of your DataMiner System and the credentials of a DataMiner user account. It uses these once to sign in and ask the DataMiner Assistant to generate a [GQI query](xref:About_GQI) for each data need, e.g., "all active alarms for elements in the Encoders view".
+To find the data your app needs, the agent asks for the URL of your DataMiner System and access to a DataMiner user account. It signs in and asks the DataMiner Assistant to generate a [GQI query](xref:About_GQI) for each data need, e.g., "all active alarms for elements in the Encoders view".
 
-The discovered queries are then embedded in the app. The app itself does not use AI at runtime, and it does not store the credentials you provided.
+The discovered queries are then embedded in the app. The app itself does not use AI at runtime or need stored account credentials.
 
 > [!IMPORTANT]
-> Use a non-production DataMiner System and a dedicated account with only the permissions the app needs. The credentials are shared with your AI client in the chat.
+> Use a non-production DataMiner System whenever possible and a dedicated account with only the permissions the agent needs. Do not share credentials in chat; use an approved secure authentication method. If a secure method is unavailable, do not proceed with credential-based discovery. If you must use a production system, see [Security](xref:AIAgent_App_Agent_Best_Practices#security).
 
 ### 4. Implementation
 
-The agent creates a project in a dedicated subfolder of your workspace, and implements the requested features in the DataMiner style. Before it changes code, it reads the relevant skills, e.g., the API skill for DataMiner integration and the frontend skill for the user interface.
+By default, the agent creates a project in a dedicated subfolder of your workspace, and implements the requested features in the DataMiner style. You can also request another client-side technology that does not rely on server-side rendering.
 
 The agent can run commands in your workspace, e.g., `npm install` or `npm run build`. Your AI client may ask you to allow these commands.
 
