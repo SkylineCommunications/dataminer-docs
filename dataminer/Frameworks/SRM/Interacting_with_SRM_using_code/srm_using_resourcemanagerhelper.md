@@ -318,6 +318,17 @@ context.ReservationIdToIgnore = new ReservationInstanceID(Guid.Parse("..."));
 context.NodeIdToIgnore = 2; // The NodeId is a property on the 'ServiceResourceUsageDefinition' and indicates which node of the ServiceDefinition this resource was assigned to.
 ```
 
+From DataMiner 10.7.2 onwards, you can use *CompleteReservationIdsToIgnore* to ignore the resource usages of one or more complete bookings.
+
+```csharp
+context.CompleteReservationIdsToIgnore.Add(new ReservationInstanceID(Guid.Parse("...")));
+context.CompleteReservationIdsToIgnore.Add(new ReservationInstanceID(Guid.Parse("...")));
+```
+
+In contrast to *ReservationIdToIgnore*, *CompleteReservationIdsToIgnore* does not determine the *TimeRange* of the context. Make sure to set the *TimeRange* explicitly. Reservation IDs that do not exist are ignored.
+
+Do not combine *CompleteReservationIdsToIgnore* and *ReservationIdToIgnore* in the same context. If both are set, the context will be rejected and a *ConflictingReservationExclusions* error will be added to the trace data.
+
 You can skip filling in the *LinkerTableEntries* property of the resources. The default behavior of the call is to fill in these *LinkerTableEntries*. For performance reasons, we recommend setting this flag to *false* if the script logic does not require the *LinkerTableEntries*.
 
 ```csharp
