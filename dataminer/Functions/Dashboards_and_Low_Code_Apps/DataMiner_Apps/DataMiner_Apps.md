@@ -7,6 +7,8 @@ description: Learn how to open DataMiner apps, navigate between them, adjust you
 
 DataMiner apps provide access to functionality and data tailored to your needs. You can open them from the DataMiner landing page, DataMiner Cube, or another DataMiner web app, using your DataMiner sign-in.
 
+![A stacked bar chart shows daily Starlink data usage by category. A list ranks terminals by data usage, and a table shows usage by service line or product.](~/dataminer/images/Integrated_App.png)<br>*Example of a DataMiner app: Terminal Control Center in DataMiner 10.7.1*
+
 ## Opening an app
 
 To open a DataMiner app, do any of the following:
