@@ -87,7 +87,7 @@ For each milestone:
 
 - **Check the discovered queries.** If the app shows unexpected data, ask the agent which query it uses for that part of the app, and verify the query in a low-code app or dashboard with the [query builder](xref:About_GQI).
 
-- **Use automation scripts for actions.** For anything that changes data in DataMiner, prefer an existing, tested Automation script. The app then only starts the script and shows its result. Creating the script itself is outside the scope of the App agent.
+- **Use automation scripts for actions.** For anything that changes data in DataMiner, prefer an existing, tested automation script. The app then only starts the script and shows its result. Creating the script itself is outside the scope of the App agent.
 
 ## Security
 

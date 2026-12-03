@@ -13,7 +13,7 @@ flowchart LR
     B --> C[Data discovery]
     C --> D[Implementation]
     D --> E[Tests and build]
-    E --> F[Deploy and review]
+    E --> F[Deployment and review]
     F -->|Change request| A
 ```
 
@@ -29,25 +29,25 @@ flowchart LR
 
 ## The workflow
 
-### 1. Classifying the request
+### 1. Classify the request
 
 The agent first determines whether you want to create a **new app** or **update** an existing one (a new feature, a fix, or another change). If this is not clear from your prompt, the agent asks you.
 
-### 2. Gathering requirements
+### 2. Answer questions
 
-The agent always asks what the app should do, or what should change. For a new app, it makes sure it knows:
+The agent always asks what the app should do, or what should change. For a new app, it will always need this information:
 
 - The **name** of the app. This name is also used for the build folder and the URL of the app.
-- The **key features**: what users need to see and do.
-- The **data sources**: which DataMiner data the app shows, such as elements, parameters, alarms, services, or DOM instances.
-- Any **write-back operations**: actions that change something in DataMiner, such as running an Automation script.
+- The **key features**: What users need to see and do.
+- The **data sources**: Which DataMiner data the app shows, such as elements, parameters, alarms, services, or DOM instances.
+- Any **write-back operations**: Actions that change something in DataMiner, such as running an automation script.
 
 The agent does not add features you did not ask for. The more complete your initial description, the fewer questions it needs to ask. See [Best practices](xref:AIAgent_App_Agent_Best_Practices).
 
 > [!TIP]
 > For anything larger than a small app, ask the agent to [write a plan with milestones](xref:AIAgent_App_Agent_Best_Practices#make-a-plan-and-work-in-milestones) before it writes any code, and review that plan first.
 
-### 3. Discovering data
+### 3. Data discovery
 
 To find the data your app needs, the agent asks for the URL of your DataMiner System and the credentials of a DataMiner user account. It uses these once to sign in and ask the DataMiner Assistant to generate a [GQI query](xref:About_GQI) for each data need, e.g., "all active alarms for elements in the Encoders view".
 
@@ -56,25 +56,28 @@ The discovered queries are then embedded in the app. The app itself does not use
 > [!IMPORTANT]
 > Use a non-production DataMiner System and a dedicated account with only the permissions the app needs. The credentials are shared with your AI client in the chat.
 
-### 4. Implementing the app
+### 4. Implementation
 
-The agent creates a React project in a dedicated subfolder of your workspace, and implements the requested features in the DataMiner style. Before it changes code, it reads the relevant skills, e.g., the API skill for DataMiner integration and the frontend skill for the user interface.
+The agent creates a project in a dedicated subfolder of your workspace, and implements the requested features in the DataMiner style. Before it changes code, it reads the relevant skills, e.g., the API skill for DataMiner integration and the frontend skill for the user interface.
 
 The agent can run commands in your workspace, e.g., `npm install` or `npm run build`. Your AI client may ask you to allow these commands.
 
-### 5. Testing and building
+### 5. Tests and build
 
 Every new app comes with [Playwright](https://playwright.dev/) end-to-end tests. These tests run against the production build, with mocked DataMiner responses, so they do not need a connection to your DataMiner System. The agent only considers the work done when the tests pass and the production build succeeds.
 
-### 6. Deploying and reviewing
+### 6. Deployment and review
 
-When the build is ready, the agent tells you the name of the build folder and how to open the app. Copy the folder to your DataMiner Agent as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying), and review the app with real data.
+When the build is ready, the agent tells you the name of the build folder and how to open the app. [Deploying the app](xref:AIAgent_App_Agent_Deploying) and review it with real data.
 
 ## Making changes
 
 To change an app later, open the same workspace, select the agent again, and describe the change, e.g., "Add a filter on severity to the alarm list". The agent extends the existing code and tests, rebuilds the app, and you copy the new build folder to the DataMiner Agent again.
 
 If something does not work as expected on the DataMiner System, describe the behavior to the agent, e.g., "The alarm table stays empty after sign-in". The agent can open the app in a browser and inspect the network requests and WebSocket messages to find the cause.
+
+> [!TIP]
+> Commit your workspace to Git after each working version. This way, you can always return to a version that worked if a later change goes in the wrong direction.
 
 ## Letting the agent inspect your DataMiner System
 
@@ -90,13 +93,10 @@ To let the agent inspect your system:
 
 1. When the page redirects to the DataMiner sign-in page, the agent asks you to sign in. Sign in yourself in the shared browser, and tell the agent when you are done. Do not give the agent your credentials for this.
 
+   > [!IMPORTANT]
+   > The agent acts with the permissions of the account you signed in with. Use a non-production DataMiner System whenever possible, and tell the agent explicitly not to click anything that changes data, e.g., buttons that execute automation scripts, or the *Save* and *Publish* buttons of a low-code app in edit mode.
+
 1. Tell the agent what to inspect and what to deliver, e.g., an inventory file with screenshots.
 
-> [!IMPORTANT]
-> The agent acts with the permissions of the account you signed in with. Use a non-production DataMiner System whenever possible, and tell the agent explicitly not to click anything that changes data, e.g., buttons that execute automation scripts, or the *Save* and *Publish* buttons of a low-code app in edit mode.
-
 > [!NOTE]
-> Your AI client must have a browser tool that the agent can control, such as the integrated browser of Visual Studio Code or a Playwright MCP server. If the agent cannot open a browser, it tells you so.
-
-> [!TIP]
-> Commit your workspace to Git after each working version. This way, you can always return to a version that worked if a later change goes in the wrong direction.
+> Your AI client must have a browser tool that the agent can control, such as the integrated browser of Visual Studio Code or a Playwright MCP server. If the agent cannot open a browser, it will tell you so.

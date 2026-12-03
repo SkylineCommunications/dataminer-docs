@@ -5,9 +5,9 @@ description: "Step-by-step example: let the DataMiner App agent analyze an exist
 
 # Replacing an existing low-code app
 
-In this example, you use the [DataMiner App agent](xref:AIAgent_App_Agent) to rebuild an existing [low-code app](xref:Application_framework) as a custom web app. As an example, an *Order Tracker* low-code app is used, with an *Orders* page, a *Planning* page, a details panel, and a *Cancel order* button that executes an Automation script.
+In this example, you use the [DataMiner App agent](xref:AIAgent_App_Agent) to rebuild an existing [low-code app](xref:Application_framework) as a custom web app. As an example, an *Order Tracker* low-code app is used, with an *Orders* page, a *Planning* page, a details panel, and a *Cancel order* button that executes an automation script.
 
-Instead of documenting the low-code app yourself, you let the agent open it in a browser and analyze it. The agent sees the app as users see it, and captures the GQI queries and Automation script calls the app makes. You then review the analysis, let the agent plan the rebuild in milestones, and build and validate it one milestone at a time.
+Instead of documenting the low-code app yourself, you let the agent open it in a browser and analyze it. The agent sees the app as users see it, and captures the GQI queries and automation script calls the app makes. You then review the analysis, let the agent plan the rebuild in milestones, and build and validate it one milestone at a time.
 
 > [!TIP]
 > You do not need to replace a low-code app that works well. Consider a replacement when the low-code app is hard to maintain, slow because of many components and queries, or when users ask for an experience that the low-code tools cannot offer.
@@ -48,7 +48,7 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
    Go through every page and panel of the app, and:
    - Take a screenshot of every page and panel, also after selecting a row and after using the filters. Save them in reference/screenshots.
    - Capture the network requests and WebSocket messages while you do this, and identify every GQI query the app executes, and which component uses it.
-   - Identify every Automation script the app executes, with its parameters, from the configuration of the buttons. Do not click any button that executes a script or changes data.
+   - Identify every automation script the app executes, with its parameters, from the configuration of the buttons. Do not click any button that executes a script or changes data.
 
    Write the result to reference/inventory.md: for every page and panel, the components, the query behind each component, the interactions between components, and the actions. List what you could not determine.
    ```
@@ -91,8 +91,8 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
    | Panel | A side panel, dialog, or expandable section. |
    | Component with a GQI query | A user interface element that executes the same query. |
    | Feed (e.g., a table selection that filters another component) | Application state that is shared between parts of the app. |
-   | Event that executes an Automation script | A button or action that calls the Automation script and shows its result. |
-   | Interactive Automation script | A dialog in the app's own style that drives the same script. |
+   | Event that executes an automation script | A button or action that calls the automation script and shows its result. |
+   | Interactive automation script | A dialog in the app's own style that drives the same script. |
    | App security | The security of the low-code app that shows the new app, plus the user permissions in DataMiner. See [milestone 7](#milestone-7-switch-users-over). |
 
 1. Answer the open questions in the plan, and let the agent update it until you agree with it.

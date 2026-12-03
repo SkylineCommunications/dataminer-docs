@@ -77,7 +77,7 @@ The agent analyzes the Visual Overview from two sources, so that you do not have
 
    - Use reference/background.svg as the background of the main page, with the device indicators at the same positions as the shapes, also when the window is resized.
    - Clicking a device opens a side panel with its active alarms and key parameters, instead of opening the element card.
-   - The switchover button executes the Automation script "Chain_Switchover" and asks for confirmation first.
+   - The switchover button executes the automation script "Chain_Switchover" and asks for confirmation first.
 
    Split the work into milestones that I can each review against the Visual Overview:
    the layout without live data, then the live alarm colors and values, then the navigation and details panel, then the switchover action.
@@ -91,7 +91,7 @@ The agent analyzes the Visual Overview from two sources, so that you do not have
    | Shape that displays a parameter value | A value retrieved with a GQI query and updated in real time. |
    | Page navigation and links to other pages | Pages, tabs, or routes in the app. |
    | Shape that opens an element card | A detail panel in the app. |
-   | Shape that executes an Automation script | A button that calls the Automation script and shows its result. |
+   | Shape that executes an automation script | A button that calls the automation script and shows its result. |
    | Session variables (SetVar) | Application state, e.g., a selected item. |
    | Background drawing | An SVG or image, with the indicators positioned on top of it. |
 

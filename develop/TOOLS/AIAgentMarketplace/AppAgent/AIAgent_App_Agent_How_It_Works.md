@@ -51,7 +51,7 @@ GQI is therefore not a separate API: it is the way the app *reads* data through 
 
 ### Retrieving data
 
-- **While the app is being built**, the agent signs in to your DataMiner System and asks the DataMiner Assistant to generate a GQI query for each data need. This is the AI-assisted part, and it requires the [Assistant DxM](xref:DataMinerCoreModules#assistant).
+- **While the app is being built**, the agent signs in to your DataMiner System and asks the DataMiner Assistant to generate a GQI query for each data need. This requires the [Assistant DxM](xref:DataMinerCoreModules#assistant).
 
 - **In the app**, the generated queries are embedded as fixed query definitions. The app opens a query session via the Web Services API, retrieves the rows page by page over the WebSocket connection, and, for live data, keeps the session open to receive updates when rows are added, changed, or removed. No AI is used at runtime.
 
@@ -59,7 +59,7 @@ This means that the app shows the same data as a low-code app with the same quer
 
 ### Performing actions
 
-When the app needs to change something in DataMiner, it executes an Automation script with the [ExecuteAutomationScriptWithOutput](xref:ExecuteAutomationScriptWithOutput) method of the Web Services API and shows the result. For interactive automation scripts, the app can render the script's dialogs in its own user interface and send the user's input back to the script.
+When the app needs to change something in DataMiner, it executes an automation script with the [ExecuteAutomationScriptWithOutput](xref:ExecuteAutomationScriptWithOutput) method of the Web Services API and shows the result. For interactive automation scripts, the app can render the script's dialogs in its own user interface and send the user's input back to the script.
 
 ## Testing
 
