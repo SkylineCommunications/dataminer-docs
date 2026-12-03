@@ -33,13 +33,13 @@ Before you upgrade to this DataMiner version:
 
 ## Important changes
 
-- [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086]](#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086)
+- [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]](#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086-id-47103)
 
 ## Changes
 
 ### Breaking changes
 
-#### Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086]
+#### Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 
@@ -49,14 +49,17 @@ SLNet will now throw a `DataMinerException` for reservation definition requests 
 
 The related methods, classes, and properties remain available in SLNetTypes so existing projects can still compile, but they are marked as obsolete and hidden from IntelliSense. On reservation instance objects, properties related to reservation definitions and parent/child reservations will be ignored by the resource manager, cloning, and equality comparisons.
 
-In the GQI booking adapter, the following columns are now marked as legacy and hidden when creating a new query:
+When using the GQI DxM, the following columns in the *Get bookings* data source are now marked as legacy and hidden in the query builder:
 
-- `OccurrenceID`
-- `ParentID`
-- `DerivedFrom`
-- `IsOverride`
+- *OccurrenceID*
+- *ParentID*
+- *DerivedFrom*
+- *IsOverride*
 
-Existing queries will still display these columns.
+These columns relate to reservation definitions, which have been End of Life since DataMiner 10.5.0.
+
+> [!IMPORTANT]
+> At present, the *Get bookings* data source is only available in preview, if the [GenericInterface](xref:Overview_of_Soft_Launch_Options#genericinterface) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
 See also: [Service & Resource Management: Reservation definitions no longer retrieved in Cube [ID 47086]](xref:Cube_Feature_Release_10.7.2#service--resource-management-reservation-definitions-no-longer-retrieved-in-cube-id-47086)
 
@@ -89,3 +92,9 @@ From now on, stopping the queue will also stop its processing thread. DataMiner 
 When you ran the factory reset tool *SLReset.exe* using the default reset settings, the `C:\Skyline DataMiner\Upgrades\VersionInfoWeb.json` file containing the web version information was incorrectly deleted.
 
 The default whitelist now preserves this file. Existing *ResetConfig.txt* files are not updated automatically.
+
+#### SLDataMiner: Problem when deleting or disabling DVE elements or virtual functions [ID 47228]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+In some rare cases, the SLDataMiner process could stop working unexpectedly when a DVE element or virtual function was deleted or disabled.
