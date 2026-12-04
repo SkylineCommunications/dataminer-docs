@@ -81,8 +81,6 @@ To use the SLLogCollector tool:
 
      To capture a memory dump immediately and another if a selected process encounters an unhandled exception, under *When to create memory dump*, select *Now and when process encounters an unhandled exception*. Collection starts when you click *Start*.
 
-     Ending a process in Task Manager does not trigger an unhandled exception and is therefore not a valid test of this option.
-
      ![SLLogCollector with the unhandled-exception memory dump option selected](~/dataminer/images/SLLogCollector_UnhandledException.png)
      
      > [!NOTE]
