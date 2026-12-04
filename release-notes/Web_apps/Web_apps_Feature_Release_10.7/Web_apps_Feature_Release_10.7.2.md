@@ -87,6 +87,48 @@ For example, send `{"header":{"update":[{"identifier":"save","buttonType":"cta"}
 
 On mobile screens, header buttons with icons will hide their labels. Text-only buttons will retain their labels.
 
+#### DataMiner Assistant: User-facing visibility flag for agents [ID 47194]
+
+Agent front matter now supports an optional `userFacing` flag in schema version 1.2. This flag defaults to `true` and is returned in agent list and info responses, allowing clients to hide agents with `userFacing: false` from agent selectors.
+
+The service does not filter agents based on this flag. Agents marked as non-user-facing remain available for direct chat through `AgentChatHelper`, for example for automation via the Web API, and for delegation.
+
+For custom agents, you can set the flag when creating, updating, or importing an agent. Omitting the flag, including when updating an agent, makes the agent user-facing. The field is always written when an agent is saved. You cannot change this flag for built-in DataMiner agents.
+
+#### DataMiner Assistant: More efficient request processing [ID 47231]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+DataMiner Assistant's context has been streamlined to reduce unnecessary loading and processing while preserving its existing capabilities.
+
+- Element and service guidance is now integrated into the corresponding skills, avoiding separate playbook loads.
+- Alarm-state table formatting guidance is now included in the Insights agent, avoiding separate formatting resource loads.
+
+#### DataMiner Assistant: Kebab-case front matter fields in schema 2.0 [ID 47239]
+
+DataMiner Assistant now uses front matter schema 2.0 with consistent kebab-case field names. Built-in agents and skills use schema 2.0, and explicitly saving an artifact writes the canonical field names.
+
+The following fields have been renamed:
+
+| Schemas 1.x | Schema 2.0 |
+| --- | --- |
+| `userFacing` | `user-facing` |
+| `scriptName` | `script-name` |
+| `inputArguments` | `input-arguments` |
+| `requiresUserValidation` | `requires-user-validation` |
+| `dataSource` | `data-source` |
+| `columns[].strictDiscretes` | `columns[].strict-discretes` |
+| `columns[].discretes[].displayValue` | `columns[].discretes[].display-value` |
+
+Supported schema 1.x content is automatically migrated in memory when loaded or imported. Loading does not rewrite source files. Imports and explicit saves persist the normalized content. Migration preserves the artifact version and Markdown body, but front matter formatting and comments are not guaranteed to be preserved.
+
+To declare schema 2.0, specify `schema-version: '2.0'`. Omitting `schema-version` selects legacy schema 1.0, not schema 2.0. The schema version is separate from the artifact version and the DataMiner Assistant package version.
+
+Migration rejects legacy documents containing both spellings of the same field. In schema 2.0, legacy spellings generate unknown-field warnings and do not populate the renamed properties.
+
+> [!IMPORTANT]
+> Consumers that only support schema 1.x cannot read schema 2.0 content.
+
 #### DataMiner Assistant: 'Recents' sidebar label renamed to 'Recent' [ID 47326]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
