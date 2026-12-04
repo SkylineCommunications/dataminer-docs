@@ -128,7 +128,7 @@ You cannot combine complete-reservation and node-specific exclusions in the same
 
 #### DataMiner upgrade: Service startup checks after module installation [ID 47281]
 
-<!-- MR 10.8.0 - FR 10.7.2 -->
+<!-- MR 10.7.0 - FR 10.7.2 -->
 
 After successful module installations or upgrades, DataMiner will now wait 10 seconds and check whether the services of the following modules are running:
 
