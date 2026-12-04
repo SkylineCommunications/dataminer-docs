@@ -113,7 +113,7 @@ Document Intelligence will now recreate its messaging resources during reinitial
 
 #### SLNet: Service state events could be lost after a diagnostic cache refresh [ID 47293]
 
-<!-- MR 10.6.0 [CU11] - FR TBD -->
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
 
 When a diagnostic `DiagnoseMessageType.RefreshCachedData` request was sent to a DataMiner Agent, SLNet could incorrectly remove cached `ServiceStateEventMessage` objects for migrated services. This affected services of which the DataMiner ID differed from the ID of their hosting Agent.
 
