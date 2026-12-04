@@ -1,6 +1,6 @@
 ---
 uid: Cube_Main_Release_10.6.0_CU11
-description: "Release notes for DataMiner Cube Main Release 10.6.0 CU11, with features, enhancements, and fixes planned for this release."
+description: "Release notes for DataMiner Cube Main Release 10.6.0 CU11, with features, enhancements, and fixes."
 ---
 
 # DataMiner Cube Main Release 10.6.0 CU11 - Preview

@@ -3,12 +3,12 @@ uid: Cube_Feature_Release_10.7.1
 description: "Release notes for DataMiner Cube Feature Release 10.7.1, with new features, enhancements, and fixes."
 ---
 
-# DataMiner Cube Feature Release 10.7.1 - Preview
-
-> [!IMPORTANT]
-> We are still working on this release. Some release notes may still be modified or moved to a later release. Check back soon for updates!
+# DataMiner Cube Feature Release 10.7.1
 
 This Feature Release of the DataMiner Cube client application contains the same new features, enhancements, and fixes as DataMiner Cube Main Release 10.6.0 [CU10].
+
+> [!NOTE]
+> For known issues with this version, refer to [Known issues](xref:Known_issues).
 
 > [!TIP]
 >
