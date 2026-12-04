@@ -1,5 +1,5 @@
 ---
-uid: Uploading_an_integrated_app
+uid: Uploading_and_publishing_an_app
 description: "Learn how to upload an app to your DataMiner System from the landing page and publish it so that other users can open it."
 ---
 
@@ -15,7 +15,7 @@ To upload an app:
 
 1. Make sure you have a ZIP file containing the app.
 
-   If you do not have an app yet, see [Creating an integrated app](xref:Creating_an_integrated_app).
+   If you do not have an app yet, see [Creating an app](xref:Creating_an_app).
 
 1. On the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page), click the arrow next to the *Add* button.
 

@@ -349,6 +349,20 @@ items:
   - name: Dashboards and Apps
     topicUid: Dashboards_and_Low_Code_Apps
     items:
+      - name: DataMiner Apps
+        topicUid: DataMiner_Apps
+        items:
+          - name: Integrated apps
+            topicUid: Integrated_apps
+            items:
+              - name: Creating an app
+                topicUid: Creating_an_app
+              - name: Uploading and publishing app
+                topicUid: Uploading_and_publishing_an_app
+          - name: Configuring app security
+            topicUid: LowCodeApps_security_config
+          - name: Organizing the apps on the landing page in sections
+            topicUid: LowCodeApps_organizing_landing_page
       - name: Dashboards app
         topicUid: newR_D
         items:
@@ -401,16 +415,6 @@ items:
                 topicUid: Creating_a_parameter_table_connected_to_an_element_feed
               - name: Creating an alarm dashboard for a daily DMS health check
                 topicUid: Tutorial_Alarm_Dashboard_for_your_daily_DMS_health_check
-      - name: DataMiner Apps
-        topicUid: DataMiner_Apps
-        items:
-          - name: Integrated apps
-            topicUid: Integrated_apps
-            items:
-              - name: Creating an integrated app
-                topicUid: Creating_an_integrated_app
-              - name: Uploading and publishing an integrated app
-                topicUid: Uploading_an_integrated_app
           - name: Low-Code Apps
             topicUid: Application_framework
             items:
@@ -477,197 +481,199 @@ items:
                     topicUid: Tutorial_Custom_Event_Scheduler_LCA
                   - name: Visualizing the Starlink location history in DataMiner
                     topicUid: Tutorial_Visualizing_Starlink_Location_History_in_DataMiner
-          - name: Configuring app security
-            topicUid: LowCodeApps_security_config
-          - name: Organizing the apps on the landing page in sections
-            topicUid: LowCodeApps_organizing_landing_page
-      - name: Configuring components
-        topicUid: Configuring_components
+      - name: Shared dashboard and low-code app features
         items:
-          - name: Applying a visualization
-            topicUid: Apply_Visualization
-          - name: Adding data to a component
-            topicUid: Adding_data_to_component
-          - name: Customizing the component layout
-            topicUid: Customize_Component_Layout
-          - name: Dynamically referencing data in text
-            topicUid: Dynamically_Referencing_Data_in_Text
-          - name: Using the Template Editor
-            topicUid: Template_Editor
-          - name: Deleting a component
-            topicUid: Delete_Component
-      - name: Available visualizations
-        topicUid: Available_visualizations
-        items:
-          - name: General
+          - name: Configuring components
+            topicUid: Configuring_components
             items:
-              - name: Block
-                topicUid: DashboardBlock
-              - name: Button
-                topicUid: DashboardButton
-              - name: Button panel
-                topicUid: DashboardButtonPanel
-              - name: Form
-                topicUid: DashboardForm
-              - name: Text
-                topicUid: DashboardText
-              - name: Image
-                topicUid: DashboardImage
-              - name: Icon
-                topicUid: DashboardIcon
-              - name: Generic map
-                topicUid: DashboardGenericMap
-              - name: Clock (digital)
-                topicUid: DashboardClockDigital
-              - name: Clock (analog)
-                topicUid: DashboardClockAnalog
-              - name: Group
-                topicUid: DashboardGroup
-              - name: Maps
-                topicUid: DashboardMaps
-              - name: Query filter
-                topicUid: DashboardQueryFilter
-              - name: Stepper
-                topicUid: DashboardStepper
-              - name: Trigger
-                topicUid: DashboardTrigger
-              - name: Web
-                topicUid: DashboardWeb
-              - name: Time range
-                topicUid: DashboardTimeRange
-          - name: States and values
+              - name: Applying a visualization
+                topicUid: Apply_Visualization
+              - name: Adding data to a component
+                topicUid: Adding_data_to_component
+              - name: Customizing the component layout
+                topicUid: Customize_Component_Layout
+              - name: Dynamically referencing data in text
+                topicUid: Dynamically_Referencing_Data_in_Text
+              - name: Using the Template Editor
+                topicUid: Template_Editor
+              - name: Deleting a component
+                topicUid: Delete_Component
+          - name: Available visualizations
+            topicUid: Available_visualizations
             items:
-              - name: State
-                topicUid: DashboardState
-              - name: Progress bar
-                topicUid: DashboardProgressBar
-              - name: Gauge
-                topicUid: DashboardGauge
-              - name: Ring
-                topicUid: DashboardRing
-              - name: State timeline
-                topicUid: DashboardStateTimeline
-          - name: Tables
-            items:
-              - name: Parameter table
-                topicUid: DashboardParameterTable
-              - name: Alarm table
-                topicUid: DashboardAlarmTable
-              - name: Pivot table
-                topicUid: DashboardPivotTable
-              - name: Table
-                topicUid: DashboardTable
+              - name: General
                 items:
-                  - name: Filtering table content
-                    topicUid: Filtering_Table_Content
-          - name: Charts
+                  - name: Block
+                    topicUid: DashboardBlock
+                  - name: Button
+                    topicUid: DashboardButton
+                  - name: Button panel
+                    topicUid: DashboardButtonPanel
+                  - name: Form
+                    topicUid: DashboardForm
+                  - name: Text
+                    topicUid: DashboardText
+                  - name: Image
+                    topicUid: DashboardImage
+                  - name: Icon
+                    topicUid: DashboardIcon
+                  - name: Generic map
+                    topicUid: DashboardGenericMap
+                  - name: Clock (digital)
+                    topicUid: DashboardClockDigital
+                  - name: Clock (analog)
+                    topicUid: DashboardClockAnalog
+                  - name: Group
+                    topicUid: DashboardGroup
+                  - name: Maps
+                    topicUid: DashboardMaps
+                  - name: Query filter
+                    topicUid: DashboardQueryFilter
+                  - name: Stepper
+                    topicUid: DashboardStepper
+                  - name: Trigger
+                    topicUid: DashboardTrigger
+                  - name: Web
+                    topicUid: DashboardWeb
+                  - name: Time range
+                    topicUid: DashboardTimeRange
+              - name: States and values
+                items:
+                  - name: State
+                    topicUid: DashboardState
+                  - name: Progress bar
+                    topicUid: DashboardProgressBar
+                  - name: Gauge
+                    topicUid: DashboardGauge
+                  - name: Ring
+                    topicUid: DashboardRing
+                  - name: State timeline
+                    topicUid: DashboardStateTimeline
+              - name: Tables
+                items:
+                  - name: Parameter table
+                    topicUid: DashboardParameterTable
+                  - name: Alarm table
+                    topicUid: DashboardAlarmTable
+                  - name: Pivot table
+                    topicUid: DashboardPivotTable
+                  - name: Table
+                    topicUid: DashboardTable
+                    items:
+                      - name: Filtering table content
+                        topicUid: Filtering_Table_Content
+              - name: Charts
+                items:
+                  - name: Column & Bar chart
+                    topicUid: ColumnAndBarChart
+                  - name: Line & area chart
+                    topicUid: LineAndAreaChart
+                  - name: Pie & donut chart
+                    topicUid: PieAndDonutChart
+              - name: Other
+                items:
+                  - name: Assistant chat
+                    topicUid: DashboardAssistantChat
+                  - name: Timeline
+                    topicUid: DashboardTimeline
+                  - name: List
+                    topicUid: DashboardList
+                  - name: EPM picker
+                    topicUid: DashboardEPMPicker
+                  - name: Grid
+                    topicUid: DashboardGrid
+                  - name: Interactive automation script
+                    topicUid: InteractiveAutomationScript
+                  - name: Node edge graph
+                    topicUid: DashboardNodeEdgeGraph
+                  - name: Parameter page
+                    topicUid: DashboardParameterPage
+                  - name: Service definition
+                    topicUid: DashboardServiceDefinition
+                  - name: Spectrum Analyzer
+                    topicUid: DashboardSpectrumAnalyzer
+                  - name: Visual Overview
+                    topicUid: DashboardVisualOverview
+                  - name: Tree
+                    topicUid: DashboardTree
+                  - name: Parameter picker
+                    topicUid: DashboardParameterPicker
+                  - name: Trend statistics
+                    topicUid: DashboardTrendStatistics
+              - name: Feeds
+                topicUid: Feeds
+              - name: Basic controls
+                items:
+                  - name: Dropdown
+                    topicUid: DashboardDropdown
+                  - name: Numeric input
+                    topicUid: DashboardNumericInput
+                  - name: Rich text input
+                    topicUid: RichTextInput
+                  - name: Search input
+                    topicUid: DashboardSearchInput
+                  - name: Text input
+                    topicUid: DashboardTextInput
+                  - name: Time range
+                    topicUid: TimeRange
+                  - name: Toggle
+                    topicUid: Toggle
+          - name: Available data types
+            topicUid: Available_Data_Types
             items:
-              - name: Column & Bar chart
-                topicUid: ColumnAndBarChart
-              - name: Line & area chart
-                topicUid: LineAndAreaChart
-              - name: Pie & donut chart
-                topicUid: PieAndDonutChart
-          - name: Other
-            items:
-              - name: Assistant chat
-                topicUid: DashboardAssistantChat
-              - name: Timeline
-                topicUid: DashboardTimeline
-              - name: List
-                topicUid: DashboardList
-              - name: EPM picker
-                topicUid: DashboardEPMPicker
-              - name: Grid
-                topicUid: DashboardGrid
-              - name: Interactive automation script
-                topicUid: InteractiveAutomationScript
-              - name: Node edge graph
-                topicUid: DashboardNodeEdgeGraph
-              - name: Parameter page
-                topicUid: DashboardParameterPage
-              - name: Service definition
-                topicUid: DashboardServiceDefinition
-              - name: Spectrum Analyzer
-                topicUid: DashboardSpectrumAnalyzer
-              - name: Visual Overview
-                topicUid: DashboardVisualOverview
-              - name: Tree
-                topicUid: DashboardTree
-              - name: Parameter picker
-                topicUid: DashboardParameterPicker
-              - name: Trend statistics
-                topicUid: DashboardTrendStatistics
-          - name: Feeds
-            topicUid: Feeds
-          - name: Basic controls
-            items:
-              - name: Dropdown
-                topicUid: DashboardDropdown
-              - name: Numeric input
-                topicUid: DashboardNumericInput
-              - name: Rich text input
-                topicUid: RichTextInput
-              - name: Search input
-                topicUid: DashboardSearchInput
-              - name: Text input
-                topicUid: DashboardTextInput
-              - name: Time range
-                topicUid: TimeRange
-              - name: Toggle
-                topicUid: Toggle
-      - name: Available data types
-        topicUid: Available_Data_Types
-        items:
-          - name: Booking data
-            topicUid: Booking_Data
-          - name: Component data
-            topicUid: Component_Data
-          - name: Element data
-            topicUid: Element_Data
-          - name: Flows
-            topicUid: Using_flows
-            items:
-              - name: Configuring a flow
-                topicUid: Configuring_a_flow
-              - name: Flow operators
-                topicUid: Flow_operators
-          - name: Index data
-            topicUid: Index_Data
-          - name: Object manager definition data
-            topicUid: Object_Manager_Definition_Data
-          - name: Object manager instance data
-            topicUid: Object_Manager_Instance_Data
-          - name: Parameter table filters
-            topicUid: Parameter_Table_Filters
-          - name: Parameter data
-            topicUid: Parameter_Data
-          - name: Profile parameter data
-            topicUid: Profile_Parameter_Data
-          - name: Protocol data
-            topicUid: Protocol_Data
-          - name: Query data
-            topicUid: Query_Data
-          - name: Redundancy group data
-            topicUid: Redundancy_Group_Data
-          - name: Resource data
-            topicUid: Resource_Data
-          - name: Service definition data
-            topicUid: Service_Definition_Data
-          - name: Service data
-            topicUid: Service_Data
-          - name: Spectrum buffer data
-            topicUid: Spectrum_Buffer_Data
-          - name: Spectrum preset data
-            topicUid: Spectrum_Preset_Data
-          - name: URL data
-            topicUid: URL_data
-          - name: Variables
-            topicUid: Variables
-          - name: View data
-            topicUid: View_Data
-      - name: Specifying data input in a dashboard or app URL
-        topicUid: Specifying_data_input_in_a_URL
+              - name: Booking data
+                topicUid: Booking_Data
+              - name: Component data
+                topicUid: Component_Data
+              - name: Element data
+                topicUid: Element_Data
+              - name: Flows
+                topicUid: Using_flows
+                items:
+                  - name: Configuring a flow
+                    topicUid: Configuring_a_flow
+                  - name: Flow operators
+                    topicUid: Flow_operators
+              - name: Index data
+                topicUid: Index_Data
+              - name: Object manager definition data
+                topicUid: Object_Manager_Definition_Data
+              - name: Object manager instance data
+                topicUid: Object_Manager_Instance_Data
+              - name: Parameter table filters
+                topicUid: Parameter_Table_Filters
+              - name: Parameter data
+                topicUid: Parameter_Data
+              - name: Profile parameter data
+                topicUid: Profile_Parameter_Data
+              - name: Protocol data
+                topicUid: Protocol_Data
+              - name: Query data
+                topicUid: Query_Data
+              - name: Redundancy group data
+                topicUid: Redundancy_Group_Data
+              - name: Resource data
+                topicUid: Resource_Data
+              - name: Service definition data
+                topicUid: Service_Definition_Data
+              - name: Service data
+                topicUid: Service_Data
+              - name: Spectrum buffer data
+                topicUid: Spectrum_Buffer_Data
+              - name: Spectrum preset data
+                topicUid: Spectrum_Preset_Data
+              - name: URL data
+                topicUid: URL_data
+              - name: Variables
+                topicUid: Variables
+              - name: View data
+                topicUid: View_Data
+          - name: Specifying data input in a dashboard or low-code app URL
+            topicUid: Specifying_data_input_in_a_URL
+          - name: Logging
+            topicUid: Dashboards_and_Low_Code_Apps_Logging
+          - name: Style guide
+            topicUid: LCA_Style_guide
       - name: Generic Query Interface (GQI)
         items:
           - name: About the Generic Query Interface
@@ -756,10 +762,6 @@ items:
             topicUid: GQI_Logging
           - name: Query updates
             topicUid: Query_updates
-      - name: Logging
-        topicUid: Dashboards_and_Low_Code_Apps_Logging
-      - name: Style guide
-        topicUid: LCA_Style_guide
       - name: Frequently asked questions
         topicUid: Dashboards_and_Low_Code_Apps_FAQ
   - name: DMS Dashboards (legacy)

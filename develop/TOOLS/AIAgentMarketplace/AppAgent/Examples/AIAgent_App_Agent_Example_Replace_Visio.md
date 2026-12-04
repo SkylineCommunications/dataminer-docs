@@ -136,7 +136,7 @@ For a milestone with actions, such as the switchover, test the action yourself o
 
 ## Milestone 7: Switch users over
 
-[Upload the app](xref:Uploading_an_integrated_app) and, depending on how users currently open the visual overview, choose one of the following options:
+[Upload the app](xref:Uploading_and_publishing_an_app) and, depending on how users currently open the visual overview, choose one of the following options:
 
 - [Users open the app directly](#let-users-open-the-app-directly)
 - [Users open the visual overview from DataMiner Cube](#use-the-visual-overview-in-cube)
