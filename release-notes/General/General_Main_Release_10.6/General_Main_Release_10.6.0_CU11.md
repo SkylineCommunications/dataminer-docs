@@ -65,7 +65,11 @@ See also: [Service & Resource Management: Reservation definitions no longer retr
 
 ### Enhancements
 
-*No enhancements have been added yet.*
+#### MessageBroker: OpenSSL updated to version 3.5.4 [ID 47169]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+The OpenSSL libraries used by MessageBroker (`libssl-3` and `libcrypto-3`) have been updated from version 3.5.0 to version 3.5.4.
 
 ### Fixes
 
