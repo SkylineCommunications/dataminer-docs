@@ -35,7 +35,7 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
 
 1. Create an empty workspace folder, e.g., `C:\Apps\order-tracker`, and open it in your AI client.
 
-1. Select *DataMiner App agent*.
+1. Select *DataMiner App agent* and switch to **Plan mode** if your AI client supports it.
 
 1. Enter a prompt that asks for an analysis only. For example:
 
@@ -69,10 +69,10 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
 
 ## Milestone 2: Plan the rebuild
 
-1. Ask the agent to create a plan based on the inventory. For example:
+1. Switch to **Plan mode** if your AI client supports it, and ask the agent to create a plan based on the inventory. For example:
 
    ```text
-   Based on reference/inventory.md, create plan.md for a new app called "Order Tracker" that replaces the low-code app. Do not write code yet.
+   Based on reference/inventory.md, create plan.md for a new app called "Order Tracker" that replaces the low-code app.
 
    Keep the same functionality and data. In addition:
    - The details panel should open without reloading the table.
@@ -82,6 +82,8 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
    the Orders page read-only, then the filters and details panel, then the Cancel order action, then the Planning page and the improvements.
    For each milestone, describe what I should compare with the low-code app.
    ```
+
+   If your AI client does not have a Plan mode, add "Do not write code yet." to the prompt.
 
 1. Review the plan, and check in particular how the agent translates the low-code app concepts. The following table shows how they are typically translated:
 
@@ -93,7 +95,7 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
    | Feed (e.g., a table selection that filters another component) | Application state that is shared between parts of the app. |
    | Event that executes an automation script | A button or action that calls the automation script and shows its result. |
    | Interactive automation script | A dialog in the app's own style that drives the same script. |
-   | App security | The security of the low-code app that shows the new app, plus the user permissions in DataMiner. See [milestone 7](#milestone-7-switch-users-over). |
+   | App security | The integrated app's own [security configuration](xref:LowCodeApps_security_config) on the landing page, plus the user permissions in DataMiner. See [milestone 7](#milestone-7-switch-users-over). |
 
 1. Answer the open questions in the plan, and let the agent update it until you agree with it.
 
@@ -103,14 +105,16 @@ Repeat the following for every build milestone in `plan.md`:
 
 1. Ask the agent to implement the next milestone, e.g., "Implement milestone 3 from plan.md".
 
-1. When the agent asks for the URL and credentials of your DataMiner System to discover or validate the queries, provide the details of the non-production system.
+1. When the agent asks to access your DataMiner System to discover or validate the queries, use the non-production system and an approved secure authentication method.
 
-1. Let the agent finish the implementation, the tests, and the build. [Deploy the build](xref:AIAgent_App_Agent_Deploying) to the DataMiner Agent.
+   Do not share credentials in chat.
+
+1. Let the agent finish the implementation, the tests, and the build. Package and upload the build as a draft in DataMiner as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying).
 
 1. Let the agent compare the new app with the low-code app in the browser. For example:
 
    ```text
-   The build of milestone 3 is deployed at https://my-dma/public/order-tracker/index.html.
+   The draft of milestone 3 is uploaded at <draft-app-URL> (copy the draft URL from your browser after uploading the ZIP).
    Open the low-code app and the new app in the browser, and compare the Orders page:
    - Take screenshots of both, with the same filter.
    - Check that both show the same rows, columns, and values.
@@ -127,22 +131,18 @@ When all milestones are done, ask a few key users to test the new app.
 
 ## Milestone 7: Switch users over
 
-To switch users over without changing their bookmarks or the landing page, replace the content of the existing low-code app with the new app:
+To switch users over to the new integrated app:
 
-1. Open the existing low-code app in edit mode.
+1. Configure the [security settings](xref:LowCodeApps_security_config) of the new integrated app so that they match the permissions of the original low-code app.
 
-1. Optionally, [duplicate the app](xref:Creating_custom_apps#duplicating-an-existing-low-code-app) first, so that you keep the original version for reference.
+1. Open the draft of the new integrated app and click *Publish app* in the upper-right corner of the header bar.
 
-1. Remove the existing components from the first page, and add a [web component](xref:DashboardWeb) that fills the entire page. Configure it as described under [Adding the app to the DataMiner landing page](xref:AIAgent_App_Agent_Deploying#step-4-optional-add-the-app-to-the-dataminer-landing-page).
+   The new app will appear automatically on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page) for users with permission to access it.
 
-1. Remove the other pages, which are now part of the new app.
-
-1. Publish the low-code app.
-
-Users keep opening the app from the same place on the landing page, with the same security settings, but now see the new app.
+1. Once users have switched over, retire or unpublish (or [delete](xref:Deleting_custom_apps)) the old low-code app.
 
 When the new app has been in use for a while without issues:
 
-- Delete the duplicate of the original low-code app, if you created one.
+- Delete the old low-code app (or any backup copy), if you kept one during the transition.
 - Check whether the automation scripts and ad hoc data sources the original app used are still needed.
 - Store the source workspace of the new app, including `plan.md` and the `reference` folder, in a repository, so that it can be maintained later.

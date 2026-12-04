@@ -13,10 +13,10 @@ The most important best practice is to **plan before you build**. An agent that 
 
 ### Let the agent write the plan first
 
-Start every new app and large change in your AI client's Plan mode, such as Plan mode in GitHub Copilot or Claude Code. Ask for a plan before implementing it. For example:
+Start every new app and large change in your AI client's **Plan mode** (such as Plan mode in GitHub Copilot or Claude Code), if available, to create and review `plan.md` before implementing anything. For example:
 
 ```text
-Do not write any code yet. Based on my description and the reference material, create plan.md with:
+Based on my description and the reference material, create plan.md with:
 - The goal of the app and its users.
 - The pages, panels, and main interactions.
 - The data each part needs, and where it comes from in DataMiner.
@@ -26,6 +26,8 @@ Do not write any code yet. Based on my description and the reference material, c
 
 Do not assume anything. If something in my request is not clear, please ask me so I can refine until everything is clear.
 ```
+
+If your AI client does not have a Plan mode, add "Do not write any code yet." to the prompt.
 
 Review the plan carefully. This is the cheapest moment to correct a misunderstanding: changing a line in `plan.md` takes seconds, while changing a finished app takes a lot more effort. Answer the open questions, correct the assumptions, and ask the agent to update the plan until it describes exactly what you want.
 
@@ -88,7 +90,7 @@ When starting out, it is tempting to keep everything in one massive prompt or ch
 
 ## Data and actions
 
-- **Describe data needs, not API calls.** The app communicates with DataMiner through the Web Services API, and reads all data by running GQI queries through that API. Describe *which* data you need, e.g., "all active alarms of the elements in the Encoders view", and let the agent discover the query. Do not ask it to use specific Web Services methods to retrieve elements or parameters directly. See [How it works](xref:AIAgent_App_Agent_How_It_Works#communicating-with-dataminer).
+- **Describe data needs, not API calls.** The app communicates with DataMiner through the DataMiner network bridge rather than direct API calls, and reads data by running GQI queries through that bridge. Describe *which* data you need, e.g., "all active alarms of the elements in the Encoders view", and let the agent discover the query. Do not ask it to use specific Web Services methods to retrieve elements or parameters directly. See [How it works](xref:AIAgent_App_Agent_How_It_Works#communicating-with-dataminer).
 
 - **Check the discovered queries.** If the app shows unexpected data, ask the agent which query it uses for that part of the app, and verify the query in a low-code app or dashboard with the [query builder](xref:About_GQI).
 
@@ -112,4 +114,4 @@ When starting out, it is tempting to keep everything in one massive prompt or ch
 
 - **Review on the real system.** The automated tests use mocked data. Always open the deployed app on your DataMiner System and check it with real data and with a user account that has the permissions of the intended users.
 
-- **Store the source, not only the build.** The build folder on the DataMiner Agent cannot be changed by the agent. Keep the source workspace in a repository so that you, or a colleague, can make changes later.
+- **Store the source, not only the build.** Uploaded integrated apps cannot be edited directly in DataMiner. Keep the source workspace in a repository so that you, or a colleague, can make changes later, rebuild and repackage the ZIP file, and upload the updated version.

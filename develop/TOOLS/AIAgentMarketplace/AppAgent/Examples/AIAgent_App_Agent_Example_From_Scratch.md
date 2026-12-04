@@ -21,11 +21,11 @@ Expected duration: 1 to 2 hours, depending on the number of milestones.
 
 1. Open the folder in your AI client, e.g., Visual Studio Code with GitHub Copilot (*File > Open Folder*), Claude Code, Cursor, or OpenAI Codex.
 
-1. Open the chat in your client, and select *DataMiner App Agent* in the agent picker.
+1. Open the chat in your client, and select *DataMiner App agent* in the agent picker.
 
 ## Step 2: Describe the app
 
-Select your AI client's Plan mode, then enter a prompt that covers the app name, the key features, the data sources, and any write-back operations. For example:
+Switch to **Plan mode** if your AI client supports it, and enter a prompt that covers the app name, the key features, the data sources, and any write-back operations. For example:
 
 ```text
 Create a new app called "Site Overview" for the operators in our NOC. It runs on a large wall screen and on operator desktops.
@@ -43,7 +43,7 @@ Data sources:
 
 Write-back: none, the app is read-only.
 
-Do not write code yet. First create plan.md with the pages, the data, the open questions, and the milestones to build the app. Each milestone must give me something I can review in the browser.
+First create plan.md with the pages, the data, the open questions, and the milestones to build the app. Each milestone must give me something I can review in the browser. Do not write code yet.
 
 Do not assume anything. If something in my request is not clear, please ask me so I can refine until everything is clear.
 ```
@@ -79,11 +79,13 @@ For every milestone in the plan, start a new chat with the plan and hand-off con
 
 1. Ask the agent to implement it, e.g., "Implement milestone 1 from plan.md".
 
-   The first time, the agent creates the project in a subfolder, e.g., `site-overview-app`, and installs the dependencies. For every milestone, it implements the features, creates or extends the Playwright end-to-end tests, runs the tests, and creates the production build. It then reports the name of the build folder, e.g., `site-overview`, and the URL to open the app.
+   The first time, the agent creates the project in a subfolder, e.g., `site-overview-app`, and installs the dependencies. For every milestone, it implements the features, creates or extends the Playwright end-to-end tests, runs the tests, creates the production build, and packages the build output with `App.info.json` into a ZIP file.
 
-1. Copy the build folder to `C:\Skyline DataMiner\Webpages\Public` on the DataMiner Agent.
+1. On the DataMiner landing page, click the arrow next to *Add* > *Upload App*, and select the ZIP file.
 
-1. Open `https://<dma>/auth/?url=%2Fpublic%2Fsite-overview%2Findex.html`, sign in, and check the milestone with real data. For example:
+   The app will be uploaded as a draft and will open automatically in DataMiner.
+
+1. Check the draft milestone with real data. For example:
 
    - Do the site tiles match the views in DataMiner Cube?
    - Does the color of a tile change when an alarm is raised or cleared?
@@ -97,7 +99,7 @@ For more information, see [Deploying an app](xref:AIAgent_App_Agent_Deploying).
 
 ## Step 6: Improve the app
 
-When all milestones are done, ask for further improvements one at a time, and redeploy after each change. For example:
+When all milestones are done, ask for further improvements one at a time, and upload the updated ZIP draft after each change. For example:
 
 ```text
 Add a wall screen mode: a button in the header that hides the search box and the header, and enlarges the tiles. Pressing Esc returns to normal mode.
@@ -109,6 +111,6 @@ In the detail panel, show for each alarm how long it has been active, e.g., "12 
 
 For a larger improvement, ask the agent to add it to `plan.md` as a new milestone first.
 
-## Step 7: Upload the app
+## Step 7: Publish the app
 
-Optionally, [upload the app](xref:Uploading_an_integrated_app) so you can check it with real data.
+When you are ready to make the app available to users, click the *Publish app* icon in the upper-right corner of the header bar, and configure its [security settings](xref:LowCodeApps_security_config). Once published, the app appears automatically on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page). See [Deploying an app](xref:AIAgent_App_Agent_Deploying) for more information.

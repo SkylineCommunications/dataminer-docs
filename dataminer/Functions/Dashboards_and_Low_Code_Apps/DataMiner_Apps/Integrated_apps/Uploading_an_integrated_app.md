@@ -26,7 +26,7 @@ To upload an integrated app:
 
    The app will be added as a draft and will open automatically.
 
-   On the DataMiner landing page, the app will be placed in the section in which you uploaded it, unless the app itself specifies other sections.
+   On the DataMiner landing page, the app will be placed in the section in which you uploaded it, unless the app itself specifies other sections. Note that draft apps are hidden on the landing page by default. To see them after closing the app, enable the *Show drafts* toggle next to the search bar.
 
 > [!NOTE]
 > If the app has the same ID as an app that is already available on your DataMiner System, uploading it will deploy or overwrite the draft version of that existing app. The published version will not change until you publish the app.

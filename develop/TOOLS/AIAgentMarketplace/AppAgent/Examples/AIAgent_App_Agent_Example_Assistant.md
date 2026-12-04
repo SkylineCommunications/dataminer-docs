@@ -43,12 +43,12 @@ Start with the chat panel or a contextual action: these are the easiest for user
 
 ## Step 3: Plan the integration in milestones
 
-1. Open the workspace of your app in your AI client, and select *DataMiner App agent*.
+1. Open the workspace of your app in your AI client, select *DataMiner App agent*, and switch to **Plan mode** if your AI client supports it.
 
-1. Describe the integration you want, and ask for a plan first. Replace the agent name and items with your own. For example, for a chat panel and a contextual action:
+1. Describe the integration you want, and ask the agent to update `plan.md` first. Replace the agent name and items with your own. For example, for a chat panel and a contextual action:
 
    ```text
-   I want to add my DataMiner Assistant agent "NOC Advisor" to this app. Do not write code yet. Add the integration to plan.md as new milestones:
+   I want to add my DataMiner Assistant agent "NOC Advisor" to this app. Add the integration to plan.md as new milestones:
 
    1. A chat panel: an Assistant button in the header opens a side panel with suggested questions and free input. Every question goes to the agent in the same conversation. Show that the answers come from the agent, a loading state with the progress steps, and an error message with Try again.
    2. Screen context: every question also contains the context of the screen (the selected site and its active alarms).
@@ -56,6 +56,8 @@ Start with the chat panel or a contextual action: these are the easiest for user
 
    The rest of the app must keep working if the Assistant is not available.
    ```
+
+   If your AI client does not have a Plan mode, add "Do not write code yet." to the prompt.
 
 1. Review the plan. Make sure the first milestone is small: a working connection with the Assistant agent is the basis for everything else.
 
@@ -65,7 +67,7 @@ For every milestone:
 
 1. Ask the agent to implement it, e.g., "Implement the chat panel milestone from plan.md". The agent implements the integration, extends the tests, and creates a new build.
 
-1. [Deploy the new build](xref:AIAgent_App_Agent_Deploying) to the DataMiner Agent.
+1. [Deploy the updated app](xref:AIAgent_App_Agent_Deploying) to your DataMiner System.
 
 1. Open the app, and try the integration with real data:
 
@@ -77,7 +79,7 @@ For every milestone:
 
 1. Commit the workspace to Git, and let the agent mark the milestone as done in `plan.md`.
 
-If the integration does not work, ask the agent to [open the app in the browser](xref:AIAgent_App_Agent_Using#letting-the-agent-inspect-your-dataminer-system) and inspect the WebSocket messages between the app and the Assistant.
+If the integration does not work, ask the agent to [open the app in the browser](xref:AIAgent_App_Agent_Using#letting-the-agent-inspect-your-dataminer-system) and inspect the network bridge and WebSocket messages between the app and the Assistant.
 
 ## How it works
 
@@ -87,7 +89,7 @@ The app talks to the Assistant in the same way as the DataMiner Assistant app do
 
 1. It retrieves the models available for the agent, and uses the default model and reasoning level.
 
-1. It starts a chat session over the app's WebSocket connection, with the user's time zone and language.
+1. It starts a chat session over a WebSocket connection through the app's network bridge (`postMessage` / `MessageChannel`), with the user's time zone and language.
 
 1. For every request, it sends the prompt together with the context of the screen, e.g., the selected items as text.
 
@@ -95,7 +97,7 @@ The app talks to the Assistant in the same way as the DataMiner Assistant app do
 
 The chat panel reuses the same chat session for follow-up questions. The other patterns usually start a new chat session for each request, so that every analysis starts without earlier context.
 
-All calls use the session of the signed-in user, so no extra credentials are needed.
+All Assistant HTTP and WebSocket calls also run through the app's network bridge (`postMessage` / `MessageChannel`) using the session of the signed-in user, so no extra credentials are needed.
 
 ## Best practices
 

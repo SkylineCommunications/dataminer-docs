@@ -7,11 +7,11 @@ description: "Step-by-step example: let the DataMiner App agent analyze a Visual
 
 In this example, you use the [DataMiner App agent](xref:AIAgent_App_Agent) to rebuild a [Visual Overview](xref:About_Visual_Overview) as a custom web app. As an example, a Visual Overview of a signal chain is used: a background drawing with shapes that show the alarm state of devices, a few key parameter values, buttons to switch between a primary and a backup chain, and a button that executes a switchover script.
 
-A web app can offer a responsive layout that works on any screen size, and it can be maintained without Microsoft Visio.
+A web app can offer a responsive layout that works on any screen size, and it can be maintained without Microsoft Visio. When a Visual Overview is used as a template across multiple elements, services, or views, you can also build the replacement app generically so that it reads the metadata of the target element, service, or view dynamically.
 
 The agent analyzes the Visual Overview from two sources, so that you do not have to document it yourself:
 
-- **The Visio file (.vsdx)** tells the agent *what* each shape does. A .vsdx file is a ZIP package with XML files, from which the agent can read the pages, the shapes, and their [shape data](xref:Overview_of_DataMiner_shape_data_fields).
+- **The Visio file (.vsdx)** tells the agent *what* each shape does. A .vsdx file is a ZIP package with XML files, from which the agent can read the pages, the shapes, their [shape data](xref:Overview_of_DataMiner_shape_data_fields), and any context-bound [placeholders](xref:Placeholders_for_variables_in_shape_data_values).
 - **The Visual Overview in the browser** shows the agent *how* it looks and behaves with real data. The agent takes screenshots and clicks through the pages.
 
 > [!NOTE]
@@ -45,14 +45,14 @@ The agent analyzes the Visual Overview from two sources, so that you do not have
 
 1. Optionally, add an SVG export of the background, e.g., `reference/background.svg`, if the drawing has a background you want to keep, such as a floor plan or a signal chain diagram. In Visio, remove the DataMiner shapes from a copy of the page, and save the page as SVG via *File > Save As*.
 
-1. Open the workspace folder in your AI client, and select *DataMiner App agent*.
+1. Open the workspace folder in your AI client, select *DataMiner App agent*, and switch to **Plan mode** if your AI client supports it.
 
 1. Enter a prompt that asks for an analysis only. For example:
 
    ```text
    We are going to replace a DataMiner Visual Overview with a custom app. Do not build anything yet.
 
-   1. Read reference/signal-chain.vsdx. For every page, list every shape that has DataMiner shape data (Element, Parameter, View, Service, Link, Execute, SetVar, etc.), with its value, its position, and what it shows or does.
+   1. Read reference/signal-chain.vsdx. For every page, list every shape that has DataMiner shape data (Element, Parameter, View, Service, Link, Execute, SetVar, etc.), with its value, its position, and what it shows or does. Note any context-bound placeholders (such as [this element], [this ElementID], [this service], [this ServiceID], [this view], [this ViewID], [This card object], [This card objectID], [property:...], or [attachedproperty:...]) that make the drawing generic across elements, services, or views.
    2. Open the Visual Overview in the browser: https://my-dma/dashboard/#/db/signal-chain.dmadb
       I will sign in when you ask me to.
       Take a screenshot of every page, and save them in reference/screenshots. Click the navigation buttons to see how the pages are linked. Do not click any shape that executes a script or changes data.
@@ -63,34 +63,38 @@ The agent analyzes the Visual Overview from two sources, so that you do not have
 
 1. When the agent opens the Visual Overview, sign in in the shared browser, and tell the agent you are done.
 
-1. Review `reference/inventory.md`, and add what the agent cannot know: the meaning of shapes that only make sense with operational knowledge, how operators use the Visual Overview, and which parts are no longer needed.
+1. Review `reference/inventory.md`, and add what the agent cannot know: the meaning of shapes that only make sense with operational knowledge, how operators use the Visual Overview, which element, service, or view metadata (such as properties, protocol, or child items) drives the generic visualization across different objects, and which parts are no longer needed.
 
 > [!TIP]
 > To capture different states, e.g., with and without alarms, raise a test alarm on the test system while the agent takes screenshots, or ask the agent to describe the expected appearance per state based on the shape data.
 
 ## Milestone 2: Plan the rebuild
 
-1. Ask the agent to create a plan based on the inventory. For example:
+1. Switch to **Plan mode** if your AI client supports it, and ask the agent to create a plan based on the inventory. For example:
 
    ```text
-   Based on reference/inventory.md, create plan.md for a new app called "Signal Chain" that replaces the Visual Overview. Do not write code yet.
+   Based on reference/inventory.md, create plan.md for a new app called "Signal Chain" that replaces the Visual Overview.
 
+   - Make the app generic so it works across any element, service, or view that uses this Visual Overview: read the target object's metadata (such as properties, protocol, parameters, and related items) dynamically, read context query parameters via URLSearchParams(window.location.search) (e.g., objectId, objectName, elementId, viewId, or serviceId), and show an in-app selector when no query parameter is provided.
    - Use reference/background.svg as the background of the main page, with the device indicators at the same positions as the shapes, also when the window is resized.
-   - Clicking a device opens a side panel with its active alarms and key parameters, instead of opening the element card.
+   - Clicking a device opens a side panel with its active alarms and key parameters, instead of opening the element card (and optionally include a cube:// link to open the item in DataMiner Cube).
    - The switchover button executes the automation script "Chain_Switchover" and asks for confirmation first.
 
    Split the work into milestones that I can each review against the Visual Overview:
    the layout without live data, then the live alarm colors and values, then the navigation and details panel, then the switchover action.
    ```
 
+   If your AI client does not have a Plan mode, add "Do not write code yet." to the prompt.
+
 1. Review the plan, and check in particular how the agent translates the Visual Overview features. The following table shows how they are typically translated:
 
    | Visual Overview feature | In the app built by the agent |
    |---|---|
+   | Context placeholders (`[this element]`, `[this service]`, `[this view]`, `[This card object]`, `[property:...]`, `[attachedproperty:...]`) | Dynamic metadata lookup (properties, parameters, and relations) for the target element, service, or view selected in the app or read from `URLSearchParams(window.location.search)` (`objectId`, `objectName`, `elementId`, `viewId`, `serviceId`, etc.). |
    | Shape linked to an element, service, or view | An indicator that shows the alarm state, retrieved with a GQI query and updated in real time. |
    | Shape that displays a parameter value | A value retrieved with a GQI query and updated in real time. |
    | Page navigation and links to other pages | Pages, tabs, or routes in the app. |
-   | Shape that opens an element card | A detail panel in the app. |
+   | Shape that opens an element card | A detail panel in the app, optionally with a [Cube URL](xref:Options_for_opening_DataMiner_Cube#using-a-cube-url-to-connect-to-a-specific-host) such as `cube://<host>?element=<DmaID>/<ElementID>` (or `view=` / `service=`) to open the card in DataMiner Cube. |
    | Shape that executes an automation script | A button that calls the automation script and shows its result. |
    | Session variables (SetVar) | Application state, e.g., a selected item. |
    | Background drawing | An SVG or image, with the indicators positioned on top of it. |
@@ -110,17 +114,21 @@ Repeat the following for every build milestone in `plan.md`:
 
    Do not share credentials in chat.
 
-1. Let the agent finish the implementation, the tests, and the build. [Deploy the build](xref:AIAgent_App_Agent_Deploying) to the DataMiner Agent.
+1. Let the agent finish the implementation, the tests, and the build.
+
+1. Package and upload the build as a draft in DataMiner as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying).
 
 1. Let the agent compare the new app with the Visual Overview in the browser. For example:
 
    ```text
-   The build of milestone 4 is deployed at https://my-dma/public/signal-chain/index.html.
+   The draft of milestone 4 is uploaded at <draft-app-URL> (copy the draft URL from your browser after uploading the ZIP).
    Open the Visual Overview and the new app in the browser, take screenshots of both, and compare the alarm color and the values of every device in the inventory.
    Report every difference, and fix the differences that are not intended.
    ```
 
-1. Check the result yourself as well: raise and clear a test alarm, and check that both show the change. Check the layout on the screens your operators use.
+1. Check the result yourself as well: raise and clear a test alarm, and check that both show the change.
+
+   If the app is generic across elements, services, or views, test it with multiple objects (by switching in the in-app selector or changing the URL query parameter) to confirm that it reads each object's metadata dynamically. Check the layout on the screens your operators use.
 
 1. Commit the workspace to Git, and let the agent mark the milestone as done in `plan.md`.
 
@@ -130,14 +138,43 @@ For the milestone with actions, such as the switchover, test the action yourself
 
 [Upload the app](xref:Uploading_an_integrated_app) and, depending on how users currently open the Visual Overview, choose one of the following options:
 
-- **Users open the app directly**: Share URL of the app.
+- **Users open the app directly**: Publish the app as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying) and configure its [security settings](xref:LowCodeApps_security_config). Once published, the app appears automatically on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page) for users with permission to access it, or you can share the app URL directly (optionally with a query parameter such as `?serviceId=...` to preselect a specific object; otherwise users can pick the target element, service, or view in the app).
 
-- **Users open the Visual Overview from DataMiner Cube**: During the transition, you can show the new app inside the existing Visual Overview. Add a shape that fills the page, and [link it to a webpage](xref:Linking_a_shape_to_a_webpage) with a "#" in front of the URL, so that the page is displayed inside the shape. For example:
+- **Users open the Visual Overview from DataMiner Cube**: Publish the app, and during the transition you can embed the new app inside the existing Visual Overview. In Visio, add a full-page rectangle shape with the following shape data fields:
 
-  ```txt
-  #https://my-dma/public/signal-chain/index.html
-  ```
+  - **Link**: `#https://<DMAIP>/app/<app-ID>?embed`
+    - The leading `#` displays the app inside the shape ([Linking a shape to a webpage](xref:Linking_a_shape_to_a_webpage)).
+    - [`<DMAIP>`](xref:Placeholders_for_variables_in_shape_data_values#dmaip) resolves dynamically to the certificate address, hostname, or IP address of the connected DataMiner Agent.
+    - `?embed` hides the DataMiner header bar inside the shape.
+    - For a reusable Visio template where the app ID is stored in a custom property on the element, service, or view, use `#https://<DMAIP>/app/[property:<PropertyName>]?embed` and add [`ForcePropertyFromPage`](xref:Overview_of_page_and_shape_options#forcepropertyfrompage) to **Options**.
+  - **Dock**: `Top|Bottom|Left|Right`
+    - Stretches the embedded browser to fill the Cube card when the window is resized ([Docking a shape](xref:Docking_a_shape_to_one_or_more_borders_of_a_Visio_drawing)).
+  - **Options**: `UseEdge|SingleSignOn|DisposeWebBrowserWhenNotSelectedPage=false`
+    - [`UseEdge`](xref:Linking_a_shape_to_a_webpage#useedge) renders the app with Microsoft Edge (WebView2).
+    - [`SingleSignOn`](xref:Linking_a_shape_to_a_webpage#singlesignon) passes Cube SSO authentication to the embedded browser.
+    - [`DisposeWebBrowserWhenNotSelectedPage=false`](xref:Linking_a_shape_to_a_webpage#disposewebbrowserwhennotselectedpage) keeps the app alive when users switch Visio tabs.
+    - Add [`ForcePropertyFromPage`](xref:Overview_of_page_and_shape_options#forcepropertyfrompage) if your **Link** URL uses a `[property:<PropertyName>]` placeholder.
 
-  Depending on the client, users may need to sign in again inside the embedded page. Test this with a regular user account before you roll it out.
+  To pass the target element, view, or service metadata into a generic app, append query parameters with Visio [placeholders](xref:Placeholders_for_variables_in_shape_data_values) to the **Link** URL:
+
+  - **Universal (Element, View, and Service cards)**:
+
+    ```txt
+    #https://<DMAIP>/app/<app-ID>?embed&objectId=[This card objectID]&objectName=[This card object]
+    ```
+
+    `[This card objectID]` resolves to `DmaID/ID` for elements and services, or `ViewID` for views.
+
+  - **Type-specific placeholders**:
+
+    - Element cards: `[this ElementID]` (`DmaID/ElementID`) and `[this element]` (name), e.g., `#https://<DMAIP>/app/<app-ID>?embed&elementId=[this ElementID]`.
+    - View cards: `[this ViewID]` (`ViewID`) and `[this view]` (name), e.g., `#https://<DMAIP>/app/<app-ID>?embed&viewId=[this ViewID]`.
+    - Service cards: `[this ServiceID]` (`DmaID/ServiceID`) and `[this service]` (name), e.g., `#https://<DMAIP>/app/<app-ID>?embed&serviceId=[this ServiceID]`.
+    - Custom properties: `[property:<PropertyName>]` (with `ForcePropertyFromPage` in **Options**).
+
+  > [!IMPORTANT]
+  > Use `[this ElementID]` (with square brackets) rather than `<ElementID>` unless the shape itself also has an `Element` shape data field.
+
+   Depending on the client and authentication setup, users may need to sign in again inside the embedded page. Test this with a regular user account before you roll it out.
 
 When users have switched over, you can remove the original Visual Overview, or keep only the page that embeds the new app. Store the source workspace of the new app, including `plan.md` and the `reference` folder, in a repository, so that it can be maintained later.
