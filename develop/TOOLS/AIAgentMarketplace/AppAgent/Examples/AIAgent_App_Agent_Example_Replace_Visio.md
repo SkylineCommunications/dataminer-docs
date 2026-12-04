@@ -11,18 +11,18 @@ A web app can offer a responsive layout that works on any screen size, and it ca
 
 The agent analyzes the visual overview from two sources, so that you do not have to document it yourself:
 
-- **The Visio file (.vsdx)** tells the agent *what* each shape does. A .vsdx file is a ZIP package with XML files, from which the agent can read the pages, the shapes, their [shape data](xref:Overview_of_DataMiner_shape_data_fields), and any context-bound [placeholders](xref:Placeholders_for_variables_in_shape_data_values).
-- **The visual overview in the browser** shows the agent *how* it looks and behaves with real data. The agent takes screenshots and clicks through the pages.
+- **The Visio file (.vsdx)** tells the agent **what** each shape does. A .vsdx file is a ZIP package with XML files, from which the agent can read the pages, the shapes, their [shape data](xref:Overview_of_DataMiner_shape_data_fields), and any context-bound [placeholders](xref:Placeholders_for_variables_in_shape_data_values).
+- **The visual overview in the browser** shows the agent **how** it looks and behaves with real data. The agent takes screenshots and clicks through the pages.
 
 > [!NOTE]
 > In the web apps, a visual overview is rendered on the DataMiner Agent and sent to the browser as images. The captured network traffic therefore does not show which data each shape uses. This is why the agent also needs the .vsdx file.
 
 ## Prerequisites
 
-- The App agent is [installed](xref:AIAgent_App_Agent_Getting_Started#installing-the-agent), and you meet all [prerequisites](xref:AIAgent_App_Agent_Getting_Started#prerequisites).
+- The App agent is [installed](xref:AIAgent_App_Agent_Getting_Started#installing-the-agent), and all its[prerequisites](xref:AIAgent_App_Agent_Getting_Started#prerequisites) are met.
 - Your AI client has a browser tool the agent can use. See [Letting the agent inspect your DataMiner System](xref:AIAgent_App_Agent_Using#letting-the-agent-inspect-your-dataminer-system).
 - The visual overview is available on a non-production DataMiner System with representative data.
-- You have the Visio file (.vsdx) of the visual overview, e.g., by opening it in edit mode in DataMiner Cube and saving a copy.
+- You have the Visio file (.vsdx) of the visual overview. You can for example get it by opening the visual overview in edit mode in DataMiner Cube and saving a copy.
 - The visual overview can be opened in a browser, e.g., in a dashboard with a [visual overview component](xref:DashboardVisualOverview). Note the URL.
 
 ## Overview

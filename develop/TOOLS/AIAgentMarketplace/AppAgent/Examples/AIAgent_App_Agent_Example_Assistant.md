@@ -12,7 +12,7 @@ In this example, you use the [DataMiner App agent](xref:AIAgent_App_Agent) to ad
 
 ## Prerequisites
 
-- The App agent is [installed](xref:AIAgent_App_Agent_Getting_Started#installing-the-agent), and you meet all [prerequisites](xref:AIAgent_App_Agent_Getting_Started#prerequisites).
+- The App agent is [installed](xref:AIAgent_App_Agent_Getting_Started#installing-the-agent), and all its[prerequisites](xref:AIAgent_App_Agent_Getting_Started#prerequisites) are met.
 - An app that was built with the App agent, e.g., the app from [Building an app from scratch](xref:AIAgent_App_Agent_Example_From_Scratch).
 - The [Assistant DxM](xref:DataMinerCoreModules#assistant), with the [DataMiner Assistant app](xref:Intelligence_Assistant_app) enabled.
 - The users of the app have access to the DataMiner Assistant.

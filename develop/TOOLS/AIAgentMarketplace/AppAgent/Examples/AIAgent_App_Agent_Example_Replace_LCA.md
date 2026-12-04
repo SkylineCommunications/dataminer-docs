@@ -14,7 +14,7 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
 
 ## Prerequisites
 
-- The App agent is [installed](xref:AIAgent_App_Agent_Getting_Started#installing-the-agent), and you meet all [prerequisites](xref:AIAgent_App_Agent_Getting_Started#prerequisites).
+- The App agent is [installed](xref:AIAgent_App_Agent_Getting_Started#installing-the-agent), and all its[prerequisites](xref:AIAgent_App_Agent_Getting_Started#prerequisites) are met.
 - Your AI client has a browser tool the agent can use. See [Letting the agent inspect your DataMiner System](xref:AIAgent_App_Agent_Using#letting-the-agent-inspect-your-dataminer-system).
 - The low-code app is available on a non-production DataMiner System, with representative data. If the app only exists on a production system, make a copy of it available on a test system first.
 - You have access to the low-code app, and preferably edit rights.
