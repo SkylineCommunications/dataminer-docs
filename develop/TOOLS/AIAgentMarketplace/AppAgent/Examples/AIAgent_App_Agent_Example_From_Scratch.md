@@ -7,8 +7,6 @@ description: "Step-by-step example: build a site health overview app from scratc
 
 In this example, you use the [DataMiner App agent](xref:AIAgent_App_Agent) to build a new app from scratch: a **site health overview** for a network operations center (NOC). The app shows all sites with their worst active alarm, and lets operators drill down to the elements and alarms of a site.
 
-Expected duration: 1 to 2 hours, depending on the number of milestones.
-
 ## Prerequisites
 
 - The App agent is [installed](xref:AIAgent_App_Agent_Getting_Started#installing-the-agent), and all its [prerequisites](xref:AIAgent_App_Agent_Getting_Started#prerequisites) are met.
@@ -83,7 +81,7 @@ For every milestone in the plan, start a new chat with the plan and hand-off con
 
 1. On the DataMiner landing page, click the arrow next to *Add* > *Upload App*, and select the ZIP file.
 
-   The app will be uploaded as a draft and will open automatically in DataMiner.
+   The app will be uploaded as a draft and will open automatically.
 
 1. Check the draft milestone with real data. For example:
 
@@ -91,7 +89,9 @@ For every milestone in the plan, start a new chat with the plan and hand-off con
    - Does the color of a tile change when an alarm is raised or cleared?
    - Does the detail panel show the correct elements and alarms?
 
-1. If something does not look right, describe what you see and what you expected, e.g., "The tile of site Brussels is green, but there is a major alarm on element BRU-ENC-01". You can also ask the agent to [open the app in the browser](xref:AIAgent_App_Agent_Using#letting-the-agent-inspect-your-dataminer-system) and check it itself.
+1. If something does not look right, describe what you see and what you expected, e.g., "The tile of site Brussels is green, but there is a major alarm on element BRU-ENC-01".
+
+   You can also ask the agent to [open the app in the browser](xref:AIAgent_App_Agent_Using#letting-the-agent-inspect-your-dataminer-system) and check it itself.
 
 1. When the milestone is OK, commit the workspace to Git, and let the agent mark the milestone as done in `plan.md`.
 
@@ -113,4 +113,9 @@ For a larger improvement, ask the agent to add it to `plan.md` as a new mileston
 
 ## Step 7: Publish the app
 
-When you are ready to make the app available to users, click the *Publish app* icon in the upper-right corner of the header bar, and configure its [security settings](xref:LowCodeApps_security_config). Once published, the app appears automatically on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page). See [Deploying an app](xref:AIAgent_App_Agent_Deploying) for more information.
+When you are ready to make the app available to users, click the *Publish app* icon in the upper-right corner of the header bar, and configure its [security settings](xref:LowCodeApps_security_config).
+
+Once published, the app will automatically be shown on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page).
+
+> [!TIP]
+> See also: [Deploying an app](xref:AIAgent_App_Agent_Deploying)
