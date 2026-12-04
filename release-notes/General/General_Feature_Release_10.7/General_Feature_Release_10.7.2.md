@@ -1,6 +1,6 @@
 ---
 uid: General_Feature_Release_10.7.2
-description: "Release notes for General Feature Release 10.7.2, including prerequisites, new features, enhancements, and fixes planned for this release."
+description: "Release notes for General Feature Release 10.7.2, including prerequisites, new features, enhancements, and fixes."
 ---
 
 # General Feature Release 10.7.2 - Preview
