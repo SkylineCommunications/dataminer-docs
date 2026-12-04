@@ -10,7 +10,7 @@ description: "Follow these instructions to upgrade a DataMiner Agent using DataM
 
 This page describes how to start a DataMiner upgrade from DataMiner Taskbar Utility. Select the tab for the upgrade flow you want to use.
 
-From DataMiner 10.7.0/10.7.1 onwards, the *New upgrades* option is available by default on eligible DataMiner Systems when Orchestrator DxM 1.11.0 or later is available. You still need to turn on the *New upgrades* toggle to use this flow. Select the *New upgrades* tab below for the procedure. If the option is not shown, the Classic flow is used.
+From DataMiner 10.7.0/10.7.1 onwards, the *New upgrades* option is available on eligible DataMiner Systems with Orchestrator DxM 1.11.0 or later. Taskbar Utility opens each upgrade window with the switch off. Leave it off to use the Classic flow (the default), or turn it on to use *New upgrades*.
 
 ## Before upgrading your DataMiner System
 
@@ -65,7 +65,7 @@ You can also double-click an upgrade package saved in a temporary folder on one 
    > [!WARNING]
    > To make sure the system functions correctly, **all DMAs** in a cluster must run the **same DataMiner version**.
    >
-   > This also means that, aside from the Failover options mentioned below, rolling upgrades are not supported in the Classic flow. Upgrading a local Agent in the DMS while other non-upgraded Agents remain running is not supported and can potentially cause severe data corruption. For the New upgrades Rolling workflow, see [Upgrading a DataMiner System with New upgrades](xref:Upgrading_a_DataMiner_System).
+   > This also means that, aside from the Failover options mentioned below, rolling upgrades are not supported in the Classic flow. Upgrading a local Agent in the DMS while other non-upgraded Agents remain running is not supported and can potentially cause severe data corruption. To perform a rolling upgrade, use [New upgrades in System Center](xref:Upgrading_a_DataMiner_System#running-the-upgrade).
 
 1. If you do not want to use the [default upgrade options](xref:Configuring_the_default_upgrade_options) settings, expand the *Upgrade options* section and select the necessary upgrade options.
 

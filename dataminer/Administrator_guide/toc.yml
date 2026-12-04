@@ -61,21 +61,24 @@ items:
             topicUid: DataMiner_MR_vs_FR
           - name: Preparing to upgrade a DataMiner Agent
             topicUid: Preparing_to_upgrade_a_DataMiner_Agent
-          - name: New upgrades
-            topicUid: Upgrading_a_DataMiner_System
-            items:
-              - name: Using a rolling upgrade script
-                topicUid: Using_a_rolling_upgrade_script
-              - name: Troubleshooting New upgrades
-                topicUid: Troubleshooting_Orchestrator_upgrades
-              - name: Understanding upgrade phases
-                topicUid: Understanding_upgrade_phases
           - name: Upgrading a DataMiner Agent in the Update Center
             topicUid: Upgrading_a_DataMiner_Agent_in_the_Update_Center
           - name: Upgrading a DataMiner Agent using DataMiner Taskbar Utility
             topicUid: Upgrading_a_DataMiner_Agent_using_DataMiner_Taskbar_Utility
           - name: Upgrading a DataMiner Agent in System Center
             topicUid: Upgrading_a_DataMiner_Agent_in_System_Center
+            items:
+              - name: Classic upgrade (default)
+                topicUid: Classic_upgrade_in_System_Center
+              - name: New upgrades
+                topicUid: Upgrading_a_DataMiner_System
+                items:
+                  - name: Understanding upgrade phases
+                    topicUid: Understanding_upgrade_phases
+                  - name: Using a rolling upgrade script
+                    topicUid: Using_a_rolling_upgrade_script
+                  - name: Troubleshooting New upgrades
+                    topicUid: Troubleshooting_Orchestrator_upgrades
           - name: Configuring the default upgrade options
             topicUid: Configuring_the_default_upgrade_options
           - name: Upgrading the DataMiner web apps

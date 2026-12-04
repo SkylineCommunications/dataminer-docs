@@ -5,7 +5,7 @@ description: "Monitor New upgrades executions, investigate failures, and collect
 
 # Troubleshooting New upgrades
 
-For an overview of the upgrade flows and phases, see [Upgrading a DataMiner System with New upgrades](xref:Upgrading_a_DataMiner_System).
+For the procedure and upgrade options, see [New upgrades in System Center](xref:Upgrading_a_DataMiner_System).
 
 ## Monitoring the upgrade in Cube
 

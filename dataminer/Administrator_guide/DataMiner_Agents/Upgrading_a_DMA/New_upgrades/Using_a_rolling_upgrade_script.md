@@ -7,7 +7,7 @@ description: "Configure and use the automation script that runs before and after
 
 During a New upgrades Rolling upgrade, you can run an automation script before and after each Agent's offline upgrade. This lets you perform actions such as swarming elements away from an Agent before that Agent is upgraded.
 
-For the complete upgrade procedure, see [Upgrading a DataMiner System with New upgrades](xref:Upgrading_a_DataMiner_System).
+For the complete upgrade procedure, see [New upgrades in System Center](xref:Upgrading_a_DataMiner_System#running-the-upgrade).
 
 ## How the script works
 

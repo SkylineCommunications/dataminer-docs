@@ -19,25 +19,6 @@ description: "Find out about the different ways you can upgrade a DataMiner Agen
 > - You can [configure the default options](xref:Configuring_the_default_upgrade_options) for upgrades in System Center.
 > - DMPs can be upgraded in System Center like regular DMAs, though additional options will be available in the upgrade window. If the DMP is not ready for an upgrade, or no connection can be established, by default after 10 seconds a warning will appear.
 
-## Choosing an upgrade workflow
-
-From DataMiner 10.7.0/10.7.1 onwards, you can use **New upgrades** when Orchestrator DxM 1.11.0 or later is available. In Cube and DataMiner Taskbar Utility, the *New upgrades* switch lets you choose between the New upgrades and Classic flows.
-
-When it is available, the New upgrades flow is generally the better fit. Compared with the Classic flow, it offers:
-
-- Increased System availability during upgrades. The online upgrade phase runs in parallel across all selected Agents, and a Rolling upgrade limits the offline upgrade phase to one Agent at a time.
-- Separate prerequisite checks after the package has been uploaded. You can correct reported problems and run the checks again without uploading the package again.
-- Rolling upgrades for supported package transitions.
-- An automation script can run between the upgrades of individual Agents during a Rolling upgrade, for example to run automated swarming actions.
-
-The Classic flow remains available when the New upgrades flow is not supported or enabled for the System.
-
-For detailed New upgrades procedures, see:
-
-- [Upgrading a DataMiner System with New upgrades](xref:Upgrading_a_DataMiner_System)
-- [Using a rolling upgrade script](xref:Using_a_rolling_upgrade_script)
-- [Troubleshooting New upgrades](xref:Troubleshooting_Orchestrator_upgrades)
-
 ## Upgrade procedures
 
 ### Upgrading a DataMiner Agent in the Update Center
@@ -58,7 +39,7 @@ DataMiner Taskbar Utility supports both the New upgrades and Classic flows. For 
 
 You can also start an upgrade from the Agents page in DataMiner Cube’s System Center. You will need to download the necessary upgrade package(s) from the [DataMiner Software](https://community.dataminer.services/downloads/) page to do so.
 
-DataMiner Cube’s System Center supports both the New upgrades and Classic flows. For details, see [Upgrading a DataMiner Agent in System Center](xref:Upgrading_a_DataMiner_Agent_in_System_Center).
+See [Upgrading a DataMiner Agent in System Center](xref:Upgrading_a_DataMiner_Agent_in_System_Center) for the default Classic procedure and the *New upgrades* procedure, including rolling upgrades.
 
 ## Upgrading across major versions
 

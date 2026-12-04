@@ -25,9 +25,9 @@ This Feature Release of the DataMiner Cube client application contains the same 
 When, in System Center, you click *Upgrade* after selecting an Agent on the *Agents* page, the *New upgrades* toggle button at the top of the upgrade window now allows you to select one of two upgrade flows:
 
 - The (default) **Classic** flow upgrades Agents using the traditional upgrade process.
-- The (optional) **Orchestrator** flow offers increased System availability during upgrades, optional separate prerequisite checks, and rolling updates.
+- The (optional) **New Upgrade** flow offers increased System availability during upgrades, optional separate prerequisite checks, and rolling updates.
 
-Rolling updates are only available in the Orchestrator flow. They do not guarantee uninterrupted DataMiner functionality. The availability of DataMiner functionality during an upgrade depends on your System and on any swarming performed by an automation script.
+Rolling updates are only available in the New Upgrade flow. They do not guarantee uninterrupted DataMiner functionality. The availability of DataMiner functionality during an upgrade depends on your System and on any swarming performed by an automation script.
 
 ## New features
 
