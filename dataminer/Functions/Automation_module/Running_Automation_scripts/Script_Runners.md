@@ -1,6 +1,6 @@
 ---
 uid: Script_Runners
-description: Learn how automation scripts can be grouped per solution and executed in a separate script runner process, and which default hint paths are used.
+description: "Learn how automation scripts can be grouped per solution and executed in a separate script runner process, and which default hint paths are used."
 ---
 
 # Script runners
