@@ -1,15 +1,17 @@
 ---
 uid: Uploading_an_integrated_app
-description: Learn how to upload an integrated app to your DataMiner System from the landing page and publish it so that other users can open it.
+description: "Learn how to upload an app to your DataMiner System from the landing page and publish it so that other users can open it."
 ---
 
-# Uploading and publishing an integrated app
+# Uploading and publishing an app
 
-From DataMiner 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 onwards<!-- RN 45878 -->, you can upload an integrated app to your DataMiner System from the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page). Integrated apps are always uploaded as a draft. Once you have checked the app, you can publish it.
+From DataMiner 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 onwards<!-- RN 45878 -->, you can upload an app to your DataMiner System from the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page). Apps are always uploaded as a draft. Once you have checked the app, you can publish it.
 
-## Uploading an integrated app
+This **does not apply for low-code apps**, which do not need to be uploaded.
 
-To upload an integrated app:
+## Uploading an app
+
+To upload an app:
 
 1. Make sure you have a ZIP file containing the app.
 
@@ -26,18 +28,18 @@ To upload an integrated app:
 
    The app will be added as a draft and will open automatically.
 
-   On the DataMiner landing page, the app will be placed in the section in which you uploaded it, unless the app itself specifies other sections. Note that draft apps are hidden on the landing page by default. To see them after closing the app, enable the *Show drafts* toggle next to the search bar.
+   On the DataMiner landing page, the app will be placed in the section in which you uploaded it, unless the app itself specifies other sections. Note that draft apps are hidden on the landing page by default. To see them after closing the app, enable the *Show drafts* toggle button next to the search bar.
 
 > [!NOTE]
 > If the app has the same ID as an app that is already available on your DataMiner System, uploading it will deploy or overwrite the draft version of that existing app. The published version will not change until you publish the app.
 
 The *Add* menu also allows you to browse the Catalog, so you can deploy an app from there, and to create an app in the low-code editor.
 
-## Publishing an integrated app
-
-Draft apps are not shown by default on the DataMiner landing page. After you close the app, you will only find it on the landing page if you show draft apps. See [Opening an app](xref:DataMiner_Apps#opening-an-app).
+## Publishing an app
 
 To publish a draft app:
+
+1. Make sure draft apps are shown, using the *Show drafts* toggle button next to the search bar if necessary.
 
 1. Open the draft version of the app and check that it works as expected.
 

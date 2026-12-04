@@ -7,9 +7,12 @@ description: "Get started with the DataMiner App agent: check the prerequisites,
 
 ## Prerequisites
 
-- A supported AI client with the `dataminer-apps` plugin installed. See [Installing the agent](#installing-the-agent).
-- A DataMiner System running DataMiner 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 or higher. [DataMiner Intelligence](xref:Intelligence_Getting_Started) is not required by default, and is only needed if you want to use AI-assisted data discovery or [integrate the DataMiner Assistant into your app](xref:AIAgent_App_Agent_Example_Assistant).
+- A DataMiner System running DataMiner 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 or higher.
+
+  Optionally, to use AI-assisted data discovery or [integrate the DataMiner Assistant into your app](xref:AIAgent_App_Agent_Example_Assistant), make sure [DataMiner Intelligence](xref:Intelligence_Getting_Started) is enabled in the DataMiner System.
+
 - [Node.js](https://nodejs.org/en/download) (LTS version) and [Git](https://git-scm.com/install/) installed on the machine where you run the AI client.
+
 - A DataMiner user account with the necessary [permissions](xref:DataMiner_user_permissions#modules--user-definable-apps) to access the DataMiner data and upload and publish apps.
 
 ## Installing the agent

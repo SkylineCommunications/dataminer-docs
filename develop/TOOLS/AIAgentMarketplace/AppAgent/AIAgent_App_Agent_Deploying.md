@@ -27,7 +27,7 @@ Before you upload the app, verify the build and ZIP package in your workspace:
 
 ## Step 2: Upload the app as a draft
 
-Upload and publish the ZIP file as detailed under [Uploading and publishing an integrated app](xref:Uploading_an_integrated_app).
+Upload and publish the ZIP file as detailed under [Uploading and publishing an app](xref:Uploading_an_integrated_app).
 
 ## Step 3: Test and publish the app
 

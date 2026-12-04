@@ -90,11 +90,11 @@ When starting out, it is tempting to keep everything in one massive prompt or ch
 
 ## Data and actions
 
-- **Describe data needs, not API calls.** The app communicates with DataMiner through the DataMiner network bridge rather than direct API calls, and reads data by running GQI queries through that bridge. Describe *which* data you need, e.g., "all active alarms of the elements in the Encoders view", and let the agent discover the query. Do not ask it to use specific Web Services methods to retrieve elements or parameters directly. See [How it works](xref:AIAgent_App_Agent_How_It_Works#communicating-with-dataminer).
+- **Describe data needs, not API calls.** The app communicates with DataMiner through the DataMiner network bridge rather than direct API calls, and reads data by running GQI queries through that bridge. Describe **which data** you need, e.g., "all active alarms of the elements in the Encoders view", and let the agent discover the query. Do not ask to use specific Web Services methods to retrieve elements or parameters directly. See [How it works](xref:AIAgent_App_Agent_How_It_Works#communicating-with-dataminer).
 
 - **Check the discovered queries.** If the app shows unexpected data, ask the agent which query it uses for that part of the app, and verify the query in a low-code app or dashboard with the [query builder](xref:About_GQI).
 
-- **Use automation scripts for actions.** For anything that changes data in DataMiner, prefer an existing, tested automation script. The app then only starts the script and shows its result. Creating the script itself is outside the scope of the App agent.
+- **Use automation scripts for actions.** For anything that changes data in DataMiner, use an existing, tested automation script if possible. The app then only starts the script and shows its result. Creating the script itself is outside the scope of the App agent.
 
 ## Security
 

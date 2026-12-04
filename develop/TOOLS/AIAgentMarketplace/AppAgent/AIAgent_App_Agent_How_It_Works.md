@@ -9,7 +9,7 @@ This page gives a short technical overview of the apps built by the [DataMiner A
 
 ```mermaid
 flowchart LR
-    U[User] -->|Signs in| Host["DataMiner App Framework<br/>(Sign-in, permissions, header bar)"]
+    U[User] -->|Signs in| Host["DataMiner App Framework<br/>(sign-in, permissions, header bar)"]
     Host <-->|"postMessage bridge &<br/>Network Port v1 (MessageChannel)"| App["Sandboxed iframe<br/>(Opaque origin: static app)"]
     Host -->|"HTTP: /API/v1/Json.asmx"| DMA[DataMiner Agent]
     Host <-->|"WebSocket: GQI pages and updates"| DMA
@@ -43,7 +43,7 @@ The app uses the DataMiner API through the bridge for two main data and action p
 | Reading data | Running [GQI](xref:About_GQI) queries through the query session methods of the [DataMiner Web Services API](xref:Using_the_Web_Services_v1). |
 | Changing data | Executing automation scripts with [ExecuteAutomationScriptWithOutput](xref:ExecuteAutomationScriptWithOutput). |
 
-GQI is therefore not a separate API: it is the way the app *reads* data through the Web Services API. The agent deliberately does not use the older Web Services methods that retrieve specific objects directly, e.g., methods to get elements, parameters, or alarms. GQI covers data sources including elements, parameter tables, alarms, services, DOM instances, and [custom ad hoc data sources](xref:GQI_Ad_hoc_data_sources).
+GQI is therefore not a separate API: it is the way the app **reads** data through the Web Services API. The agent deliberately does not use the older Web Services methods that retrieve specific objects directly, e.g., methods to get elements, parameters, or alarms. GQI covers data sources including elements, parameter tables, alarms, services, DOM instances, and [custom ad hoc data sources](xref:GQI_Ad_hoc_data_sources).
 
 ### Retrieving data
 

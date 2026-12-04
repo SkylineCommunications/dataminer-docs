@@ -7,7 +7,7 @@ description: "Discover the DataMiner App agent, an AI agent that builds static w
 
 The DataMiner App agent is an AI agent from the [AI Agent marketplace](xref:AIAgentMarketplace) that builds custom web applications that run inside DataMiner. You describe the app you need in plain language, and the agent sets up the project, finds the right DataMiner data, implements the user interface, tests it, and produces a build that you can upload to your DataMiner System.
 
-> [!NOTE]
+> [!TIP]
 > Using the DataMiner App agent in an IDE is a first step toward an embedded agent experience in the [DataMiner Assistant](xref:Intelligence_Assistant_app) chat, which will also allow you to create apps directly in DataMiner.
 
 The agent is included in the `dataminer-apps` plugin. In your AI client, it is listed as *DataMiner App agent* (agent ID `dataminer-app-builder`).
