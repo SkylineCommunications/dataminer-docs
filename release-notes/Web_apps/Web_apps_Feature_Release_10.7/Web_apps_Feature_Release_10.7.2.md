@@ -143,6 +143,14 @@ When you opened a low-code app draft for editing, the draft could be loaded twic
 
 From now on, the draft will be loaded only once, and opening it for editing will no longer save an unchanged app icon.
 
+#### DataMiner Assistant: Working duration could differ in chat history [ID 47282]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When you reopened a saved conversation in DataMiner Assistant, the displayed working duration could differ from the duration shown during the live chat.
+
+Saved replies now retain the time the reply started rather than the time it finished, so the thinking and working durations better match those shown during the live chat.
+
 #### Dashboards/Low-Code Apps - Node edge graph component: Connections could disappear during data refreshes [ID 47285]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
