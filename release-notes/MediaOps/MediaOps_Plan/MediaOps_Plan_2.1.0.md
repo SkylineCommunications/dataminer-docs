@@ -96,6 +96,16 @@ The full solution installer now checks that SDM DevPack 1.1.0 is present and rep
 
 This check applies only to the full solution installer. The scripts-only package does not run prerequisite checks.
 
+### Repositories now support partial reads [ID 47318]
+
+Repositories now support partial reads, allowing callers to select only the fields they need. `ReadPartial` and `ReadPartialPaged` are available for jobs, recurring jobs, workflows, relationships and relationship object types, resources and resource pools, resource properties, properties (including scheduling properties), capabilities, capacities, configurations, and property setting collections. Where supported, callers can also filter and order results, set limits, and choose default or custom page sizes. Results preserve regular-read values and ordering, and do not expose unselected fields.
+
+DOM select reads require DataMiner 10.6.0/10.6.1 or later. Capabilities, capacities, and configurations are backed by profile parameters without native select reads, so those repositories read full objects before projecting selected fields and do not gain a performance improvement. When stored data cannot be reliably matched field by field, including some legacy job data, the affected objects are read in full to preserve correctness. Existing full-read behavior is unchanged.
+
+In a recorded test reading 50 jobs with 10 nodes each, a partial read of the name took about 67 ms, compared with about 32.4 seconds for a full read.
+
+Capacity field projection is also fixed: the `ID` and `Has*` exposers now return values, and unset range minimum/maximum, step-size, and decimals values project as 0. Use the corresponding `Has*` exposers to check whether those values are set.
+
 ## Fixes
 
 ### Unavailable job resources reported without an error message [ID 47125]

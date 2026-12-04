@@ -20,7 +20,7 @@ description: "Read the release notes for MediaOps Plan 2.0.3, including fixes fo
 
 ## Fixes
 
-### Recurring job panel could remain empty after 'View Recurrence' was selected [ID 47279]
+### Scheduling: Recurring job panel could remain empty after 'View Recurrence' was selected [ID 47279]
 
 When the *View Recurrence* action was selected on a job in the Scheduling timeline, it could occur that the recurring job panel stayed empty.
 
@@ -29,3 +29,13 @@ When the *View Recurrence* action was selected on a job in the Scheduling timeli
 When you ran the *Resource Scheduling General Setup* script and a *Scheduling* job type category already existed, the script could fail or create a duplicate category. This could happen if the category had been created or customized manually.
 
 The script now checks for an existing *Scheduling* category before creating one. If it finds one, it keeps the existing category and its customizations.
+
+### Scheduling: Editing a job relationship displayed a missing input prompt [ID 47314]
+
+When you edited an existing relationship of a job in the Scheduling app, a dialog asked you to provide a missing script input parameter.
+
+To prevent this issue, the Scheduling app will now pass the lock ID when the relationship is edited.
+
+### Scheduling: Replaced resources remained visible in job workflows [ID 47316]
+
+When a resource was removed from a running job, it could remain visible in the Scheduling workflow even though it no longer appeared in the nodes list. The visual workflow now hides the replaced resource and its connections.
