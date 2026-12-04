@@ -126,6 +126,12 @@ The existing `ReservationIdToIgnore` property remains dedicated to excluding the
 
 You cannot combine complete-reservation and node-specific exclusions in the same context. If both properties are filled in, the context will be rejected and an error of type `ConflictingReservationExclusions` will be added to the response.
 
+#### DataMiner upgrade: Clearer error messages for the VerifyNatsCluster prerequisite [ID 47276]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+The *VerifyNatsCluster* upgrade prerequisite check will now report more specific error messages instead of the generic "One or more errors occurred" message. This makes it easier to identify issues such as BrokerGateway not running on a local or remote DataMiner Agent.
+
 #### DataMiner upgrade: Service startup checks after module installation [ID 47281]
 
 <!-- MR 10.7.0 - FR 10.7.2 -->
