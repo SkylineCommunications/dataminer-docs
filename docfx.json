@@ -5,7 +5,9 @@
         {
           "files": [
             "src/**.csproj",
-            "assemblies/**.dll",
+            "src/NuGetPackages/bin/Release/net48/Skyline.DataMiner.DataSources.CommunicationGatewayMiddleware.Common.dll",
+            "src/NuGetPackages/bin/Release/net48/Skyline.DataMiner.DataSources.OpenConfig.Gnmi.dll",
+            "src/NuGetPackages/bin/Release/net48/Skyline.DataMiner.DataSources.OpenConfig.Gnmi.Protocol.dll",
             "src/NuGetPackages/bin/Release/net48/Skyline.DataMiner.Core.DataMinerSystem.Automation.dll",
             "src/NuGetPackages/bin/Release/net48/Skyline.DataMiner.Core.DataMinerSystem.Common.dll",
             "src/NuGetPackages/bin/Release/net48/Skyline.DataMiner.Core.DataMinerSystem.Protocol.dll",
