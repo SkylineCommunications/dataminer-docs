@@ -18,7 +18,7 @@ The marketplace supports GitHub Copilot (including in Visual Studio Code), Claud
 |---|---|
 | [DataMiner App agent](xref:AIAgent_App_Agent) | Builds static frontend applications that can be deployed in DataMiner. It provides reusable skills for DataMiner APIs, data discovery, GQI queries, automation scripts, interactive automation scripts, frontend design, testing, and debugging. |
 
-> [!NOTE]
+> [!TIP]
 > Using the marketplace agents in an IDE is a first step toward an embedded agent experience in the [DataMiner Assistant](xref:Intelligence_Assistant_app) chat, which will allow you to create solutions across the DataMiner platform (such as apps, automation scripts, connectors, etc.) directly in DataMiner.
 
 ## Prerequisites
