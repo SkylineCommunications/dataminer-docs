@@ -49,7 +49,7 @@ GQI is therefore not a separate API: it is the way the app **reads** data throug
 
 - **While the app is being built**, the agent signs in to your DataMiner System to discover or validate the GQI queries for each data need (using [DataMiner Intelligence](xref:DataMiner_Intelligence) if enabled).
 
-- **In the app**, the generated queries are embedded as fixed query definitions. The app opens a query session via the network bridge, retrieves the rows page by page over the bridged WebSocket connection, and, for live data, keeps the session open to receive updates when rows are added, changed, or removed. For standard data-driven apps, no AI is used at runtime unless you explicitly integrate the DataMiner Assistant (see [Integrating the DataMiner Assistant into an app](xref:AIAgent_App_Agent_Example_Assistant)).
+- **In the app**, the generated queries are embedded as fixed query definitions. The app opens a query session via the network bridge, retrieves the rows page by page over the bridged WebSocket connection, and, for live data, keeps the session open to receive updates when rows are added, changed, or removed. For standard data-driven apps, no AI is used at runtime unless you explicitly integrate a DataMiner Intelligence agent (see [Integrating a DataMiner Intelligence agent into an app](xref:AIAgent_App_Agent_Example_Assistant)).
 
 This means that the app shows the same data as a low-code app with the same query, and it respects the same permissions.
 

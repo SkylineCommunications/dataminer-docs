@@ -7034,7 +7034,7 @@ items:
                       topicUid: AIAgent_App_Agent_Example_Replace_LCA
                     - name: Replacing a visual overview
                       topicUid: AIAgent_App_Agent_Example_Replace_Visio
-                    - name: Integrating the DataMiner Assistant
+                    - name: Integrating a DataMiner Intelligence agent into an app
                       topicUid: AIAgent_App_Agent_Example_Assistant
     - name: DataMiner Integration Studio (DIS)
       items:

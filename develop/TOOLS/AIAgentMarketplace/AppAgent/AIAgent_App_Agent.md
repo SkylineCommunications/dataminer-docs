@@ -30,7 +30,7 @@ The following detailed walkthroughs are available:
 - [Building an app from scratch](xref:AIAgent_App_Agent_Example_From_Scratch)
 - [Replacing an existing low-code app](xref:AIAgent_App_Agent_Example_Replace_LCA)
 - [Replacing a visual overview](xref:AIAgent_App_Agent_Example_Replace_Visio)
-- [Integrating the DataMiner Assistant into an app](xref:AIAgent_App_Agent_Example_Assistant)
+- [Integrating a DataMiner Intelligence agent into an app](xref:AIAgent_App_Agent_Example_Assistant)
 
 > [!IMPORTANT]
 > The agent is experimental. You remain responsible for reviewing and testing all generated work before you use it in a production environment.
