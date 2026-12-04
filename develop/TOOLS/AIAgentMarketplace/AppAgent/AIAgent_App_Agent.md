@@ -29,7 +29,7 @@ The following detailed walkthroughs are available:
 - [Getting started with the DataMiner App agent](xref:AIAgent_App_Agent_Getting_Started)
 - [Building an app from scratch](xref:AIAgent_App_Agent_Example_From_Scratch)
 - [Replacing an existing low-code app](xref:AIAgent_App_Agent_Example_Replace_LCA)
-- [Replacing a Visual Overview](xref:AIAgent_App_Agent_Example_Replace_Visio)
+- [Replacing a visual overview](xref:AIAgent_App_Agent_Example_Replace_Visio)
 - [Integrating the DataMiner Assistant into an app](xref:AIAgent_App_Agent_Example_Assistant)
 
 > [!IMPORTANT]

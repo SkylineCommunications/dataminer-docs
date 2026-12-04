@@ -82,7 +82,7 @@ When starting out, it is tempting to keep everything in one massive prompt or ch
 
 - **Make one change at a time.** Within a milestone, and after the first version, ask for one visible change per prompt. Small steps are easier to review, and the agent is less likely to break something that already works.
 
-- **Let the agent look instead of describing it yourself.** When the app replaces or extends something that already exists in DataMiner, such as a low-code app, a dashboard, or a Visual Overview, let the agent [open it in a browser](xref:AIAgent_App_Agent_Using#letting-the-agent-inspect-your-dataminer-system) and inspect it. The agent can take screenshots and capture the requests the existing screen makes, which is faster and more accurate than writing down everything yourself. See the practical examples for [low-code apps](xref:AIAgent_App_Agent_Example_Replace_LCA) and [Visual Overview](xref:AIAgent_App_Agent_Example_Replace_Visio).
+- **Let the agent look instead of describing it yourself.** When the app replaces or extends something that already exists in DataMiner, such as a low-code app, a dashboard, or a visual overview, let the agent [open it in a browser](xref:AIAgent_App_Agent_Using#letting-the-agent-inspect-your-dataminer-system) and inspect it. The agent can take screenshots and capture the requests the existing screen makes, which is faster and more accurate than writing down everything yourself. See the practical examples for [Low-Code Apps](xref:AIAgent_App_Agent_Example_Replace_LCA) and [Visual Overview](xref:AIAgent_App_Agent_Example_Replace_Visio).
 
 - **Attach other references.** A sketch, a mockup, or a document that describes the process the app supports helps the agent understand what you want.
 

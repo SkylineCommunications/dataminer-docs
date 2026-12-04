@@ -7032,7 +7032,7 @@ items:
                       topicUid: AIAgent_App_Agent_Example_From_Scratch
                     - name: Replacing a low-code app
                       topicUid: AIAgent_App_Agent_Example_Replace_LCA
-                    - name: Replacing a Visual Overview
+                    - name: Replacing a visual overview
                       topicUid: AIAgent_App_Agent_Example_Replace_Visio
                     - name: Integrating the DataMiner Assistant
                       topicUid: AIAgent_App_Agent_Example_Assistant

@@ -83,7 +83,7 @@ If something does not work as expected on the DataMiner System, describe the beh
 
 ## Letting the agent inspect your DataMiner System
 
-The agent can use [Playwright](https://playwright.dev/) to open pages of your DataMiner System in a browser that you share with it. This works for the app it builds, but also for existing screens, such as a low-code app, a dashboard, or a Visual Overview in the web apps. The agent can then:
+The agent can use [Playwright](https://playwright.dev/) to open pages of your DataMiner System in a browser that you share with it. This works for the app it builds, but also for existing screens, such as a low-code app, a dashboard, or a visual overview in the web apps. The agent can then:
 
 - Take screenshots of every page and panel, in different states.
 - Click through the screen to see how it behaves, e.g., which panel opens when a row is selected.
