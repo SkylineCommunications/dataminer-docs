@@ -10,11 +10,11 @@ In this example, you use the [DataMiner App agent](xref:AIAgent_App_Agent) to re
 Instead of documenting the low-code app yourself, you let the agent open it in a browser and analyze it. The agent sees the app as users see it, and captures the GQI queries and automation script calls the app makes. You then review the analysis, let the agent plan the rebuild in milestones, and build and validate it one milestone at a time.
 
 > [!TIP]
-> You do not need to replace a low-code app that works well. Consider a replacement when the low-code app is hard to maintain, slow because of many components and queries, or when users ask for an experience that the low-code tools cannot offer.
+> If a low-code app works well, there is no need to replace it. Consider a replacement when the low-code app is hard to maintain, when it is slow because of many components and queries, or when users ask for an experience that the low-code tools cannot offer.
 
 ## Prerequisites
 
-- The App agent is [installed](xref:AIAgent_App_Agent_Getting_Started#installing-the-agent), and all its[prerequisites](xref:AIAgent_App_Agent_Getting_Started#prerequisites) are met.
+- The App agent is [installed](xref:AIAgent_App_Agent_Getting_Started#installing-the-agent), and all its [prerequisites](xref:AIAgent_App_Agent_Getting_Started#prerequisites) are met.
 - Your AI client has a browser tool the agent can use. See [Letting the agent inspect your DataMiner System](xref:AIAgent_App_Agent_Using#letting-the-agent-inspect-your-dataminer-system).
 - The low-code app is available on a non-production DataMiner System, with representative data. If the app only exists on a production system, make a copy of it available on a test system first.
 - You have access to the low-code app, and preferably edit rights.
@@ -85,7 +85,9 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
 
    If your AI client does not have a Plan mode, add "Do not write code yet." to the prompt.
 
-1. Review the plan, and check in particular how the agent translates the low-code app concepts. The following table shows how they are typically translated:
+1. Review the plan, and check in particular how the agent translates the low-code app concepts.
+
+   The following table shows how they are typically translated:
 
    | Low-code app concept | In the app built by the agent |
    |---|---|
@@ -109,7 +111,9 @@ Repeat the following for every build milestone in `plan.md`:
 
    Do not share credentials in chat.
 
-1. Let the agent finish the implementation, the tests, and the build. Package and upload the build as a draft in DataMiner as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying).
+1. Let the agent finish the implementation, the tests, and the build.
+
+1. Package and upload the build as a draft in DataMiner as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying).
 
 1. Let the agent compare the new app with the low-code app in the browser. For example:
 

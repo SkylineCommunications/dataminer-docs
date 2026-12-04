@@ -19,7 +19,7 @@ The agent analyzes the visual overview from two sources, so that you do not have
 
 ## Prerequisites
 
-- The App agent is [installed](xref:AIAgent_App_Agent_Getting_Started#installing-the-agent), and all its[prerequisites](xref:AIAgent_App_Agent_Getting_Started#prerequisites) are met.
+- The App agent is [installed](xref:AIAgent_App_Agent_Getting_Started#installing-the-agent), and all its [prerequisites](xref:AIAgent_App_Agent_Getting_Started#prerequisites) are met.
 - Your AI client has a browser tool the agent can use. See [Letting the agent inspect your DataMiner System](xref:AIAgent_App_Agent_Using#letting-the-agent-inspect-your-dataminer-system).
 - The visual overview is available on a non-production DataMiner System with representative data.
 - You have the Visio file (.vsdx) of the visual overview. You can for example get it by opening the visual overview in edit mode in DataMiner Cube and saving a copy.
