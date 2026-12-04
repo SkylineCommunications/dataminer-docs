@@ -166,3 +166,11 @@ Data refreshes will no longer cause connections to disappear unexpectedly.
 Restoring a connection in a *Node edge graph* component after the node data had refreshed could display the same connection more than once.
 
 The component will now display a single edge for that connection.
+
+#### DataMiner Assistant: Previous agent's example questions remained clickable after switching agents [ID 47309]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When you switched agents in the Assistant chat, the previous agent's example questions could remain visible and clickable.
+
+The selected agent's name and example questions will now appear immediately, even on a slow connection. Sending messages and clicking example questions will be disabled until the models and reasoning levels have finished loading.
