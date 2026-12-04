@@ -132,49 +132,68 @@ Repeat the following for every build milestone in `plan.md`:
 
 1. Commit the workspace to Git, and let the agent mark the milestone as done in `plan.md`.
 
-For the milestone with actions, such as the switchover, test the action yourself on the test system, and check the result in DataMiner.
+For a milestone with actions, such as the switchover, test the action yourself on the test system, and check the result in DataMiner.
 
 ## Milestone 7: Switch users over
 
 [Upload the app](xref:Uploading_an_integrated_app) and, depending on how users currently open the visual overview, choose one of the following options:
 
-- **Users open the app directly**: Publish the app as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying) and configure its [security settings](xref:LowCodeApps_security_config). Once published, the app appears automatically on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page) for users with permission to access it, or you can share the app URL directly (optionally with a query parameter such as `?serviceId=...` to preselect a specific object; otherwise users can pick the target element, service, or view in the app).
+- [Users open the app directly](#let-users-open-the-app-directly)
+- [Users open the visual overview from DataMiner Cube](#use-the-visual-overview-in-cube)
 
-- **Users open the visual overview from DataMiner Cube**: Publish the app, and during the transition you can embed the new app inside the existing visual overview. In Visio, add a full-page rectangle shape with the following shape data fields:
+When users have fully switched over, you can remove the original visual overview, or keep only the page that embeds the new app. Store the source workspace of the new app, including `plan.md` and the `reference` folder, in a repository, so that it can be maintained later.
 
-  - **Link**: `#https://<DMAIP>/app/<app-ID>?embed`
-    - The leading `#` displays the app inside the shape ([Linking a shape to a webpage](xref:Linking_a_shape_to_a_webpage)).
-    - [`<DMAIP>`](xref:Placeholders_for_variables_in_shape_data_values#dmaip) resolves dynamically to the certificate address, hostname, or IP address of the connected DataMiner Agent.
-    - `?embed` hides the DataMiner header bar inside the shape.
-    - For a reusable Visio template where the app ID is stored in a custom property on the element, service, or view, use `#https://<DMAIP>/app/[property:<PropertyName>]?embed` and add [`ForcePropertyFromPage`](xref:Overview_of_page_and_shape_options#forcepropertyfrompage) to **Options**.
-  - **Dock**: `Top|Bottom|Left|Right`
-    - Stretches the embedded browser to fill the Cube card when the window is resized ([Docking a shape](xref:Docking_a_shape_to_one_or_more_borders_of_a_Visio_drawing)).
-  - **Options**: `UseEdge|SingleSignOn|DisposeWebBrowserWhenNotSelectedPage=false`
-    - [`UseEdge`](xref:Linking_a_shape_to_a_webpage#useedge) renders the app with Microsoft Edge (WebView2).
-    - [`SingleSignOn`](xref:Linking_a_shape_to_a_webpage#singlesignon) passes Cube SSO authentication to the embedded browser.
-    - [`DisposeWebBrowserWhenNotSelectedPage=false`](xref:Linking_a_shape_to_a_webpage#disposewebbrowserwhennotselectedpage) keeps the app alive when users switch Visio tabs.
-    - Add [`ForcePropertyFromPage`](xref:Overview_of_page_and_shape_options#forcepropertyfrompage) if your **Link** URL uses a `[property:<PropertyName>]` placeholder.
+### Let users open the app directly
 
-  To pass the target element, view, or service metadata into a generic app, append query parameters with Visio [placeholders](xref:Placeholders_for_variables_in_shape_data_values) to the **Link** URL:
+Publish the app as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying) and configure its [security settings](xref:LowCodeApps_security_config).
 
-  - **Universal (Element, View, and Service cards)**:
+Once published, the app appears automatically on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page) for users with permission to access it, or you can share the app URL directly (optionally with a query parameter such as `?serviceId=...` to preselect a specific object; otherwise users can pick the target element, service, or view in the app).
 
-    ```txt
-    #https://<DMAIP>/app/<app-ID>?embed&objectId=[This card objectID]&objectName=[This card object]
-    ```
+### Use the visual overview in Cube
 
-    `[This card objectID]` resolves to `DmaID/ID` for elements and services, or `ViewID` for views.
+Publish the app, and embed the new app inside the existing visual overview during the transition to using the new app.
 
-  - **Type-specific placeholders**:
+To embed the app in Visio:
 
-    - Element cards: `[this ElementID]` (`DmaID/ElementID`) and `[this element]` (name), e.g., `#https://<DMAIP>/app/<app-ID>?embed&elementId=[this ElementID]`.
-    - View cards: `[this ViewID]` (`ViewID`) and `[this view]` (name), e.g., `#https://<DMAIP>/app/<app-ID>?embed&viewId=[this ViewID]`.
-    - Service cards: `[this ServiceID]` (`DmaID/ServiceID`) and `[this service]` (name), e.g., `#https://<DMAIP>/app/<app-ID>?embed&serviceId=[this ServiceID]`.
-    - Custom properties: `[property:<PropertyName>]` (with `ForcePropertyFromPage` in **Options**).
+1. Add a full-page rectangle shape with the following shape data fields to the Visio drawing:
 
-  > [!IMPORTANT]
-  > Use `[this ElementID]` (with square brackets) rather than `<ElementID>` unless the shape itself also has an `Element` shape data field.
+   - **Link**: `#https://<DMAIP>/app/<app-ID>?embed`
 
-   Depending on the client and authentication setup, users may need to sign in again inside the embedded page. Test this with a regular user account before you roll it out.
+     - The leading `#` displays the app inside the shape ([Linking a shape to a webpage](xref:Linking_a_shape_to_a_webpage)).
+     - [\<DMAIP>](xref:Placeholders_for_variables_in_shape_data_values#dmaip) resolves dynamically to the certificate address, hostname, or IP address of the connected DataMiner Agent.
+     - `?embed` hides the DataMiner header bar inside the shape.
+     - For a reusable Visio template where the app ID is stored in a custom property on the element, service, or view, use `#https://<DMAIP>/app/[property:<PropertyName>]?embed` and add [`ForcePropertyFromPage`](xref:Overview_of_page_and_shape_options#forcepropertyfrompage) to **Options**.
 
-When users have switched over, you can remove the original visual overview, or keep only the page that embeds the new app. Store the source workspace of the new app, including `plan.md` and the `reference` folder, in a repository, so that it can be maintained later.
+   - **Dock**: `Top|Bottom|Left|Right`
+
+     This stretches the embedded browser to fill the Cube card when the window is resized ([Docking a shape](xref:Docking_a_shape_to_one_or_more_borders_of_a_Visio_drawing)).
+
+   - **Options**: `UseEdge|SingleSignOn|DisposeWebBrowserWhenNotSelectedPage=false`
+
+     - [UseEdge](xref:Linking_a_shape_to_a_webpage#useedge) renders the app with Microsoft Edge (WebView2).
+     - [SingleSignOn](xref:Linking_a_shape_to_a_webpage#singlesignon) passes Cube SSO authentication to the embedded browser.
+     - [DisposeWebBrowserWhenNotSelectedPage=false](xref:Linking_a_shape_to_a_webpage#disposewebbrowserwhennotselectedpage) keeps the app alive when users switch Visio tabs.
+     - Add [ForcePropertyFromPage](xref:Overview_of_page_and_shape_options#forcepropertyfrompage) if your **Link** URL uses a `[property:<PropertyName>]` placeholder.
+
+1. To pass the target element, view, or service metadata into a generic app, append query parameters with Visio [placeholders](xref:Placeholders_for_variables_in_shape_data_values) to the **Link** URL:
+
+   - **Universal (Element, View, and Service cards)**:
+
+     ```txt
+     #https://<DMAIP>/app/<app-ID>?embed&objectId=[This card objectID]&objectName=[This card object]
+     ```
+
+     `[This card objectID]` resolves to `DmaID/ID` for elements and services, or `ViewID` for views.
+
+   - **Type-specific placeholders**:
+
+     - Element cards: `[this ElementID]` (`DmaID/ElementID`) and `[this element]` (name), e.g., `#https://<DMAIP>/app/<app-ID>?embed&elementId=[this ElementID]`.
+     - View cards: `[this ViewID]` (`ViewID`) and `[this view]` (name), e.g., `#https://<DMAIP>/app/<app-ID>?embed&viewId=[this ViewID]`.
+     - Service cards: `[this ServiceID]` (`DmaID/ServiceID`) and `[this service]` (name), e.g., `#https://<DMAIP>/app/<app-ID>?embed&serviceId=[this ServiceID]`.
+     - Custom properties: `[property:<PropertyName>]` (with `ForcePropertyFromPage` in **Options**).
+
+   > [!IMPORTANT]
+   > Use `[this ElementID]` (with square brackets) rather than `<ElementID>` unless the shape itself also has an `Element` shape data field.
+
+> [!NOTE]
+> Depending on the client and authentication setup, users may need to sign in again inside the embedded page. Test this with a regular user account before you roll it out.
