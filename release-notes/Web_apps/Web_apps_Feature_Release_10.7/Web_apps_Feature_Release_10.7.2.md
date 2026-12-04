@@ -87,6 +87,12 @@ For example, send `{"header":{"update":[{"identifier":"save","buttonType":"cta"}
 
 On mobile screens, header buttons with icons will hide their labels. Text-only buttons will retain their labels.
 
+#### DataMiner Assistant: 'Recents' sidebar label renamed to 'Recent' [ID 47326]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+In the Assistant sidebar, the *Recents* label has been renamed to *Recent*.
+
 ### Fixes
 
 #### Web API: Error logged when reading settings for apps saved in an older format [ID 47193]
