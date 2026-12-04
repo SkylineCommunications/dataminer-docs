@@ -33,6 +33,47 @@ This Feature Release of the DataMiner Cube client application contains the same 
 
 A number of security enhancements have been made.
 
+#### Service & Resource Management: Reservation definitions no longer retrieved in Cube [ID 47086]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+DataMiner Cube will no longer retrieve reservation definitions for the following components:
+
+- The Bookings app.
+- The timeline, dynamic list, and service chain components in Visual Overview.
+- The *Occupancy* tab in the Resources app.
+
+This allows these components to work with server versions that no longer support reservation definitions.
+
+See also: [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]](xref:General_Feature_Release_10.7.2#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086-id-47103)
+
+#### DataMiner Cube start window: Runtime information included in update checks [ID 47139]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+The DataMiner Cube start window now includes the following information when checking for Cube updates:
+
+- Its version.
+- The highest installed .NET Framework release number.
+- The installed x64 .NET Windows Desktop runtime versions.
+
+This allows the update service to select compatible Cube builds.
+
+The current runtime description and installed runtime information will also be recorded in the startup log.
+
+#### Scripted connectors: Optional script schedules [ID 47150]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Previously, any connector containing scripts required a valid Edge Node for deployment and scheduling. You can now enable or disable each script schedule individually using a checkbox under *Run Details > Schedule* in the element configuration.
+
+An Edge Node is only required when at least one script schedule is enabled. If all schedules are disabled, you can create elements and edit and save their configurations without an Edge Node. Disabling an active schedule also disables it on the Edge Node.
+
+Schedules for new elements remain enabled by default. Existing elements without schedules retain that state. If you switch such an element to a connector version that introduces new scripts, those scripts will start with their schedules disabled.
+
+> [!IMPORTANT]
+> At present, scripted connectors are only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
 ### Fixes
 
 #### System Center: Indexing engine backup location would incorrectly be mandatory for external databases [ID 47026]
@@ -43,6 +84,14 @@ In *System Center > Backup*, up to now, you could not leave the *Indexing Engine
 
 From now on, this field can be left empty.
 
+#### System Center: Agent names missing from upgrade monitoring tabs [ID 47030]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When, in DataMiner Cube, you clicked the *Monitor* button or the upgrade banner while an Orchestrator-based upgrade was in progress, up to now, the tabs would display IP addresses or node IDs instead of DataMiner Agent names.
+
+From now on, the tabs will display Agent names when available. This requires Orchestrator DxM 1.15.2 or higher. With older Orchestrator versions, the existing tab labels will still be used.
+
 #### EPM: Information pane below topology diagrams did not match the Cube theme [ID 47171]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
@@ -51,6 +100,16 @@ The information pane below an EPM topology diagram did not use the correct backg
 
 The pane will now use the correct colors in both light and dark mode.
 
+#### System Center: Upgrade button did not open ongoing upgrade progress [ID 47173]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Up to now, when you clicked *Upgrade* in *System Center > Agents* when an Orchestrator-based upgrade was in progress would incorrectly opened the window to start a new upgrade. Attempting to start another upgrade would then fail with the error "Failed to start upgrade execution because an execution is already in progress".
+
+From now on, while an Orchestrator-based upgrade is in progress, the *Upgrade* button will be replaced by an *Updating* button that will open the progress of the ongoing upgrade. After the upgrade finishes, the normal *Upgrade* button will be restored.
+
+This requires a DataMiner Agent running DataMiner 10.5.0 [CU20]/10.6.0 [CU8]/10.6.11 or higher and Orchestrator DxM 1.13.0 or higher. On older servers, the *Upgrade* button will retain its existing behavior.
+
 #### EPM: Histogram windows did not match the Cube theme [ID 47179]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
@@ -58,3 +117,37 @@ The pane will now use the correct colors in both light and dark mode.
 When you opened a histogram in an EPM environment, the histogram window did not match the DataMiner Cube theme.
 
 The window will now use the correct colors in both light and dark mode.
+
+#### Scheduler: Changes to swarmed tasks could fail [ID 47210]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+In the Scheduler app in DataMiner Cube, saving changes to a swarmed task could fail because Cube sent the update to the original DataMiner Agent instead of the Agent currently hosting the task.
+
+Once Scheduler has retrieved the updated task information, edits and enable/disable updates will now be sent to the Agent currently hosting the task. The *Edit* dialog will also show the current host instead of the original host.
+
+#### Alarm templates: '#' characters missing from string thresholds [ID 47242]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When a string parameter's alarm threshold contained a `#` character, DataMiner Cube incorrectly removed it when displaying the threshold in an alarm template. For example, `JOB #00482-RSP` was shown as `JOB 00482-RSP`.
+
+Cube will now preserve `#` characters as literal text in string thresholds. A leading `#` will only be treated as the *Fixed* baseline override marker for parameters that support baselines. Existing *Fixed* thresholds on other parameters will continue to work as before.
+
+#### DataMiner Cube start window: Configuration saves could interfere with backup creation [ID 47252]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When the DataMiner Cube start window saved its configuration several times in quick succession, a queued save could interfere with the backup copy being created for an earlier save.
+
+Configuration writes and backup creation are now synchronized within each start window, preventing its own queued saves from interfering with its backups.
+
+#### Trending: Diagonal lines across gaps in data [ID 47284]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+In some cases, a trend graph could incorrectly connect the values before and after a gap in the trend data, displaying a diagonal line instead of a blank interval.
+
+This could occur when the start of the gap had the same timestamp as the preceding value. Cube could then incorrectly discard the marker indicating where the line should stop.
+
+Cube will now preserve this marker and correctly display the gap.

@@ -1,6 +1,6 @@
 ---
 uid: General_Feature_Release_10.7.1
-description: "Release notes for General Feature Release 10.7.1, including prerequisites, new features, enhancements, and fixes planned for this release."
+description: "Release notes for General Feature Release 10.7.1, including prerequisites, new features, enhancements, and fixes."
 ---
 
 # General Feature Release 10.7.1 - Preview
@@ -168,7 +168,7 @@ In preparation of service swarming, all load, save, and delete actions for servi
 
 #### SLProtocol: Support for postPonePortInitialisation option removed [ID 46588]
 
-<!-- MR 10.8.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 -->
 
 Support for the [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) communication option has been removed from SLProtocol.
 
@@ -192,7 +192,7 @@ The incompatible connector versions reported, the message shown, and the require
 
 #### Automation: Progress notifications for non-interactive scripts [ID 46778]
 
-<!-- MR 10.8.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 -->
 
 From now on, clients can add the `PROGRESS` execution option to an `ExecuteScriptMessage` to receive progress notifications for non-interactive automation scripts. This extends the progress tracking already available for interactive scripts.
 
@@ -712,6 +712,16 @@ From now on, the CloudFeed DxM will only be upgraded if it is already installed.
 After a Failover switch, IP address recreation, or a network interface card (NIC) state change, SLSNMPAgent could fail to recreate its SNMP listener. As a result, the DataMiner Agent could stop responding to SNMP requests on the configured port.
 
 The previous listener will now be released before its replacement binds to the configured SNMP port, preventing an internal UDP port conflict.
+
+#### SLScripting: Outdated SLNetTypes.dll could cause authentication errors [ID 47212]
+
+<!-- MR 10.7.0 - FR 10.7.1 [CU0] -->
+
+After SLScripting was moved to a dedicated folder, it could use an older version of *SLNetTypes.dll* than the one in `C:\Skyline DataMiner\Files`. This could slow down its login to other server processes and cause authentication errors.
+
+The version of *SLNetTypes.dll* in `C:\Skyline DataMiner\Files\SLScripting\x86` will now match the version in `C:\Skyline DataMiner\Files`.
+
+In addition, the old *SLScripting.exe* executable and its dependency files left in `C:\Skyline DataMiner\Files` will be removed during an upgrade.
 
 #### Cassandra Cluster migration could fail to finalize [ID 47230]
 

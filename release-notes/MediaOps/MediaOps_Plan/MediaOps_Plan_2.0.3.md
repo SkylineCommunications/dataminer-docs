@@ -1,6 +1,6 @@
 ---
 uid: MediaOps_Plan_2.0.3
-description: "Read the release notes for MediaOps Plan 2.0.3, including a fix for the recurring job panel opened from the Scheduling timeline."
+description: "Read the release notes for MediaOps Plan 2.0.3, including fixes for the recurring job panel and duplicate Scheduling categories during setup."
 ---
 
 # MediaOps Plan 2.0.3 - Preview
@@ -23,3 +23,9 @@ description: "Read the release notes for MediaOps Plan 2.0.3, including a fix fo
 ### Recurring job panel could remain empty after 'View Recurrence' was selected [ID 47279]
 
 When the *View Recurrence* action was selected on a job in the Scheduling timeline, it could occur that the recurring job panel stayed empty.
+
+### Setup script could fail when a Scheduling category already existed [ID 47286]
+
+When you ran the *Resource Scheduling General Setup* script and a *Scheduling* job type category already existed, the script could fail or create a duplicate category. This could happen if the category had been created or customized manually.
+
+The script now checks for an existing *Scheduling* category before creating one. If it finds one, it keeps the existing category and its customizations.
