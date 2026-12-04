@@ -1,6 +1,6 @@
 ---
 uid: General_Main_Release_10.6.0_CU9
-description: "Release notes for General Main Release 10.6.0 CU9, including prerequisites, enhancements, and fixes planned for this preview release."
+description: "Release notes for General Main Release 10.6.0 CU9, including prerequisites, enhancements, and fixes."
 ---
 
 # General Main Release 10.6.0 CU9

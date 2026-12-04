@@ -69,12 +69,6 @@ When you add a DataMiner Agent to a cluster, DataMiner will now perform the foll
 
 If any of these checks fail, the Agent will not be added, and SLNet will log the reason. The existing compatibility checks also remain in effect.
 
-#### MessageBroker: OpenSSL updated to version 3.5.4 [ID 47169]
-
-<!-- MR 10.8.0 - FR 10.7.2 -->
-
-The OpenSSL libraries used by MessageBroker (`libssl-3` and `libcrypto-3`) have been updated from version 3.5.0 to version 3.5.4.
-
 #### Service & Resource Management: Excluding entire bookings from eligible resource calculations [ID 47217]
 
 <!-- MR 10.8.0 - FR 10.7.2 -->
@@ -86,23 +80,6 @@ Ignored booking usages will be omitted from concurrency, capacity, range-capacit
 The existing `ReservationIdToIgnore` property remains dedicated to excluding the usage of one specific service node and now also works with regular `ReservationInstance` objects.
 
 You cannot combine complete-reservation and node-specific exclusions in the same context. If both properties are filled in, the context will be rejected and an error of type `ConflictingReservationExclusions` will be added to the response.
-
-#### DataMiner upgrade: Service startup checks after module installation [ID 47281]
-
-<!-- MR 10.8.0 - FR 10.7.2 -->
-
-After successful module installations or upgrades, DataMiner will now wait 10 seconds and check whether the services of the following modules are running:
-
-- API Gateway
-- BrokerGateway
-- StorageModule
-- Orchestrator
-
-Only modules that were successfully installed or upgraded are checked. Skipped or failed installations are excluded.
-
-If a checked service is stopped, DataMiner will log a notice and attempt to start it once. If any checked service is stopped or its status cannot be read, all eligible services will be checked again after another 10 seconds. Remaining failures will be logged as errors.
-
-These checks apply to both SLNet-based and Orchestrator-based upgrades.
 
 ### Fixes
 
@@ -121,3 +98,13 @@ An initialization alarm will now only be generated if all initialization retries
 When SLAnalytics received a DVE child element before its parent element, it would keep the child element on hold until the parent arrived. If the parent then arrived but had not yet been stored, SLAnalytics could stop working while processing the child elements.
 
 This could happen, for example, during the weekly alarm template cache cleanup.
+
+#### Alarm focus: Stale focus events could cause incomplete client data [ID 47219]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+Previously, focus events for alarms on stopped or paused elements, or alarms that were no longer active, could remain in the SLNet alarm focus cache. SLNet sent all cached focus events to each connecting client, for example a Cube session connected via dataminer.services. If a large number of stale focus events caused a client to exceed the limit of 25,000 queued messages, other events could be dropped, resulting in incomplete or inconsistent alarm and element state information.
+
+From now on, focus events will be removed from the cache when their element is stopped, paused, or deleted. Focus events that no longer have a matching active alarm will also be removed. This cleanup runs at SLAnalytics startup and once a day, so stale focus events from before an upgrade will also be removed. To avoid flooding connected clients, these events will be removed gradually, at most 1,000 every 5 seconds, and only if their alarm is still inactive at the time of removal.
+
+When a stopped or paused element is started again, its alarms will be sent again and their focus events will be published again, as before.

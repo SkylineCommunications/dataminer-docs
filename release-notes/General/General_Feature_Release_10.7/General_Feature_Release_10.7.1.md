@@ -3,10 +3,10 @@ uid: General_Feature_Release_10.7.1
 description: "Release notes for General Feature Release 10.7.1, including prerequisites, new features, enhancements, and fixes."
 ---
 
-# General Feature Release 10.7.1 - Preview
+# General Feature Release 10.7.1
 
-> [!IMPORTANT]
-> We are still working on this release. Some release notes may still be modified or moved to a later release. Check back soon for updates!
+> [!NOTE]
+> For known issues with this version, refer to [Known issues](xref:Known_issues).
 
 > [!TIP]
 >

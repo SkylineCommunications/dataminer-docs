@@ -1,6 +1,6 @@
 ---
 uid: General_Main_Release_10.6.0_CU11
-description: "Release notes for General Main Release 10.6.0 CU11, including prerequisites, enhancements, and fixes planned for this release."
+description: "Release notes for General Main Release 10.6.0 CU11, including prerequisites, enhancements, and fixes."
 ---
 
 # General Main Release 10.6.0 CU11 - Preview
@@ -65,7 +65,11 @@ See also: [Service & Resource Management: Reservation definitions no longer retr
 
 ### Enhancements
 
-*No enhancements have been added yet.*
+#### MessageBroker: OpenSSL updated to version 3.5.4 [ID 47169]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+The OpenSSL libraries used by MessageBroker (`libssl-3` and `libcrypto-3`) have been updated from version 3.5.0 to version 3.5.4.
 
 ### Fixes
 
@@ -106,6 +110,14 @@ In some rare cases, the SLDataMiner process could stop working unexpectedly when
 The first Document Intelligence request after a Failover switch could fail with a "Connection is closed" error because Document Intelligence reused messaging brokers that had already been disposed of.
 
 Document Intelligence will now recreate its messaging resources during reinitialization, preventing this error on the first subsequent request.
+
+#### SLNet: Service state events could be lost after a diagnostic cache refresh [ID 47293]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When a diagnostic `DiagnoseMessageType.RefreshCachedData` request was sent to a DataMiner Agent, SLNet could incorrectly remove cached `ServiceStateEventMessage` objects for migrated services. This affected services of which the DataMiner ID differed from the ID of their hosting Agent.
+
+The cache refresh will now preserve these service state events.
 
 #### OpenSearch: Version 3.x incorrectly reported as unsupported [ID 47294]
 
