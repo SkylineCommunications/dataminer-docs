@@ -11,6 +11,9 @@ description: "Follow these instructions to add a regular DataMiner Agent as a no
 
 Verify the prerequisites listed under [Adding a node to a DataMiner cluster](xref:Adding_a_DataMiner_Agent_to_a_DataMiner_System).
 
+> [!IMPORTANT]
+> From DataMiner 10.7.2/10.8.0 onwards<!-- RN 47019 -->, all DataMiner Agents already in the cluster must run the same DataMiner version, and the DataMiner Agent you add must run that same version. If this compatibility check fails, the Agent will not be added and SLNet will log the reason.
+
 ### Database
 
 - If the DataMiner cluster uses [Dedicated clustered storage](xref:Dedicated_clustered_storage), make sure the new DataMiner Agent (DMA) is configured to use the same clustered storage as the DataMiner cluster you are about to add it to (by modifying the general database settings in its [DB.xml](xref:DB_xml) file to match those of the other DMAs and then restarting the DMA).
