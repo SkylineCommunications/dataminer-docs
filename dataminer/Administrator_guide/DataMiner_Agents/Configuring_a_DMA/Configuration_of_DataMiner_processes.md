@@ -245,9 +245,9 @@ Note that from DataMiner 10.6.0 [CU3]/10.6.3<!--RN 44420--> onwards, the default
 ## Running SLScripting as a service
 
 > [!IMPORTANT]
-> This configuration is no longer supported. See [Software support lifecycles](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement).
+> From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46869 -->, SLScripting always runs as a server and can no longer run as a service. The procedures below apply only to earlier DataMiner versions. See [Software support lifecycles](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement).
 
-By default, the SLScripting process runs as a server. However, in some cases, it needs to run as a service. It is possible to configure this in the file *DataMiner.xml*:
+In versions prior to DataMiner 10.7.0/10.7.1, the SLScripting process runs as a server by default, but you can configure it to run as a service in the file *DataMiner.xml*:
 
 ### To register SLScripting as a service
 
@@ -724,6 +724,8 @@ Example:
 
 .NET Remoting is used by default for communication between DMAs prior to DataMiner 10.5.10/10.6.0<!-- RN 43506 -->. From 10.5.10/10.6.0 onwards, gRPC is used by default.
 
+From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47004 -->, .NET Remoting is no longer available. The configuration below only applies to older DataMiner versions.
+
 If you are using a DataMiner version between 10.3.2/10.3.0 and 10.5.10/10.6.0, you can make gRPC the default for communication between DMAs by either [adding Redirect tags in DMS.xml](xref:DMS_xml#redirects-subtag) or disabling .NET Remoting in *MaintenanceSettings.xml*. However, note that the latter is **only recommended from DataMiner 10.3.6/10.3.0 [CU3] onwards**, as prior to this there is no support for DataMiner upgrades over gRPC.
 
 To do the latter, add an *\<EnableDotNetRemoting>* tag in the *\<SLNet>* section of the *MaintenanceSettings.xml* file, and set this tag to "false".<!-- RN 31498+36023 -->
@@ -804,7 +806,7 @@ If you do want information events to be generated when scripts are triggered by 
 
 ## Configuring the port for .NET Remoting
 
-On a DMA, you can specify the port to be used for .NET Remoting.
+In DataMiner versions prior to 10.7.0/10.7.1<!-- RN 47004 -->, you can specify the port to be used for .NET Remoting on a DMA.
 
 1. Go to the `C:\Skyline DataMiner\Files` directory of the DMA.
 

@@ -84,6 +84,8 @@ items:
         topicUid: VerifyBrokerGatewayMigration
       - name: Verify Cloud DxM Version
         topicUid: Verify_Cloud_DxM_Version
+      - name: Verify Communication Gateway Version
+        topicUid: Verify_Communication_Gateway_Version
       - name: VerifyClusterPorts.dmupgrade
         topicUid: VerifyClusterPortsdmupgrade
       - name: Verify .NET Remoting End of Life
@@ -102,6 +104,8 @@ items:
         topicUid: Verify_Elastic_Storage_Type
       - name: Verify EMCO End of Life
         topicUid: VerifyEMCOEndOfLife
+      - name: Verify End of Support Connectors
+        topicUid: VerifyEndOfSupportConnectors
       - name: Verify NATS Cluster
         topicUid: VerifyNatsCluster
       - name: Verify NATS is Running

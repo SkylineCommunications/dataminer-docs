@@ -1,6 +1,6 @@
 ---
 uid: Cube_Feature_Release_10.7.1
-description: "Release notes for DataMiner Cube Feature Release 10.7.1, with new features, enhancements, and fixes planned for this release."
+description: "Release notes for DataMiner Cube Feature Release 10.7.1, with new features, enhancements, and fixes."
 ---
 
 # DataMiner Cube Feature Release 10.7.1 - Preview
@@ -17,7 +17,17 @@ This Feature Release of the DataMiner Cube client application contains the same 
 
 ## Highlights
 
-*No highlights have been selected yet.*
+#### System Center: Upgrade window now allows you to select one of two upgrade flows [ID 46980] [ID 47250]
+
+<!-- RN 46980 : MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
+<!-- RN 47250 : MR 10.5.0 [CU22] / 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 [CU0] -->
+
+When, in System Center, you click *Upgrade* after selecting an Agent on the *Agents* page, the *New upgrades* toggle button at the top of the upgrade window now allows you to select one of two upgrade flows:
+
+- The (default) **Classic** flow upgrades Agents using the traditional upgrade process.
+- The (optional) **Orchestrator** flow offers increased System availability during upgrades, optional separate prerequisite checks, and rolling updates.
+
+Rolling updates are only available in the Orchestrator flow. They do not guarantee uninterrupted DataMiner functionality. The availability of DataMiner functionality during an upgrade depends on your System and on any swarming performed by an automation script.
 
 ## New features
 
@@ -41,10 +51,10 @@ Both permissions are enabled by the limited administrator and full administrator
 
 You can now save a default column configuration for Alarm Console tabs and reuse it across tabs.
 
-To manage default columns, right-click a column header and select *Add/remove column > Default columns*. The following options are available:
+To manage default columns, right-click a column header and select *Add/Remove column > Default columns*. The following options are available:
 
-- *Use current columns as the new default*: Saves the visible columns, their order, widths, and alignment.
-- *Apply default column set to this list*: Applies the saved configuration to the current tab.
+- *Save current columns as the new default*: Saves the visible columns, their order, widths, and alignment.
+- *Apply default columns to this alarm tab*: Applies the saved configuration to the current tab.
 
 New alarm tabs will automatically use your saved defaults, including tabs added through general or card-specific *Settings*. Existing tabs will retain their configuration unless you explicitly apply the defaults.
 
@@ -84,25 +94,13 @@ From now on, DataMiner Cube will handle elements used in element connections as 
 > [!NOTE]
 > If you change element connections while System Center is open, close and reopen System Center to update the migration list. Closing and reopening only the element migration window will not refresh this information.
 
-#### System Center: Orchestrator-based upgrades selected by default [ID 46980]
-
-<!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
-
-DataMiner Cube will now select the Orchestrator-based upgrade flow by default when the connected Orchestrator supports it.
-
-Existing upgrade-flow preferences will be migrated once to the new default, including preferences previously set to use the SLNet-based flow. After migration, your saved preference will be preserved.
-
-If the server does not support Orchestrator-based upgrades or the system is ineligible, for example because it contains DataMiner Probes, Cube will use the existing SLNet-based flow without overwriting your saved preference.
-
-If Cube cannot retrieve the Orchestrator upgrade feature flag, it will display a warning and block upgrade actions while the Orchestrator-based flow is selected. You can switch to the SLNet-based flow to continue upgrading. If Orchestrator availability changes while the upgrade window is open, close and reopen the window to refresh its status.
-
 #### Security enhancements [ID 46985]
 
 <!-- 46985: MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
 
 A number of security enhancements have been made.
 
-#### Element wizard: Improved selection of local Edge Nodes [ID 47043]
+#### Element wizard: Improved selection of local Edge Nodes [ID 47043] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
 
 <!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
 
@@ -117,11 +115,11 @@ Identifying a local Edge Node relies on the server-provided `IsLocal` flag. If t
 > [!IMPORTANT]
 > At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
-#### System Center: Improved rolling upgrade options [ID 47110]
+#### System Center: Improved rolling update options [ID 47110]
 
 <!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
 
-When the Orchestrator-based upgrade flow is selected, the rolling upgrade options will now always be shown when available. You no longer need to expand a panel to view them.
+When the Orchestrator-based upgrade flow is selected, the rolling update options will now always be shown when available. You no longer need to expand a panel to view them.
 
 If the configured inter-batch script is found, its name will be displayed as a link under *Configured upgrade script*. Selecting the link will open the script in Automation. If no script is configured or the configured script cannot be found, a link to documentation explaining how to provide an inter-batch script will be displayed instead.
 
@@ -210,7 +208,7 @@ When you viewed a longer period, such as the last month, in a trend graph with *
 
 These curves will now be drawn correctly.
 
-#### System Center: Edge module could become unavailable on supported servers [ID 47058]
+#### System Center: Edge module could become unavailable on supported servers [ID 47058] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
 
 <!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
 

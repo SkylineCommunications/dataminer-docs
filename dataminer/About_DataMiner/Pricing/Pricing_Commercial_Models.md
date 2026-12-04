@@ -31,7 +31,7 @@ DataMiner's usage-based services offer a flexible and transparent software utili
 
 By default, it operates on a Pay-per-Use model, where prepaid credits are deducted monthly based on actual service consumption.
 
-In addition, you also have the option to subscribe to certain services by reserving a fixed number of units per month (Monthly Utilization Allowances or MUA), for the duration of 1 or 3 years, resulting in a well-defined and controlled expenditure and substantial savings on the number of credits consumed.
+In addition, you also have the option to subscribe to certain services by reserving a fixed number of units per month (Monthly Utilization Allowances or MUA), for the duration of 1 to 36 months, resulting in a well-defined and controlled expenditure and substantial savings on the number of credits consumed.
 
 ### DataMiner Community Edition
 

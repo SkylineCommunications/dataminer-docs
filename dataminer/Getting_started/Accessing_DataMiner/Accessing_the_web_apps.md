@@ -1,5 +1,6 @@
 ---
 uid: Accessing_the_web_apps
+description: "Learn how to access DataMiner web apps from the landing page, switch between apps, and use the header bar and user settings."
 ---
 
 # Accessing the web apps
@@ -35,19 +36,53 @@ To access the DataMiner landing page:
 
 1. On the landing page, select the app you want to open. See [Available web apps](#available-web-apps).
 
-   ![Landing page](~/dataminer/images/DataMiner_Landing_Page2.png)<br>*DataMiner landing page in DataMiner 10.5.11*
+   ![Landing page](~/dataminer/images/DataMiner_Landing_Page2.png)<br>*DataMiner landing page in DataMiner 10.7.1*
 
-### The landing page header bar
+The landing page shows the standard [web app header bar](#web-app-header-bar).
 
-![Landing page header bar](~/dataminer/images/Landing_page_header_bar.png)<br>*Landing page header bar in DataMiner 10.5.12*
+### Available web apps
 
-The landing page header bar contains the following items, from left to right:
+The landing page provides access to the following web apps:
 
-- DataMiner icon or waffle icon (depending on your DataMiner version<!--RN 43024-->): Opens a compact overview of the available web apps.
+![Landing page](~/dataminer/images/DataMiner_Landing_Page.png)<br>*DataMiner landing page in DataMiner 10.7.1*
 
-- DataMiner System name: Available from DataMiner 10.4.0 [CU18]/10.5.0 [CU6]/10.5.9 onwards<!--RN 43226-->. The name of the DMS is displayed. In the case of a standalone DMA, the DMA name is shown instead. Click this name to refresh the landing page.
+- (1) [Dashboards app](xref:newR_D): Use this app to create, manage, and view dashboards that provide insights into your monitored system.
 
-- ![Help](~/dataminer/images/Landing_page_help_icon.png) icon: Provides access to several handy pages (from DataMiner web 10.4.0 [CU20]/10.5.0 [CU8]/10.5.11 onwards<!-- 43583 -->):
+- (2) [Monitoring app](xref:Working_with_the_Monitoring_app): Access a web-based interface similar to DataMiner Cube, with more limited functionality but broader accessibility.
+
+- (3) [DataMiner Assistant](xref:Intelligence_Assistant_app): The built-in chat interface for DataMiner Intelligence agents.
+
+- (4) [DataMiner Apps](xref:DataMiner_Apps): Open apps that provide functionality and data tailored to your needs.
+
+  - To open an app, click its icon.
+
+  - Draft apps are not shown by default. To view them, enable the *Show drafts* toggle next to the search bar. Prior to DataMiner 10.4.0 [CU21]/10.5.0 [CU9]/10.5.12<!--RN 43966-->, click the cogwheel button and activate *Show draft applications*.
+
+  - From DataMiner 10.4.0 [CU18]/10.5.0 [CU6]/10.5.9 onwards<!--RN 43226-->, you can use the quick filter box in the upper-left corner of the apps section to search for apps by name.
+
+  - To create or add an app, see [Creating apps](xref:DataMiner_Apps#creating-apps).
+
+## Web app header bar
+
+The DataMiner landing page and the DataMiner web apps all show the same header bar at the top of the page. This header bar gives you access to the same general functionality everywhere, in addition to any buttons or menus that are specific to the app you have opened.
+
+![Landing page header bar](~/dataminer/images/Landing_page_header_bar.png)<br>*Landing page header bar in DataMiner 10.7.1*
+
+The header bar contains the following items, from left to right:
+
+- **App overview icon**: Opens a [compact overview of all available web apps and DataMiner Apps](#switching-between-apps).
+
+  Depending on the app you have opened and your DataMiner version<!--RN 43024-->, this icon is displayed as a DataMiner icon, a waffle icon, or the icon of the app itself. It always has the same function.
+
+- **DataMiner System name**: Available from DataMiner 10.4.0 [CU18]/10.5.0 [CU6]/10.5.9 onwards<!--RN 43226-->. The name of the DMS is displayed. In the case of a standalone DMA, the DMA name is shown instead.
+
+  Click this name to go to the [DataMiner landing page](#dataminer-landing-page). If you are already on the landing page, the page will be refreshed.
+
+- **App name**: Many web apps display their name in the header bar. Click it to return to the app's main page. In a low-code app or the [Comparison tool](xref:DataMinerComparisonTool), clicking the name instead removes any arguments from the app URL.
+
+- **App-specific items**: Depending on the app, the header bar can contain additional buttons and menus, for example to edit or publish the app, or a search box.
+
+- ![Help](~/dataminer/images/Landing_page_help_icon.png) **Help icon**: Provides access to several handy pages (from DataMiner web 10.4.0 [CU20]/10.5.0 [CU8]/10.5.11 onwards<!-- 43583 -->):
 
   - *Community*: Links to the DataMiner Dojo blog, a page where you can suggest new DataMiner features, and our Q&A forum.
 
@@ -59,80 +94,62 @@ The landing page header bar contains the following items, from left to right:
 
   - *Support*: Displays contact information for DataMiner Support.
 
-- User button: A button with the initials or an image of the current user. Click this button to open a menu that provides access to the following options:
+- **User button**: A button with the initials or an image of the current user. Click this button to open a menu that provides access to the following options:
 
-  - *About*: Displays information about DataMiner and your installed versions, e.g., web version and server version.
+  - *About*: Displays information about DataMiner and your installed versions, e.g., web version and server version. In an app, this option displays information about the app instead.
 
-  - *(User) Settings*: Available from DataMiner 10.4.0 [CU21]/10.5.0 [CU9]/10.5.12 onwards<!--RN 43803-->. Provides access to user-specific configuration options:
+  - *Help*: Available up to DataMiner 10.4.0 [CU19]/10.5.0 [CU7]/10.5.10. Opens the DataMiner documentation.
 
-    - *Theme*: Only available when the *showAdvancedSettings=true* argument has been added to the URL. Select one of the available themes:
-
-      - *Light* (Default)
-
-      - *Dark*
-
-      - *System*
-
-    - *Time zone*: Available from DataMiner 10.5.0 [CU15]/10.6.0 [CU3]/10.6.6 onwards<!--RN 45170-->. This option is only configurable when no [default time zone](xref:ClientSettings_json#setting-the-default-time-zone-for-dataminer-web-apps) has been configured for the DataMiner web apps.
-
-      The following options are available:
-
-      - *From client OS*: Use the time zone configured in the client operating system.
-
-      - *Custom*: Select a custom time zone from the dropdown list.
-
-    - *Password*: Allows users to change their password without needing to access Cube.
-
-      > [!NOTE]
-      > This setting is only available if the following conditions are met:
-      >
-      > - In *System Center* > *Users*, the user's *User cannot change password* setting must be disabled.
-      > - The user must have the [*Modules* > *System configuration* > *Security* > *Specific* > *Limited administrator* permission](xref:DataMiner_user_permissions#modules--system-configuration--security--specific--limited-administrator).
-      > - The user must not be logged in with external or delegated authentication.
+  - *(User) Settings*: Available from DataMiner 10.4.0 [CU21]/10.5.0 [CU9]/10.5.12 onwards<!--RN 43803-->. Provides access to [user-specific configuration options](#user-settings).
 
   - *Sign out*: Logs you out and returns you to the logon screen.
 
-### Available web apps
+  Some apps add their own entries to this menu, for example an app-specific settings option.
 
-The landing page provides access to the following web apps:
+### Switching between apps
 
-![Landing page](~/dataminer/images/DataMiner_Landing_Page.png)<br>*DataMiner landing page in DataMiner 10.5.11*
+To open a compact overview of all available web apps, click the app overview icon in the upper-left corner of the header bar.
 
-- (1) [Dashboards app](xref:newR_D): Use this app to create, manage, and view dashboards that provide insights into your monitored system.
+This overview allows you to easily switch between apps. Additionally, from DataMiner 10.4.0 [CU18]/10.5.0 [CU6]/10.5.9 onwards<!--RN 43226-->, a quick filter box is available to help you narrow down the apps, and a *dataminer.services* button provides direct access to the dataminer.services home page.
 
-- (2) [Monitoring app](xref:Working_with_the_Monitoring_app): Access a web-based interface similar to DataMiner Cube, with more limited functionality but broader accessibility.
+### User settings
 
-- (3) [Low-Code Apps](xref:Application_framework): Build and use custom apps to interact with data from a DMS or from external sources.
+The *(User) Settings* option in the user menu provides access to the following options:
 
-  - You can access any of the available low-code apps by clicking the relevant app icon, or [create a new low-code app](xref:Creating_custom_apps).
+- *Theme*: Select one of the available themes:
 
-  - Draft apps are not shown by default. To view them, click the cogwheel button and activate *Show draft applications*.
+  - *Light* (Default)
 
-  - From DataMiner 10.4.0 [CU18]/10.5.0 [CU6]/10.5.9 onwards<!--RN 43226-->, you can use the quick filter box in the upper-left corner of the Low-Code Apps section to quickly search for apps by name.
+  - *Dark*
 
-To access a **compact overview of all available web apps**:
+  - *System*
 
-- On the landing page: Click the DataMiner icon or waffle icon (depending on your DataMiner version<!--RN 43024-->) in the upper-left corner of the landing page.
+  Prior to DataMiner 10.6.0 [CU10]/10.7.1<!--RN 46917-->, this option is only available when the *showAdvancedSettings=true* argument has been added to the URL.
 
-- From within a web app: Click the waffle icon in the upper-left corner of the app.
+  If an app manages its own theme, the message "Theme setting is managed by the app." is displayed above this setting, and your selected theme will not affect that app<!--RN 46973-->.
 
-This overview allows you to easily switch between web apps. Additionally, from DataMiner 10.4.0 [CU18]/10.5.0 [CU6]/10.5.9 onwards<!--RN 43226-->, a quick filter box is available to help you narrow down the apps, and a *dataminer.services* button provides direct access to the dataminer.services home page.
+- *Time zone*: Available from DataMiner 10.5.0 [CU15]/10.6.0 [CU3]/10.6.6 onwards<!--RN 45170-->. This option is only configurable when no [default time zone](xref:ClientSettings_json#setting-the-default-time-zone-for-dataminer-web-apps) has been configured for the DataMiner web apps.
 
-### Customizing the landing page theme
+  The following options are available:
 
-From DataMiner 10.4.0 [CU18]/10.5.0 [CU6]/10.5.9 onwards<!--RN 43226-->, you can customize the DataMiner landing page theme:
+  - *From client OS*: Use the time zone configured in the client operating system.
 
-1. Add the argument `?showAdvancedSettings=true` to the landing page URL.
+  - *Custom*: Select a custom time zone from the dropdown list.
 
-1. Click the user button in the upper-right corner of the page and select *User settings*. Prior to DataMiner 10.4.0 [CU21]/10.5.0 [CU9]/10.5.12<!--RN 43966-->, click the cogwheel button in the upper-right corner of the page.
+- *Password*: Allows users to change their password without needing to access Cube.
 
-1. Select one of the available themes:
+  > [!NOTE]
+  > This setting is only available if the following conditions are met:
+  >
+  > - In *System Center* > *Users*, the user's *User cannot change password* setting must be disabled.
+  > - The user must have the [*Modules* > *System configuration* > *Security* > *Specific* > *Limited administrator* permission](xref:DataMiner_user_permissions#modules--system-configuration--security--specific--limited-administrator).
+  > - The user must not be logged in with external or delegated authentication.
 
-   - *Light* (Default)
+Prior to DataMiner 10.4.0 [CU21]/10.5.0 [CU9]/10.5.12<!--RN 43966-->, the user settings are accessible via the cogwheel button in the upper-right corner of the page instead.
 
-   - *Dark*
+### Hiding the header bar
 
-   - *System*
+If you add `?embed` to the URL of a [DataMiner App](xref:DataMiner_Apps), the header bar is hidden. This is useful when you want to embed the app in another page.
 
 ## Installing a web app as a standalone app
 
