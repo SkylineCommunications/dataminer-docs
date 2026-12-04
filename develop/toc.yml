@@ -2,6 +2,18 @@ items:
 - name: DataMiner Development Guide
   topicUid: DevelopmentGuide
   items:
+  - name: Apps
+    items:
+    - name: Building a DataMiner app
+      topicUid: Develop_DataMiner_Apps
+    - name: Adding controls to the header bar
+      topicUid: DataMiner_Apps_Header
+    - name: Storing app preferences
+      topicUid: DataMiner_Apps_Storage
+    - name: Working with URLs and navigation
+      topicUid: DataMiner_Apps_URLs
+    - name: Retrieving DataMiner data
+      topicUid: DataMiner_Apps_Data
   - name: Connectors
     items:
     - name: Getting started
