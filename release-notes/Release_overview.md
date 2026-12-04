@@ -1,5 +1,6 @@
 ---
 uid: Release_overview
+description: Overview of the scheduled DataMiner Feature Release and Main Release updates, development cycles, and update tracks.
 ---
 
 # DataMiner release overview
@@ -8,11 +9,63 @@ On this page, you can find an overview of the scheduled DataMiner updates.
 
 ## Core DataMiner updates calendar
 
-In the calendar below, you can find the release date for every release, as well as the scheduled period leading up to it, when the development teams are making code changes for it. For more information on the release cycles shown in this calendar, refer to [Core update release cycles](#core-update-release-cycles) below.
+In the schedule below, you can find the release date for every release, as well as the scheduled period leading up to it, when the development teams are making code changes for it. For more information on the release cycles shown in this schedule, refer to [Core update release cycles](#core-update-release-cycles) below.
 
-![Roadmap 2025-2026](~/release-notes/images/DM_RoadMap2025-2026-1.svg)
+> [!TIP]
+> For a printable visual overview of the release schedule, view the [2025–2026 release roadmap](~/release-notes/images/DM_RoadMap2025-2026-1.svg) and [2027–2028 release roadmap](~/release-notes/images/DM_RoadMap2027-2028.png).
 
-![Roadmap 2027-2028](~/release-notes/images/DM_RoadMap2027-2028.png)
+### [2026](#tab/schedule-2026)
+
+| Feature Release | Development start | Development stop (merge) | Duration | Release date | Main Releases |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **10.6.2** | Nov 21, 2025 | Jan 2, 2026 | 6 weeks | Jan 23, 2026 | 10.5 CU11 |
+| **10.6.3** | Jan 2, 2026 | Jan 30, 2026 | 4 weeks | Feb 20, 2026 | 10.5 CU12, **10.6 CU0** |
+| **10.6.4** | Jan 30, 2026 | Feb 27, 2026 | 4 weeks | Mar 20, 2026 | 10.5 CU13, 10.6 CU1 |
+| **10.6.5** | Feb 27, 2026 | Mar 27, 2026 | 4 weeks | Apr 17, 2026 | 10.5 CU14, 10.6 CU2 |
+| **10.6.6** | Mar 27, 2026 | Apr 24, 2026 | 4 weeks | May 15, 2026 | 10.5 CU15, 10.6 CU3 |
+| **10.6.7** | Apr 24, 2026 | May 22, 2026 | 4 weeks | Jun 12, 2026 | 10.5 CU16, 10.6 CU4 |
+| **10.6.8** | May 22, 2026 | Jun 19, 2026 | 4 weeks | Jul 10, 2026 | 10.5 CU17, 10.6 CU5 |
+| **10.6.9** | Jun 19, 2026 | Jul 31, 2026 | 6 weeks | Aug 21, 2026 | 10.5 CU18, 10.6 CU6 |
+| **10.6.10** | Jul 31, 2026 | Aug 28, 2026 | 4 weeks | Sep 18, 2026 | 10.5 CU19, 10.6 CU7 |
+| **10.6.11** | Aug 28, 2026 | Sep 25, 2026 | 4 weeks | Oct 16, 2026 | 10.5 CU20, 10.6 CU8 |
+| **10.6.12** | Sep 25, 2026 | Oct 23, 2026 | 4 weeks | Nov 13, 2026 | 10.5 CU21, 10.6 CU9 |
+| **10.7.1** | Oct 23, 2026 | Nov 20, 2026 | 4 weeks | Dec 11, 2026 | 10.6 CU10 |
+
+### [2027](#tab/schedule-2027)
+
+| Feature Release | Development start | Development stop (merge) | Duration | Release date | Main Releases |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **10.7.2** | Nov 20, 2026 | Jan 1, 2027 | 6 weeks | Jan 22, 2027 | 10.6 CU11 |
+| **10.7.3** | Jan 1, 2027 | Jan 29, 2027 | 4 weeks | Feb 19, 2027 | 10.6 CU12, **10.7 CU0** |
+| **10.7.4** | Jan 29, 2027 | Feb 26, 2027 | 4 weeks | Mar 19, 2027 | 10.6 CU13, 10.7 CU1 |
+| **10.7.5** | Feb 26, 2027 | Mar 26, 2027 | 4 weeks | Apr 16, 2027 | 10.6 CU14, 10.7 CU2 |
+| **10.7.6** | Mar 26, 2027 | Apr 23, 2027 | 4 weeks | May 14, 2027 | 10.6 CU15, 10.7 CU3 |
+| **10.7.7** | Apr 23, 2027 | May 21, 2027 | 4 weeks | Jun 11, 2027 | 10.6 CU16, 10.7 CU4 |
+| **10.7.8** | May 21, 2027 | Jun 18, 2027 | 4 weeks | Jul 9, 2027 | 10.6 CU17, 10.7 CU5 |
+| **10.7.9** | Jun 18, 2027 | Jul 30, 2027 | 6 weeks | Aug 20, 2027 | 10.6 CU18, 10.7 CU6 |
+| **10.7.10** | Jul 30, 2027 | Aug 27, 2027 | 4 weeks | Sep 17, 2027 | 10.6 CU19, 10.7 CU7 |
+| **10.7.11** | Aug 27, 2027 | Sep 24, 2027 | 4 weeks | Oct 15, 2027 | 10.6 CU20, 10.7 CU8 |
+| **10.7.12** | Sep 24, 2027 | Oct 22, 2027 | 4 weeks | Nov 12, 2027 | 10.6 CU21, 10.7 CU9 |
+| **10.8.1** | Oct 22, 2027 | Nov 19, 2027 | 4 weeks | Dec 10, 2027 | 10.7 CU10 |
+
+### [2028](#tab/schedule-2028)
+
+| Feature Release | Development start | Development stop (merge) | Duration | Release date | Main Releases |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **10.8.2** | Nov 19, 2027 | Dec 31, 2027 | 6 weeks | Jan 21, 2028 | 10.7 CU11 |
+| **10.8.3** | Dec 31, 2027 | Jan 28, 2028 | 4 weeks | Feb 18, 2028 | 10.7 CU12, **10.8 CU0** |
+| **10.8.4** | Jan 28, 2028 | Feb 25, 2028 | 4 weeks | Mar 17, 2028 | 10.7 CU13, 10.8 CU1 |
+| **10.8.5** | Feb 25, 2028 | Mar 24, 2028 | 4 weeks | Apr 14, 2028 | 10.7 CU14, 10.8 CU2 |
+| **10.8.6** | Mar 24, 2028 | Apr 21, 2028 | 4 weeks | May 12, 2028 | 10.7 CU15, 10.8 CU3 |
+| **10.8.7** | Apr 21, 2028 | May 19, 2028 | 4 weeks | Jun 9, 2028 | 10.7 CU16, 10.8 CU4 |
+| **10.8.8** | May 19, 2028 | Jun 16, 2028 | 4 weeks | Jul 7, 2028 | 10.7 CU17, 10.8 CU5 |
+| **10.8.9** | Jun 16, 2028 | Jul 28, 2028 | 6 weeks | Aug 18, 2028 | 10.7 CU18, 10.8 CU6 |
+| **10.8.10** | Jul 28, 2028 | Aug 25, 2028 | 4 weeks | Sep 15, 2028 | 10.7 CU19, 10.8 CU7 |
+| **10.8.11** | Aug 25, 2028 | Sep 22, 2028 | 4 weeks | Oct 13, 2028 | 10.7 CU20, 10.8 CU8 |
+| **10.8.12** | Sep 22, 2028 | Oct 20, 2028 | 4 weeks | Nov 10, 2028 | 10.7 CU21, 10.8 CU9 |
+| **10.9.1** | Oct 20, 2028 | Nov 17, 2028 | 4 weeks | Dec 8, 2028 | 10.8 CU10 |
+
+***
 
 ## Core update release cycles
 
