@@ -43,7 +43,7 @@ To build a web application hosted by DataMiner, see [Building a DataMiner app](x
   </div> 
 </div>
 
-<div>
+<div class="row">
   <div class="column">
     <a href="/develop/devguide/EPM_Integration_Training/EpmIntegrationTrainingAbout.html" title="EPM integration" target="_self"><img src="~/develop/images/EPM_Integration.svg" style="width:100%"></a>
   </div> 

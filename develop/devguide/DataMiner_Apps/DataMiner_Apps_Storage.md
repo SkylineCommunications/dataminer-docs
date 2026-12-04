@@ -10,7 +10,7 @@ If you want your app to remember a selected view or table density, the DataMiner
 > [!NOTE]
 > Storage is scoped to the app. Stored values cannot be shared across apps.
 
-> [!WARNING]
+> [!CAUTION]
 > Do not store credentials or other sensitive data in app storage. App storage is intended for preferences and does not provide secure storage for secrets.
 
 ## Message syntax
