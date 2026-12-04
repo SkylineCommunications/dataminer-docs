@@ -1,17 +1,17 @@
 ---
 uid: DataMiner_Apps_Storage
-description: "Save preferences in a DataMiner app so people can return to the same settings the next time they open it in the same browser."
+description: "Save preferences in your DataMiner app so they can be restored the next time the app is opened in the same browser."
 ---
 
-# Store app preferences
+# Storing app preferences
 
-If you want an app to remember a selected view or table density, the DataMiner host can save that preference in the browser. The iframe cannot access `localStorage` directly, so the app exchanges messages with the host to save and retrieve JSON-serializable values.
+If you want your app to remember a selected view or table density, the DataMiner host can save that preference in the browser. The iframe cannot access `localStorage` directly, so the app exchanges messages with the host to save and retrieve JSON-serializable values.
 
 > [!NOTE]
 > Storage is scoped to the app. Stored values cannot be shared across apps.
 
 > [!WARNING]
-> Do not store credentials or other sensitive data in app storage. It is intended for preferences, not for storing secrets securely.
+> Do not store credentials or other sensitive data in app storage. App storage is intended for preferences and does not provide secure storage for secrets.
 
 ## Message syntax
 

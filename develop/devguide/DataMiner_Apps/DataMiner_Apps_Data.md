@@ -3,15 +3,15 @@ uid: DataMiner_Apps_Data
 description: "Retrieve data in a DataMiner app so you can show current system information and keep it up to date as conditions change."
 ---
 
-# Retrieve DataMiner data
+# Retrieving DataMiner data
 
-An app can load the elements in a view with an HTTP request and keep the display current with a WebSocket subscription. Both go through the DataMiner network bridge, which uses the existing signed-in session. The iframe does not connect to the API directly or handle sign-in credentials.
+You can load the elements in a view with an HTTP request and keep the display current with a WebSocket subscription. Both go through the DataMiner network bridge, which uses the existing signed-in session. The iframe does not connect to the API directly or handle sign-in credentials.
 
 The bridge accepts same-origin endpoints under `/API/v1/`, so a path such as `/API/v1/Json.asmx/GetElementsLiteForView` works without a hostname. You can look up endpoints in the [Web Services API v1 method overview](xref:WS_Methods_v1_overview) or in the [OpenAPI and AsyncAPI specifications](xref:Using_the_Web_Services_v1#openapi-and-asyncapi-specifications) on your DataMiner System at `/API/docs/http.json` and `/API/docs/ws.json`.
 
-## Connect to the bridge
+## Connecting to the bridge
 
-The app uses one `MessageChannel` for both HTTP requests and WebSockets. The `id` field ties each reply to a request or socket. It is a nonblank string of up to 128 characters and must be unique among pending requests and opening or active sockets. Aborting a request or sending to or closing a socket uses the original ID.
+Use one `MessageChannel` for both HTTP requests and WebSockets. The `id` field ties each reply to a request or socket. It is a nonblank string of up to 128 characters and must be unique among pending requests and opening or active sockets. To abort a request, send data to a socket, or close a socket, use the original ID.
 
 ```javascript
 function connectBridge(onReady) {
@@ -54,7 +54,7 @@ if (document.readyState === "complete") {
 }
 ```
 
-## Make an HTTP request
+## Making an HTTP request
 
 ```typescript
 type FetchCommand = {
@@ -78,7 +78,7 @@ type FetchResult = {
 
 An HTTP request goes to the port as `{ network: command }`. The reply arrives as `{ network: result }` with the same ID. The method defaults to `GET`. A JSON POST to an `*.asmx` method uses `Content-Type: application/json` and a JSON object serialized as a string. The host adds `connection` as an empty GUID and uses the signed-in session, so that field is not needed in the request body.
 
-This example uses [GetElementsLiteForView](xref:GetElementsLiteForView).
+This example uses [GetElementsLiteForView](xref:GetElementsLiteForView):
 
 ```javascript
 let nextRequestID = 0;
@@ -135,7 +135,7 @@ function loadElements(port, viewID) {
 
 To cancel a pending request, send `{ network: { id, action: "abort" } }`.
 
-## Open a WebSocket for live updates
+## Opening a WebSocket for live updates
 
 WebSocket commands use the same `{ network: command }` envelope as HTTP requests:
 
@@ -249,7 +249,7 @@ For the thresholds behind `QuotaExceededError` and `TimeoutError`, see [Network 
 
 ## Network bridge limits
 
-These limits apply to each app's network bridge. HTTP and WebSocket traffic have separate rate limits, each measured over a rolling one-second window. Requests and operations wait in their respective queues when they cannot start immediately.
+The limits listed below apply to each app's network bridge. HTTP and WebSocket traffic have separate rate limits, each measured over a rolling one-second window. Requests and operations wait in their respective queues when they cannot start immediately.
 
 | What the bridge limits | Limit |
 | --- | --- |

@@ -46,4 +46,4 @@ You can deploy an existing app from the Catalog. To do so, click the arrow next 
 
 ## Building an app as a developer
 
-If you want to build an app yourself, see [Web application projects](xref:skyline_dataminer_sdk_web_application_project). This page describes how to create a web application project, configure the *App.info.json* file, and package the app so that you can upload it.
+If you want to build an app yourself, see [Building a DataMiner app](xref:Develop_DataMiner_Apps#building-and-packaging-the-app) in the developer guide.

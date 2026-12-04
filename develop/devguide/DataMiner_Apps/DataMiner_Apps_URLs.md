@@ -3,9 +3,9 @@ uid: DataMiner_Apps_URLs
 description: "Manage navigation in a DataMiner app so people can share links to a specific view and open related pages from the app."
 ---
 
-# Work with URLs and navigation
+# Working with URLs and navigation
 
-If you want users to be able to share a link to the current view, `url.set` lets the app update the browser address bar. When they need to go somewhere else, such as a help page, `url.open` asks DataMiner to open the destination. Both commands are window messages to `window.parent`.
+To let users share a link to the current view, use `url.set` to update the browser address bar. To open another page, such as a help page, use `url.open`. Both commands are sent to `window.parent` as window messages.
 
 ## Synchronize the address bar
 
@@ -13,7 +13,7 @@ If you want users to be able to share a link to the current view, `url.set` lets
 type SetURLMessage = { url: { set: string } };
 ```
 
-`set` changes the address bar without navigating, reloading the iframe, or adding a browser history entry. It accepts HTTP or HTTPS URLs within the current app on the host's origin. The app can pass the iframe's current URL as-is: DataMiner converts it to the public URL for the draft or published app and keeps the query parameters and fragment.
+`set` changes the address bar without navigating, reloading the iframe, or adding a browser history entry. It accepts HTTP or HTTPS URLs within the current app on the host's origin. You can pass the iframe's current URL as-is: DataMiner converts it to the public URL for the draft or published app and keeps the query parameters and fragment.
 
 ```javascript
 function reportRoute() {
@@ -32,7 +32,11 @@ window.addEventListener("hashchange", reportRoute);
 type OpenURLMessage = { url: { open: string; target?: "_blank" | "_self" } };
 ```
 
-`"_blank"` (the default) requests a new tab or window. `"_self"` navigates the host's current tab, not just the iframe. The destination can be a same-origin or external HTTP(S) page. Relative URLs resolve against the host page, not the iframe's asset directory. URLs containing credentials are not allowed.
+- `"_blank"` (the default) opens the destination in a new tab or window.
+
+- `"_self"` opens the destination in the host's current tab, not just the iframe.
+
+The destination can be a same-origin or external HTTP(S) page. Relative URLs are resolved against the host page, not the iframe's asset directory. URLs containing credentials are not allowed.
 
 The browser may still block the new tab.
 
@@ -58,4 +62,4 @@ The host sends errors as `{ type: "error", message: string }` window messages. S
 | `Only same-origin URLs can update the address bar.` | The `set` URL points to a different origin. |
 | `Only URLs within the current app can update the address bar.` | The `set` URL does not point to the current app. |
 | `The page URL could not be updated.` | The host could not resolve the URL to a page it can show in the address bar. |
-| `The page could not be opened.` | The host could not resolve the destination or the browser threw an error while opening it. A blocked pop-up does not necessarily produce this reply. |
+| `The page could not be opened.` | The host could not resolve the destination or the browser threw an error while opening it. A blocked pop-up window does not necessarily produce this reply. |

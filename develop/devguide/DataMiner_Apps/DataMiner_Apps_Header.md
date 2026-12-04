@@ -3,11 +3,11 @@ uid: DataMiner_Apps_Header
 description: "Add controls to the header bar so people using your DataMiner app can reach common actions from any view in the app."
 ---
 
-# Add controls to the header bar
+# Adding controls to the header bar
 
-The header bar is a good place for actions that should stay visible across views, such as refreshing data or exporting a report. DataMiner renders the standard header bar, and your app adds its controls by posting messages to `window.parent`.
+The header bar is a good place for buttons and menus that should stay visible across views, such as controls for refreshing data or exporting a report. DataMiner renders the standard header bar, and your app adds its controls by posting messages to `window.parent`. When someone selects an action, DataMiner notifies your app, which is responsible for carrying out the action.
 
-## Set the app controls
+## Setting the app controls
 
 ```typescript
 type HeaderMessage = { header: { set: HeaderItem[] } };
@@ -59,7 +59,7 @@ window.parent.postMessage({
 
 When someone selects an enabled action that is not loading, DataMiner sends `{ header: { identifier: string } }` as a window message. Opening the menu itself does not send an action message.
 
-## Update an existing control
+## Updating an existing control
 
 ```typescript
 type HeaderUpdateMessage = {
@@ -76,7 +76,7 @@ type HeaderUpdateMessage = {
 };
 ```
 
-An update needs the control's identifier and at least one field to change. Omitting `label`, `title`, or `icon` leaves its value unchanged. Passing `null` explicitly removes the value, as long as the button still meets the requirements above. Changes to the layout, menu structure, or identifiers require a new `set` message.
+To update an existing control, specify its identifier and at least one field to change. Omitting `label`, `title`, or `icon` leaves its value unchanged. Passing `null` explicitly removes the value, as long as the button still meets the requirements above. Changes to the layout, menu structure, or identifiers require a new `set` message.
 
 ```javascript
 // Show the loading state and prevent another activation while data is refreshing.

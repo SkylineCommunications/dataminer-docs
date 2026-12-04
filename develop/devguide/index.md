@@ -5,7 +5,7 @@ description: "Develop for DataMiner so you can build apps and connectors, automa
 
 # Development Guide
 
-To build a web application hosted by DataMiner, see [Create a DataMiner app](xref:DataMiner_Apps).
+To build a web application hosted by DataMiner, see [Building a DataMiner app](xref:Develop_DataMiner_Apps).
 
 <div class="row"> 
   <div class="column">

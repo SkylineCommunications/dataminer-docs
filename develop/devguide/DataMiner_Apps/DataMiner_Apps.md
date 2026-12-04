@@ -1,23 +1,23 @@
 ---
-uid: DataMiner_Apps
-description: "Build and deploy a DataMiner app so you can bring your own web interface into DataMiner and use it alongside other apps."
+uid: Develop_DataMiner_Apps
+description: Learn how to build a static frontend, package it as an integrated app, and use the features DataMiner provides to hosted apps.
 ---
 
-# Creating a DataMiner app
+# Building a DataMiner app
 
-If you want to build your own frontend rather than use the [low-code editor](xref:Application_framework), you can upload a static website as a DataMiner app. For example, you could build an operations console that shows the elements in a view and puts a refresh button in the DataMiner header bar.
+If you want to build your own frontend rather than use the [low-code editor](xref:Application_framework), you can build a static website that DataMiner hosts as an [integrated app](xref:Integrated_apps). For example, you could build an operations console that shows the elements in a view and puts a refresh button in the DataMiner header bar.
 
-## Creating and deploying the app
+## Building and packaging the app
 
-1. Build your frontend as a static site. Relative asset paths let it run under the path DataMiner assigns to the app.
-1. Package the built assets in a ZIP file with an *App.info.json* file at the root. This file describes the app, including its name, color, and icon. Keep the same app ID when you package an update.
-1. On the DataMiner landing page, select *Add* > *Upload app* and select the ZIP file.
+1. Build your frontend as a static site. Use relative asset paths so the site works under the path DataMiner assigns to the app.
 
-   The app will be available as a draft.
+1. Create an *App.info.json* file with the app's display name (`Name`), accent color (`Color`), and icon (`Icon`). If you are updating an existing app, use its `ID`.
 
-1. Open and test the draft in DataMiner. When it is ready, select *Publish*.
+   For the full list of app metadata fields, see [Deploying a DataMiner App agent app](xref:AIAgent_App_Agent_Deploying).
 
-For the ZIP metadata fields, see [Uploading and publishing an app](xref:Web_apps_Feature_Release_10.7.1#uploading-and-publishing-an-app). To include the app in a DataMiner package instead, see [Skyline DataMiner Web Application Project](xref:skyline_dataminer_sdk_web_application_project).
+1. Package the built assets in a ZIP file with *App.info.json* at the root.
+
+1. Once the ZIP file is ready, see [Uploading and publishing an integrated app](xref:Uploading_an_integrated_app). To include the app in a DataMiner package instead, see [Skyline DataMiner Web Application Project](xref:skyline_dataminer_sdk_web_application_project).
 
 ## How DataMiner hosts the app
 
@@ -27,9 +27,12 @@ The app and host communicate through `postMessage`. A message to `window.parent`
 
 ## Supported features
 
-These features are available from DataMiner web apps 10.6.0 [CU10] (Main Release) and 10.7.1 (Feature Release).
+The following features are available:
 
-- [Add controls to the header bar](xref:DataMiner_Apps_Header): Add app-specific actions and menus and change their state.
-- [Store app preferences](xref:DataMiner_Apps_Storage): Restore settings such as the last selected view on the same browser.
-- [Work with URLs and navigation](xref:DataMiner_Apps_URLs): Keep the address bar in sync with the current app route or open a page through the host.
-- [Retrieve DataMiner data](xref:DataMiner_Apps_Data): Make HTTP requests and receive live updates through the host's network bridge.
+- [Adding controls to the header bar](xref:DataMiner_Apps_Header): Add app-specific actions and menus and change their state.
+
+- [Storing app preferences](xref:DataMiner_Apps_Storage): Restore settings such as the last selected view on the same browser.
+
+- [Working with URLs and navigation](xref:DataMiner_Apps_URLs): Keep the address bar in sync with the current app route or open a page through the host.
+
+- [Retrieving DataMiner data](xref:DataMiner_Apps_Data): Make HTTP requests and receive live updates through the host's network bridge.
