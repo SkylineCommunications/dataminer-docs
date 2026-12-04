@@ -1,6 +1,6 @@
 ---
 uid: Web_apps_Feature_Release_10.7.2
-description: "Release notes for DataMiner web apps Feature Release 10.7.2, with new features, enhancements, and fixes planned for this release."
+description: "Release notes for DataMiner web apps Feature Release 10.7.2, with new features, enhancements, and fixes."
 ---
 
 # DataMiner web apps Feature Release 10.7.2 - Preview

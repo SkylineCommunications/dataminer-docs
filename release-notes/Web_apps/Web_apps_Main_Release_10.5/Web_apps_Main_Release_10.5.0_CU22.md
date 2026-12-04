@@ -1,6 +1,6 @@
 ---
 uid: Web_apps_Main_Release_10.5.0_CU22
-description: "Release notes for DataMiner web apps Main Release 10.5.0 CU22, with features, enhancements, and fixes planned for this release."
+description: "Release notes for DataMiner web apps Main Release 10.5.0 CU22, with features, enhancements, and fixes."
 ---
 
 # DataMiner web apps Main Release 10.5.0 CU22
