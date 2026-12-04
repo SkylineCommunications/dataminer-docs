@@ -111,6 +111,14 @@ The first Document Intelligence request after a Failover switch could fail with 
 
 Document Intelligence will now recreate its messaging resources during reinitialization, preventing this error on the first subsequent request.
 
+#### SLNet: Service state events could be lost after a diagnostic cache refresh [ID 47293]
+
+<!-- MR 10.6.0 [CU11] - FR TBD -->
+
+When a diagnostic `DiagnoseMessageType.RefreshCachedData` request was sent to a DataMiner Agent, SLNet could incorrectly remove cached `ServiceStateEventMessage` objects for migrated services. This affected services of which the DataMiner ID differed from the ID of their hosting Agent.
+
+The cache refresh will now preserve these service state events.
+
 #### OpenSearch: Version 3.x incorrectly reported as unsupported [ID 47294]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
