@@ -98,3 +98,21 @@ The default whitelist now preserves this file. Existing *ResetConfig.txt* files 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
 
 In some rare cases, the SLDataMiner process could stop working unexpectedly when a DVE element or virtual function was deleted or disabled.
+
+#### Document Intelligence: 'Connection is closed' error after Failover [ID 47272]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+The first Document Intelligence request after a Failover switch could fail with a "Connection is closed" error because Document Intelligence reused messaging brokers that had already been disposed of.
+
+Document Intelligence will now recreate its messaging resources during reinitialization, preventing this error on the first subsequent request.
+
+#### OpenSearch: Version 3.x incorrectly reported as unsupported [ID 47294]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When OpenSearch 3.x was used as the indexing database, *SLErrors.txt* incorrectly logged that the version was not officially supported.
+
+The version check will now correctly recognize OpenSearch 3.x as supported and will no longer log this error.
+
+The minimum supported version reported in logging has also been updated from 1.0.0 to 2.0.0 to align with the OpenSearch support lifecycle.

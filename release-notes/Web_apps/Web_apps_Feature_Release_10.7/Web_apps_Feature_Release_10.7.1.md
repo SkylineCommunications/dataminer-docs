@@ -17,11 +17,13 @@ This Feature Release of the DataMiner web applications contains the same new fea
 
 ## New features
 
-#### DataMiner apps: Support for uploading web applications [ID 45878]
+#### DataMiner apps: Web apps built outside DataMiner can now be integrated into DataMiner [ID 45878]
 
 <!-- MR 10.5.0 [CU22] / 10.6.0 [CU10] - FR 10.7.1 -->
 
-You can now upload web applications to a DataMiner System and manage them alongside apps created in the low-code editor. Both types of apps are now referred to as **DataMiner apps**.
+Web applications built outside DataMiner (for example, using AI-assisted coding and frontend frameworks) can now fully be integrated into the DataMiner ecosystem. Build them, upload them, and then manage them alongside apps created in the low-code editor.
+
+Both types of apps, which will now collectively be referred to as **DataMiner apps**, will be deployable directly from the DataMiner Catalog, DataMiner Integration Studio (DIS), the user interface, or even your coding agent. In a later iteration, they will also be deployable via the DataMiner MCP. This means that relying on file transfers or companion files for deployment will become a thing of the past.
 
 On the DataMiner landing page, the *Add* menu now contains the options to upload an app, browse the Catalog, and create an app in the low-code editor. Clicking the *Add* button itself will create an app in the low-code editor.
 
@@ -212,6 +214,16 @@ A new *DataMiner Intelligence* setting in the web apps' *System settings* allows
 Changes take effect immediately, without reloading the page. Disabling DataMiner Intelligence removes the Assistant app from the app menu and apps overview. If the Assistant app is already open, it displays a "page not found" message. Enabling DataMiner Intelligence makes the app available again.
 
 The *Specialized agents* setting in the Assistant app now also saves changes immediately, without reloading the page. The chat, agent overview, and agent editor update right away. If the selected agent becomes unavailable, the chat switches to the default agent. Changing this setting requires the *Admin tools* permission.
+
+#### DataMiner Intelligence: Conversation history [ID 47090]
+
+<!-- MR 10.6.0 [CU10] - FR 10.7.1 -->
+
+The Assistant app now keeps a history of your conversations in the sidebar, with the most recently active conversation at the top. You can search conversations by title, open or continue a saved conversation, and rename or delete it from its actions menu.
+
+When you open a saved conversation, its messages, tool steps and durations, approval decisions, cards, and latest follow-up suggestions are restored. Older messages are loaded as you scroll up. If an answer is still running or waiting for approval, it continues when you open the conversation.
+
+The list updates automatically when conversations are created, renamed, or deleted, and indicates when a conversation is being answered or requires approval. Each conversation has its own link, which you can use to open it directly or in another browser tab. If an answer is already running in another tab, attempting to send another question results in an error.
 
 #### DataMiner apps: Custom header buttons and menus for uploaded apps [ID 47099]
 
