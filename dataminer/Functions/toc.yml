@@ -363,58 +363,6 @@ items:
             topicUid: LowCodeApps_security_config
           - name: Organizing the apps on the landing page in sections
             topicUid: LowCodeApps_organizing_landing_page
-      - name: Dashboards app
-        topicUid: newR_D
-        items:
-          - name: Overview of the Dashboards app UI
-            topicUid: Overview_of_the_Dashboards_app_UI
-          - name: Managing dashboard folders
-            topicUid: Managing_dashboard_folders
-          - name: Creating and configuring dashboards
-            items:
-              - name: Creating a completely new dashboard
-                topicUid: Creating_a_completely_new_dashboard
-              - name: Creating a dashboard based on an example
-                topicUid: Creating_a_dashboard_based_on_an_example
-              - name: Duplicating a dashboard
-                topicUid: Duplicating_a_dashboard
-              - name: Deleting a dashboard
-                topicUid: Deleting_a_dashboard
-              - name: Editing a dashboard
-                topicUid: Editing_a_dashboard
-              - name: Changing dashboard settings
-                topicUid: Changing_dashboard_settings
-              - name: Configuring security for a dashboard
-                topicUid: Configuring_dashboard_security
-              - name: Configuring the dashboard layout
-                topicUid: Configuring_the_dashboard_layout
-              - name: Embedding a dashboard component in a webpage or Visio drawing
-                topicUid: Embedding_a_dashboard_component_in_a_webpage_or_Visio_drawing
-          - name: Sharing a dashboard
-            topicUid: Sharing_a_dashboard
-          - name: Generating a report based on a dashboard
-            items:
-              - name: From DataMiner Cube
-                topicUid: Generating_a_report_based_on_a_dashboard_Cube
-              - name: From the Dashboards app
-                topicUid: Sharing_report_from_Dashboards_app
-          - name: Customizing the Dashboards app
-            topicUid: Customizing_the_Dashboards_app
-          - name: Dashboard Gateway installation
-            topicUid: Dashboard_Gateway_installation
-          - name: Tutorials
-            topicUid: Tutorial_Dashboards
-            items:
-              - name: Displaying a custom empty component message
-                topicUid: Tutorial_Dashboards_Displaying_a_custom_empty_component_message
-              - name: Using controls to create a dynamic GQI query
-                topicUid: Tutorial_Dashboards_Controls_Query
-              - name: Getting started with node edge graphs
-                topicUid: Tutorial_Apps_Node_Edge
-              - name: Creating a custom parameter table connected to an element feed
-                topicUid: Creating_a_parameter_table_connected_to_an_element_feed
-              - name: Creating an alarm dashboard for a daily DMS health check
-                topicUid: Tutorial_Alarm_Dashboard_for_your_daily_DMS_health_check
           - name: Low-Code Apps
             topicUid: Application_framework
             items:
@@ -481,6 +429,58 @@ items:
                     topicUid: Tutorial_Custom_Event_Scheduler_LCA
                   - name: Visualizing the Starlink location history in DataMiner
                     topicUid: Tutorial_Visualizing_Starlink_Location_History_in_DataMiner
+      - name: Dashboards app
+        topicUid: newR_D
+        items:
+          - name: Overview of the Dashboards app UI
+            topicUid: Overview_of_the_Dashboards_app_UI
+          - name: Managing dashboard folders
+            topicUid: Managing_dashboard_folders
+          - name: Creating and configuring dashboards
+            items:
+              - name: Creating a completely new dashboard
+                topicUid: Creating_a_completely_new_dashboard
+              - name: Creating a dashboard based on an example
+                topicUid: Creating_a_dashboard_based_on_an_example
+              - name: Duplicating a dashboard
+                topicUid: Duplicating_a_dashboard
+              - name: Deleting a dashboard
+                topicUid: Deleting_a_dashboard
+              - name: Editing a dashboard
+                topicUid: Editing_a_dashboard
+              - name: Changing dashboard settings
+                topicUid: Changing_dashboard_settings
+              - name: Configuring security for a dashboard
+                topicUid: Configuring_dashboard_security
+              - name: Configuring the dashboard layout
+                topicUid: Configuring_the_dashboard_layout
+              - name: Embedding a dashboard component in a webpage or Visio drawing
+                topicUid: Embedding_a_dashboard_component_in_a_webpage_or_Visio_drawing
+          - name: Sharing a dashboard
+            topicUid: Sharing_a_dashboard
+          - name: Generating a report based on a dashboard
+            items:
+              - name: From DataMiner Cube
+                topicUid: Generating_a_report_based_on_a_dashboard_Cube
+              - name: From the Dashboards app
+                topicUid: Sharing_report_from_Dashboards_app
+          - name: Customizing the Dashboards app
+            topicUid: Customizing_the_Dashboards_app
+          - name: Dashboard Gateway installation
+            topicUid: Dashboard_Gateway_installation
+          - name: Tutorials
+            topicUid: Tutorial_Dashboards
+            items:
+              - name: Displaying a custom empty component message
+                topicUid: Tutorial_Dashboards_Displaying_a_custom_empty_component_message
+              - name: Using controls to create a dynamic GQI query
+                topicUid: Tutorial_Dashboards_Controls_Query
+              - name: Getting started with node edge graphs
+                topicUid: Tutorial_Apps_Node_Edge
+              - name: Creating a custom parameter table connected to an element feed
+                topicUid: Creating_a_parameter_table_connected_to_an_element_feed
+              - name: Creating an alarm dashboard for a daily DMS health check
+                topicUid: Tutorial_Alarm_Dashboard_for_your_daily_DMS_health_check
       - name: Shared dashboard and low-code app features
         items:
           - name: Configuring components
