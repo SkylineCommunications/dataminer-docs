@@ -78,7 +78,7 @@ You will need to provide a route, action type, and action meta alongside securit
 
 The definition can then be passed to the `Create` method of the helper.
 
-From DataMiner 10.6.0 [CU11]/10.7.0/10.7.2 onwards<!-- RN 47268 -->, you can allow user-context triggering by adding the names of the allowed DataMiner security groups to `AllowedGroups`. The example below allows both the specified token and members of the `API Users` group to trigger the API.
+From DataMiner 10.7.0/10.7.2 onwards<!-- RN 47268 -->, you can allow user-context triggering by adding the names of the allowed DataMiner security groups to `AllowedGroups`. The example below allows both the specified token and members of the `API Users` group to trigger the API.
 
 ```csharp
 // Define the API

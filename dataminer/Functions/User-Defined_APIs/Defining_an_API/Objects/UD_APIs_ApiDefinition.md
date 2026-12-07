@@ -52,7 +52,7 @@ The `SecuritySettings` property defines which tokens can trigger the API and whi
 |Property         |Type                      |Description|
 |-----------------|--------------------------|-----------|
 |AllowedTokens    |HashSet&lt;ApiTokenId&gt; |Collection of token IDs that have access to the API.|
-|AllowedGroups    |HashSet&lt;string&gt;     |Collection of DataMiner security groups whose members can trigger the API in a user context. The user must belong to at least one listed group. An empty or missing collection does not allow user-context access. Available from DataMiner 10.6.0 [CU11]/10.7.0/10.7.2 onwards<!-- RN 47268 -->.|
+|AllowedGroups    |HashSet&lt;string&gt;     |Collection of DataMiner security groups whose members can trigger the API in a user context. The user must belong to at least one listed group. An empty or missing collection does not allow user-context access. Available from DataMiner 10.7.0/10.7.2 onwards<!-- RN 47268 -->.|
 
 ### Actions
 

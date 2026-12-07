@@ -70,7 +70,7 @@ The entry point method has two parameters.
   | TokenId | `Guid` | Contains the ID of the [ApiToken](xref:UD_APIs_Objects_ApiToken) with which the API is triggered. Available from DataMiner 10.3.9/10.4.0 onwards<!-- RN 36856 --><!-- RN 37015 -->. |
 
 > [!NOTE]
-> From DataMiner 10.6.0 [CU11]/10.7.0/10.7.2 onwards<!-- RN 47268 -->, `TokenId` is empty (`Guid.Empty`) when the API is triggered in a user context, because no API token is used.
+> From DataMiner 10.7.0/10.7.2 onwards<!-- RN 47268 -->, `TokenId` is empty (`Guid.Empty`) when the API is triggered in a user context, because no API token is used.
 
 #### RequestMethod
 

@@ -61,7 +61,7 @@ Bearer 24te8bRBOhrDj6TkXkim4qh9GpDXsdGudib57j7C/CU=
 
 ### User-context triggering
 
-From DataMiner 10.6.0 [CU11]/10.7.0/10.7.2 onwards<!-- RN 47268 -->, you can also trigger a user-defined API in the context of an authenticated DataMiner user. To allow this, the API definition must specify one or more DataMiner security groups in its [security settings](xref:UD_APIs_Objects_ApiDefinition#securitysettings), and the user must belong to at least one of them. The linked Automation script runs using the triggering user's connection and permissions. User-context API triggers are handled locally by the DataMiner Agent that receives the request; they are not load balanced across the DataMiner System. This trigger does not use an API token, so the `TokenId` property of `ApiTriggerContext` is empty when the script uses an `OnApiTrigger` entry point. Both user and token context triggers are supported for the same API. When an API script is triggered in a user context, it is not allowed to return the 401 (unauthenticated) HTTP response code.
+From DataMiner 10.7.0/10.7.2 onwards<!-- RN 47268 -->, you can also trigger a user-defined API in the context of an authenticated DataMiner user. To allow this, the API definition must specify one or more DataMiner security groups in its [security settings](xref:UD_APIs_Objects_ApiDefinition#securitysettings), and the user must belong to at least one of them. The linked Automation script runs using the triggering user's connection and permissions. User-context API triggers are handled locally by the DataMiner Agent that receives the request; they are not load balanced across the DataMiner System. This trigger does not use an API token, so the `TokenId` property of `ApiTriggerContext` is empty when the script uses an `OnApiTrigger` entry point. Both user and token context triggers are supported for the same API. When an API script is triggered in a user context, it is not allowed to return the 401 (unauthenticated) HTTP response code.
 
 ### Content-Type
 
@@ -149,7 +149,7 @@ The *errorCode* field of an error contains an error code that can be used by the
 | BodyToParametersConversionFailed | 10 | 400 | Something went wrong while trying to convert the body to a collection of key value parameters. See [User input data](xref:UD_APIs_Define_New_API#user-input-data). |
 | InvalidActionType | 11 | 500 | The `ActionType` that is specified in the API definition is not valid. |
 | AutomationActionError | 12 | 500 | An error occurred while trying to execute an automation script action. |
-| InvalidAutomationActionResult | 13 | 500 | The result returned by the automation script was null or invalid. From DataMiner 10.6.0 [CU11]/10.7.0/10.7.2 onwards<!-- RN 47268 -->, an HTTP 401 response from a script triggered in a user context is treated as an invalid result. |
+| InvalidAutomationActionResult | 13 | 500 | The result returned by the automation script was null or invalid. From DataMiner 10.7.0/10.7.2 onwards<!-- RN 47268 -->, an HTTP 401 response from a script triggered in a user context is treated as an invalid result. |
 | FailedToGetScriptInfo | 15 | 500 | Could not get the script info required to execute the script. |
 | MissingScriptParameters | 16 | 400 | There are missing script parameters in the request body. The "error" JSON object will contain the missing script parameters as a `missingScriptParameters` array. |
 | ResponseBodyTooLarge | 17 | 500 | The response body returned by the API exceeds the limit of 29 MB. |

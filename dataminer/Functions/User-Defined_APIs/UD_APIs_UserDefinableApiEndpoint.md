@@ -146,7 +146,7 @@ From DataMiner 10.6.0 [CU10]/10.7.0/10.7.1 onwards<!-- RN 47107 -->, HTTPS reque
 
 By default, the API Gateway allows up to 6,000 requests per minute across all `/api/custom` routes on a DataMiner Agent. When the limit is exceeded, the API Gateway returns an HTTP `429 Too Many Requests` response. This limit applies to all requests sent through the API Gateway. For token-based triggers, it applies in addition to the per-token [rate limit](xref:UD_APIs_Objects_ApiToken#ratelimit).
 
-From DataMiner 10.6.0 [CU11]/10.7.0/10.7.2 onwards<!-- RN 47268 -->, user-context requests sent through the API Gateway are not subject to per-token rate limiting, but they still count toward the API Gateway rate limit.
+From DataMiner 10.7.0/10.7.2 onwards<!-- RN 47268 -->, user-context requests sent through the API Gateway are not subject to per-token rate limiting, but they still count toward the API Gateway rate limit.
 
 To customize this limit, set `RateLimitPerMinute` in *appsettings.custom.json* to a value greater than `0`:
 
