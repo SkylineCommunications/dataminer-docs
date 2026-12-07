@@ -140,6 +140,8 @@ items:
               items:
               - name: GV AMPP
                 topicUid: Pricing_sizing_guide_use_cases_GV_AMPP
+              - name: Teleports & Earth Stations
+                topicUid: Pricing_sizing_guide_use_cases_Teleport
     - name: DataMiner Intelligence
       topicUid: Pricing_DataMiner_Intelligence
     - name: Perpetual-Use Licensing
