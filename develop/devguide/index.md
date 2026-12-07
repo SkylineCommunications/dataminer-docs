@@ -9,7 +9,7 @@ To build a web application hosted by DataMiner, see [Building a DataMiner app](x
 
 <div class="row"> 
   <div class="column">
-    <a href="/develop/devguide/DataMiner_Apps/DataMiner_Apps.html" title="Connectors" target="_self"><img src="~/develop/images/DataMiner_Apps.svg" style="width:100%"></a>
+    <a href="xref:Develop_DataMiner_Apps" title="Building a DataMiner app" target="_self"><img src="~/develop/images/DataMiner_Apps.svg" alt="Building a DataMiner app" style="width:100%"></a>
   </div>  
   <div class="column">
     <a href="/develop/devguide/Connector/Getting_started_with_data_source_integrations.html" title="Connectors" target="_self"><img src="~/develop/images/Connectors.svg" style="width:100%"></a>
