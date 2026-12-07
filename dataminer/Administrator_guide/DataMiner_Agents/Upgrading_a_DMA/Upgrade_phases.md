@@ -49,16 +49,19 @@ How the offline phase is run depends on the upgrade type you select:
   You can also [use a rolling upgrade script](xref:Using_a_rolling_upgrade_script), for example to move elements away from an Agent before it goes offline and back afterwards.
 
 > [!NOTE]
+>
 > - Web upgrade packages do not contain an offline phase. A rolling upgrade therefore has no effect for these packages, even if the *Rolling* option is available.
 > - The *Rolling* option is available in System Center, but not in DataMiner Taskbar Utility.
 
-## Illustrative timing
+## Example timelines for rolling and parallel upgrades
 
-The following diagrams show how the phases follow each other for three Agents, with example durations. The prerequisite, Orchestrator upgrade, and online phases start at the same time for all Agents, so a shorter phase can leave a gap before the next phase starts. In a parallel upgrade, the offline phase also starts at the same time for all Agents. In a rolling upgrade, each offline phase only starts when the previous one has finished. The durations are not guaranteed, are not drawn to scale, and vary with the package, the number of Agents, and your system.
+The following diagrams show how the phases follow each other when you upgrade three Agents. The durations are only examples. They are not drawn to scale and vary with the package, the number of Agents, and your system.
+
+In both examples, the prerequisite, Orchestrator upgrade, and online phases start at the same time for all Agents, so a shorter phase can leave a gap before the next phase starts. The difference is in the offline phase: in a parallel upgrade, it starts at the same time for all Agents, while in a rolling upgrade, each Agent only starts when the previous one has finished.
 
 ### Rolling upgrade
 
-In a Rolling upgrade, the first three phases run in parallel across the participating Agents. The offline phase runs one Agent at a time.
+In a rolling upgrade, the first three phases run in parallel across the participating Agents. The offline phase runs one Agent at a time.
 
 ```mermaid
 ---
@@ -93,7 +96,7 @@ config:
     }
 ---
 gantt
-    title Rolling upgrade phases (illustrative)
+    title Rolling upgrade phases (example)
     dateFormat HH:mm
     axisFormat %H:%M
 
@@ -118,7 +121,7 @@ gantt
 
 ### Parallel upgrade
 
-In a Parallel upgrade, all participating Agents run the phases concurrently, including the offline phase.
+In a parallel upgrade, all participating Agents run the phases concurrently, including the offline phase.
 
 ```mermaid
 ---
@@ -153,7 +156,7 @@ config:
     }
 ---
 gantt
-    title Parallel upgrade phases (illustrative)
+    title Parallel upgrade phases (example)
     dateFormat HH:mm
     axisFormat %H:%M
 
