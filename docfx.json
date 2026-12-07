@@ -95,7 +95,7 @@
     "dest": "_site",
     "globalMetadata": {
       "_appTitle": "DataMiner Docs",
-      "_appFooter": "© Skyline Communications 2026",
+      "_appFooter": "© Skyline Communications <span id=\"copyright-year\"></span>",
       "_enableSearch": false,
       "_enableNewTab": true,
       "_disableNextArticle": true,
