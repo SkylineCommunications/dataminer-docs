@@ -177,7 +177,7 @@ This could happen, for example, during the weekly alarm template cache cleanup.
 
 #### Alarm focus: Stale focus events could cause incomplete client data [ID 47219]
 
-<!-- MR 10.8.0 - FR 10.7.2 -->
+<!-- MR 10.7.0 - FR 10.7.2 -->
 
 Previously, focus events for alarms on stopped or paused elements, or alarms that were no longer active, could remain in the SLNet alarm focus cache. SLNet sent all cached focus events to each connecting client, for example a Cube session connected via dataminer.services. If a large number of stale focus events caused a client to exceed the limit of 25,000 queued messages, other events could be dropped, resulting in incomplete or inconsistent alarm and element state information.
 
