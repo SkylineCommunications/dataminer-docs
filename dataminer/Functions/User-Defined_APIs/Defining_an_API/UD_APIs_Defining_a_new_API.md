@@ -1,5 +1,6 @@
 ---
 uid: UD_APIs_Define_New_API
+description: "Define user-defined APIs, create automation scripts, handle trigger inputs and outputs, and configure routes, tokens, and request headers."
 ---
 
 # Defining a new API
@@ -62,6 +63,7 @@ The entry point method has two parameters.
   | Context | [ApiTriggerContext](#apitriggercontext) | Contains properties with info about the request. Available from DataMiner 10.3.9/10.4.0 onwards. <!-- RN 37015 --> |
   | QueryParameters | [IQueryParameters](#query-parameters) | Contains the request query string parameters. Available from DataMiner 10.4.1/10.5.0 onwards. <!-- RN 37733 --> |
   | RouteParameters | `Dictionary<string, string>` | Contains the path parameter values captured from a dynamic route. Available from DataMiner 10.6.8/10.7.0 onwards. <!-- RN 45681 --> See [Route parameters](#route-parameters). |
+  | RequestHeaders | `IHeaders` | Contains the HTTP request headers forwarded to the script. See [Request headers](#request-headers). |
 
 #### ApiTriggerContext
 
@@ -82,10 +84,11 @@ This makes it possible to define the four CRUD (create, read, update, delete) ac
 
 #### User input data
 
-There are two ways to pass data to the API:
+You can pass input data to the API in query parameters, request body or request headers.
 
 - You can use [query parameters](#query-parameters), which allow you to pass data in a key-value format.
 - You can use the [request body](#request-body), which you can either deserialize yourself in your script, or you can have deserialized to a key-value format by the built-in deserialization.
+- You can use [request headers](#request-headers), which allows you to pass data via the HTTP request header format in you request.
 
 ##### Query parameters
 
@@ -125,6 +128,18 @@ There are two ways to pass the request body to the API script if you make use of
 
 > [!TIP]
 > To see how these two options are used in an API script, see [API script examples](xref:UD_APIs_API_script_examples).
+
+##### Request headers
+
+From DataMiner 10.7.0/10.7.2 onwards, the `RequestHeaders` property contains the HTTP request headers. Header names are matched without regard to casing. The `IHeaders` interface exposes the following methods:
+
+| Method | Return type | Description |
+|--|--|--|
+| `TryGetValue(string name, out string value)` | `bool` | Returns the first value for the named header. Returns `false` if the header has no values. |
+| `TryGetValues(string name, out IReadOnlyList<string> values)` | `bool` | Returns a read-only snapshot of all values for the named header, in order. Returns `false` if the header has no values. Only applicable if triggers arrive through the SLNet message, multiple values are joined via a comma separated string in the endpoint DxM. |
+| `AsDictionary()` | `Dictionary<string, List<string>>` | Returns a copy of all headers and values. |
+
+The endpoint does not forward the [reserved request headers](xref:UD_APIs_Triggering_an_API#request-headers) to the script.
 
 #### Route
 
