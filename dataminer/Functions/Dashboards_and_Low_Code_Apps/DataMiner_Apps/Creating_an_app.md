@@ -1,9 +1,9 @@
 ---
 uid: Creating_an_app
-description: Learn how to create an integrated app for your DataMiner System with AI assistance, deploy one from the Catalog, or build one yourself.
+description: Learn how to create an app for your DataMiner System with AI assistance, deploy one from the Catalog, or build one yourself.
 ---
 
-# Creating an integrated app
+# Creating an app
 
 From DataMiner 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 onwards<!-- RN 45878 -->, you can add [integrated apps](xref:Integrated_apps) to your DataMiner System. Integrated apps are built outside DataMiner. Once you have an app, you can [upload and publish it](xref:Uploading_and_publishing_an_app).
 

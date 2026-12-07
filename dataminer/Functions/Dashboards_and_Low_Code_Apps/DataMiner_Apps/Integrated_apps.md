@@ -1,6 +1,6 @@
 ---
 uid: Integrated_apps
-description: Learn how integrated apps are built outside DataMiner and how you can add, publish, and update them on your DataMiner System.
+description: Learn how apps are built outside DataMiner and how you can add, publish, and update them on your DataMiner System.
 ---
 
 # Integrated apps

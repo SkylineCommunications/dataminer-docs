@@ -13,7 +13,7 @@ Find the ZIP file the agent created in your workspace. If there is no ZIP file, 
 
 ## Step 2: Upload the app as a draft
 
-Follow the steps for [uploading an app](xref:Uploading_an_integrated_app#uploading-an-app). The app will open as a draft.
+Follow the steps for [uploading an app](xref:Uploading_and_publishing_an_app#uploading-an-app). The app will open as a draft.
 
 ## Step 3: Test and publish the app
 
@@ -21,7 +21,7 @@ Follow the steps for [uploading an app](xref:Uploading_an_integrated_app#uploadi
 
 1. Configure which users or groups can access the app under its [security settings](xref:LowCodeApps_security_config).
 
-1. When you are ready to make the app available, [publish the draft](xref:Uploading_an_integrated_app#publishing-an-app).
+1. When you are ready to make the app available, [publish the draft](xref:Uploading_and_publishing_an_app#publishing-an-app).
 
 ## Updating an app
 
@@ -29,12 +29,12 @@ Follow the steps for [uploading an app](xref:Uploading_an_integrated_app#uploadi
 
 1. Wait for the agent to test and package the updated app.
 
-1. [Upload the updated ZIP file](xref:Uploading_an_integrated_app#uploading-an-app) to replace the draft without changing the published version.
+1. [Upload the updated ZIP file](xref:Uploading_and_publishing_an_app#uploading-an-app) to replace the draft without changing the published version.
 
 1. [Test and publish the new draft](#step-3-test-and-publish-the-app).
 
 > [!TIP]
-> To roll back, see [Publishing an app](xref:Uploading_an_integrated_app#publishing-an-app).
+> To roll back, see [Publishing an app](xref:Uploading_and_publishing_an_app#publishing-an-app).
 
 ## Removing an app
 

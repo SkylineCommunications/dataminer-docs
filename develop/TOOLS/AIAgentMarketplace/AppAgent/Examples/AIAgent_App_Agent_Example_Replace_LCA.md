@@ -97,7 +97,7 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
    | Feed (e.g., a table selection that filters another component) | Application state that is shared between parts of the app. |
    | Event that executes an automation script | A button or action that calls the automation script and shows its result. |
    | Interactive automation script | A dialog in the app's own style that drives the same script. |
-   | App security | The integrated app's own [security configuration](xref:LowCodeApps_security_config) on the landing page, plus the user permissions in DataMiner. See [milestone 7](#milestone-7-switch-users-over). |
+   | App security | The app's own [security configuration](xref:LowCodeApps_security_config) on the landing page, plus the user permissions in DataMiner. See [milestone 7](#milestone-7-switch-users-over). |
 
 1. Answer the open questions in the plan, and let the agent update it until you agree with it.
 
@@ -135,11 +135,11 @@ When all milestones are done, ask a few key users to test the new app.
 
 ## Milestone 7: Switch users over
 
-To switch users over to the new integrated app:
+To switch users over to the new app:
 
-1. Configure the [security settings](xref:LowCodeApps_security_config) of the new integrated app so that they match the permissions of the original low-code app.
+1. Configure the [security settings](xref:LowCodeApps_security_config) of the new app so that they match the permissions of the original low-code app.
 
-1. [Publish the draft of the new integrated app](xref:Uploading_an_integrated_app#publishing-an-app).
+1. [Publish the draft of the new app](xref:Uploading_and_publishing_an_app#publishing-an-app).
 
 1. Once users have switched over, retire or unpublish (or [delete](xref:Deleting_custom_apps)) the old low-code app.
 

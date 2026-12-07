@@ -47,7 +47,7 @@ There are different ways to create an app:
 
 - Build and edit an app directly in the [low-code editor](xref:Creating_custom_apps) by configuring pages, components, and actions. This is useful when you want to build and adjust apps in DataMiner without writing code.
 
-- [Build an integrated app](xref:Creating_an_app) outside DataMiner, for example with the DataMiner App agent or by developing it yourself, and upload it to your system. This can be useful for apps that need a custom look and feel or functionality beyond what the low-code editor offers.
+- [Build an app](xref:Creating_an_app) outside DataMiner, for example with the DataMiner App agent or by developing it yourself, and upload it to your system. This can be useful for apps that need a custom look and feel or functionality beyond what the low-code editor offers.
 
 ## Managing apps
 
