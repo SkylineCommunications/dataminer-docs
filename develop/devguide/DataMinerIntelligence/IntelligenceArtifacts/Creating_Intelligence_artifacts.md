@@ -5,7 +5,7 @@ description: "Get started with DataMiner Intelligence artifacts by creating an a
 
 # Getting started with Intelligence artifacts
 
-Create an Intelligence project, then add your first intelligence agent and reusable reporting skill. This example summarizes evidence supplied by the requester; it does not require live data sources or automation scripts. You can also use an existing Intelligence project.
+An Intelligence project is a .NET project that packages DataMiner Intelligence artifacts, such as agents and skills, for validation and deployment. This example uses an agent and a reusable skill to summarize evidence provided in a request; it does not connect to live data sources or run automation scripts. If you already have an Intelligence project, you can use it instead of creating a new one.
 
 ## Prerequisites
 
