@@ -34,7 +34,7 @@ If you want to compare two protocols, do the following:
       > [!NOTE]
       >
       > - If you select *File* or *Previous release* when working inside a solution, the protocol you select will not be added to the solution.
-      > - From DIS 3.1.28 onwards, *Previous release* requires a connection to the Cloud API to list and download versions, including those released after the connector moved to GitHub. Earlier DIS versions require access to `https://api.skyline.be/*` instead.
+      > - For the *Previous release* option to work, the DataMiner Integration Studio has to be able to connect to `https://api.skyline.be/*`.
 
    1. Click *OK*.
 
