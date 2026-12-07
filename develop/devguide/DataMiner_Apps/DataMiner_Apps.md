@@ -11,13 +11,11 @@ If you want to build your own frontend rather than use the [low-code editor](xre
 
 1. Build your frontend as a static site.
 
+   DataMiner serves the built files as-is. Your app cannot rely on server-side rendering at runtime.
+
    Use relative asset paths so the site works under the path DataMiner assigns to the app.
 
-1. Create an *App.info.json* file with the app's display name (`Name`), accent color (`Color`), and icon (`Icon`).
-
-   If you are updating an existing app, use its `ID`.
-
-   For the full list of app metadata fields, see [Deploying a DataMiner App agent app](xref:AIAgent_App_Agent_Deploying).
+1. Create an [App.info.json](xref:skyline_dataminer_sdk_web_application_project#appinfojson) file for direct upload.
 
 1. Package the built assets in a ZIP file with *App.info.json* at the root.
 

@@ -53,30 +53,30 @@ The agent does not add features you did not ask for. The more complete your init
 
 To find the data your app needs, the agent asks for the URL of your DataMiner System and access to a DataMiner user account. It signs in to discover the [GQI queries](xref:About_GQI) for each data need, e.g., "all active alarms for elements in the Encoders view" (using DataMiner Assistant if enabled).
 
-The discovered queries are then embedded in the app. Unless you explicitly integrate the DataMiner Assistant, the app itself does not use AI at runtime or need stored account credentials.
+The agent includes the discovered GQI queries in the app so it can retrieve data without using AI at runtime.
 
 > [!IMPORTANT]
 > Use a non-production DataMiner System whenever possible and a dedicated account with only the permissions the agent needs. Do not share credentials in chat; use an approved secure authentication method. If a secure method is unavailable, do not proceed with credential-based discovery. If you must use a production system, see [Security](xref:AIAgent_App_Agent_Best_Practices#security).
 
 ### 4. Implementation
 
-By default, the agent creates a React project in a dedicated subfolder of your workspace, and implements the requested features in the DataMiner style (which is customizable). You can also request another client-side technology that does not rely on server-side rendering.
+By default, the agent creates a React project with [Vite](https://vite.dev/) in a dedicated subfolder of your workspace. You can request another frontend stack, such as Vue, Svelte, or plain JavaScript, as long as it produces a [static site](xref:Develop_DataMiner_Apps#building-and-packaging-the-app). The agent uses DataMiner styling by default, but you can ask for a different look.
 
 The agent can run commands in your workspace, e.g., `npm install` or `npm run build`. Your AI client may ask you to allow these commands.
 
 ### 5. Tests and build
 
-Every new app comes with [Playwright](https://playwright.dev/) end-to-end tests. These tests run against the production build, with mocked DataMiner responses, so they do not need a connection to your DataMiner System. The agent only considers the work done when the tests pass and the production build succeeds.
+The agent creates and runs [Playwright](https://playwright.dev/) end-to-end tests against the production build. The tests use mocked DataMiner responses, so they do not need a connection to your DataMiner System. The agent only considers the work done when the tests pass and the production build succeeds.
 
 ### 6. Deployment and review
 
-When the build is ready, the agent packages the build output and `App.info.json` into a ZIP file (or provides the build output so you can package it). Upload the ZIP file via the DataMiner landing page, review the draft app with real data, and publish it as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying).
+When the build is ready, the agent prepares a ZIP file for upload or provides the files you need to create it. Upload the ZIP file via the DataMiner landing page, review the draft app with real data, and publish it as described under [Deploying an app](xref:AIAgent_App_Agent_Deploying).
 
 ## Making changes
 
 To change an app later, open the same workspace, select the agent again, and describe the change, e.g., "Add a filter on severity to the alarm list". The agent extends the existing code and tests and rebuilds the app so you can upload the updated ZIP package to DataMiner again, test the new draft, and publish it.
 
-If something does not work as expected on the DataMiner System, describe the behavior to the agent, e.g., "The alarm table stays empty after sign-in". The agent can open the app in a browser and inspect the network requests and WebSocket messages to find the cause.
+If something does not work as expected on the DataMiner System, describe the behavior to the agent, e.g., "The alarm table stays empty after sign-in". The agent can [inspect the app in a browser](#letting-the-agent-inspect-your-dataminer-system) to investigate.
 
 > [!TIP]
 > Commit your workspace to Git after each working version. This way, you can always return to a version that worked if a later change goes in the wrong direction.
@@ -87,7 +87,7 @@ The agent can use [Playwright](https://playwright.dev/) to open pages of your Da
 
 - Take screenshots of every page and panel, in different states.
 - Click through the screen to see how it behaves, e.g., which panel opens when a row is selected.
-- Capture the network requests and WebSocket messages, to see which data the screen requests, e.g., the GQI queries of a low-code app, and which automation scripts it executes.
+- Capture network requests and WebSocket messages to identify which data the screen requests, such as the GQI queries a low-code app runs, and which automation scripts it executes.
 
 To let the agent inspect your system:
 

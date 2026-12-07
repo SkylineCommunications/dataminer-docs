@@ -1,6 +1,6 @@
 ---
 uid: General_Main_Release_10.5.0_CU22
-description: "Release notes for General Main Release 10.5.0 CU22, including prerequisites, enhancements, and fixes planned for this preview release."
+description: "Release notes for General Main Release 10.5.0 CU22, including prerequisites, enhancements, and fixes."
 ---
 
 # General Main Release 10.5.0 CU22

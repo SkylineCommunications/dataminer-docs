@@ -77,11 +77,9 @@ For every milestone in the plan, start a new chat with the plan and hand-off con
 
 1. Ask the agent to implement it, e.g., "Implement milestone 1 from plan.md".
 
-   The first time, the agent creates the project in a subfolder, e.g., `site-overview-app`, and installs the dependencies. For every milestone, it implements the features, creates or extends the Playwright end-to-end tests, runs the tests, creates the production build, and packages the build output with `App.info.json` into a ZIP file.
+   The first time, the agent will create the project in a subfolder, e.g., `site-overview-app`, and install its dependencies. For each milestone, it will implement the requested features, add or update the Playwright end-to-end tests, run them against the production build, and prepare a ZIP file for upload.
 
-1. On the DataMiner landing page, click the arrow next to *Add* > *Upload App*, and select the ZIP file.
-
-   The app will be uploaded as a draft and will open automatically.
+1. [Upload the ZIP file as a draft](xref:Uploading_an_integrated_app#uploading-an-app).
 
 1. Check the draft milestone with real data. For example:
 
@@ -113,9 +111,7 @@ For a larger improvement, ask the agent to add it to `plan.md` as a new mileston
 
 ## Step 7: Publish the app
 
-When you are ready to make the app available to users, click the *Publish app* icon in the upper-right corner of the header bar, and configure its [security settings](xref:LowCodeApps_security_config).
-
-Once published, the app will automatically be shown on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page).
+When the app is ready, configure its [security settings](xref:LowCodeApps_security_config) before you [publish the draft](xref:Uploading_an_integrated_app#publishing-an-app).
 
 > [!TIP]
 > See also: [Deploying an app](xref:AIAgent_App_Agent_Deploying)
