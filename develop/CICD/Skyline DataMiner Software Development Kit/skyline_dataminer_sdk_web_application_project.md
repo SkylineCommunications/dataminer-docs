@@ -59,14 +59,16 @@ Each web application project needs an *App.info.json* file in the root of the pr
 }
 ```
 
-The following fields are mandatory:
+The following fields are mandatory for an SDK package:
 
 - **ID**: A GUID that uniquely identifies the app. Keep the same ID when you update the app; use a different ID for a different app.
 - **Name**: The app's display name.
 - **Color**: The accent color, specified as a hexadecimal or RGB string.
 - **Icon**: An icon name prefixed with `ms-Icon--`, or a relative path to an image in the app assets.
 
-You can also specify `Description`, `DefaultDocument` (the relative or virtual path to the home page), `Manifest` (the relative path to the web app manifest), and `Sections` (a list of landing page section names). Paths refer to files in the built app assets.
+The same fields apply when you [package an app for direct upload](xref:Develop_DataMiner_Apps#building-and-packaging-the-app), except that `ID` is optional for a new app. To update an existing app, use its ID.
+
+You can also specify `Description` (a summary of what the app does), `DefaultDocument` (the relative or virtual path to the home page), `Manifest` (the relative path to the web app manifest), and `Sections` (a list of landing page section names). Paths refer to files in the built app assets. If `Sections` is empty, a directly uploaded app appears in the section where it was uploaded.
 
 When a package is created, the SDK validates that the *App.info.json* file is present and valid, that the mandatory fields have a value, and that the ID is a valid GUID. If this is not the case, the build of the package project fails.
 

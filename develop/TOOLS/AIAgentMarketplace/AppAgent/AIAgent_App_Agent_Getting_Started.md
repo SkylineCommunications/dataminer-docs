@@ -29,5 +29,5 @@ description: "Get started with the DataMiner App agent: check the prerequisites,
 
 - [Using the App agent](xref:AIAgent_App_Agent_Using): The workflow of a typical session with the agent.
 - [Best practices](xref:AIAgent_App_Agent_Best_Practices): Tips for good prompts and reliable results.
-- [How App agent apps work](xref:AIAgent_App_Agent_How_It_Works): A short technical explanation of the apps the agent builds.
+- [How App agent apps work](xref:AIAgent_App_Agent_How_It_Works): What users can expect when they sign in, view data, or take action.
 - [Deploying an app](xref:AIAgent_App_Agent_Deploying): How to upload and publish the app on your DataMiner System, and the current limitations.
