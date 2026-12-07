@@ -73,10 +73,13 @@ The script tool template creates a Markdown file in the project's `Scripts` fold
 
 The front matter must include the following fields:
 
-- `scriptName`: Required. The name of the existing Automation script to execute.
+- `scriptName`: Required. The name of the existing automation script to execute.
 - `sync`: Optional. Controls whether the agent waits for the script result. It defaults to `true`.
 - `requiresUserValidation`: Optional. Controls whether the agent asks for confirmation before execution. It defaults to `true`.
 - `inputArguments`: Optional. A list of input arguments, each with a `name`, `description`, and optional `example`.
+
+> [!IMPORTANT]
+> Interactive scripts cannot be used as script tools.
 
 The following example describes a hypothetical `ExportIncident` automation script. Adapt its identity and inputs to your actual script:
 
@@ -97,9 +100,6 @@ inputArguments:
 
 Export only the incident requested by the operator. Explain errors without claiming success.
 ```
-
-> [!IMPORTANT]
-> Interactive scripts cannot be used as script tools.
 
 ### Ad hoc data source tool file
 
