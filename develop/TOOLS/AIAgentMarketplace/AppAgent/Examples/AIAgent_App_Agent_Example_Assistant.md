@@ -92,7 +92,7 @@ For every milestone:
 
 If the integration does not work, ask the agent to [open the app in the browser](xref:AIAgent_App_Agent_Using#letting-the-agent-inspect-your-dataminer-system) and check whether DataMiner Intelligence is available and the configured agent can be found.
 
-The integration uses the configured agent's default model and reasoning level. It uses the signed-in user's session, language, and time zone and does not need separate credentials. It can show progress and partial answers while the agent is still working.
+The integration uses the configured agent's default model and reasoning level. It uses the signed-in user's session, language, and time zone, and it does not need separate credentials. It can show progress and partial answers while the agent is still working.
 
 ## Best practices
 

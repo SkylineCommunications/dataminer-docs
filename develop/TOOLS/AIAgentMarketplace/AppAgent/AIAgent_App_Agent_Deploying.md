@@ -25,13 +25,16 @@ Follow the steps for [uploading an app](xref:Uploading_an_integrated_app#uploadi
 
 ## Updating an app
 
-1. Ask the agent for the change and tell it to keep the existing app ID. Wait for the agent to test and package the updated app.
+1. Ask the agent for the change and tell it to keep the existing app ID.
+
+1. Wait for the agent to test and package the updated app.
 
 1. [Upload the updated ZIP file](xref:Uploading_an_integrated_app#uploading-an-app) to replace the draft without changing the published version.
 
 1. [Test and publish the new draft](#step-3-test-and-publish-the-app).
 
-To roll back, see [Publishing an app](xref:Uploading_an_integrated_app#publishing-an-app).
+> [!TIP]
+> To roll back, see [Publishing an app](xref:Uploading_an_integrated_app#publishing-an-app).
 
 ## Removing an app
 
