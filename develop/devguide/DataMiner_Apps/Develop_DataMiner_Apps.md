@@ -5,7 +5,7 @@ description: "Learn how to build a static frontend, package it as a DataMiner ap
 
 # Building a DataMiner app
 
-If you want to build your own frontend rather than use the [low-code editor](xref:Application_framework) or the [DataMiner App agent](xref:AIAgent_App_Agent), you can build a static website that DataMiner hosts as a [DataMiner app](xref:Integrated_apps). For example, you could build an operations console that shows the elements in a view and puts a refresh button in the DataMiner header bar.
+If you want to build your own frontend rather than use the [low-code editor](xref:Application_framework) or the [DataMiner App agent](xref:AIAgent_App_Agent), you can build a static website that DataMiner hosts as a [DataMiner app](xref:DataMiner_Apps). For example, you could build an operations console that shows the elements in a view and puts a refresh button in the DataMiner header bar.
 
 ## Building and packaging the app
 

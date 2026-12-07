@@ -9,7 +9,7 @@ With the DataMiner Low-Code Apps module, you can create custom applications that
 
 Low-code apps can combine multiple pages and use the same [components](xref:Available_visualizations) as dashboards. You can also configure [actions triggered by events](xref:LowCodeApps_event_config), [panels](xref:LowCodeApps_panel_config), and [header bar menus](xref:LowCodeApps_header_config).
 
-Low-code apps are managed alongside other [DataMiner apps](xref:DataMiner_Apps). For an overview of the ways to build apps, see [Creating apps](xref:DataMiner_Apps#creating-apps).
+Low-code apps are managed alongside other [DataMiner apps](xref:DataMiner_Apps). For an overview of the ways to build apps, see [Creating apps](xref:Creating_an_app).
 
 The DataMiner Low-Code Apps module is fully available from DataMiner 10.2.5/10.3.0 onwards. Prior to this, you can preview it if the *Applications* [soft-launch option](xref:SoftLaunchOptions) is enabled.
 

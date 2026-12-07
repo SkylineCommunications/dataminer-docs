@@ -352,13 +352,10 @@ items:
       - name: DataMiner Apps
         topicUid: DataMiner_Apps
         items:
-          - name: Integrated apps
-            topicUid: Integrated_apps
-            items:
-              - name: Creating an app
-                topicUid: Creating_an_app
-              - name: Uploading and publishing app
-                topicUid: Uploading_and_publishing_an_app
+          - name: Creating apps
+            topicUid: Creating_an_app
+          - name: Uploading and publishing apps
+            topicUid: Uploading_and_publishing_an_app
           - name: Configuring app security
             topicUid: LowCodeApps_security_config
           - name: Organizing the apps on the landing page in sections
