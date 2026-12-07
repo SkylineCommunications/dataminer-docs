@@ -98,7 +98,8 @@ inputArguments:
 Export only the incident requested by the operator. Explain errors without claiming success.
 ```
 
-Verify the script definition and reachable code before exposing it. Script input entries do not have a `type` field. An operator-interactive script is not a suitable non-interactive tool.
+> [!IMPORTANT]
+> Interactive scripts cannot be used as script tools.
 
 ### Ad hoc data source tool file
 

@@ -10,8 +10,8 @@ An Intelligence project is a .NET project that packages DataMiner Intelligence a
 ## Prerequisites
 
 - Compatible versions of `Skyline.DataMiner.Sdk` and `Skyline.DataMiner.Sdk.Intelligence`. The Intelligence templates require SDK 2.7.1 or later.
-- An Intelligence SDK validator and target DataMiner Assistant that support schema 1.1, used by the examples below.
-- The .NET SDK and official Intelligence project and item templates from `Skyline.DataMiner.VisualStudioTemplates`, available through your configured NuGet sources.
+- The official Intelligence project template and item templates from `Skyline.DataMiner.VisualStudioTemplates`, available through your configured NuGet sources.
+- Access to a DataMiner System running 10.7.0/10.7.1 or higher with [DataMiner Intelligence](xref:Intelligence_Getting_Started) enabled, where you can safely test your agent.
 
 If your installed templates generate schema 1.0, update `schema-version` to `'1.1'` when editing the artifacts below. This does not change the artifact's own `version`.
 
