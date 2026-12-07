@@ -2,6 +2,18 @@ items:
 - name: DataMiner Development Guide
   topicUid: DevelopmentGuide
   items:
+  - name: Apps
+    items:
+    - name: Building a DataMiner app
+      topicUid: Develop_DataMiner_Apps
+    - name: Adding controls to the header bar
+      topicUid: DataMiner_Apps_Header
+    - name: Storing app preferences
+      topicUid: DataMiner_Apps_Storage
+    - name: Working with URLs and navigation
+      topicUid: DataMiner_Apps_URLs
+    - name: Retrieving DataMiner data
+      topicUid: DataMiner_Apps_Data
   - name: Connectors
     items:
     - name: Getting started
@@ -961,6 +973,8 @@ items:
         topicUid: Creating_a_cypress_test_for_an_interactive_automation_script
       - name: Launching and attaching interactive automation scripts
         topicUid: Launching_and_attaching_interactive_Automation_scripts
+      - name: Tracking the progress of automation scripts
+        topicUid: Tracking_the_progress_of_automation_scripts
       - name: Implementing the OnRequestScriptInfo entry point
         topicUid: Implementing_OnRequestScriptInfo_Entry_Point
       - name: Using credentials in an automation script
@@ -7030,6 +7044,30 @@ items:
       items:
         - name: AI Agent marketplace
           topicUid: AIAgentMarketplace
+          items:
+            - name: DataMiner App agent
+              topicUid: AIAgent_App_Agent
+              items:
+                - name: Getting started with the DataMiner App agent
+                  topicUid: AIAgent_App_Agent_Getting_Started
+                - name: Using the App agent
+                  topicUid: AIAgent_App_Agent_Using
+                - name: How App agent apps work
+                  topicUid: AIAgent_App_Agent_How_It_Works
+                - name: Deploying an app
+                  topicUid: AIAgent_App_Agent_Deploying
+                - name: Best practices
+                  topicUid: AIAgent_App_Agent_Best_Practices
+                - name: Practical examples
+                  items:
+                    - name: Building an app from scratch
+                      topicUid: AIAgent_App_Agent_Example_From_Scratch
+                    - name: Replacing a low-code app
+                      topicUid: AIAgent_App_Agent_Example_Replace_LCA
+                    - name: Replacing a visual overview
+                      topicUid: AIAgent_App_Agent_Example_Replace_Visio
+                    - name: Integrating a DataMiner Intelligence agent into an app
+                      topicUid: AIAgent_App_Agent_Example_Assistant
     - name: DataMiner Integration Studio (DIS)
       items:
         - name: About DIS

@@ -32,7 +32,7 @@ In addition, when this option is used, next to the DLL, a program database file 
 ### dllname=name.dll
 
 > [!IMPORTANT]
-> Avoid using this option if possible. Support for this option ends in DataMiner 10.7 (see [Software support lifecycles](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement)).
+> Avoid using this option if possible. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47028 -->, this option is no longer supported. Elements running a connector that uses it will not start, and upgrades to DataMiner 10.7.0/10.7.1 or higher are blocked when such connectors are detected, unless the [EndOfSupport.DllName soft-launch option](xref:Overview_of_Soft_Launch_Options#endofsupportdllname) is set to *true*. See also [Software support lifecycles](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement).
 
 By default, every QAction is compiled into a DLL file at first use. This DLL file is stored in the C:\Skyline DataMiner\ProtocolScripts directory, and is assigned a name that is constructed in the following format:
 

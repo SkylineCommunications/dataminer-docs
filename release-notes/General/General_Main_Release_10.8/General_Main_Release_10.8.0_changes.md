@@ -12,48 +12,6 @@ description: "Changes in DataMiner General Main Release 10.8.0, including breaki
 
 ### Enhancements
 
-#### SLProtocol: Support for postPonePortInitialisation option removed [ID 46588]
-
-<!-- MR 10.8.0 - FR 10.7.1 -->
-
-Support for the [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) communication option has been removed from SLProtocol.
-
-#### Automation: Progress notifications for non-interactive scripts [ID 46778]
-
-<!-- MR 10.8.0 - FR 10.7.1 -->
-
-From now on, clients can add the `PROGRESS` execution option to an `ExecuteScriptMessage` to receive progress notifications for non-interactive automation scripts. This extends the progress tracking already available for interactive scripts.
-
-This is especially useful when scripts are executed asynchronously using the `DEFER:TRUE` option, as clients can track when a script starts and finishes.
-
-Before sending the `ExecuteScriptMessage`, the client must subscribe to `ScriptProgressEventMessage` events. Use the returned `ScriptID` and the DataMiner ID to identify events associated with that script execution.
-
-For example:
-
-```csharp
-var executeMessage = new ExecuteScriptMessage("MyScript")
-{
-    DataMinerID = dmaId,
-    Options = new SA(new[] { "DEFER:TRUE", "PROGRESS" })
-};
-
-var response = (ExecuteScriptResponseMessage)connection.HandleSingleResponseMessage(executeMessage);
-var scriptId = response.ScriptID;
-```
-
-For scripts executed with `PROGRESS`, SLAutomation can send the following `ScriptProgressEventMessage` notifications:
-
-- `Started`: The script has started executing.
-- `Completed`: The script has finished executing. The notification includes the execution result.
-- `RunStatus` or `DelayInfo`: Additional execution status information, for example, when the script is waiting for locked resources or an error occurs.
-- `Progress`: Progress explicitly communicated by the script.
-
-The existing behavior for interactive scripts remains unchanged. Scripts executed with the `INTERACTIVE` option can additionally receive the following notifications:
-
-- `InteractiveUI`: The script is paused and requires input from the client.
-- `Detached`: The client has detached from the script.
-- `Hidden`: The client interface should be hidden.
-
 #### DataMiner upgrade: Prerequisite check for Communication Gateway DxM version [ID 46798]
 
 <!-- MR 10.8.0 - FR 10.7.1 -->
@@ -78,14 +36,6 @@ Web-only upgrade packages for version 10.7.x or later will now be blocked on Dat
 For example, before installing a 10.7.x web-only upgrade on a DataMiner Agent running 10.5.0, you will first have to perform a full upgrade to 10.6.0 or later.
 
 This validation does not affect full DataMiner upgrades.
-
-#### Scheduler: Removed unnecessary DMAObjects dependency from SLNetTypes [ID 46914]
-
-<!-- MR 10.8.0 - FR 10.7.1 -->
-
-The `ScheduledTaskDetails` class, which is used only to migrate scheduled tasks from local storage to database storage, has been moved from SLNetTypes to SLNet.
-
-As a result, SLNetTypes no longer depends on *Skyline.DataMiner.Core.DMAObjects.Config.dll*.
 
 #### Automation: Clearer error messages when script compilation fails [ID 46989]
 
@@ -119,27 +69,17 @@ When you add a DataMiner Agent to a cluster, DataMiner will now perform the foll
 
 If any of these checks fail, the Agent will not be added, and SLNet will log the reason. The existing compatibility checks also remain in effect.
 
-#### Service & Resource Management: Reduced memory usage when serializing properties [ID 47100]
+#### Service & Resource Management: Excluding entire bookings from eligible resource calculations [ID 47217]
 
 <!-- MR 10.8.0 - FR 10.7.2 -->
 
-Serialization of booking properties and other Service & Resource Management (SRM) property collections has been optimized. SLNet now reuses JSON serialization settings instead of recreating them for each conversion and writes property dictionaries as compact JSON, without indentation or line breaks outside string values.
+The `GetEligibleResources` API can now exclude all resource usages from one or more bookings using the new `CompleteReservationIdsToIgnore` property on `EligibleResourceContext`.
 
-These changes reduce temporary memory usage when bookings are created, updated, exchanged between DataMiner Agents, or read from or written to the database, especially during bursts of booking property updates.
+Ignored booking usages will be omitted from concurrency, capacity, range-capacity, and time-dependent capability calculations, as well as from returned usage details. Booking IDs in `CompleteReservationIdsToIgnore` that do not match an overlapping booking will be ignored.
 
-Property values, JSON structure, and type information remain unchanged. Existing data, including data written by earlier DataMiner versions, remains readable. No data migration is required.
+The existing `ReservationIdToIgnore` property remains dedicated to excluding the usage of one specific service node and now also works with regular `ReservationInstance` objects.
 
-> [!NOTE]
-> Custom scripts or integrations that compare the exact JSON text returned by `JSONSerializableDictionary.ToJson()` or `ToElasticJson()` may need to account for the removed whitespace.
-
-#### DataMiner upgrade: Cleanup of DIS Inject folders [ID 47149]
-
-<!-- MR 10.8.0 - FR 10.7.2 -->
-
-During a DataMiner upgrade, the following folders used by DIS Inject will now be cleared:
-
-- `Scripts\DISInject`, which contains injected automation script assemblies.
-- `ProtocolScripts\DISInject`, which contains injected protocol QActions.
+You cannot combine complete-reservation and node-specific exclusions in the same context. If both properties are filled in, the context will be rejected and an error of type `ConflictingReservationExclusions` will be added to the response.
 
 ### Fixes
 

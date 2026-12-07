@@ -33,6 +33,8 @@ In the DataMiner Cube Surveyor, you can right-click a view in order to export it
 
    Additionally, from DataMiner 10.5.0 [CU12]/10.6.3 onwards<!--RN 44345-->, when the export includes a .dmprotocol package, the export will also include all assemblies used by the protocol in the .dmprotocol package.
 
+   [Element connections](xref:Configuring_virtual_elements) are not included in the export. From DataMiner 10.6.0 [CU10]/10.7.0/10.7.1 onwards<!-- RN 46857 -->, a warning icon is displayed next to elements used in element connections. You can still export these elements, but after importing the package, you will need to configure the element connections again manually.
+
 1. Specify which additional information should be included (if any) using the checkboxes below this:
 
    - Trend data

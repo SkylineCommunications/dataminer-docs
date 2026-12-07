@@ -54,7 +54,6 @@ The following features currently have the "End of Engineering" status. They will
 | Connectors: Display columns in tables | The [displayColumn attribute](xref:Protocol.Params.Param.ArrayOptions-displayColumn) should no longer be used in tables. | End of Life to be confirmed. |
 | Connectors: [dllName option in QAction options attribute](xref:Protocol.QActions.QAction-options#dllnamenamedll) | This option is superfluous and should no longer be used. | End of Support as of DataMiner 10.7.x (Q4 2026). <br>End of Life as of DataMiner 10.8.x (Q4 2027). |
 | Logger tables of type DirectConnection with a primary key |See [Defining a logger table of type DirectConnection with a primary key](xref:AdvancedLoggerTablesDefiningDirectConnectionTable). | End of Support as of DataMiner 10.7.x (Q4 2026). <br>End of Life as of DataMiner 10.8.x (Q4 2027). |
-| Pivot table and Group components | End of Engineering as of DataMiner 10.6.x. These components are being retired in the Dashboards app and Low-Code Apps. | End of Support as of DataMiner 10.7.x (Q4 2026).<br>End of Life as of DataMiner 10.8.x (Q4 2027). |
 | [Radius authentication](xref:Configuring_RADIUS_settings) | This type of authentication is deprecated and has inherent flaws. We recommend using a different type of authentication instead. | End of Support as of DataMiner 10.7.x (Q4 2026). <br>End of Life as of DataMiner 10.8.x (Q4 2027). |
 | SRM Service Info | This object with booking-related service info is no longer needed since SRM 2.0.2 ([RN 40666](xref:SRM_2.0.2#skipservicehandling-automatically-enabled--srmserviceinfo-objects-no-longer-used-id-40666)). | End of Life to be confirmed. |
 
@@ -76,10 +75,7 @@ The following features currently have the "End of Support" status. They will no 
 | Asset Manager | End of Support as of DataMiner 10.6.x. Module is being retired. | End of Life to be confirmed. |
 | GQI in SLHelper | End of Support and disabled by default as of DataMiner 10.7.0/10.7.1.<!-- RN 46927 --> Use the [GQI DxM](xref:GQI_DxM) instead. | End of Life to be confirmed. |
 | Logger tables with autoincrement option | See [autoincrement](xref:Protocol.Params.Param.ArrayOptions.ColumnOption-type#autoincrement). | End of Life as of DataMiner 10.8.x (Q4 2027). |
-| Legacy Reporter & Dashboards | Module is being retired and replaced with the new DataMiner Dashboards app. | End of Life as of DataMiner 10.7.x (Q4 2026). |
-| [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) option | This feature does not work correctly and should no longer be used. | End of Life as of DataMiner 10.7.x (Q4 2026). |
 | Query executor | Tool is being retired. | End of Life as of DataMiner 10.7.x (Q4 2026). |
-| [SLScripting as a service](xref:Configuration_of_DataMiner_processes#running-slscripting-as-a-service) | This configuration is obsolete and should not be used. | End of Life as of DataMiner 10.7.x (Q4 2026). |
 | Use of JScript in QActions | C# should be used instead. JScript in QActions cannot be used on Windows Server 2025. | End of Life as of DataMiner 10.7.x (Q4 2026). |
 | Use of VBScript in QActions | C# should be used instead. | End of Life as of DataMiner 10.7.x (Q4 2026). |
 
@@ -89,22 +85,21 @@ The following features currently have the "End of Life" status. They are no long
 
 | Item | Details |
 |------|---------|
+| .NET Remoting | End of Life as of DataMiner 10.7.0/10.7.1<!-- RN 47004 -->. To improve security, use gRPC instead. For details, see [DataMiner Agent hardening](xref:DataMiner_hardening_guide#dataminer-agent-hardening). |
 | Annotations | Annotations should no longer be used. From DataMiner 10.6.x onwards, this feature is no longer available. |
 | Child bookings | End of Life as of DataMiner 10.5.x. Child bookings have been retired, as the same functionality is supported with contributing bookings |
 | Jobs app | End of Life as of DataMiner 10.5.x. |
 | Legacy Correlation Engine | End of Life as of DataMiner 10.5.x. This only applies to the legacy System Display Correlation engine. |
-| Legacy reservations | The legacy type of reservation used prior to DataMiner 9.5.3/9.6.0 (RN 15180) is obsolete and should no longer be used. |
+| Legacy Reporter & Dashboards | End of Life as of DataMiner 10.7.x.<!-- RN 47135+47136 --> See also: [Verify No Legacy Reports Dashboards](xref:Verify_No_Legacy_Reports_Dashboards). |
+| Legacy reservations | The legacy type of reservation used prior to DataMiner 9.5.3/9.6.0 is obsolete and should no longer be used<!--RN 15180-->. Legacy reservations remain available in versions prior to DataMiner 10.6.0 [CU10]/10.7.0/10.7.1, but are no longer available in later versions<!--RN 46936-->. |
 | OPC communication | OPC communication should no longer be used in DataMiner connectors. Instead, QActions should be used, for example like in the [Generic OPC Data Access](https://catalog.dataminer.services/details/f2642ea9-9eaa-42f3-880e-816470b06a61) connector. |
+| [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) option | This feature does not work correctly and should no longer be used. End of Life as of DataMiner 10.7.0/10.7.1<!-- RN 46588 -->. |
 | Recurring bookings | End of Life as of DataMiner 10.5.x. Recurring bookings have been retired. Instead, we suggest duplicating the previous occurrence of the booking. |
+| [SLScripting as a service](xref:Configuration_of_DataMiner_processes#running-slscripting-as-a-service) | End of Life as of DataMiner 10.7.0/10.7.1<!-- RN 46869 -->. From these versions onwards, SLScripting always runs as a server and can no longer run as a service. |
 | Ticketing app | End of Life as of DataMiner 10.6.x. Replaced by the [Ticketing Standard Solution](https://catalog.dataminer.services/details/c132decf-b918-4ee2-be25-1302f41e7705). |
 | Web Services API v0 | From DataMiner 10.1.5 onwards, version 0 of the DataMiner Web Services API is disabled. Users will be required to port any reliant applications to use Web Services API v1. |
 | Linking data to *Select* query operator | From DataMiner 10.4.0/10.4.1 onwards, it is no longer possible to link the [Select](xref:GQI_Select) query operator to data. |
 | XML storage of SRM resources and profiles | From DataMiner 10.4.0/10.4.1 onwards, SRM resources and profiles must be stored in the indexing database instead of in XML. |
-
-<!-- 
-When 10.7.0.x is released, add the following item:
-| .NET Remoting | To improve security, gRPC must be used instead of .NET Remoting. For details, see [DataMiner Agent hardening](xref:DataMiner_hardening_guide#dataminer-agent-hardening). |
--->
 
 ## Third-party software support lifecycle
 
@@ -181,10 +176,8 @@ The overview below shows which lifecycle changes apply for each major DataMiner 
 
 - **End of Life – Annotations**: No longer available from this version onwards.
 - **End of Support – Asset Manager**: This module is being retired.
-- **End of Life - Legacy reservations**: The legacy type of reservation used prior to DataMiner 9.5.3/9.6.0 (RN 15180) is obsolete and should no longer be used.
+- **End of Life - Legacy reservations**: The legacy type of reservation used prior to DataMiner 9.5.3/9.6.0 is obsolete and should no longer be used<!--RN 15180-->. Legacy reservations remain available in versions prior to DataMiner 10.6.0 [CU10]/10.7.0/10.7.1, but are no longer available in later versions<!--RN 46936-->.
 - **End of Support – MySQL as local database**: Existing features will work, but some new features will require [Storage as a Service](xref:STaaS) (recommended) or [dedicated clustered storage](xref:Dedicated_clustered_storage).
-- **End of Engineering – Pivot table and Group components**: These components are being retired in the Dashboards app and Low-Code Apps.
-- **End of Support - [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) option**: This feature does not work correctly and should no longer be used.
 - **End of Life – Ticketing app**: Replaced by the [Ticketing Standard Solution](https://catalog.dataminer.services/details/c132decf-b918-4ee2-be25-1302f41e7705).
 
 ### DataMiner 10.7
@@ -196,17 +189,16 @@ The overview below shows which lifecycle changes apply for each major DataMiner 
 - **End of Support – Elasticsearch 6.8**: As Elastic no longer supports Elasticsearch 6.8 (or lower), support for this will also end in DataMiner. We highly recommend switching to [STaaS](xref:STaaS). Though this is not recommended, you can also use [OpenSearch](xref:OpenSearch_database) instead.
 - **End of Engineering – Failover**: This feature will be replaced by [Swarming](xref:Swarming).
 - **End of Support – GQI in SLHelper**: The [GQI DxM](xref:GQI_DxM) should be used instead.
-- **End of Life – Legacy Reporter & Dashboards**: No longer available from this version onwards. Use the new DataMiner Dashboards app instead.
+- **End of Life – Legacy Reporter & Dashboards**: No longer available from this version onwards. Use the [new DataMiner Dashboards app](xref:newR_D) instead.
 - **End of Support – [Logger tables of type DirectConnection with a primary key](xref:AdvancedLoggerTablesDefiningDirectConnectionTable)**
 - **End of Engineering – Oracle offload database**: As an alternative, use file offloads together with a bespoke script or tool that offloads these to an Oracle database.
-- **End of Support – Pivot table and Group components**: These components are being retired in the Dashboards app and Low-Code Apps.
 - **End of Engineering – Polling of data in DataMiner web apps**: WebSockets will be used instead.
-- **End of Life - [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) option**: This feature does not work correctly and should no longer be used.
+- **End of Life - [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) option**: This feature does not work correctly and should no longer be used. Removed from SLProtocol in DataMiner 10.7.0/10.7.1<!-- RN 46588 -->.
 - **End of Life - Query executor**: No longer available from this version onwards.
 - **End of Support – [Radius authentication](xref:Configuring_RADIUS_settings)**: This type of authentication is deprecated and has inherent flaws. We recommend using a different type of authentication instead.
 - **End of Engineering – SLOffload tool**: This tool is obsolete and cannot be used in systems with a Cassandra general database.
 - **End of Engineering – SLNetPlugins**: These bespoke plugins for SLNet should no longer be used.
-- **End of Life – [SLScripting as a service](xref:Configuration_of_DataMiner_processes#running-slscripting-as-a-service)**: This configuration is obsolete and should not be used.
+- **End of Life - [SLScripting as a service](xref:Configuration_of_DataMiner_processes#running-slscripting-as-a-service)**: From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46869 -->, SLScripting always runs as a server and can no longer run as a service.
 - **End of Life – Two-site redundant indexing clusters**: This setup (as mentioned under [Configuring multiple Elasticsearch clusters](xref:Configuring_multiple_Elasticsearch_clusters)) should no longer be used. For optimal redundancy, we recommend switching to [Storage as a Service](xref:STaaS).
 - **End of Life – Use of JScript in QActions**: C# should be used instead. JScript in QActions cannot be used on Windows Server 2025.
 - **End of Life – Use of VBScript in QActions**: C# should be used instead.
@@ -221,6 +213,5 @@ The overview below shows which lifecycle changes apply for each major DataMiner 
 - **End of Life – Logger tables with [autoincrement](xref:Protocol.Params.Param.ArrayOptions.ColumnOption-type#autoincrement) option**
 - **End of Life – MySQL as local database**: You will need to switch to [Storage as a Service](xref:STaaS) (recommended) or [dedicated clustered storage](xref:Dedicated_clustered_storage).
 - **End of Life – Oracle offload database**: As an alternative, use file offloads together with a bespoke script or tool that offloads these to an Oracle database.
-- **End of Life – Pivot table and Group components**: No longer available from this version onwards.
 - **End of Life – [Radius authentication](xref:Configuring_RADIUS_settings)**
 - **End of Life – SLOffload tool**: This tool is obsolete and cannot be used in systems with a Cassandra general database.

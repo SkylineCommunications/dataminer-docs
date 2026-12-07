@@ -5,7 +5,7 @@ description: "Use Document Intelligence, a DataMiner Intelligence capability, to
 
 # Document Intelligence
 
-Document Intelligence is a [DataMiner Intelligence](xref:DataMiner_Intelligence) capability that analyzes documents and extracts structured information based on instructions you provide. You can use the Document Intelligence API in DataMiner Automation with version 2.0.7 or later of the [DataMiner Assistant module](xref:DataMinerCoreModules#assistant). This feature is supported from DataMiner 10.6.0/10.6.1 onwards<!-- RN 44016 -->.
+Document Intelligence is a [DataMiner Intelligence](xref:DataMiner_Intelligence) capability that analyzes documents and extracts structured information based on instructions you provide.
 
 Typical use cases include:
 
@@ -15,8 +15,13 @@ Typical use cases include:
 
 - Extracting order data from a bill of materials (BOM) Excel document.
 
-> [!TIP]
-> Starting from DataMiner 10.7.0/10.7.1, the general requirements and user permissions for DataMiner Intelligence are needed for the Document Intelligence feature. For details, see [Getting started with DataMiner Intelligence](xref:Intelligence_Getting_Started).
+## Requirements
+
+You can use the Document Intelligence API in DataMiner Automation with version 2.0.7 or later of the [DataMiner Assistant module](xref:DataMinerCoreModules#assistant). This feature is supported from DataMiner 10.6.0/10.6.1 onwards<!-- RN 44016 -->.
+
+However, keep in mind that recent versions of DataMiner Assistant are not compatible with 10.6.x versions of Document Intelligence, so fully upgrading to the latest DataMiner version is highly recommended.<!-- RN 46944 -->
+
+Starting from DataMiner 10.7.0/10.7.1, the general requirements and user permissions for DataMiner Intelligence are needed for the Document Intelligence feature. For details, see [Getting started with DataMiner Intelligence](xref:Intelligence_Getting_Started).
 
 ## Processing documents
 

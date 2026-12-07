@@ -1,12 +1,12 @@
 ---
 uid: General_Feature_Release_10.7.1
-description: "Release notes for General Feature Release 10.7.1, including prerequisites, new features, enhancements, and fixes planned for this release."
+description: "Release notes for General Feature Release 10.7.1, including prerequisites, new features, enhancements, and fixes."
 ---
 
-# General Feature Release 10.7.1 - Preview
+# General Feature Release 10.7.1
 
-> [!IMPORTANT]
-> We are still working on this release. Some release notes may still be modified or moved to a later release. Check back soon for updates!
+> [!NOTE]
+> For known issues with this version, refer to [Known issues](xref:Known_issues).
 
 > [!TIP]
 >
@@ -168,7 +168,7 @@ In preparation of service swarming, all load, save, and delete actions for servi
 
 #### SLProtocol: Support for postPonePortInitialisation option removed [ID 46588]
 
-<!-- MR 10.8.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 -->
 
 Support for the [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) communication option has been removed from SLProtocol.
 
@@ -192,7 +192,7 @@ The incompatible connector versions reported, the message shown, and the require
 
 #### Automation: Progress notifications for non-interactive scripts [ID 46778]
 
-<!-- MR 10.8.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 -->
 
 From now on, clients can add the `PROGRESS` execution option to an `ExecuteScriptMessage` to receive progress notifications for non-interactive automation scripts. This extends the progress tracking already available for interactive scripts.
 
@@ -265,7 +265,7 @@ This validation does not affect full DataMiner upgrades.
 
 #### Scheduler: Removed unnecessary DMAObjects dependency from SLNetTypes [ID 46914]
 
-<!-- MR 10.8.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 -->
 
 The `ScheduledTaskDetails` class, which is used only to migrate scheduled tasks from local storage to database storage, has been moved from SLNetTypes to SLNet.
 
@@ -686,6 +686,17 @@ The following changes have now been made:
 - On an existing DataMiner installation, API Gateway will be installed, or repaired if its certificate is missing or stale. On a fresh installation, only the certificate will be trusted.
 - The cloud registration and redirect flow has been reworked to reliably write the tokens needed by the CloudGateway restart step.
 
+#### SLNet: Element deletion could leave schedules on offline Edge Nodes [ID 47080]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+When an element was deleted while its Edge Node was offline, its schedule could remain on that node. SLNet will now block element deletion until the Edge Node is reachable again.
+
+If you move a scripted connector to another Edge Node while the original Edge Node is offline, an error will now be returned. The element change will still be saved, but the schedule will not be deployed on the new Edge Node.
+
+> [!IMPORTANT]
+> At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
 #### DataMiner upgrade: CloudFeed DxM installed on Agents where it was not present [ID 47095]
 
 <!-- MR 10.6.0 [CU10] - FR 10.7.1 -->
@@ -701,3 +712,21 @@ From now on, the CloudFeed DxM will only be upgraded if it is already installed.
 After a Failover switch, IP address recreation, or a network interface card (NIC) state change, SLSNMPAgent could fail to recreate its SNMP listener. As a result, the DataMiner Agent could stop responding to SNMP requests on the configured port.
 
 The previous listener will now be released before its replacement binds to the configured SNMP port, preventing an internal UDP port conflict.
+
+#### SLScripting: Outdated SLNetTypes.dll could cause authentication errors [ID 47212]
+
+<!-- MR 10.7.0 - FR 10.7.1 [CU0] -->
+
+After SLScripting was moved to a dedicated folder, it could use an older version of *SLNetTypes.dll* than the one in `C:\Skyline DataMiner\Files`. This could slow down its login to other server processes and cause authentication errors.
+
+The version of *SLNetTypes.dll* in `C:\Skyline DataMiner\Files\SLScripting\x86` will now match the version in `C:\Skyline DataMiner\Files`.
+
+In addition, the old *SLScripting.exe* executable and its dependency files left in `C:\Skyline DataMiner\Files` will be removed during an upgrade.
+
+#### Cassandra Cluster migration could fail to finalize [ID 47230]
+
+<!-- MR 10.6.0 [CU10] - FR 10.7.1 [CU0] -->
+
+When finalizing a migration to Cassandra Cluster, the finalizer tool (*SLCCMigrationFinalizer.exe*) could fail to run because of a DLL conflict, preventing the migration from being finalized.
+
+The required binding redirect configuration file, *SLCCMigrationFinalizer.exe.config*, is now included in DataMiner upgrade packages.

@@ -12,6 +12,9 @@ A C# QAction gets compiled into a DLL by DataMiner. When a QAction gets compiled
 
 By default, a compiled QAction has the following name: `[protocolName].[protocolVersion].QAction.[QActionID].dll`, e.g., `Microsoft Platform.1.0.0.1.QAction.1.dll`. This default name can be customized via the [dllName=name.dll](xref:Protocol.QActions.QAction-options#dllnamenamedll) option. For more information on how a custom name can be used, see [dllName=name.dll](xref:Protocol.QActions.QAction-options#dllnamenamedll).
 
+> [!NOTE]
+> From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47028 -->, the `dllName=name.dll` option is no longer supported. You can temporarily reactivate this option by enabling the [EndOfSupport.DllName soft-launch option](xref:Overview_of_Soft_Launch_Options#endofsupportdllname).
+
 The QAction DLLs are stored in the directory `C:\Skyline DataMiner\ProtocolScripts`.
 
 DataMiner uses the .NET Compiler Platform (version 2.9) to compile QActions, allowing the use of C# syntax up to and including version 7.3.<!-- RN 23095 -->
