@@ -1,6 +1,6 @@
 ---
 uid: Classic_upgrade_in_System_Center
-description: "Use the default Classic upgrade procedure in DataMiner Cube to select an upgrade package, choose the Agents to upgrade, and set a Failover policy."
+description: "Use the default Classic Upgrade flow in DataMiner Cube to select an upgrade package, choose the Agents to upgrade, and set a Failover policy."
 ---
 
 # Classic upgrade in System Center
@@ -25,7 +25,7 @@ description: "Use the default Classic upgrade procedure in DataMiner Cube to sel
    > [!NOTE]
    >
    > - From DataMiner 10.3.0/10.3.3 onwards, you can [upgrade the DataMiner web apps](xref:Upgrading_Downgrading_Webapps) separately from the core software, by means of a package available on the [DataMiner Software](https://community.dataminer.services/downloads/) page. However, note that when you install a full upgrade package, this will replace any previous web apps upgrade.
-   > - To stage the package and run its prerequisite checks without starting the upgrade, see [Upload an upgrade package](xref:Preparing_to_upgrade_a_DataMiner_Agent#upload-an-upgrade-package).
+   > - To stage the package and run its prerequisite checks without starting the upgrade, see [Upload upgrade packages before an upgrade](xref:Preparing_to_upgrade_a_DataMiner_Agent#upload-upgrade-packages-before-an-upgrade).
    > - After you have used a specific package to execute an upgrade, it is marked as completed, and you will not be able to execute another upgrade with this package. However, it does remain displayed in the list of packages to make sure you have an overview of the upgrade history.
    > - If your system does not meet the prerequisites for a specific upgrade version, the upgrade package will not be accepted as a valid package.
 
@@ -51,3 +51,11 @@ description: "Use the default Classic upgrade procedure in DataMiner Cube to sel
    - *Upgrade backup Agent first, switch over, upgrade main, then switch back again* (legacy, and not recommended as it may lead to issues caused by different software versions within the cluster)
 
 1. Click *Upgrade* to start the upgrade procedure.
+
+## Upgrade logs
+
+If a classic upgrade fails or does not complete, you can check the upgrade log to find out what went wrong. Each Agent that takes part in the upgrade has its own log, so check the log on the Agent where the problem occurred:
+
+`C:\Skyline DataMiner\Upgrades\Packages\<upgrade>\progress.log`
+
+If you cannot resolve the problem, contact [DataMiner Support](xref:Contacting_tech_support) and provide the log file.

@@ -21,11 +21,17 @@ description: "Find out about the different ways you can upgrade a DataMiner Agen
 
 ## Upgrade procedures
 
+Depending on your DataMiner version, you can use one of two upgrade flows:
+
+- **Classic upgrade**: The default flow, available in all DataMiner versions.
+
+- **New upgrades**: Available from DataMiner 10.7.0/10.7.1 onwards, with Orchestrator DxM 1.11.0 or higher. Orchestrator coordinates the upgrade across the selected Agents in a number of [phases](xref:Upgrade_phases), and you can follow the progress per Agent. In System Center, you can also upgrade individual Agents or upgrade the Agents one at a time (rolling), for [supported version transitions](xref:New_upgrades_in_System_Center#partial-and-rolling-upgrade-support). This flow is not available if your System contains a [DataMiner Probe](xref:Adding_a_DataMiner_Probe) or if you connect via a Remote Cube relay.
+
 ### Upgrading a DataMiner Agent in the Update Center
 
 It is possible to upgrade or update a DMA via the Update Center within DataMiner Cube.
 
-For detailed instructions on the Classic workflow, see [Upgrading a DataMiner Agent in the Update Center](xref:Upgrading_a_DataMiner_Agent_in_the_Update_Center).
+For detailed steps, go to [Upgrading a DataMiner Agent in the Update Center](xref:Upgrading_a_DataMiner_Agent_in_the_Update_Center).
 
 Note that this is not recommended for an upgrade to a major DataMiner version that is several versions higher than the current version, for example, from 10.1 to 10.6. In that case, use the Taskbar Utility or System Center and refer to the instructions for [upgrading across major versions](xref:Preparing_to_upgrade_a_DataMiner_Agent#best-practices-when-upgrading-across-major-versions).
 
@@ -33,13 +39,13 @@ Note that this is not recommended for an upgrade to a major DataMiner version th
 
 If you intend to upgrade your DMS directly from one of your DMAs, and you have downloaded the necessary upgrade package(s) from the [DataMiner Software](https://community.dataminer.services/downloads/) page, you can use DataMiner Taskbar Utility.
 
-DataMiner Taskbar Utility supports both the New upgrades and Classic flows. For details, see [Upgrading a DataMiner Agent using DataMiner Taskbar Utility](xref:Upgrading_a_DataMiner_Agent_using_DataMiner_Taskbar_Utility).
+You can use both the [Classic upgrade](xref:Classic_upgrade_in_Taskbar_Utility) and [New upgrades](xref:New_upgrades_in_Taskbar_Utility). For an overview, see [Upgrading a DataMiner Agent using DataMiner Taskbar Utility](xref:Upgrading_a_DataMiner_Agent_using_DataMiner_Taskbar_Utility).
 
 ### Upgrading a DataMiner Agent in System Center
 
 You can also start an upgrade from the Agents page in DataMiner Cube’s System Center. You will need to download the necessary upgrade package(s) from the [DataMiner Software](https://community.dataminer.services/downloads/) page to do so.
 
-See [Upgrading a DataMiner Agent in System Center](xref:Upgrading_a_DataMiner_Agent_in_System_Center) for the default Classic procedure and the *New upgrades* procedure, including rolling upgrades.
+You can use both the [Classic upgrade](xref:Classic_upgrade_in_System_Center) and [New upgrades](xref:New_upgrades_in_System_Center). For an overview, see [Upgrading a DataMiner Agent in System Center](xref:Upgrading_a_DataMiner_Agent_in_System_Center).
 
 ## Upgrading across major versions
 

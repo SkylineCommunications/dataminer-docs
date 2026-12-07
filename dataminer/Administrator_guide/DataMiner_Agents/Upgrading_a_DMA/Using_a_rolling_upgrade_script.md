@@ -1,24 +1,25 @@
 ---
 uid: Using_a_rolling_upgrade_script
-description: "Configure and use the automation script that runs before and after each Agent in a New upgrades Rolling upgrade."
+description: "Run an automation script before and after each Agent goes offline during a rolling upgrade, for example to move elements away from that Agent first."
 ---
 
 # Using a rolling upgrade script
 
-During a New upgrades Rolling upgrade, you can run an automation script before and after each Agent's offline upgrade. This lets you perform actions such as swarming elements away from an Agent before that Agent is upgraded.
+During a [rolling upgrade](xref:Upgrade_phases#offline-upgrade), Agents go offline one at a time. You can have DataMiner run an automation script before and after each Agent goes offline. For example, you can use this script to move (swarm) the elements away from an Agent before it is upgraded, and to move them back afterwards. This helps limit the impact of the upgrade on your monitoring.
 
-For the complete upgrade procedure, see [New upgrades in System Center](xref:Upgrading_a_DataMiner_System#running-the-upgrade).
+To start a rolling upgrade, see [New upgrades in System Center](xref:New_upgrades_in_System_Center#running-the-upgrade).
 
 ## How the script works
 
-In this context, a **batch** is an internal group of Agents whose offline upgrade runs together. The Orchestrator currently always places exactly one Agent in each batch during a Rolling upgrade. You cannot configure the batch size or the Agent order.
+When the script is available, DataMiner runs it:
 
-When the script is enabled, Orchestrator runs it:
+- Before the first Agent goes offline.
+- Between each Agent that finishes its upgrade and the next Agent that goes offline.
+- After the last Agent has finished its upgrade and has reconnected.
 
-- Before every batch, including the first one.
-- After every batch, including the last one, when the Agents in that batch have reconnected.
+The Agents are upgraded one at a time, in an order determined by DataMiner. You cannot change this order.
 
-The following diagram illustrates the sequence for three Agents. The linked-file icon represents the script call, and the maintenance icon represents an Agent offline upgrade. The durations are examples only and are not drawn to scale.
+The following diagram shows the sequence for three Agents. The linked-file icon represents a run of the script, and the maintenance icon represents the offline upgrade of an Agent. The durations are examples only and are not drawn to scale.
 
 <div style="overflow-x: auto; color: inherit; background-color: transparent;">
 <table role="presentation" style="min-width: 900px; width: 100%; border: 0; border-collapse: collapse; color: inherit; background-color: transparent;">
@@ -55,43 +56,48 @@ The following diagram illustrates the sequence for three Agents. The linked-file
 </table>
 </div>
 
-The script runs only with rolling upgrades.
-
 ## Requirements
 
-The script is used only when all of the following conditions apply:
+DataMiner only runs the script if all of the following conditions are met:
 
-- The New upgrades flow is selected.
-- Rolling is selected for at least two Agents.
-- The upgrade package contains an offline phase.
-- The upgrade package target version is compatible with the DataMiner System. For more information, see [Partial and Rolling upgrade support](xref:Upgrading_a_DataMiner_System#partial-and-rolling-upgrade-support).
-- The configured automation script is available in the DataMiner System. The script is optional; if it is not installed, Orchestrator skips it.
+- You use the New Upgrades flow with the *Rolling* option, and you upgrade at least two Agents.
+- The upgrade package contains an offline phase. Web upgrade packages do not.
+- The version you upgrade to supports rolling upgrades. See [Partial and rolling upgrade support](xref:New_upgrades_in_System_Center#partial-and-rolling-upgrade-support).
+- The script is installed in the DataMiner System.
 
-If any of these conditions is not met, the script is skipped or is not applicable.
+The script is optional. If one of these conditions is not met, the upgrade simply continues without it.
 
-## Configuring the script
+## Setting up the script
 
-The default script name is `Upgrades - Inter-batch script`.
+### Installing the script
 
-To use a different script name, create or edit `appsettings.custom.json` on **every Orchestrator in the System**. On each Orchestrator, place the file in the same directory as that Orchestrator's `appsettings.json` file:
+Install the automation script in your DataMiner System in the same way as any other automation script. By default, DataMiner looks for a script named `Upgrades - Inter-batch script`.
 
-```json
-{
-  "DataMinerUpgradeOptions": {
-    "InterBatchScriptName": "My rolling upgrade script"
-  }
-}
-```
+When you start a rolling upgrade in DataMiner Cube, the *Rolling* options show the script that will be used if it is installed. If the script is not found, Cube provides a link to this page.
 
-Restart the Orchestrator DxM on every Orchestrator after changing this setting.
+For an example script that moves elements away from an Agent before it is upgraded and moves them back afterwards, see the [swarming script in the DataMiner Catalog](https://catalog.dataminer.services/details/2c1c3d86-b4c1-4dd8-8b88-4df002b9df35).
 
-Install the automation script in the DataMiner System using the normal automation script installation procedure. In Cube, the Rolling options show the configured script when it is available. If no configured script is found, Cube provides a link to this documentation.
+### Using a different script name
 
-For an example automation script that swarms elements away from an Agent before it is upgraded and returns them afterward, see the [swarming script in the DataMiner Catalog](https://catalog.dataminer.services/details/2c1c3d86-b4c1-4dd8-8b88-4df002b9df35).
+If you want to use a script with a different name:
 
-## Automation entry point
+1. On **every Orchestrator in the System**, create or edit the file `appsettings.custom.json`, in the same folder as the `appsettings.json` file of that Orchestrator.
 
-The script must expose the `OnBatchedUpgradeStep` entry point and accept a `BatchedUpgradeStepInput` object. The input contains the Agents immediately before and after the current batch, as well as the Agents that have completed or remain to be upgraded.
+1. Add the following content, with the name of your script:
+
+   ```json
+   {
+     "DataMinerUpgradeOptions": {
+       "InterBatchScriptName": "My rolling upgrade script"
+     }
+   }
+   ```
+
+1. Restart the Orchestrator DxM on every Orchestrator.
+
+## Writing the script
+
+The script must have an entry point named `OnBatchedUpgradeStep` that accepts a `BatchedUpgradeStepInput` object. This object tells your script which Agents have already been upgraded, which Agent is next, and which Agents still have to be upgraded.
 
 ```csharp
 using Skyline.DataMiner.Automation;
@@ -115,23 +121,24 @@ public class Script
 }
 ```
 
-Each Agent in the input has:
+A "batch" is a group of Agents that are upgraded at the same time. During a rolling upgrade, each batch currently contains exactly one Agent.
 
-- `DataMinerId`: the DataMiner ID.
-- `NodeId`: the unique identifier of the Agent in the DataMiner System.
+The input contains the following lists:
 
-The lists in `BatchedUpgradeStepInput` have the following meaning:
+- `PreviousBatch`: The Agent that finished its offline upgrade right before the script ran.
+- `NextBatch`: The Agent that will be upgraded next.
+- `CompletedAgents`: All Agents that have already been upgraded.
+- `RemainingAgents`: All Agents that still have to be upgraded.
 
-- `PreviousBatch`: the batch that completed its offline upgrade immediately before the script ran.
-- `NextBatch`: the batch that will execute its offline upgrade next.
-- `CompletedAgents`: all Agents whose offline upgrade has completed.
-- `RemainingAgents`: all Agents that still need to execute their offline upgrade.
+Each Agent in these lists has the following properties:
 
-On the first call, `PreviousBatch` and `CompletedAgents` are empty. On the final call, `NextBatch` and `RemainingAgents` are empty.
+- `DataMinerId`: The DataMiner ID of the Agent.
+- `NodeId`: The unique identifier of the Agent in the DataMiner System.
 
-## Script failures and skipped executions
+The first time the script runs, `PreviousBatch` and `CompletedAgents` are empty. The last time it runs, `NextBatch` and `RemainingAgents` are empty.
 
-- If the default script is not installed, Orchestrator skips the script and continues the upgrade.
-- If a custom script name is configured but the script does not exist, the upgrade fails before the first offline batch starts.
-- If the script returns an error or does not respond, the rolling upgrade stops and is marked as failed. Agents upgraded before the failure remain upgraded, so the cluster may be running mixed DataMiner versions. For troubleshooting and recovery guidance, see [Troubleshooting New upgrades](xref:Troubleshooting_Orchestrator_upgrades).
-- If the package has no offline phase, the script is skipped.
+## When something goes wrong
+
+- If the script is not installed, the upgrade continues without it.
+- If you configured a custom script name but that script does not exist, the upgrade fails before the first Agent goes offline.
+- If the script returns an error or does not respond, the rolling upgrade stops and is marked as failed. The Agents that were already upgraded stay upgraded, so your System can temporarily run different DataMiner versions. For recovery guidance, see [Troubleshooting – New upgrades](xref:Troubleshooting_New_upgrades).

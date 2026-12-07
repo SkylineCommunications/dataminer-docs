@@ -11,9 +11,11 @@ Before you start, [prepare your DataMiner System for the upgrade](xref:Preparing
 
 There are two ways to upgrade DataMiner Agents in System Center:
 
-- [Classic upgrade](xref:Classic_upgrade_in_System_Center) is the default procedure. Prior to DataMiner 10.7.0/10.7.1, it is the only procedure available in System Center.
+- The [Classic Upgrade flow](xref:Classic_upgrade_in_System_Center) is the default procedure. Prior to DataMiner 10.7.0/10.7.1, it is the only procedure available in System Center.
 
-- [New upgrades](xref:Upgrading_a_DataMiner_System) is available alongside the classic procedure from DataMiner 10.7.0/10.7.1 onwards with Orchestrator DxM 1.11.0 or later<!--RN 46980 + 74250-->. It is not available if you connect through a Remote Cube relay or your System contains a [DataMiner Probe](xref:Adding_a_DataMiner_Probe).
+- The [New Upgrades flow](xref:New_upgrades_in_System_Center) is available alongside the Classic Upgrade flow from DataMiner 10.7.0/10.7.1 onwards with Orchestrator DxM 1.11.0 or later<!--RN 46980 + 74250-->. It is not available if you connect through a Remote Cube relay or your System contains a [DataMiner Probe](xref:Adding_a_DataMiner_Probe).
+
+For information on what happens during an upgrade, see [Upgrade phases](xref:Upgrade_phases). If an upgrade fails or does not progress, see [Troubleshooting – New upgrades](xref:Troubleshooting_New_upgrades).
 
 ## Monitoring the upgrade
 
