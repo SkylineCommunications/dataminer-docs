@@ -90,6 +90,8 @@ jobs:
 
 ## Skyline quality gate
 
+The quality gate and artifact creation jobs install the SDK requested by `sdk.version` in the checkout's root `global.json` without changing that pin. If no version is specified, they install and pin stable .NET 10 with roll-forward disabled. This does not change project target frameworks.
+
 ### Validate solution
 
 Checks that the provided Visual Studio solution does not contain NuGets added through packages.config. Our CI/CD pipelines only work correctly using PackageReference.
