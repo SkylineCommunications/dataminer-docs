@@ -7,15 +7,52 @@ description: "Author tool artifacts that connect Intelligence agents to existing
 
 Tools describe access to existing capabilities. This guide extends the agent from [Getting started with Intelligence artifacts](xref:Creating_Intelligence_artifacts) with script, ad hoc data source, and DOM tools.
 
+If you only want to create and manage tools through the native DataMiner Assistant app, see [Creating and managing tools](xref:Intelligence_Tools).
+
 > [!NOTE]
 > The backing script, GQI data source, and DOM model in this guide are hypothetical. Their implementations are not supplied or created by this tutorial. The examples demonstrate tool metadata; they cannot be invoked as written unless you provide matching capabilities or adapt the metadata to your own solution.
 
-## Prerequisites
+## Tool file locations
 
-- DataMiner 10.7.0/10.7.1 or later.
+An Intelligence project stores each tool type in its own folder:
+
+```text
+IncidentIntelligence/
+|-- Scripts/
+|   `-- export-incident.md
+|-- AdHoc/
+|   `-- query-incidents.md
+`-- Dom/
+    `-- incident-records.md
+```
+
+When tools are managed directly on a DataMiner System instead of through an Intelligence project, place them in the corresponding Assistant folders:
+
+- Script tools: `C:\ProgramData\Skyline Communications\DataMiner Assistant\Synced Documents\Context\Custom\Scripts`
+- Ad hoc data source tools: `C:\ProgramData\Skyline Communications\DataMiner Assistant\Synced Documents\Context\Custom\Adhoc`
+- DOM tools: `C:\ProgramData\Skyline Communications\DataMiner Assistant\Synced Documents\Context\Custom\Dom`
+
+These files are automatically discovered and synchronized across the cluster.
+
+## Tool file format
+
+Each tool is a Markdown (`.md`) file containing YAML front matter followed by a Markdown body. The front matter defines one tool, and the body contains instructions that help the agent use the tool and interpret its result.
+
+All tool types use the following common fields:
+
+- `name`: The tool identifier. It must use lowercase letters, digits, and single hyphens, with a maximum length of 128 characters.
+- `description`: A short description that helps the agent decide when to use the tool. It can contain a maximum of 1,024 characters.
+- `version`: The artifact version in `MAJOR.MINOR.PATCH` format.
+- `schema-version`: The schema version used by the artifact, such as `'1.1'`.
+
+The type-specific fields identify the backing script, GQI data source, or DOM definition. For the complete field rules, see the [Intelligence artifact schema reference](xref:Intelligence_artifact_schemas).
+
+## Creating tools through an Intelligence project
+
+To create tools in an Intelligence project, you need:
+
+- DataMiner 10.6.0 [CU10]/10.7.1 or later.
 - The official Intelligence templates from `Skyline.DataMiner.VisualStudioTemplates` installed.
-
-## Creating tool artifacts
 
 > [!NOTE]
 > The CLI commands below keep the examples concise and reproducible. You can also create tools in Visual Studio: right-click the appropriate `Scripts`, `AdHoc`, or `Dom` folder and select *Add* > *New Item* > the matching DataMiner Intelligence template. To run the same artifact validation, right-click the project and select *Build*.
@@ -30,7 +67,16 @@ dotnet new dataminer-intelligence-dom-file --name incident-records --output Dom
 
 The examples use schema 1.1; update the generated `schema-version` if needed. Replace illustrative identities and bindings with values from your solution. Tool artifacts do not create backing scripts, sources, or DOM models. For field details, see [Schema 1.1](xref:Intelligence_artifact_schema_1_1).
 
-### Script tool
+### Script tool file
+
+The script tool template creates a Markdown file in the project's `Scripts` folder, such as `Scripts/export-incident.md`.
+
+The front matter must include the following fields:
+
+- `scriptName`: Required. The name of the existing Automation script to execute.
+- `sync`: Optional. Controls whether the agent waits for the script result. It defaults to `true`.
+- `requiresUserValidation`: Optional. Controls whether the agent asks for confirmation before execution. It defaults to `true`.
+- `inputArguments`: Optional. A list of input arguments, each with a `name`, `description`, and optional `example`.
 
 The following example describes a hypothetical `ExportIncident` automation script. Adapt its identity and inputs to your actual script:
 
@@ -54,7 +100,15 @@ Export only the incident requested by the operator. Explain errors without claim
 
 Verify the script definition and reachable code before exposing it. Script input entries do not have a `type` field. An operator-interactive script is not a suitable non-interactive tool.
 
-### Ad hoc data source tool
+### Ad hoc data source tool file
+
+The ad hoc data source template creates a Markdown file in the project's `AdHoc` folder, such as `AdHoc/query-incidents.md`.
+
+The front matter must include the following fields:
+
+- `dataSource`: Required. A serialized JSON string identifying the existing GQI data source.
+- `inputArguments`: Required when the data source accepts parameters. Each argument includes a `name`, `type`, `description`, and optional `example`.
+- `columns`: Optional. A list of returned columns, each with a `name`, `type`, and optional `description`.
 
 The following example describes a hypothetical `Incidents` GQI data source. Adapt its identity, arguments, and columns to your actual source:
 
@@ -113,7 +167,15 @@ Use the exact property names, casing, and values from the deployed source's GQI 
 
 Reconcile every declared input, including optional inputs, and every documented column with the GQI implementation. Each column can have an optional `description` explaining its meaning; this metadata does not change the source's returned values.
 
-### DOM tool
+### DOM tool file
+
+The DOM tool template creates a Markdown file in the project's `Dom` folder, such as `Dom/incident-records.md`.
+
+The front matter must include the following fields:
+
+- `module`: Required. The name of the DOM module that contains the definition.
+- `definition`: Required. The GUID of the DOM definition whose instances the tool retrieves.
+- `columns`: Optional. A list of returned columns, each with a `name`, `type`, and optional `description`.
 
 The following example describes a hypothetical `incident-management` DOM module and definition. Replace their identities with those from your actual model:
 
