@@ -25,11 +25,11 @@ To add an app to an existing section on the DataMiner landing page:
 
      - *Create app*: [Create a low-code app](xref:Creating_custom_apps) in the low-code editor.
 
-     - *Upload App*: Upload an [integrated app](xref:Uploading_an_integrated_app).
+     - *Upload App*: [Upload an app](xref:Uploading_and_publishing_an_app).
 
      - *From Catalog*: Deploy an app from the DataMiner Catalog.
 
-     The app will be added to the selected section automatically. An integrated app that specifies other sections itself will be placed in those sections instead.
+     The app will be added to the selected section automatically. An app that specifies other sections itself will be placed in those sections instead.
 
 - From DataMiner 10.4.0 [CU18]/10.5.0 [CU6]/10.5.9 onwards<!--RN 43226-->, up to the versions mentioned above:
 

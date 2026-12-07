@@ -60,7 +60,9 @@ The landing page provides access to the following web apps:
 
   - From DataMiner 10.4.0 [CU18]/10.5.0 [CU6]/10.5.9 onwards<!--RN 43226-->, you can use the quick filter box in the upper-left corner of the apps section to search for apps by name.
 
-  - To create or add an app, see [Creating apps](xref:DataMiner_Apps#creating-apps).
+  - To create an app, see [Creating apps](xref:Creating_an_app).
+
+  - To add an existing app from the Catalog, click the arrow next to the *Add* button and select the option to browse the Catalog.
 
 ## Web app header bar
 

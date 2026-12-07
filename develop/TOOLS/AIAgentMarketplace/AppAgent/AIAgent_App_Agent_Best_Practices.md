@@ -114,4 +114,4 @@ When starting out, it is tempting to keep everything in one massive prompt or ch
 
 - **Review on the real system.** The automated tests use mocked data. Always open the deployed app on your DataMiner System and check it with real data and with a user account that has the permissions of the intended users.
 
-- **Store the source, not only the build.** Uploaded integrated apps cannot be edited directly in DataMiner. Keep the source workspace in a repository so that you, or a colleague, can make changes later, rebuild and repackage the ZIP file, and upload the updated version.
+- **Store the source, not only the build.** Uploaded apps cannot be edited directly in DataMiner. Keep the source workspace in a repository so that you, or a colleague, can make changes later, rebuild and repackage the ZIP file, and upload the updated version.

@@ -1,13 +1,27 @@
 ---
 uid: DataMiner_Apps
-description: Learn how to open DataMiner apps, navigate between them, adjust your settings, and find information on creating and managing apps.
+description: "Learn how to open DataMiner apps, navigate between them, adjust your settings, and find information on creating and managing apps."
 ---
 
 # DataMiner Apps
 
-DataMiner apps provide access to functionality and data tailored to your needs. You can open them from the DataMiner landing page, DataMiner Cube, or another DataMiner web app, using your DataMiner sign-in.
+DataMiner apps provide access to functionality and data tailored to your needs. These can be ready-made apps that you deploy from the [DataMiner Catalog](https://catalog.dataminer.services/) or apps that have been custom-created to match the exact needs of your system. You can access them from the DataMiner landing page, DataMiner Cube, or other DataMiner web apps, using your DataMiner sign-in.
 
-![A stacked bar chart shows daily Starlink data usage by category. A list ranks terminals by data usage, and a table shows usage by service line or product.](~/dataminer/images/Integrated_App.png)<br>*Example of a DataMiner app: Terminal Control Center in DataMiner 10.7.1*
+![A stacked bar chart shows daily Starlink data usage by category. A list ranks terminals by data usage, and a table shows usage by service line or product.](~/dataminer/images/Integrated_App.png)<br>*Example of a DataMiner app in DataMiner 10.7.1*
+
+![A map of Europe shows Starlink and OneWeb terminal locations. A list beside the map shows whether each terminal is online or offline.](~/dataminer/images/IntegratedApp.png)<br>*Example of a DataMiner app in DataMiner 10.7.1*
+
+> [!TIP]
+> To view, add, edit, delete, or publish apps, users need the necessary [User-definable apps permissions](xref:DataMiner_user_permissions#modules--user-definable-apps) as well as the [DataMiner web apps](xref:DataMiner_user_permissions#general--dataminer-web-apps) user permission.
+
+## Adding apps
+
+To add a DataMiner app to your system, you can:
+
+- [Deploy it from the Catalog](xref:Deploying_a_catalog_item).
+- Create it [using the DataMiner App agent](xref:AIAgent_App_Agent) and [upload it](xref:Uploading_and_publishing_an_app#uploading-an-app) (supported from DataMiner 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 onwards<!-- RN 45878 -->).
+- [Build your own app](xref:Develop_DataMiner_Apps#building-and-packaging-the-app) outside of DataMiner and [upload it](xref:Uploading_and_publishing_an_app#uploading-an-app) (supported from DataMiner 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 onwards<!-- RN 45878 -->).
+- Create it [using the low-code editor](xref:Creating_custom_apps).
 
 ## Opening an app
 
@@ -17,6 +31,9 @@ To open a DataMiner app, do any of the following:
 
   > [!NOTE]
   > Draft apps are not shown by default. To show them, enable the *Show drafts* toggle next to the search bar. Prior to DataMiner 10.4.0 [CU21]/10.5.0 [CU9]/10.5.12<!--RN 43966-->, click the cogwheel button on the landing page and activate *Show draft applications*.
+
+  > [!TIP]
+  > To make apps easier to find, you can [customize how apps are shown in sections](xref:LowCodeApps_organizing_landing_page) on the landing page.
 
 - In DataMiner Cube, open the [*Apps* pane](xref:DataMiner_Cube_sidebar#apps-pane) in the sidebar and select the app.
 
@@ -40,21 +57,3 @@ From DataMiner 10.6.0 [CU10]/10.7.1 onwards<!--RN 46917-->, the theme you select
 
 > [!TIP]
 > If you add `?embed` to the URL of an app, the header bar is hidden. This is useful when you want to embed the app in another page.
-
-## Creating apps
-
-There are different ways to create an app:
-
-- Build and edit an app directly in the [low-code editor](xref:Creating_custom_apps) by configuring pages, components, and actions. This is useful when you want to build and adjust apps in DataMiner without writing code.
-
-- [Build an integrated app](xref:Creating_an_integrated_app) outside DataMiner, for example with the DataMiner App agent or by developing it yourself, and upload it to your system. This can be useful for apps that need a custom look and feel or functionality beyond what the low-code editor offers.
-
-## Managing apps
-
-The following topics apply to DataMiner apps:
-
-- [Configuring app security](xref:LowCodeApps_security_config): Specify which users can view or edit an app.
-
-- [Organizing the apps on the landing page in sections](xref:LowCodeApps_organizing_landing_page): Group apps in sections on the DataMiner landing page.
-
-To view, add, edit, delete, or publish apps, users also need the necessary [User-definable apps permissions](xref:DataMiner_user_permissions#modules--user-definable-apps) as well as the [DataMiner web apps](xref:DataMiner_user_permissions#general--dataminer-web-apps) user permission.

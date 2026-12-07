@@ -1388,20 +1388,20 @@ Permission to delete API definitions for [user-defined APIs](xref:UD_APIs).
 
 #### Modules \> User-definable apps \> View apps
 
-Permission to view DataMiner apps, such as apps created using [DataMiner Low-Code Apps](xref:Application_framework) or [integrated apps](xref:Integrated_apps). You need to have this permission to be able to use any of the other "User-definable apps" permissions.
+Permission to view [DataMiner Apps](xref:DataMiner_Apps). You need to have this permission to be able to use any of the other "User-definable apps" permissions.
 
 #### Modules \> User-definable apps \> Add
 
-Permission to add DataMiner apps, such as apps created using [DataMiner Low-Code Apps](xref:Application_framework) or [integrated apps](xref:Integrated_apps) that you upload.
+Permission to add [DataMiner Apps](xref:DataMiner_Apps).
 
 #### Modules \> User-definable apps \> Edit
 
-Permission to edit DataMiner apps, such as apps created using the [DataMiner Low-Code Apps](xref:Application_framework).
+Permission to edit [DataMiner Apps](xref:DataMiner_Apps).
 
 #### Modules \> User-definable apps \> Delete
 
-Permission to delete DataMiner apps, such as apps created using the [DataMiner Low-Code Apps](xref:Application_framework).
+Permission to delete [DataMiner Apps](xref:DataMiner_Apps).
 
 #### Modules \> User-definable apps \> Publish
 
-Permission to publish DataMiner apps, such as apps created using the [DataMiner Low-Code Apps](xref:Application_framework).
+Permission to publish [DataMiner Apps](xref:DataMiner_Apps).
