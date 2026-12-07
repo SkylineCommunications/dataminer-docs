@@ -71,6 +71,12 @@ See also: [Service & Resource Management: Reservation definitions no longer retr
 
 The OpenSSL libraries used by MessageBroker (`libssl-3` and `libcrypto-3`) have been updated from version 3.5.0 to version 3.5.4.
 
+#### DataMiner upgrade: Clearer error messages for the VerifyNatsCluster prerequisite [ID 47276]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+The *VerifyNatsCluster* upgrade prerequisite check will now report more specific error messages instead of the generic "One or more errors occurred" message. This makes it easier to identify issues such as BrokerGateway not running on a local or remote DataMiner Agent.
+
 ### Fixes
 
 #### BrokerGateway: Applying a manual configuration could time out [ID 46939]
