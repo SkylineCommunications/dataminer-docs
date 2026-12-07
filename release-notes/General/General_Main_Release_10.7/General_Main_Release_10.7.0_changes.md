@@ -1543,6 +1543,16 @@ The version of *SLNetTypes.dll* in `C:\Skyline DataMiner\Files\SLScripting\x86` 
 
 In addition, the old *SLScripting.exe* executable and its dependency files left in `C:\Skyline DataMiner\Files` will be removed during an upgrade.
 
+#### Alarm focus: Stale focus events could cause incomplete client data [ID 47219]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Previously, focus events for alarms on stopped or paused elements, or alarms that were no longer active, could remain in the SLNet alarm focus cache. SLNet sent all cached focus events to each connecting client, for example a Cube session connected via dataminer.services. If a large number of stale focus events caused a client to exceed the limit of 25,000 queued messages, other events could be dropped, resulting in incomplete or inconsistent alarm and element state information.
+
+From now on, focus events will be removed from the cache when their element is stopped, paused, or deleted. Focus events that no longer have a matching active alarm will also be removed. This cleanup runs at SLAnalytics startup and once a day, so stale focus events from before an upgrade will also be removed. To avoid flooding connected clients, these events will be removed gradually, at most 1,000 every 5 seconds, and only if their alarm is still inactive at the time of removal.
+
+When a stopped or paused element is started again, its alarms will be sent again and their focus events will be published again, as before.
+
 #### Scheduler: Incorrect destination in migration history [ID 47288]
 
 <!-- MR 10.7.0 - FR 10.7.2 -->
