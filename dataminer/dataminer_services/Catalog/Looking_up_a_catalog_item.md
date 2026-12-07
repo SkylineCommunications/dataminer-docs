@@ -1,4 +1,4 @@
----
+﻿---
 uid: Looking_up_an_item_in_the_catalog
 reviewer: Cloud Ecosystem
 description: "Look up a Catalog item by name or tag using the Catalog UI filters or GET API calls to retrieve item and version details."
@@ -43,7 +43,7 @@ When you open up the Catalog, a search box is displayed.
 The Catalog API allows you to retrieve information of a Catalog item.
 
 > [!NOTE]
-> The API calls are authenticated using [organization keys](xref:Managing_dataminer_services_keys#organization-keys). Make sure you use a key that has the *Read Catalog items* permission and add it to the HTTP request in a header called **Ocp-Apim-Subscription-Key**. The API calls use the following rate limiting policy:
+> The API calls are authenticated using [organization keys](xref:Managing_dataminer_services_keys#organization-keys). Make sure you use a key that has the *Read Catalog items* permission and add it to the HTTP request in a header called **DATAMINER-SERVICES-API-KEY**. The API calls use the following rate limiting policy:
 >
 > - Partition key: IP address or hostname of connection
 > - Burst limit: 100 requests
@@ -76,7 +76,7 @@ To obtain this ID for an existing Catalog item, navigate to its details page in 
 The *versions* API call allows you to retrieve version information for a Catalog item.
 
 > [!NOTE]
-> The API calls are authenticated using [organization keys](xref:Managing_dataminer_services_keys#organization-keys). Make sure you use a key that has the *Read Catalog items* permission and add it to the HTTP request in a header called **Ocp-Apim-Subscription-Key**. The API calls use the following rate limiting policy:
+> The API calls are authenticated using [organization keys](xref:Managing_dataminer_services_keys#organization-keys). Make sure you use a key that has the *Read Catalog items* permission and add it to the HTTP request in a header called **DATAMINER-SERVICES-API-KEY**. The API calls use the following rate limiting policy:
 >
 > - Partition key: IP address or hostname of connection
 > - Burst limit: 100 requests
