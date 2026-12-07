@@ -159,11 +159,17 @@ This job only runs during a release cycle (tag). It pushes the signed NuGet pack
 
 To publish to an Azure Artifacts feed:
 
-1. Set `nuget-push-source` to the `https://pkgs.dev.azure.com/` URL shown under *Connect to feed* > *dotnet*. For a project-scoped feed, the URL includes the project name. For an organization-scoped feed, it does not.
+1. Set `nuget-push-source` to the `https://pkgs.dev.azure.com/` URL shown under *Connect to feed* > *dotnet*.
 
-1. Create a PAT in the organization that hosts the feed. Select the *Packaging (Read & write)* scope. The token owner must have the *Feed Publisher (Contributor)* role or higher on the feed.
+   For a project-scoped feed, the URL includes the project name. For an organization-scoped feed, it does not.
 
-1. Pass the PAT to the workflow as `NUGET_API_KEY`. For example, if you store it in a repository secret named `AZURE_ARTIFACTS_PUBLISH_PAT`, use this mapping:
+1. Create a PAT in the organization that hosts the feed. Select the *Packaging (Read & write)* scope.
+
+   The token owner must have the *Feed Publisher (Contributor)* role or higher on the feed.
+
+1. Pass the PAT to the workflow as `NUGET_API_KEY`.
+
+   For example, if you store it in a repository secret named `AZURE_ARTIFACTS_PUBLISH_PAT`, use this mapping:
 
    ```yml
    with:
