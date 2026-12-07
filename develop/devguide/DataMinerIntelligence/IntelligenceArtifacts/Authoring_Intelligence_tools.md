@@ -14,7 +14,7 @@ If you only want to create and manage tools through the native DataMiner Assista
 
 ## Tool file locations
 
-An Intelligence project stores each tool type in its own folder:
+An Intelligence project stores each tool type in its own folder. For example:
 
 ```text
 IncidentIntelligence/
@@ -45,19 +45,19 @@ All tool types use the following common fields:
 - `version`: The artifact version in `MAJOR.MINOR.PATCH` format.
 - `schema-version`: The schema version used by the artifact, such as `'1.1'`.
 
-The type-specific fields identify the backing script, GQI data source, or DOM definition. For the complete field rules, see the [Intelligence artifact schema reference](xref:Intelligence_artifact_schemas).
+In addition, type-specific fields identify the backing script, GQI data source, or DOM definition. For the complete field rules, see the [Intelligence artifact schema reference](xref:Intelligence_artifact_schemas).
 
 ## Creating tools through an Intelligence project
 
 To create tools in an Intelligence project, you need:
 
-- DataMiner 10.6.0 [CU10]/10.7.1 or later.
+- DataMiner 10.6.0 [CU10]/10.7.1 or higher.
 - The official Intelligence templates from `Skyline.DataMiner.VisualStudioTemplates` installed.
 
 > [!NOTE]
-> The CLI commands below keep the examples concise and reproducible. You can also create tools in Visual Studio: right-click the appropriate `Scripts`, `AdHoc`, or `Dom` folder and select *Add* > *New Item* > the matching DataMiner Intelligence template. To run the same artifact validation, right-click the project and select *Build*.
+> The CLI commands below keep the examples concise and reproducible. You can also create tools in Visual Studio: right-click the appropriate `Scripts`, `AdHoc`, or `Dom` folder, select *Add* > *New Item*, and then select the matching DataMiner Intelligence template. To run the same artifact validation, right-click the project and select *Build*.
 
-From the directory containing the Intelligence project's `.csproj`, run only the commands for the tool types you need:
+From the directory containing the Intelligence project's `.csproj`, run only the commands for the tool types you need. For example:
 
 ```powershell
 dotnet new dataminer-intelligence-script-file --name export-incident --output Scripts
@@ -148,9 +148,9 @@ The `dataSource` field is a YAML string containing the serialized GQI source ref
 }
 ```
 
-| JSON property | Meaning |
+| JSON property | Description |
 |--|--|
-| `DataSourceInterface` | Normally `Skyline.DataMiner.Analytics.GenericInterface.IGQIDataSource`. |
+| `DataSourceInterface` | Usually `Skyline.DataMiner.Analytics.GenericInterface.IGQIDataSource`. |
 | `ScriptName` | The deployed automation script's name, as specified by `<Name>` in its script XML. |
 | `LibraryName` | The value of `<Param type="libraryName">` in the script XML's precompiled C# `<Exe>` block. |
 | `TypeFullName` | The data source class name including its namespace, for example `IncidentDataSources.Incidents`. |
@@ -204,6 +204,8 @@ Replace the example module and definition with identities from your target model
 ## Attaching and verifying tools
 
 1. Add verified tool identifiers to the agent front matter, preserving its other metadata.
+
+   For example:
 
    ```yaml
    tools:

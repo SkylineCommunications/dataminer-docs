@@ -5,7 +5,7 @@ description: "Get started with DataMiner Intelligence artifacts by creating an a
 
 # Getting started with Intelligence artifacts
 
-An Intelligence project is a .NET project that packages DataMiner Intelligence artifacts, such as agents and skills, for validation and deployment. This example uses an agent and a reusable skill to summarize evidence provided in a request; it does not connect to live data sources or run automation scripts. If you already have an Intelligence project, you can use it instead of creating a new one.
+An Intelligence project is a .NET project that packages DataMiner Intelligence artifacts, such as agents and skills, for validation and deployment. The information below explains how to get started with this based on an example that uses an agent and a reusable skill to summarize evidence provided in a request. The example agent does not connect to live data sources or run automation scripts. Adjust the example information to match your own project.
 
 ## Prerequisites
 
