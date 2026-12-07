@@ -15,7 +15,7 @@ The agent analyzes the visual overview from two sources, so that you do not have
 - **The visual overview in the browser** shows the agent **how** it looks and behaves with real data. The agent takes screenshots and clicks through the pages.
 
 > [!NOTE]
-> In the web apps, a visual overview is rendered on the DataMiner Agent and sent to the browser as images. The captured network traffic therefore does not show which data each shape uses. This is why the agent also needs the .vsdx file.
+> The [web apps render visual overviews as images](xref:Investigating_Web_Issues#visual-overview-in-web-apps), so captured network traffic does not show which data each shape uses. Provide the Visio file as well.
 
 ## Prerequisites
 

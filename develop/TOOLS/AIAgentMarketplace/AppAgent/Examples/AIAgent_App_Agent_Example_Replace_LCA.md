@@ -47,7 +47,7 @@ Instead of documenting the low-code app yourself, you let the agent open it in a
 
    Go through every page and panel of the app, and:
    - Take a screenshot of every page and panel, also after selecting a row and after using the filters. Save them in reference/screenshots.
-   - Capture the network requests and WebSocket messages while you do this, and identify every GQI query the app executes, and which component uses it.
+   - Capture the app's network requests and WebSocket messages as you go to identify which GQI queries each component uses.
    - Identify every automation script the app executes, with its parameters, from the configuration of the buttons. Do not click any button that executes a script or changes data.
 
    Write the result to reference/inventory.md: for every page and panel, the components, the query behind each component, the interactions between components, and the actions. List what you could not determine.
@@ -139,9 +139,7 @@ To switch users over to the new integrated app:
 
 1. Configure the [security settings](xref:LowCodeApps_security_config) of the new integrated app so that they match the permissions of the original low-code app.
 
-1. Open the draft of the new integrated app and click *Publish app* in the upper-right corner of the header bar.
-
-   The new app will appear automatically on the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page) for users with permission to access it.
+1. [Publish the draft of the new integrated app](xref:Uploading_an_integrated_app#publishing-an-app).
 
 1. Once users have switched over, retire or unpublish (or [delete](xref:Deleting_custom_apps)) the old low-code app.
 
