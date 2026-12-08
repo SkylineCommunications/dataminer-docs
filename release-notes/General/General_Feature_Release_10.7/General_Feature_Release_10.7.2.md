@@ -148,6 +148,26 @@ The existing `ReservationIdToIgnore` property remains dedicated to excluding the
 
 You cannot combine complete-reservation and node-specific exclusions in the same context. If both properties are filled in, the context will be rejected and an error of type `ConflictingReservationExclusions` will be added to the response.
 
+#### Edge Nodes: New user permissions [ID 47227] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+The following user permissions are now available under *Modules > System configuration > Edge*:
+
+- *UI available*: Grants access to the *Edge* page and the information displayed there.
+- *Node lifecycle*: Grants permission to activate, suspend, and remove Edge Nodes from the DataMiner System.
+- *Configure*: Grants permission to rename Edge Nodes.
+
+The permission presets have been updated as follows:
+
+- *Operators*: None of the Edge permissions.
+- *Power users*: Only the *UI available* permission.
+- *Administrators (read-only access to Security)*: All Edge permissions.
+- *Administrators*: All Edge permissions.
+
+> [!IMPORTANT]
+> At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
 #### DataMiner upgrade: Clearer error messages for the VerifyNatsCluster prerequisite [ID 47276]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
