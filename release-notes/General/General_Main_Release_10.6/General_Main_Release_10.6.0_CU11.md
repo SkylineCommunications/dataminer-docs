@@ -76,25 +76,8 @@ API Gateway instances in a DataMiner cluster now discover each other automatical
 - **Local-first routing**: Requests are routed to a local module when one is available. Requests are only forwarded to another node when the module is not available locally.
 - **Load balancing**: When no local module is available and the module runs on multiple other nodes, requests are distributed across the API Gateway instances on those nodes. Each instance then forwards the request to its local module.
 - **Session affinity**: Separate cookies preserve the selected node and module instance across requests.
-- **Streaming**: Request and response bodies are streamed without buffering, including when forwarded between nodes.
 
-A forwarded request can only be routed to a local module on the receiving node. This limits forwarding to one hop between nodes and prevents forwarding loops.
-
-##### Discovery and recovery
-
-API Gateway instances announce themselves over the message broker at startup and send a notification on a clean shutdown. Heartbeats detect unexpected outages. When a node stops sending heartbeats, it and its module registrations are removed after the timeout.
-
-Passive health checks can quarantine a local module instance after transport failures, removing it from routing and notifying peers. These checks are not continuous health probes, and not every application error or slow response triggers quarantine.
-
-A quarantined module can recover by registering again. If a valid loopback health endpoint is configured through `readinessPath`, API Gateway probes it every 30 seconds with a 3-second timeout. A successful 2xx response causes API Gateway to request a fresh registration. Quarantine state is synchronized between peers and refreshed periodically.
-
-##### Secure forwarding
-
-Forwarded requests are signed so the receiving API Gateway can verify the sending node. The signature covers the request method, path and query, timestamp, sequence number, and forwarded user identity headers. Replayed requests are rejected, and requests with an invalid or incomplete signature receive a 403 Forbidden response.
-
-User identity is preserved when forwarding requests. Modules that require SLNet authentication only receive forwarded requests if the forwarding API Gateway authenticated the user.
-
-Communication between nodes requires fully trusted HTTPS (TLS) connections.
+Communication between nodes requires fully trusted HTTPS (TLS) connections between nodes of the cluster.
 
 ##### Access logging
 
@@ -102,7 +85,7 @@ API Gateway now writes a separate access log, *SLAPIGateway.Access.txt*, with on
 
 Entries include the UTC date and time, HTTP method, path and query, authenticated username, client IP address, user agent, HTTP status, response size, request duration in milliseconds, and destination. The destination allows you to verify how requests are distributed.
 
-The log rolls over daily and by file size. The log path, rollover interval, and retention are configurable.
+The log rolls over daily and by file size. The log path, rollover interval, and retention are configurable (in the API Gateway appsettings).
 
 #### MessageBroker: OpenSSL updated to version 3.5.4 [ID 47169]
 
