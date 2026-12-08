@@ -1596,3 +1596,13 @@ When a stopped or paused element is started again, its alarms will be sent again
 Previously, when you migrated scheduled tasks from XML to database storage, the migration history in the SLNetClientTest tool always showed Cassandra as the destination, even when the DataMiner System used Storage as a Service (STaaS).
 
 The migration history will now show the actual configured destination: *CloudStorage* for STaaS or *Cassandra* for a Cassandra cluster.
+
+#### DataMiner Taskbar Utility: Problem when switching to Orchestrator-based upgrades [ID 47322]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Starting an Orchestrator-based upgrade in the DataMiner Taskbar Utility could cause the utility to close unexpectedly if you had selected individual DataMiner Agents before enabling *New upgrades*.
+
+Upgrade target selection will now be synchronized when switching upgrade modes, so Orchestrator-based upgrades target only the local Agent or the full cluster.
+
+Upgrade initialization errors will now be displayed in a pop-up window, or logged during non-interactive execution, instead of causing the utility to close unexpectedly.

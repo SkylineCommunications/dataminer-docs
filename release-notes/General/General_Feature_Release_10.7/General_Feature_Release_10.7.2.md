@@ -304,3 +304,13 @@ When OpenSearch 3.x was used as the indexing database, *SLErrors.txt* incorrectl
 The version check will now correctly recognize OpenSearch 3.x as supported and will no longer log this error.
 
 The minimum supported version reported in logging has also been updated from 1.0.0 to 2.0.0 to align with the OpenSearch support lifecycle.
+
+#### DataMiner Taskbar Utility: Problem when switching to Orchestrator-based upgrades [ID 47322]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Starting an Orchestrator-based upgrade in the DataMiner Taskbar Utility could cause the utility to close unexpectedly if you had selected individual DataMiner Agents before enabling *New upgrades*.
+
+Upgrade target selection will now be synchronized when switching upgrade modes, so Orchestrator-based upgrades target only the local Agent or the full cluster.
+
+Upgrade initialization errors will now be displayed in a pop-up window, or logged during non-interactive execution, instead of causing the utility to close unexpectedly.
