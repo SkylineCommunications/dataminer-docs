@@ -236,6 +236,17 @@ When SLAnalytics received a DVE child element before its parent element, it woul
 
 This could happen, for example, during the weekly alarm template cache cleanup.
 
+#### SNMP: Infinite loops during table polling [ID 47187]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Table polling could get stuck in an infinite loop if one or more configured column OIDs could not be retrieved from the device. This could happen in either of the following situations:
+
+- An element was stopped while SNMP++ was polling a table using `multipleGetNext` or `multipleGetBulk`. SLSNMPManager could keep polling indefinitely, eventually causing an SLDataMiner runtime error.
+- A GetNext request returned an instance that had already been polled. This could occur with both SNMP++ and WinSNMP, even without stopping the element.
+
+Both issues have now been fixed.
+
 #### Alarm focus: Stale focus events could cause incomplete client data [ID 47219]
 
 <!-- MR 10.7.0 - FR 10.7.2 -->

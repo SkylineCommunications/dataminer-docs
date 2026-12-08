@@ -137,6 +137,17 @@ When SLDMS, SLDataMiner, or SLElement stopped the queue for asynchronous notific
 
 From now on, stopping the queue will also stop its processing thread. DataMiner will wait up to 10 seconds for the thread to stop and discard any notifications still in the queue.
 
+#### SNMP: Infinite loops during table polling [ID 47187]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Table polling could get stuck in an infinite loop if one or more configured column OIDs could not be retrieved from the device. This could happen in either of the following situations:
+
+- An element was stopped while SNMP++ was polling a table using `multipleGetNext` or `multipleGetBulk`. SLSNMPManager could keep polling indefinitely, eventually causing an SLDataMiner runtime error.
+- A GetNext request returned an instance that had already been polled. This could occur with both SNMP++ and WinSNMP, even without stopping the element.
+
+Both issues have now been fixed.
+
 #### Factory reset tool: Web version information was deleted [ID 47226]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
