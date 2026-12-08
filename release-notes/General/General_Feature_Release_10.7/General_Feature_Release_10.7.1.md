@@ -590,7 +590,7 @@ The following remaining reference to the legacy Annotations module, which has re
 
 <!-- MR 10.6.0 [CU10]/10.7.0 - FR 10.7.1 -->
 
-The Orchestrator module included in this DataMiner version has been upgraded to version 1.16.0. This version includes several improvements to support the [new upgrades flow](#new-upgrade-flow-id-46961-id-47017-id-47251), and it prevents an issue where the DataMiner Orchestrator service could fail to start because a service deletion workaround intended for Windows Server 2016 was also executed on other Windows Server versions.
+The Orchestrator module included in this DataMiner version has been upgraded to version 1.16.0. This version includes several improvements to support the [new upgrades flow](#new-upgrades-flow-id-46961-id-47017-id-47251), and it prevents an issue where the DataMiner Orchestrator service could fail to start because a service deletion workaround intended for Windows Server 2016 was also executed on other Windows Server versions.
 
 ### Fixes
 
