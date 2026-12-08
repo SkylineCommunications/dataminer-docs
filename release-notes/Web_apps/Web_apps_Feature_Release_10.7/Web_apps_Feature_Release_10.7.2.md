@@ -266,6 +266,14 @@ Restoring a connection in a *Node edge graph* component after the node data had 
 
 The component will now display a single edge for that connection.
 
+#### DataMiner Assistant: Replies not displayed after reconnecting [ID 47295]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+After a brief connection interruption, new questions in DataMiner Assistant could remain on *One moment...*, even after the connection had recovered.
+
+Replies will now be displayed in the same conversation after reconnection, without requiring a page refresh.
+
 #### DataMiner Assistant: Previous agent's example questions remained clickable after switching agents [ID 47309]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
