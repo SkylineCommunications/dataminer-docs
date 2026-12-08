@@ -7,8 +7,6 @@ description: "Learn how to open DataMiner apps, navigate between them, adjust yo
 
 DataMiner apps provide access to functionality and data tailored to your needs. These can be ready-made apps that you deploy from the [DataMiner Catalog](https://catalog.dataminer.services/) or apps that have been custom-created to match the exact needs of your system. You can access them from the DataMiner landing page, DataMiner Cube, or other DataMiner web apps, using your DataMiner sign-in.
 
-![A stacked bar chart shows daily Starlink data usage by category. A list ranks terminals by data usage, and a table shows usage by service line or product.](~/dataminer/images/Integrated_App.png)<br>*Example of a DataMiner app in DataMiner 10.7.1*
-
 ![A map of Europe shows Starlink and OneWeb terminal locations. A list beside the map shows whether each terminal is online or offline.](~/dataminer/images/IntegratedApp.png)<br>*Example of a DataMiner app in DataMiner 10.7.1*
 
 > [!TIP]
@@ -52,6 +50,8 @@ To open a DataMiner app, do any of the following:
 ## Header bar, theme, and embedding
 
 DataMiner apps can use the standard [web app header bar](xref:Accessing_the_web_apps#web-app-header-bar). Depending on the app, the header bar may use the app's accent color or your selected theme. An app can also use its own header bar or hide the standard header bar.
+
+![A searchable table lists Starlink and OneWeb terminals with their connection status, uplink and downlink speeds, latency, and alert counts.](~/dataminer/images/Integrated_App2.png)<br>*Example of a DataMiner app with a custom header bar in DataMiner 10.7.1*
 
 From DataMiner 10.6.0 [CU10]/10.7.1 onwards<!--RN 46917-->, the theme you select in your user settings (*Light*, *Dark*, or *System*) can also apply to app content that supports both light and dark color schemes. If an app manages its own theme, the user settings will show the message "Theme setting is managed by the app.", and your selected theme will not affect that app<!--RN 46973-->.
 
