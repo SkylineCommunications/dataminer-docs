@@ -9,7 +9,7 @@ uid: Skyline_DataMiner_Core_DataMinerSystem_Range_1.2
 
 ### 1.2.1.5
 
-#### New feature - Override IConnection.GetDms in unit tests
+#### New feature - Override IConnection.GetDms in unit tests [ID 47368]
 
 You can now override `GetDms()` on `IConnection` in unit tests, just as you can for `IEngine`, `Engine`, `SLProtocol`, and `SLNetConnection`. Set `ConnectionInterfaceExtensions.OverrideGetDms` to return a fake or mock `IDms` instead of one backed by the supplied connection.
 
