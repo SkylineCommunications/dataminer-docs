@@ -151,3 +151,11 @@ In some cases, a trend graph could incorrectly connect the values before and aft
 This could occur when the start of the gap had the same timestamp as the preceding value. Cube could then incorrectly discard the marker indicating where the line should stop.
 
 Cube will now preserve this marker and correctly display the gap.
+
+#### Correlation: Empty dashboard list in email actions [ID 47304]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+In DataMiner Cube, when you configured an email action for a correlation rule and selected *Include report or dashboard*, the dashboard dropdown list could be empty.
+
+The dashboard list will now be loaded and refreshed each time you open the Correlation module.
