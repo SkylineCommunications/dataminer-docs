@@ -17,30 +17,61 @@ Make sure you also check the [Breaking changes page](xref:Breaking_changes) to s
 
 ### Upload upgrade packages before an upgrade
 
-We highly recommend that you upload the upgrade package before the actual maintenance window, as this is low risk and does not require a restart of your system, but it will indicate whether all conditions and requirements to upgrade your DataMiner Agent are met, vastly reducing the chance of problems occurring during the eventual upgrade.
+We highly recommend uploading the upgrade package a few days before the actual maintenance window and checking its [prerequisites](#prerequisite-checks). Uploading a package is low risk and does not require a restart of your system. The prerequisite checks will indicate whether all conditions and requirements to upgrade your DataMiner Agents are met, which vastly reduces the chance of problems during the actual upgrade.
 
-To upload an upgrade package:
+#### Upload the package
 
-1. Open DataMiner Cube.
+1. In DataMiner Cube, go to *Apps* > *System Center* > *Agents*.
 
-1. Follow the upgrade procedure described in [Upgrading a DataMiner Agent in System Center](xref:Upgrading_a_DataMiner_Agent_in_System_Center).
+1. Click *Upgrade* in the lower-right corner.
 
-1. During the final step of the upgrade procedure, instead of clicking *Upgrade*, select *Upload only*.
+1. Under *Upgrade package*, select *New package* and choose the upgrade package file.
 
-   ![Upload only](~/dataminer/images/Upload_Only.png)
+1. Click *Upload only*.
 
-1. If the upload was successful, you should receive the following upload report:
+   When the upload is finished, the following report will be displayed:
 
    ```txt
    Upload report
    Upload has been completed successfully.
    ```
 
-> [!NOTE]
-> When you upload a package, several [prerequisite checks](#prerequisite-checks) will be executed, so that you will immediately get informed if certain conditions or requirements for the update are not met yet.
+   The package will now be available under *Available packages*.
 
-> [!TIP]
-> We recommend that you upload the package a few days before you execute the upgrade. This will allow you extra time to perform corrective actions in case any of the prerequisite checks fail.
+#### Check what happens after the upload
+
+The *Source* column under *Available packages* indicates which upgrade flow you used to upload the package. This determines whether the prerequisite checks have already run.
+
+- *SLNet* (classic upgrade flow): The prerequisite checks are automatically executed after the upload, so you do not need to do anything else.
+
+  Packages uploaded this way can only be used for upgrades with the classic upgrade flow. They cannot be used to start an upgrade with the new upgrades flow, even if you switch flows afterwards.
+
+  > [!NOTE]
+  > If you are using the classic upgrade flow, the *New upgrades* option in the upper-right corner of the *Upgrade* window is either disabled or not available.
+
+- *Orchestrator* (new upgrades flow): The package is only distributed. No upgrade options are applied and the prerequisite checks are not run. To run them manually, follow the steps below.
+
+  Packages uploaded this way can be used for upgrades with both the new upgrades flow and the classic upgrade flow.
+
+#### Run the prerequisite checks manually
+
+This is only necessary for packages with the source *Orchestrator*.
+
+1. Under *Available packages*, select the uploaded package.
+
+1. Click *Check prerequisites*.
+
+   When the check is finished, the following report will be displayed if all prerequisites are met:
+
+   ```txt
+   Prerequisite report
+   Prerequisite check is completed successfully.
+   ```
+
+> [!NOTE]
+>
+> - A successful prerequisite check does not guarantee that the selected upgrade is supported.
+> - If you are using the new upgrades flow, the prerequisite checks are always run at the start of the upgrade, whether or not you ran them manually beforehand.
 
 ### Have a backup at the ready
 
@@ -130,10 +161,10 @@ To upgrade from DataMiner 9.6.0 to DataMiner 10.3.0:
 
 ## Prerequisite checks
 
-When you upload a DataMiner upgrade, several prerequisite checks are automatically executed. These will verify whether all the necessary conditions for upgrading DataMiner to the selected version and all requirements for the DataMiner Agent to run are met. If the prerequisite checks detect that this is not the case, the upgrade will be canceled.
+When you upgrade DataMiner, several prerequisite checks are automatically run. These verify whether the conditions for upgrading to the selected version are met and whether the DataMiner Agent meets the requirements for running that version. If a check fails, the upgrade will be blocked.
 
 > [!IMPORTANT]
-> We recommend running the prerequisite checks well in advance of the actual upgrade activity, so that you have time to carry out any actions that are required as reported by the checks.
+> We recommend running the prerequisite checks well in advance of the actual upgrade activity, so that you have time to carry out any actions that are required as reported by the checks. To do so, upload the upgrade package ahead of time. See [Upload upgrade packages before an upgrade](#upload-upgrade-packages-before-an-upgrade).
 
 The following prerequisite checks are currently available:
 

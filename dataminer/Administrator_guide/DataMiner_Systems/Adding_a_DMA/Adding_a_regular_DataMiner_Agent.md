@@ -9,7 +9,7 @@ description: "Follow these instructions to add a regular DataMiner Agent as a no
 
 ### General
 
-Verify the prerequisites listed under [Adding a node to a DataMiner cluster](xref:Adding_a_DataMiner_Agent_to_a_DataMiner_System).
+Verify the prerequisites listed under [Adding a node to a DataMiner cluster](xref:Adding_a_DataMiner_Agent_to_a_DataMiner_System), including the compatibility checks that DataMiner performs when you add a node.
 
 ### Database
 
