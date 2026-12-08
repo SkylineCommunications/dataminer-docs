@@ -317,3 +317,11 @@ The data source dropdown list will now be empty instead, matching the behavior o
 After you redeployed an uploaded DataMiner app with the same app ID, the app overview could still show its previous name, icon, and color.
 
 The overview will now reflect the updated details without requiring you to remove and redeploy the app. For draft deployments, the published version's details will remain visible until the draft is published.
+
+#### Uploaded web apps: Repeated sign-in redirects [ID 47348]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+After you signed in to DataMiner, uploaded web apps such as PTP Monitor could repeatedly redirect you to the sign-in page instead of opening.
+
+These apps will now open correctly after sign-in, without repeated redirects.
