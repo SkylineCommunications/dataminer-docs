@@ -99,7 +99,7 @@ The following new user permissions control access to DataMiner Intelligence feat
 > [!NOTE]
 > The first time a system is upgraded to DataMiner 10.7.0/10.7.1 or later, DataMiner will automatically grant these new permissions to all existing groups with the *Admin Tools* permission.
 
-#### New upgrade flow [ID 46961] [ID 47017] [ID 47251]
+#### New upgrades flow [ID 46961] [ID 47017] [ID 47251]
 
 <!-- MR 10.7.0 - FR 10.7.1 -->
 
@@ -155,7 +155,7 @@ For more details, refer to [Partial and rolling update support](xref:New_upgrade
 
 During a rolling update, you can have DataMiner run an automation script before and after each Agent goes offline. For example, you can use this script to swarm the elements away from an Agent before it is updated, and to swarm them back afterwards. This helps limit the impact of the upgrade on your monitoring.
 
-The script must be available in the DataMiner System, and it will only be run for full DataMiner upgrades that use rolling updates. DataMiner will run the script before each Agent goes offline, and after the last Agent has finished its update and connected. The Agents are updated one at a time, in an order determined by DataMiner.
+The script must be available in the DataMiner System, and it will only be run for full DataMiner upgrades that use rolling updates. DataMiner will run the script before each Agent goes offline, and after the last Agent has finished its update and has reconnected. The Agents are updated one at a time, in an order determined by DataMiner.
 
 By default, DataMiner will look for a script named `Upgrades - Inter-batch script` to use it as the rolling update script, but you can customize this script name. It must be a script with an entry point named `OnBatchedUpgradeStep` that accepts a `BatchedUpgradeStepInput` object. This object tells your script which Agents have already been updated, which Agent is next, and which Agents still have to be updated.
 
