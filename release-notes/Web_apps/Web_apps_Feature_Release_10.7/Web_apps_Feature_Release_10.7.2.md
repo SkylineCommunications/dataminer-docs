@@ -309,3 +309,11 @@ The selected agent's name and example questions will now appear immediately, eve
 When you created a data tool in DataMiner Assistant on a system without ad hoc data sources, a loading error could be displayed.
 
 The data source dropdown list will now be empty instead, matching the behavior of script tools and DOM data tools.
+
+#### Uploaded DataMiner apps: Outdated name, icon, and color after redeployment [ID 47345]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+After you redeployed an uploaded DataMiner app with the same app ID, the app overview could still show its previous name, icon, and color.
+
+The overview will now reflect the updated details without requiring you to remove and redeploy the app. For draft deployments, the published version's details will remain visible until the draft is published.
