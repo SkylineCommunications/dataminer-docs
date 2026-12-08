@@ -114,6 +114,12 @@ DataMiner Assistant's context has been streamlined to reduce unnecessary loading
 - Element and service guidance is now integrated into the corresponding skills, avoiding separate playbook loads.
 - Alarm-state table formatting guidance is now included in the Insights agent, avoiding separate formatting resource loads.
 
+#### Dashboards app and Monitoring app: Updated header bar [ID 47236]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+The Dashboards app and Monitoring app now use an updated header bar. This is a visual update: the app menu, user menu, search bar, help menu, and home button retain their existing functionality.
+
 #### DataMiner Assistant: Kebab-case front matter fields in schema 2.0 [ID 47239]
 
 DataMiner Assistant now uses front matter schema 2.0 with consistent kebab-case field names. Built-in agents and skills use schema 2.0, and explicitly saving an artifact writes the canonical field names.
