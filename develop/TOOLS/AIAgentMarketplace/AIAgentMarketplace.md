@@ -19,7 +19,7 @@ The marketplace contains the following plugins. Each plugin can be installed ind
 | Plugin | Agents | Description |
 |---|---|---|
 | `dataminer-apps` | DataMiner App | Builds static frontend applications that can be deployed in DataMiner. It provides reusable skills for DataMiner APIs, data discovery, GQI queries, automation scripts, interactive automation scripts, frontend design, testing, and debugging. See [DataMiner App agent](xref:AIAgent_App_Agent). |
-| `dataminer-automation` | DataMiner Automation, plus specialist agents (Scaffolder, Author, Test Writer, Investigator, and Reviewer) | Supports the full development of DataMiner Automation scripts, including interactive Automation scripts. The DataMiner Automation agent acts as the orchestrator: it analyzes the task, creates a plan, and delegates work to the specialist agents. |
+| `dataminer-automation` | DataMiner Automation, plus specialist agents (Scaffolder, Author, Test Writer, Investigator, and Reviewer) | Supports the full development of DataMiner automation scripts, including interactive automation scripts. The DataMiner Automation agent acts as the orchestrator: it analyzes the task, creates a plan, and delegates work to the specialist agents. |
 | `dataminer-connector` | DataMiner Connector, plus specialist agents (Scaffolder, XML Author, QAction Writer, Validator, Reviewer, Test Writer, Investigator, Help Writer, and Simulation Generator) | Supports the full development of DataMiner connectors. The DataMiner Connector agent acts as the orchestrator: it analyzes the task, creates a plan, and delegates work to the specialist agents. |
 
 > [!TIP]
@@ -61,9 +61,9 @@ Use `https://github.com/SkylineCommunications/agent-marketplace` as the marketpl
 
 1. Enter the marketplace source.
 
-1. Select *skyline-agent-marketplace*
+1. Select *skyline-agent-marketplace*.
 
-1. Select *Browse*
+1. Select *Browse*.
 
 1. Select the plugin you want to use, for example `dataminer-apps`, and click *Install*.
 
