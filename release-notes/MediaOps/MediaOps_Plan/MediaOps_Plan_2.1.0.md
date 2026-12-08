@@ -95,11 +95,3 @@ MediaOps Plan now requires SDM DevPack 1.1.0, which is installed with SDM Regist
 The full solution installer now checks that SDM DevPack 1.1.0 is present and reports SDM Registration 2.2.0 as the minimum required version. Upgrade SDM before installing this release if your system is running an older version.
 
 This check applies only to the full solution installer. The scripts-only package does not run prerequisite checks.
-
-## Fixes
-
-### Unavailable job resources reported without an error message [ID 47125]
-
-When an update caused a resource's reservations to be moved to quarantine, the affected job resource could be reported as unavailable without an error message explaining the issue.
-
-The error now identifies the unavailable resource: "Resource '{name}' is not available during the requested time range." If the resource name cannot be found, the message uses the resource's identifier instead.
