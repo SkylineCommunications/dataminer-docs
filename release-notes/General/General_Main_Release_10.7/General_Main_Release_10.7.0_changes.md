@@ -28,6 +28,7 @@ The following changes may have an impact on your system, so please make sure to 
 - [DataMiner start-up: Cassandra 3.x and earlier require an End of Support override [ID 47024]](#dataminer-start-up-cassandra-3x-and-earlier-require-an-end-of-support-override-id-47024)
 - [Connectors: dllName and DirectConnection are no longer supported by default [ID 47028]](#connectors-dllname-and-directconnection-are-no-longer-supported-by-default-id-47028)
 - [DataMiner startup: Elasticsearch requires an explicit End of Support override [ID 47033]](#dataminer-startup-elasticsearch-requires-an-explicit-end-of-support-override-id-47033)
+- [Indexing database: Support for two-site redundant clusters (EMCO) removed [ID 47056]](#indexing-database-support-for-two-site-redundant-clusters-emco-removed-id-47056)
 - [Automation: Script Runner could load an incorrect assembly version [ID 47069]](#automation-script-runner-could-load-an-incorrect-assembly-version-id-47069)
 - [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]](#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086-id-47103)
 - [Legacy Reports and Dashboards: Upgrade prerequisite and IIS cleanup [ID 47135]](#legacy-reports-and-dashboards-upgrade-prerequisite-and-iis-cleanup-id-47135)
@@ -97,6 +98,24 @@ Support for JScript and VBScript in QActions has reached End of Life and has bee
 The default `*.js` and `*.vbs` files in `C:\Skyline DataMiner\ProtocolScripts` are no longer included in upgrade packages and will be removed during an upgrade.
 
 In addition, the SLSite COM component will be uninstalled during an upgrade.
+
+#### Indexing database: Support for two-site redundant clusters (EMCO) removed [ID 47056]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Support for two-site redundant indexing clusters (EMCO), which had reached End of Life, has been removed.
+
+During an upgrade, once the prerequisites confirm that only one active search database is present, the `SearchDatabaseNormalizer` upgrade action converts the indexing database configuration in *DB.xml* to the single-cluster format. It:
+
+- Retains one eligible search database entry.
+- Removes legacy EMCO metadata.
+- Migrates the stored credentials to the standard single-search credential key.
+
+The original *DB.xml* file is saved in the DataMiner RecycleBin. After the upgrade, DataMiner uses a single default search database configuration.
+
+SLNet also no longer handles `SetDBConfigurationMessage`. Requests using this message will now return a not-supported error.
+
+For information on the upgrade prerequisite and migration guidance, see [Verify EMCO End of Life](xref:VerifyEMCOEndOfLife).
 
 #### Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]
 

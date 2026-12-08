@@ -50,7 +50,7 @@ Before you upgrade to this DataMiner version:
 
 #### Indexing database: Support for two-site redundant clusters (EMCO) removed [ID 47056]
 
-<!-- MR 10.8.0 - FR 10.7.2 -->
+<!-- MR 10.7.0 - FR 10.7.2 -->
 
 Support for two-site redundant indexing clusters (EMCO), which had reached End of Life, has been removed.
 

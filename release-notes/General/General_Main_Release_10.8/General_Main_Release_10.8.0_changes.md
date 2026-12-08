@@ -8,31 +8,7 @@ description: "Changes in DataMiner General Main Release 10.8.0, including breaki
 > [!IMPORTANT]
 > We are still working on this release. Some release notes may still be modified or moved to a later release. Check back soon for updates!
 
-## Important changes
-
-- [Indexing database: Support for two-site redundant clusters (EMCO) removed [ID 47056]](#indexing-database-support-for-two-site-redundant-clusters-emco-removed-id-47056)
-
 ## Changes
-
-### Breaking changes
-
-#### Indexing database: Support for two-site redundant clusters (EMCO) removed [ID 47056]
-
-<!-- MR 10.8.0 - FR 10.7.2 -->
-
-Support for two-site redundant indexing clusters (EMCO), which had reached End of Life, has been removed.
-
-During an upgrade, once the prerequisites confirm that only one active search database is present, the `SearchDatabaseNormalizer` upgrade action converts the indexing database configuration in *DB.xml* to the single-cluster format. It:
-
-- Retains one eligible search database entry.
-- Removes legacy EMCO metadata.
-- Migrates the stored credentials to the standard single-search credential key.
-
-The original *DB.xml* file is saved in the DataMiner RecycleBin. After the upgrade, DataMiner uses a single default search database configuration.
-
-SLNet also no longer handles `SetDBConfigurationMessage`. Requests using this message will now return a not-supported error.
-
-For information on the upgrade prerequisite and migration guidance, see [Verify EMCO End of Life](xref:VerifyEMCOEndOfLife).
 
 ### Enhancements
 
