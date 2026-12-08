@@ -153,6 +153,22 @@ Agents with access to standard data sources now receive the full list of built-i
 
 Agents without access to standard data sources continue to use only their explicitly added sources.
 
+#### DataMiner Assistant: Unified query previews and CSV exports [ID 47257]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+DataMiner Assistant now generates a query-result preview and a CSV file from a single data retrieval. Rows omitted from the preview can be analyzed using the CSV without running the query again.
+
+The preview follows these limits:
+
+- The CSV header is always included.
+- For results of up to 100 data rows, all rows are included only if they fit within the 16 KiB preview budget.
+- For results with more than 100 data rows, at most the first 15 data rows are included, subject to the same budget.
+
+The header counts toward the preview budget but is retained in full even if it exceeds the limit. The result explicitly indicates whether the preview contains every row in the CSV.
+
+CSV retrieval is limited to 100,000 data rows. The result reports the number of rows written and indicates whether the CSV contains the complete query result or additional rows remain available.
+
 #### DataMiner Assistant: 'Recents' sidebar label renamed to 'Recent' [ID 47326]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
