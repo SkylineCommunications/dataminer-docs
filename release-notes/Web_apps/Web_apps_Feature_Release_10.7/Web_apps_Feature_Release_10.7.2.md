@@ -145,6 +145,14 @@ Migration rejects legacy documents containing both spellings of the same field. 
 > [!IMPORTANT]
 > Consumers that only support schema 1.x cannot read schema 2.0 content.
 
+#### DataMiner Assistant: Direct data-source selection [ID 47240]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Agents with access to standard data sources now receive the full list of built-in sources, with descriptions where available, and any explicitly added custom sources in their system prompt. These agents can select a source directly without using a separate data-source discovery tool, reducing the number of steps needed to answer data questions.
+
+Agents without access to standard data sources continue to use only their explicitly added sources.
+
 #### DataMiner Assistant: 'Recents' sidebar label renamed to 'Recent' [ID 47326]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
