@@ -169,6 +169,26 @@ The header counts toward the preview budget but is retained in full even if it e
 
 CSV retrieval is limited to 100,000 data rows. The result reports the number of rows written and indicates whether the CSV contains the complete query result or additional rows remain available.
 
+#### DataMiner apps: External HTTPS requests through the network bridge [ID 47311]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Uploaded DataMiner apps can now load third-party resources from external HTTPS services through the network bridge without requesting access or sharing authentication credentials.
+
+The existing `fetch` action now accepts external HTTPS URLs, subject to the following restrictions:
+
+- Only `GET` requests are supported, without custom headers or a request body.
+- Credentials are omitted, the provider's CORS policy applies, and redirects are rejected.
+- Responses retain the existing `type: "fetch"` format, with the body transferred as an `ArrayBuffer`.
+
+External WebSockets remain unsupported. Existing rules for DataMiner API requests are unchanged.
+
+Network connections are also no longer unnecessarily interrupted during iframe navigation. An iframe `load` event alone no longer resets the connection.
+
+Apps can explicitly release the document's pending requests and sockets by sending `{ network: { id: "disconnect-1", action: "disconnect" } }` on `pagehide`, before calling `port.close()`.
+
+Before closing an established channel, the wrapper now sends `{ network: { type: "reset" } }`. Clients should reject pending operations and discard socket handles for that channel when they receive this notification.
+
 #### DataMiner Assistant: 'Recents' sidebar label renamed to 'Recent' [ID 47326]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
