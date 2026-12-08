@@ -150,7 +150,7 @@ You cannot combine complete-reservation and node-specific exclusions in the same
 
 #### Edge Nodes: New user permissions [ID 47227] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
 
-<!-- MR 10.7.0 - FR 10.7.2 -->
+<!-- MR 10.6.0 [CU11] / 10.7.0 - FR 10.7.2 -->
 
 The following user permissions are now available under *Modules > System configuration > Edge*:
 
