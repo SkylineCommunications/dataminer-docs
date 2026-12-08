@@ -11,7 +11,7 @@ description: "Find new features, fixes, and NuGet package updates for each relea
 
 #### Credential snippet for automation scripts [ID 46383]
 
-You can now insert a `Credential` XML element in your automation script XML with a snippet instead of writing the element by hand. This element links the script to credentials in the Credentials Library and is supported from DataMiner 10.6.10/10.7.0 onwards.
+You can now insert a `Credential` XML element in your automation script XML with a snippet instead of writing the element by hand. This element links the script to credentials in the Credentials Library and is supported from DataMiner 10.7.0/10.6.10 onwards.
 
 #### clGetDms snippet uses the script runner's permissions [ID 47060]
 
@@ -23,11 +23,11 @@ From the *Administration* menu, you can now open the connector notes and, when `
 
 #### Faster DIS startup [ID 47134]
 
-DIS now checks for updates and downloads templates and XML schemas in separate processes, keeping Visual Studio responsive during startup. DIS also waits until you use the Ericsson or Snell Wilcox plugin before loading it.
+DIS now checks for updates and downloads templates and XML schemas in separate processes, keeping Visual Studio responsive during startup. Also, DIS now waits until you use the Ericsson or Snell Wilcox plugin before loading it.
 
 #### Compare connector versions released after a move to GitHub [ID 47143]
 
-In the *DIS Comparer* window, the *Previous release* option now uses the Cloud API to list and download connector versions. You can compare your protocol with versions released after the connector moved to GitHub, which were not available through the Skyline API.
+In the *DIS Comparer* window, the *Previous release* option now uses the Cloud API to list and download connector versions.This will allow you to compare your protocol with versions released after the connector moved to GitHub, which were not available through the Skyline API.
 
 #### Updated NuGet package dependencies
 
