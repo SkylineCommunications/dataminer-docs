@@ -5,7 +5,7 @@ description: DataMiner soft-launch options activate features that are not yet av
 
 # Activating soft-launch options
 
-Most soft-launch options can either be [configured manually in SoftLaunchOptions.xml](#manual-configuration-in-softlaunchoptionsxml) or [configured via the SLC-AS-SoftlaunchOptions interactive editor](#configuration-using-the-interactive-editor).
+Most soft-launch options can either be [configured manually in SoftLaunchOptions.xml](#manual-configuration-in-softlaunchoptionsxml) or [configured via the interactive editor](#configuration-using-the-interactive-editor).
 
 For some features, a [Cube-only configuration](#cube-only-options) is sufficient, or additional configuration may be required. For more information, see [Overview of soft-launch options](xref:Overview_of_Soft_Launch_Options).
 
@@ -36,7 +36,7 @@ After you have modified this configuration file, you must **restart your DataMin
 
 On DataMiner Systems that are [connected to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud), you can use an interactive editor instead of configuring soft-launch options manually on each Agent in the cluster. To follow this procedure, you need to have [permission to execute automation scripts](xref:DataMiner_user_permissions#modules--automation--execute) and you must be able to [deploy Catalog items](xref:Deploying_a_catalog_item).
 
-1. Deploy the [SLC-AS-SoftlaunchOptions package](https://catalog.dataminer.services/details/2ec1f7c0-25d8-4aeb-8e9f-8956904f9320) to your DataMiner System.
+1. Deploy the [Soft-Launch Options Manager](https://catalog.dataminer.services/details/2ec1f7c0-25d8-4aeb-8e9f-8956904f9320) to your DataMiner System.
 
    This will add the interactive editor to your system but will not change any soft-launch settings.
 
