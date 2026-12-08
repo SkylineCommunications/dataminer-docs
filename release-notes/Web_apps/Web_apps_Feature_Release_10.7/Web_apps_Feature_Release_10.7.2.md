@@ -301,3 +301,11 @@ Replies will now be displayed in the same conversation after reconnection, witho
 When you switched agents in the Assistant chat, the previous agent's example questions could remain visible and clickable.
 
 The selected agent's name and example questions will now appear immediately, even on a slow connection. Sending messages and clicking example questions will be disabled until the models and reasoning levels have finished loading.
+
+#### DataMiner Assistant: Loading error when creating a data tool [ID 47338]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When you created a data tool in DataMiner Assistant on a system without ad hoc data sources, a loading error could be displayed.
+
+The data source dropdown list will now be empty instead, matching the behavior of script tools and DOM data tools.
