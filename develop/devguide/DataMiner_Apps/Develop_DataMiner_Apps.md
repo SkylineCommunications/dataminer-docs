@@ -31,7 +31,8 @@ The app and host communicate through `postMessage`. A message to `window.parent`
 
 ## Next steps
 
-- [Adding controls to the header bar](xref:DataMiner_Apps_Header): Add app-specific actions and menus and change their state.
+- [Adding controls to the header bar](xref:DataMiner_Apps_Header): Add app-specific actions and menus, and change their appearance or state.
+- [Styling the app frame](xref:DataMiner_Apps_Frame_Style): Adjust how the frame around your app looks alongside the DataMiner header.
 - [Storing app preferences](xref:DataMiner_Apps_Storage): Restore settings such as the last selected view on the same browser.
 - [Working with URLs and navigation](xref:DataMiner_Apps_URLs): Keep the address bar in sync with the current app route or open a page through the host.
-- [Retrieving DataMiner data](xref:DataMiner_Apps_Data): Make HTTP requests and receive live updates through the host's network bridge.
+- [Retrieving DataMiner data](xref:DataMiner_Apps_Data): Retrieve DataMiner data, receive live updates, and load external resources through the network bridge.
