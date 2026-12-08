@@ -145,6 +145,17 @@ When the Web API read settings for an app saved in an older format, for example 
 
 These settings will now be read without logging this error.
 
+#### DataMiner Assistant: Error when sending a message during chat startup or cancellation [ID 47206]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Sending a second message while an Assistant chat was still starting or being canceled could cause an error indicating that a request was already in progress.
+
+From now on, sending another message will be blocked until chat startup or cancellation has completed:
+
+- While a new chat is starting, the *Cancel* button will be hidden and the *Send* button will be disabled with a loading indicator. Pressing Enter will not send another message.
+- After you click *Cancel* on an active response, the *Send* button will remain disabled with a loading indicator, and pressing Enter will not send a message until cancellation has completed on the server.
+
 #### DataMiner apps: Duplicate backup errors during upgrades [ID 47216]
 
 <!-- MR 10.8.0 - FR 10.7.2 -->
