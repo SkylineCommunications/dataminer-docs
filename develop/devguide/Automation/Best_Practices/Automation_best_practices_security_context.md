@@ -11,7 +11,12 @@ Using the user's context ensures that the operation is subject to that user's pe
 
 ## DataMinerSystem class library
 
-When you access DataMiner through the DataMinerSystem class library, `engine.GetDms()` uses the System account. To perform operations in the security context of the user running the script, get the DMS connection by calling `engine.GetUserConnection().GetDms()`.
+When you access DataMiner through the DataMinerSystem class library, `engine.GetDms()` uses the System account. To perform operations in the security context of the user running the script, get the DMS connection by calling `engine.GetDmsAsUser()` (available from version 1.2.1.3 of `Skyline.DataMiner.Core.DataMinerSystem.Automation` onwards).
+
+If you are using a version prior to 1.2.1.3, we recommend upgrading the NuGet package. If upgrading is not possible, you can still obtain an `IDms` object in the user context by calling `engine.GetUserConnection().GetDms()`.
+
+> [!NOTE]
+> Only `DMSMessage` requests are handled in the user context. Other flows, such as subscriptions (Monitors), are not executed in the user context.
 
 ## Automation API
 
@@ -19,11 +24,10 @@ The Automation API also uses the System account for operations such as setting a
 
 ## Direct SLNet messages
 
-When sending a direct SLNet message, the method you use determines the security context:
+When a direct SLNet message is sent using the methods below, the security context used is the user account:
 
-- [engine.SendSLNetSingleResponseMessage](xref:Skyline.DataMiner.Automation.Engine.SendSLNetSingleResponseMessage(Skyline.DataMiner.Net.Messages.DMSMessage)) uses the user account.
-- `engine.GetUserConnection().HandleSingleResponseMessage` uses the user account.
-- `Engine.SLNetRaw.HandleMessage` uses the System account.
+- [engine.SendSLNetSingleResponseMessage](xref:Skyline.DataMiner.Automation.Engine.SendSLNetSingleResponseMessage(Skyline.DataMiner.Net.Messages.DMSMessage)).
+- `engine.GetUserConnection().HandleSingleResponseMessage`.
 
 ## Example: applying a parameter set
 
@@ -40,8 +44,16 @@ RunPath(engine, "DataMinerSystem class library - System user", delegate
     element.GetStandaloneParameter<double?>(ParameterId).SetValue(1);
 });
 
-// User account
+// User account (v1.2.1.3 and later)
 RunPath(engine, "DataMinerSystem class library - Running script user", delegate
+{
+    IDms dms = engine.GetDmsAsUser();
+    IDmsElement element = dms.GetElement(new DmsElementId(DataMinerId, ElementId));
+    element.GetStandaloneParameter<double?>(ParameterId).SetValue(2);
+});
+
+// User account (prior to v1.2.1.3)
+RunPath(engine, "DataMinerSystem class library - Running script user (legacy)", delegate
 {
     IDms dms = engine.GetUserConnection().GetDms();
     IDmsElement element = dms.GetElement(new DmsElementId(DataMinerId, ElementId));
@@ -67,11 +79,5 @@ RunPath(engine, "SLNet messages - via Engine", delegate
 RunPath(engine, "SLNet messages - via GetUserConnection", delegate
 {
     engine.GetUserConnection().HandleSingleResponseMessage(CreateSetParameterMessage(5));
-});
-
-// System account
-RunPath(engine, "SLNet messages - via static Engine.SLNetRaw", delegate
-{
-    Engine.SLNetRaw.HandleMessage(CreateSetParameterMessage(6));
 });
 ```

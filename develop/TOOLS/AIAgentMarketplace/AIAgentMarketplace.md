@@ -7,7 +7,7 @@ description: "Discover the AI Agent marketplace, its available DataMiner AI agen
 
 The [Skyline Agent Marketplace](https://github.com/SkylineCommunications/agent-marketplace) is Skyline Communications' public marketplace for AI agents and reusable skills. It packages specialized DataMiner knowledge and workflows so that supported AI clients can help you perform DataMiner development tasks.
 
-The marketplace supports GitHub Copilot, Claude Code, Cursor, and OpenAI Codex. The available agents and their behavior may evolve as the marketplace is updated.
+The marketplace supports GitHub Copilot (including in Visual Studio Code), Claude Code, Cursor, and OpenAI Codex. The available agents and their behavior may evolve as the marketplace is updated.
 
 > [!IMPORTANT]
 > The agents are experimental. You remain responsible for reviewing and testing all generated work before you use it in a production environment.
@@ -18,9 +18,12 @@ The marketplace contains the following plugins. Each plugin can be installed ind
 
 | Plugin | Agents | Description |
 |---|---|---|
-| `dataminer-apps` | DataMiner App | Builds static frontend applications that can be deployed in DataMiner. It provides reusable skills for DataMiner APIs, data discovery, GQI queries, automation scripts, interactive automation scripts, frontend design, testing, and debugging. |
+| `dataminer-apps` | DataMiner App | Builds static frontend applications that can be deployed in DataMiner. It provides reusable skills for DataMiner APIs, data discovery, GQI queries, automation scripts, interactive automation scripts, frontend design, testing, and debugging. See [DataMiner App agent](xref:AIAgent_App_Agent). |
 | `dataminer-automation` | DataMiner Automation, plus specialist agents (Scaffolder, Author, Test Writer, Investigator, and Reviewer) | Supports the full development of DataMiner Automation scripts, including interactive Automation scripts. The DataMiner Automation agent acts as the orchestrator: it analyzes the task, creates a plan, and delegates work to the specialist agents. |
 | `dataminer-connector` | DataMiner Connector, plus specialist agents (Scaffolder, XML Author, QAction Writer, Validator, Reviewer, Test Writer, Investigator, Help Writer, and Simulation Generator) | Supports the full development of DataMiner connectors. The DataMiner Connector agent acts as the orchestrator: it analyzes the task, creates a plan, and delegates work to the specialist agents. |
+
+> [!TIP]
+> Using the marketplace agents in an IDE is a first step toward an embedded agent experience in the [DataMiner Assistant](xref:Intelligence_Assistant_app) chat, which will allow you to create solutions across the DataMiner platform (such as apps, automation scripts, connectors, etc.) directly in DataMiner.
 
 ## Prerequisites
 
@@ -30,12 +33,7 @@ To use the AI Agent marketplace, you need:
 - The account or license required by your chosen AI client.
 - Access to GitHub to retrieve the marketplace and its plugins.
 
-To use the DataMiner App agent, you also need:
-
-- A DataMiner System running DataMiner 10.5.0 or higher.
-- [Node.js](https://nodejs.org/en/download)
-- [Git](https://git-scm.com/install/)
-- [Assistant DxM](xref:Intelligence_Assistant_DxM)
+Individual agents can have additional prerequisites. For example, for the DataMiner App agent, see [DataMiner App agent prerequisites](xref:AIAgent_App_Agent_Getting_Started#prerequisites).
 
 ## Getting started
 
@@ -86,7 +84,9 @@ For the following AI clients, follow the official instructions to add the market
 
 - Give the agent clear requirements and open the relevant project or workspace before you start.
 - Review generated code for correctness, security, and compatibility with your DataMiner System.
-- Do not include passwords, API keys, tokens, or other secrets in prompts.
+- Do not include passwords, API keys, tokens, or other secrets in prompts. If an agent needs to connect to a DataMiner System, use a non-production system if possible, with a dedicated account that only has the rights the agent needs. For production access, make sure to follow the [best practices](xref:AIAgent_App_Agent_Best_Practices#security).
+
+For agent-specific guidance, see the best practices of the agent you are using, e.g., [DataMiner App agent best practices](xref:AIAgent_App_Agent_Best_Practices).
 
 ## Releases
 

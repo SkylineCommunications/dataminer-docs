@@ -243,6 +243,9 @@ To add a cross-reference to a specific header of a different page in the documen
 See [System components](xref:BasicConcepts#system-components).
 ```
 
+> [!TIP]
+> Do not use code formatting with backticks (\`) within a link, because the text will appear as code instead of a clickable link, which could confuse readers.
+
 ## Images
 
 To add an image, first place the image in the correct folder in the repository. This will always be an "images" folder under the first folder level. For example, to add an image for the "DataMiner overview" section of the documentation, add the image in the folder "dataminer/images", or to add an image for the "Solutions" section of the documentation, add it in the folder "solutions/images".

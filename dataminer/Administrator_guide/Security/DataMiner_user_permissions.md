@@ -37,6 +37,21 @@ Permission to access the DataMiner web apps.
 >[!NOTE]
 > To access the Monitoring app, from DataMiner 10.2.0/10.2.2 onwards, the permission [Modules > Monitoring web app](#modules--monitoring-web-app) is needed.
 
+### General \> DataMiner Intelligence
+<!--RN 47196-->
+
+#### General \> DataMiner Intelligence \> Access
+
+Available from DataMiner 10.7.0/10.7.1 onward<!--RN 46765 + 46803-->. Permission to use DataMiner Intelligence capabilities, including [Document Intelligence](xref:docintel) and [natural language to GQI](xref:Intelligence_NL2GQI). On earlier DataMiner versions supporting Document Intelligence, this permission is not yet required to use Document Intelligence.
+
+To use the [DataMiner Assistant app](xref:Intelligence_Assistant_app), this permission is required together with the [General \> DataMiner Intelligence \> Assistant app](#general--dataminer-intelligence--assistant-app) permission.
+
+This permission is also required, together with the [Modules > System configuration > Tools > Admin tools](#modules--system-configuration--tools--admin-tools) permission, to change the system-wide *DataMiner Intelligence* web apps setting.
+
+#### General \> DataMiner Intelligence \> Assistant app
+
+Available from DataMiner 10.7.0/10.7.1 onward<!--RN 46817 + 46803-->. Permission to access the [DataMiner Assistant app](xref:Intelligence_Assistant_app) from the landing page. To use AI capabilities in the app, you also need the [Access](#general--dataminer-intelligence--access) permission, and the system-wide *DataMiner Intelligence* web apps setting must be enabled.
+
 ### General \> Elements
 
 #### General \> Elements \> Access
@@ -1373,20 +1388,20 @@ Permission to delete API definitions for [user-defined APIs](xref:UD_APIs).
 
 #### Modules \> User-definable apps \> View apps
 
-Permission to view custom DataMiner apps created using the [DataMiner Low-Code Apps](xref:Application_framework) and to access the framework itself. You need to have this permission to be able to use any of the other "User-definable apps" permissions.
+Permission to view [DataMiner Apps](xref:DataMiner_Apps). You need to have this permission to be able to use any of the other "User-definable apps" permissions.
 
 #### Modules \> User-definable apps \> Add
 
-Permission to add custom DataMiner apps using the [DataMiner Low-Code Apps](xref:Application_framework).
+Permission to add [DataMiner Apps](xref:DataMiner_Apps).
 
 #### Modules \> User-definable apps \> Edit
 
-Permission to edit custom DataMiner apps created using the [DataMiner Low-Code Apps](xref:Application_framework).
+Permission to edit [DataMiner Apps](xref:DataMiner_Apps).
 
 #### Modules \> User-definable apps \> Delete
 
-Permission to delete custom DataMiner apps created using the [DataMiner Low-Code Apps](xref:Application_framework).
+Permission to delete [DataMiner Apps](xref:DataMiner_Apps).
 
 #### Modules \> User-definable apps \> Publish
 
-Permission to publish custom DataMiner apps created using the [DataMiner Low-Code Apps](xref:Application_framework).
+Permission to publish [DataMiner Apps](xref:DataMiner_Apps).

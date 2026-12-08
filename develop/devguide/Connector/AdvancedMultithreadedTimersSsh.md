@@ -5,6 +5,11 @@ description: "Implement multithreaded SSH requests by building SSH settings and 
 
 # SSH
 
+> [!IMPORTANT]
+> Do not poll SSH with a multithreaded timer. The `qactionBefore` and `qactionAfter` QActions can run in parallel, but requests run one at a time, even when they target different devices. A slow or unresponsive device can delay polling for other rows, and adding worker threads does not remove this bottleneck. <!-- DCP 309682 -->
+>
+> To poll serial TCP or SSH devices in parallel, perform the network requests directly in a QAction instead.
+
 To implement a multithreaded timer with SSH, perform the following steps:
 
 1. Building the request

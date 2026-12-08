@@ -10,7 +10,7 @@ items:
       - name: DataMiner web apps release notes
         topicUid: DataMiner_Web_apps_RNs_index
         href: Web_apps/toc.yml
-      - name: DxM release notes
+      - name: DcM and DxM release notes
         topicUid: DxM_RNs_index
         href: DxMs/toc.yml
       - name: dataminer.services release notes

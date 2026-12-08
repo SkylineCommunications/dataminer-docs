@@ -112,7 +112,7 @@ From an SLNet connection:
 Guid id = protocol.GetUserConnection().ConnectionID;
 
 // example: 448BB4B8-4E55-4CB7-BCC3-848923BD19DA
-// Note: protocol.SLNet and Engine.SLNetRaw cookies are process-associated, not user-associated.
+// Note: The protocol.SLNet cookie is process-associated, not user-associated.
 ```
 
 ## Launching a script as a specific user
@@ -147,3 +147,7 @@ If you want to run a script as if launched by a specific user, so no extra scrip
   
   connection.SendSingleResponseMessage(executeScriptMessage);
   ```
+
+## Tracking the progress of a script
+
+To receive notifications when a script you started via SLNet progresses or finishes, add the `PROGRESS` option to the `ExecuteScriptMessage`. See [Tracking the progress of automation scripts](xref:Tracking_the_progress_of_automation_scripts).

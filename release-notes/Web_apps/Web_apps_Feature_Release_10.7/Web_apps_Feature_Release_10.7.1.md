@@ -1,35 +1,33 @@
 ---
 uid: Web_apps_Feature_Release_10.7.1
-description: "Release notes for DataMiner web apps Feature Release 10.7.1, with new features, enhancements, and fixes planned for this preview release."
+description: "Release notes for DataMiner web apps Feature Release 10.7.1, with new features, enhancements, and fixes."
 ---
 
-# DataMiner web apps Feature Release 10.7.1 - Preview
-
-> [!IMPORTANT]
-> We are still working on this release. Some release notes may still be modified or moved to a later release. Check back soon for updates!
+# DataMiner web apps Feature Release 10.7.1
 
 This Feature Release of the DataMiner web applications contains the same new features, enhancements, and fixes as DataMiner web apps Main Release 10.6.0 [CU10].
+
+> [!NOTE]
+> For known issues with this version, refer to [Known issues](xref:Known_issues).
 
 > [!TIP]
 >
 > - For release notes related to the general DataMiner release, see [General Feature Release 10.7.1](xref:General_Feature_Release_10.7.1).
 > - For release notes related to DataMiner Cube, see [DataMiner Cube Feature Release 10.7.1](xref:Cube_Feature_Release_10.7.1).
 
-## Highlights
-
-*No highlights have been selected yet.*
-
 ## New features
 
-### DataMiner apps: Support for uploading web applications [ID 45878]
+#### DataMiner apps: Web apps built outside DataMiner can now be integrated into DataMiner [ID 45878]
 
 <!-- MR 10.5.0 [CU22] / 10.6.0 [CU10] - FR 10.7.1 -->
 
-You can now upload web applications to a DataMiner System and manage them alongside apps created in the low-code editor. Both types of apps are now referred to as **DataMiner apps**.
+Web applications built outside DataMiner (for example, using AI-assisted coding and frontend frameworks) can now fully be integrated into the DataMiner ecosystem. Build them, upload them, and then manage them alongside apps created in the low-code editor.
+
+Both types of apps, which will now collectively be referred to as **DataMiner apps**, will be deployable directly from the DataMiner Catalog, DataMiner Integration Studio (DIS), the user interface, or even your coding agent. In a later iteration, they will also be deployable via the DataMiner MCP. This means that relying on file transfers or companion files for deployment will become a thing of the past.
 
 On the DataMiner landing page, the *Add* menu now contains the options to upload an app, browse the Catalog, and create an app in the low-code editor. Clicking the *Add* button itself will create an app in the low-code editor.
 
-#### Uploading and publishing an app
+##### Uploading and publishing an app
 
 To upload an app, select *Add* > *Upload App* on the landing page and provide a ZIP file containing:
 
@@ -49,21 +47,21 @@ Uploaded apps are always deployed in staging. Use the *Publish* button to publis
 
 DataMiner apps share the same header bar, authentication, and DataMiner security permissions. You can access them from the landing page, the Surveyor in DataMiner Cube, and the app navigation in the web apps. They support per-user permissions, versioning, deletion, deployment from the Catalog, and export and import through DIS. Adding `?embed` to an app URL hides the header bar.
 
-#### Hosting and app integration
+##### Hosting and app integration
 
 Uploaded apps are deployed in `C:\Skyline DataMiner\applications` and hosted through symbolic links in `C:\Skyline DataMiner\WebPages\proxy\apps`.
 
 The app assets run in an iframe with an isolated, opaque origin, which restricts access to browser resources. Apps can use the `postMessage` API to communicate with the hosting app framework:
 
-- **Request API access**: Send `{"tokens":[{"endpoint":"/API/v1/Json.asmx"}]}`. The response contains the token under `tokens["/API/v1/Json.asmx"]`. Pass this token as the connection parameter or in the `Authorization: Bearer <token>` header in Web API calls.
-- **Update the browser URL**: Send `{"url":newURL}`. No response is returned.
+- **Request API access**: Use the framework's HTTP and WebSocket bridge. See [API access through the application framework [ID 47153]](#dataminer-apps-api-access-through-the-application-framework-id-47153).
+- **Update the browser URL**: Send `{"url":{"set":newURL}}` to update the address bar without navigation. The URL must remain within the current app. To open a page through the hosting framework, send `{"url":{"open":"...","target":"_blank"}}` or use `"_self"` as the target. Browser cookie and pop-up policies still apply.
 - **Store client-side data**: Send `{"storage":{"write":{"key":key,"data":data}}}`.
 - **Read stored client-side data**: Send `{"storage":{"read":{"key":key}}}`. The response is `{"storage":{"data":data,"key":key}}`.
 
 > [!IMPORTANT]
 > Content in `C:\Skyline DataMiner\WebPages\proxy` can only be accessed through an iframe. Opening this content directly in a browser will display an HTTP 403 error page.
 
-#### Authentication changes
+##### Authentication changes
 
 The Web API now uses an HttpOnly session cookie: `__Http-webapi-sid` for HTTPS connections or `webapi-sid` for HTTP connections. Only the authentication app can use this cookie to request access tokens for apps.
 
@@ -89,7 +87,7 @@ You can configure the flow per app by setting the `SLAuthStrategy` cookie in *we
 </system.webServer>
 ```
 
-#### Related fixes
+##### Related fixes
 
 This update also resolves the following issues:
 
@@ -151,28 +149,6 @@ Following its end of life, the legacy Ticketing app and its Web API implementati
 
 For compatibility with existing WSDL-based clients, the Ticketing methods in the [public web services](xref:Using_the_Web_Services_v1) retain their existing signatures and remain in the WSDL. However, these methods are no longer functional. Calls will now throw an `ObsoleteMethodWebApiException`.
 
-#### DataMiner apps and Web API: Endpoint-based tokens and Authorization header support [ID 46953]
-
-<!-- MR 10.6.0 [CU10] - FR 10.7.1 -->
-
-Uploaded DataMiner apps can now request authentication tokens for multiple API endpoints in a single `postMessage` request to their parent window. For example:
-
-```json
-{"tokens":[{"endpoint":"/API/v1/Json.asmx"}]}
-```
-
-Each supported endpoint receives a separate response, with the token keyed by the requested endpoint. In this example, the token is returned under `tokens["/API/v1/Json.asmx"]`.
-
-Currently, only relative endpoints starting with `/api/v1/` are supported, regardless of casing. Unsupported endpoints, including absolute URLs, return the error message `This endpoint is not supported.`. This contract prepares for future support for user-defined APIs, which are not yet supported by these token requests.
-
-The Web API now also accepts a connection string in the HTTP header `Authorization: Bearer <connection string>`. Authentication is handled as follows:
-
-- A non-empty connection parameter takes precedence over the Bearer header.
-- When the connection parameter is empty or omitted, Bearer credentials are used. Invalid Bearer credentials cause authentication to fail, even if a valid authentication cookie is present.
-- Existing cookie-based authentication remains available when no Bearer credentials are supplied.
-
-Cross-origin resource sharing (CORS) now allows the `Authorization` header for sandboxed uploaded apps.
-
 #### Web DcM: Updated PuppeteerSharp and bundled Chromium [ID 46955]
 
 <!-- MR 10.5.0 [CU22] / 10.6.0 [CU10] - FR 10.7.1 -->
@@ -189,6 +165,18 @@ When an app manages its own theme, the user settings now display the message "Th
 
 The message is not shown in apps that support this setting, such as Assistant, the DataMiner landing page, and uploaded DataMiner apps.
 
+#### Web apps: Improved theme support on error pages and during loading [ID 47021]
+
+<!-- MR 10.6.0 [CU10] - FR 10.7.1 -->
+
+Error pages for missing apps and uploaded DataMiner apps that you cannot access now use the theme selected in the user settings (*Light*, *Dark*, or *System*). Error pages for apps created in the low-code editor remain light-themed.
+
+The following improvements have also been made:
+
+- Error-page headers now include the shared *Help* menu.
+- Uploaded DataMiner apps, the DataMiner landing page, and the DataMiner Assistant apply the saved theme earlier during loading to reduce flicker.
+- DOM and Nodes now also follow the selected theme.
+
 #### GQI DxM: Legacy Ticketing data source removed [ID 47037]
 
 <!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
@@ -197,13 +185,13 @@ Following the end of life of Ticketing in DataMiner 10.6.0, the legacy Ticketing
 
 Queries that still use this data source can no longer be executed. In low-code apps, for example, they will fail with the error `GQI error: An unknown error occurred in GQI: Failed parsing request: Invalid ID: 'Ticketing'.`.
 
-#### DataMiner upgrade: DataMiner Assistant DxM installed on every Agent [ID 47047]
+#### DataMiner upgrade: DataMiner Assistant module installed on every Agent [ID 47047]
 
 <!-- MR 10.7.0 - FR 10.7.1 -->
 
-DataMiner web-only upgrades will now install the DataMiner Assistant DxM on every DataMiner Agent being upgraded, even if the DxM was not previously installed. Previously, upgrades would only update the DxM on Agents where it was already installed.
+DataMiner web-only upgrades will now install the DataMiner Assistant module on every DataMiner Agent being upgraded, even if the DxM was not previously installed. Previously, upgrades would only update the DxM on Agents where it was already installed.
 
-If a newer version of the DataMiner Assistant DxM is already installed, it will not be downgraded.
+If a newer version of the DataMiner Assistant module is already installed, it will not be downgraded.
 
 #### Web apps: Clearer sign-in screens and improved connection recovery [ID 47070]
 
@@ -226,6 +214,16 @@ A new *DataMiner Intelligence* setting in the web apps' *System settings* allows
 Changes take effect immediately, without reloading the page. Disabling DataMiner Intelligence removes the Assistant app from the app menu and apps overview. If the Assistant app is already open, it displays a "page not found" message. Enabling DataMiner Intelligence makes the app available again.
 
 The *Specialized agents* setting in the Assistant app now also saves changes immediately, without reloading the page. The chat, agent overview, and agent editor update right away. If the selected agent becomes unavailable, the chat switches to the default agent. Changing this setting requires the *Admin tools* permission.
+
+#### DataMiner Intelligence: Conversation history [ID 47090]
+
+<!-- MR 10.6.0 [CU10] - FR 10.7.1 -->
+
+The Assistant app now keeps a history of your conversations in the sidebar, with the most recently active conversation at the top. You can search conversations by title, open or continue a saved conversation, and rename or delete it from its actions menu.
+
+When you open a saved conversation, its messages, tool steps and durations, approval decisions, cards, and latest follow-up suggestions are restored. Older messages are loaded as you scroll up. If an answer is still running or waiting for approval, it continues when you open the conversation.
+
+The list updates automatically when conversations are created, renamed, or deleted, and indicates when a conversation is being answered or requires approval. Each conversation has its own link, which you can use to open it directly or in another browser tab. If an answer is already running in another tab, attempting to send another question results in an error.
 
 #### DataMiner apps: Custom header buttons and menus for uploaded apps [ID 47099]
 
@@ -337,6 +335,22 @@ As Annotations has been deprecated, the *HasAnnotations* columns in the *Get ele
 
 Existing queries that already select these columns will continue to work after upgrading. The selected columns will remain available in the results and for subsequent operations, such as column manipulations and filters.
 
+#### DataMiner apps: API access through the application framework [ID 47153]
+
+<!-- MR 10.6.0 [CU10] / 10.7.0 - FR 10.7.1 -->
+
+Uploaded DataMiner apps can now make authenticated API requests and receive live updates through the application framework, using the signed-in session without handling connection tokens.
+
+The framework provides an HTTP and WebSocket bridge through a connected `MessagePort`, with support for:
+
+- Sending and aborting HTTP requests.
+- Opening, sending messages through, and closing WebSocket connections.
+- Correlating replies with requests and transferring binary data.
+
+Requests use the hosting framework's cookie context. For JSON ASMX calls, the framework supplies `connection: Guid.EMPTY`.
+
+Bridge requests are restricted to same-origin URLs under `/API/v1/`. Password changes, connection methods, and Bulk calls are blocked. SOAP and redirect restrictions, quotas, and timeouts also apply. Opening a second WebSocket connection to the same endpoint returns `InvalidStateError`; reuse the original socket ID instead.
+
 #### Web apps: Updated loading indicator design [ID 47176]
 
 <!-- MR 10.6.0 [CU10] - FR 10.7.1 -->
@@ -402,6 +416,14 @@ Unnecessary duplication in table updates has now been removed, reducing the amou
 When a real-time update affected multiple rows, values from an earlier row could be copied into subsequent rows, overwriting cells that had not changed. This could cause incorrect values in live query results or in rows retrieved on later pages.
 
 Real-time updates will now preserve unchanged cells in each row.
+
+#### DataMiner Intelligence: Teaser could appear when Assistant was unavailable [ID 47146]
+
+<!-- MR 10.6.0 [CU10] / 10.7.0 - FR 10.7.1 -->
+
+The DataMiner Intelligence teaser on the DataMiner landing page could be displayed when the Assistant DxM was unavailable, even though DataMiner Intelligence was already enabled in *System settings*.
+
+The teaser will now also check the value of the *DataMiner Intelligence* setting and will no longer be displayed when the setting is enabled. The existing behavior when the setting is disabled remains unchanged.
 
 #### Web API: GQI heartbeats could prevent idle connections from timing out [ID 47164]
 

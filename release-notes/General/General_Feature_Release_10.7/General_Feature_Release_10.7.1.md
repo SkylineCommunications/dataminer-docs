@@ -1,12 +1,12 @@
 ---
 uid: General_Feature_Release_10.7.1
-description: "Release notes for General Feature Release 10.7.1, including prerequisites, new features, enhancements, and fixes planned for this preview release."
+description: "Release notes for General Feature Release 10.7.1, including prerequisites, new features, enhancements, and fixes."
 ---
 
-# General Feature Release 10.7.1 - Preview
+# General Feature Release 10.7.1
 
-> [!IMPORTANT]
-> We are still working on this release. Some release notes may still be modified or moved to a later release. Check back soon for updates!
+> [!NOTE]
+> For known issues with this version, refer to [Known issues](xref:Known_issues).
 
 > [!TIP]
 >
@@ -52,29 +52,52 @@ Before you upgrade to this DataMiner version:
 
 ## Highlights
 
-*No highlights have been selected yet.*
-
-## New features
-
-#### Security: New 'Intelligence Usage' user permission [ID 46765]
+#### Introducing DataMiner Intelligence [ID 46765] [ID 46817] [ID 47196]
 
 <!-- MR 10.7.0 - FR 10.7.1 -->
 
-A new *Intelligence Usage* user permission has now been added. This permission will grant users access to all features related to DataMiner Intelligence.
+[DataMiner Intelligence](xref:DataMiner_Intelligence) is the umbrella term for AI capabilities in DataMiner. It includes the agent framework, [natural language to GQI](xref:Intelligence_NL2GQI), and [Document Intelligence](xref:docintel). **DataMiner Assistant** is the name for the chat integrations you can use to ask agents about operational data, find guidance, or carry out guided actions.
+
+##### Meet the Assistant in your workflow
+
+- **In DataMiner**: Open the Assistant app from the DataMiner landing page to start a conversation or return to an earlier session. Choose a native or specialized agent, select an available AI model and reasoning level, or dictate a question with speech-to-text. Suggested prompts help you get started with native agents, and the chat shows the tools being used as it works. See [Assistant app](xref:Intelligence_Assistant_app) and [Agents](xref:Intelligence_Agents).
+
+- **In Microsoft Teams or Microsoft Copilot**: Chat with agents available on your DataMiner System without opening the DataMiner web interface. Sign in with your linked DataMiner account, select the organization and system you want to use, and ask questions about DataMiner or request live system information. You can change agents in natural language, configure the model, and follow links in responses to the relevant monitoring page. See [DataMiner Assistant for Microsoft 365](xref:Intelligence_Assistant_M365).
+
+- **In dashboards and low-code apps**: Add an Assistant chat component so you can ask questions without leaving your workflow. Depending on the configuration, select an agent and model, choose a response style, or use voice input. An app event can also start a conversation with a fixed prompt or a dynamic value, such as text entered in another component or a URL parameter. See [Assistant chat component](xref:DashboardAssistantChat).
+
+##### Explore system information and guidance
+
+The built-in [DataMiner Insights agent](xref:Intelligence_InsightsAgent) helps you understand and investigate operational data. It can summarize information and surface comparisons, trends, and patterns across alarms, elements, parameters, services, views, service-level agreements, connectivity, and anomalies. The available data depends on the configured sources, system setup, and your user permissions. DataMiner Insights is read-only and does not change the DataMiner System.
+
+The built-in [DataMiner Docs agent](xref:Intelligence_DocumentationAgent) searches the official DataMiner documentation to answer product questions and help you find feature, configuration, and troubleshooting guidance.
+
+##### Tailor agents for your workflows
+
+You can create [specialized agents](xref:Intelligence_Specialized_Agents) for an operational domain or workflow, with tailored instructions and a chosen set of capabilities. Reusable [skills](xref:Intelligence_Skills) provide domain knowledge and step-by-step procedures. [Data tools](xref:Intelligence_DataTools) give agents access to selected information sources; custom tools can expose supported Object Manager data or registered GQI data sources.
+
+When a workflow needs to do more than retrieve information, [script tools](xref:Intelligence_ScriptTools) let a specialized agent run selected DataMiner automation scripts, for example to start maintenance or apply a configuration. A tool can be configured to request user confirmation before it runs. DataMiner permissions continue to govern access and actions.
+
+##### Availability
+
+DataMiner Intelligence is available when the following requirements are met:
+
+- Your DataMiner System is [connected to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud).
+
+- The *DataMiner Intelligence* system setting is enabled via the web apps user menu. To use specialized agents, the *Specialized agents* setting must also be enabled in the system settings of the Assistant app. (See [Web apps: System-wide DataMiner Intelligence setting [ID 47084]](xref:Web_apps_Feature_Release_10.7.1#web-apps-system-wide-dataminer-intelligence-setting-id-47084).)
+
+> [!TIP]
+> For more details, see [Getting started with DataMiner Intelligence](xref:Intelligence_Getting_Started) and the [FAQ](xref:Intelligence_FAQ).
+
+#### User permissions
+
+The following new user permissions control access to DataMiner Intelligence features:
+
+- *General > DataMiner Intelligence > Access*: Grants access to DataMiner Intelligence features.
+- *General > DataMiner Intelligence > Assistant app*: Grants access to the Assistant app, if the *Access* permission mentioned above is also granted.
 
 > [!NOTE]
-> The first time a system is upgraded to DataMiner version 10.7.0/10.7.1 or above, DataMiner will automatically grant this new permission to all existing groups with the *Admin Tools* permission.
-
-#### Security: New 'Intelligence App' user permission [ID 46817]
-
-<!-- MR 10.7.0 - FR 10.7.1 -->
-
-A new *Intelligence App* user permission has now been added. This permission will grant users access to the Intelligence app.
-
-> [!NOTE]
->
-> - This permission is independent of the *Intelligence Usage* permission, which grants users access to all features related to DataMiner Intelligence.
-> - The first time a system is upgraded to DataMiner version 10.7.0/10.7.1 or above, DataMiner will automatically grant this new permission to all existing groups with the *Admin Tools* permission.
+> The first time a system is upgraded to DataMiner 10.7.0/10.7.1 or later, DataMiner will automatically grant these new permissions to all existing groups with the *Admin Tools* permission.
 
 ## Changes
 
@@ -110,7 +133,7 @@ Each Document Intelligence request from SLNet now includes connection informatio
 
 #### QActions: JScript and VBScript are no longer supported [ID 47010]
 
-<!-- MR 10.7.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 [CU0] -->
 
 Support for JScript and VBScript in QActions has reached End of Life and has been removed. An element that uses a connector containing a QAction with JScript or VBScript encoding will now go into an error state.
 
@@ -145,7 +168,7 @@ In preparation of service swarming, all load, save, and delete actions for servi
 
 #### SLProtocol: Support for postPonePortInitialisation option removed [ID 46588]
 
-<!-- MR 10.8.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 -->
 
 Support for the [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) communication option has been removed from SLProtocol.
 
@@ -169,7 +192,7 @@ The incompatible connector versions reported, the message shown, and the require
 
 #### Automation: Progress notifications for non-interactive scripts [ID 46778]
 
-<!-- MR 10.8.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 -->
 
 From now on, clients can add the `PROGRESS` execution option to an `ExecuteScriptMessage` to receive progress notifications for non-interactive automation scripts. This extends the progress tracking already available for interactive scripts.
 
@@ -242,7 +265,7 @@ This validation does not affect full DataMiner upgrades.
 
 #### Scheduler: Removed unnecessary DMAObjects dependency from SLNetTypes [ID 46914]
 
-<!-- MR 10.8.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 -->
 
 The `ScheduledTaskDetails` class, which is used only to migrate scheduled tasks from local storage to database storage, has been moved from SLNetTypes to SLNet.
 
@@ -441,6 +464,24 @@ To temporarily continue using Elasticsearch, add the following case-sensitive op
 ```
 
 Consider migrating to OpenSearch or Storage as a Service (STaaS) instead.
+
+#### EPM: Manage element-specific aliases using SLNet requests [ID 47096]
+
+<!-- MR 10.7.0 - FR 10.7.1 [CU0] -->
+
+You can now retrieve and update element-specific EPM aliases using SLNet requests. These aliases override system-level aliases for topology cells, chains, and search chains.
+
+The following requests are available:
+
+- `GetElementTopologyOverrides`: Retrieves the configuration for a specified DataMiner ID and element ID. The response contains an `ElementTopologyOverrides` object, or `null` if no element-specific configuration exists.
+- `UpdateElementTopologyOverrides`: Saves a complete replacement configuration, or removes it when `DeleteConfiguration` is set to `true`.
+
+Requests are routed to the DataMiner Agent hosting the element and support systems with Swarming enabled. After saving or deleting the configuration, DataMiner automatically requests an element restart. A successful response confirms that the configuration change has been persisted and the restart request has been accepted, not that the element has finished starting.
+
+> [!NOTE]
+> Saving custom EPM configuration overrides is not supported for derived elements (redundancy group virtual elements).
+
+This update also fixes an issue where an element's *EPMConfig.xml* configuration was not imported during a DELT import on systems with Swarming enabled.
 
 #### User-Defined APIs: Requests now routed through API Gateway [ID 47107]
 
@@ -645,6 +686,17 @@ The following changes have now been made:
 - On an existing DataMiner installation, API Gateway will be installed, or repaired if its certificate is missing or stale. On a fresh installation, only the certificate will be trusted.
 - The cloud registration and redirect flow has been reworked to reliably write the tokens needed by the CloudGateway restart step.
 
+#### SLNet: Element deletion could leave schedules on offline Edge Nodes [ID 47080]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+When an element was deleted while its Edge Node was offline, its schedule could remain on that node. SLNet will now block element deletion until the Edge Node is reachable again.
+
+If you move a scripted connector to another Edge Node while the original Edge Node is offline, an error will now be returned. The element change will still be saved, but the schedule will not be deployed on the new Edge Node.
+
+> [!IMPORTANT]
+> At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
 #### DataMiner upgrade: CloudFeed DxM installed on Agents where it was not present [ID 47095]
 
 <!-- MR 10.6.0 [CU10] - FR 10.7.1 -->
@@ -660,3 +712,21 @@ From now on, the CloudFeed DxM will only be upgraded if it is already installed.
 After a Failover switch, IP address recreation, or a network interface card (NIC) state change, SLSNMPAgent could fail to recreate its SNMP listener. As a result, the DataMiner Agent could stop responding to SNMP requests on the configured port.
 
 The previous listener will now be released before its replacement binds to the configured SNMP port, preventing an internal UDP port conflict.
+
+#### SLScripting: Outdated SLNetTypes.dll could cause authentication errors [ID 47212]
+
+<!-- MR 10.7.0 - FR 10.7.1 [CU0] -->
+
+After SLScripting was moved to a dedicated folder, it could use an older version of *SLNetTypes.dll* than the one in `C:\Skyline DataMiner\Files`. This could slow down its login to other server processes and cause authentication errors.
+
+The version of *SLNetTypes.dll* in `C:\Skyline DataMiner\Files\SLScripting\x86` will now match the version in `C:\Skyline DataMiner\Files`.
+
+In addition, the old *SLScripting.exe* executable and its dependency files left in `C:\Skyline DataMiner\Files` will be removed during an upgrade.
+
+#### Cassandra Cluster migration could fail to finalize [ID 47230]
+
+<!-- MR 10.6.0 [CU10] - FR 10.7.1 [CU0] -->
+
+When finalizing a migration to Cassandra Cluster, the finalizer tool (*SLCCMigrationFinalizer.exe*) could fail to run because of a DLL conflict, preventing the migration from being finalized.
+
+The required binding redirect configuration file, *SLCCMigrationFinalizer.exe.config*, is now included in DataMiner upgrade packages.

@@ -60,6 +60,7 @@ The table below shows which user permissions are available in the default securi
 | Data overview available |  | x | x | x | x |
 | View data overview available |  | x | x | x | x |
 | DataMiner web apps |  | x | x | x | x |
+| DataMiner Intelligence |  |  |  | x | x |
 | Elements \> Access |  | x | x | x | x |
 | Elements \> Add |  |  | x | x | x |
 | Elements \> Edit |  |  | x | x | x |

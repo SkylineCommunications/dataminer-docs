@@ -1,12 +1,12 @@
 ---
 uid: General_Main_Release_10.6.0_CU10
-description: "Release notes for General Main Release 10.6.0 CU10, including prerequisites, enhancements, and fixes planned for this preview release."
+description: "Release notes for General Main Release 10.6.0 CU10, including prerequisites, enhancements, and fixes."
 ---
 
-# General Main Release 10.6.0 CU10 - Preview
+# General Main Release 10.6.0 CU10
 
-> [!IMPORTANT]
-> We are still working on this release. Some release notes may still be modified or moved to a later release. Check back soon for updates!
+> [!NOTE]
+> For known issues with this version, refer to [Known issues](xref:Known_issues).
 
 > [!TIP]
 >
@@ -271,3 +271,11 @@ From now on, the CloudFeed DxM will only be upgraded if it is already installed.
 After a Failover switch, IP address recreation, or a network interface card (NIC) state change, SLSNMPAgent could fail to recreate its SNMP listener. As a result, the DataMiner Agent could stop responding to SNMP requests on the configured port.
 
 The previous listener will now be released before its replacement binds to the configured SNMP port, preventing an internal UDP port conflict.
+
+#### Cassandra Cluster migration could fail to finalize [ID 47230]
+
+<!-- MR 10.6.0 [CU10] - FR 10.7.1 [CU0] -->
+
+When finalizing a migration to Cassandra Cluster, the finalizer tool (*SLCCMigrationFinalizer.exe*) could fail to run because of a DLL conflict, preventing the migration from being finalized.
+
+The required binding redirect configuration file, *SLCCMigrationFinalizer.exe.config*, is now included in DataMiner upgrade packages.
