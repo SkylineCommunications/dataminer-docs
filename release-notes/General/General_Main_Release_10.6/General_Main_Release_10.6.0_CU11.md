@@ -69,7 +69,7 @@ See also: [Service & Resource Management: Reservation definitions no longer retr
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 
-API Gateway 0.12.0 instances in a DataMiner cluster now discover each other automatically and forward requests between nodes. Modules that register for cluster-wide routing can be reached through any API Gateway in the cluster, even if they are not installed on every node.
+API Gateway instances in a DataMiner cluster now discover each other automatically and forward requests between nodes. Modules that register for cluster-wide routing can be reached through any API Gateway in the cluster, even if they are not installed on every node.
 
 ##### Request routing
 
@@ -80,17 +80,6 @@ API Gateway 0.12.0 instances in a DataMiner cluster now discover each other auto
 
 A forwarded request can only be routed to a local module on the receiving node. This limits forwarding to one hop between nodes and prevents forwarding loops.
 
-##### Module registration
-
-The `Machine` registration property determines whether a module participates in cluster-wide routing:
-
-- Set to the local machine name: The registration is local-only. Other nodes will not forward requests to it.
-- Left empty: The registration is cluster-wide. The module can be reached from any API Gateway in the cluster, with local-first routing as described above.
-
-Modules should include their node ID when registering. Registrations without a node ID remain supported for backward compatibility, but are only used as a fallback when no known local or remote destination is available.
-
-Modules should unregister when they intentionally become unavailable, for example when running on the offline Agent of a Failover pair.
-
 ##### Discovery and recovery
 
 API Gateway instances announce themselves over the message broker at startup and send a notification on a clean shutdown. Heartbeats detect unexpected outages. When a node stops sending heartbeats, it and its module registrations are removed after the timeout.
@@ -98,8 +87,6 @@ API Gateway instances announce themselves over the message broker at startup and
 Passive health checks can quarantine a local module instance after transport failures, removing it from routing and notifying peers. These checks are not continuous health probes, and not every application error or slow response triggers quarantine.
 
 A quarantined module can recover by registering again. If a valid loopback health endpoint is configured through `readinessPath`, API Gateway probes it every 30 seconds with a 3-second timeout. A successful 2xx response causes API Gateway to request a fresh registration. Quarantine state is synchronized between peers and refreshed periodically.
-
-In debug builds only, the `/api/debug/nodes` endpoint lists the API Gateway nodes known to the instance.
 
 ##### Secure forwarding
 
