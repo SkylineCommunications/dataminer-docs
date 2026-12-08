@@ -27,6 +27,16 @@ This Feature Release of the DataMiner web applications contains the same new fea
 
 ### Enhancements
 
+#### DataMiner Assistant: Cluster-wide REST API access [ID 46639]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+DataMiner Assistant now uses API Gateway's cluster-wide load balancing. The Assistant DxM no longer needs to be installed on every DataMiner Agent in a cluster for its REST API to be available from every Agent.
+
+When a request reaches an Agent without a local Assistant DxM, API Gateway forwards it to an Agent where the DxM is running.
+
+See also: [API Gateway: Cluster-wide load balancing [ID 46620]](xref:General_Feature_Release_10.7.2#api-gateway-cluster-wide-load-balancing-id-46620)
+
 #### GQI DxM: Improved column selection for joined queries [ID 46791]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
