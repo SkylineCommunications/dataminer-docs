@@ -7,7 +7,7 @@ description: "Follow these instructions to upgrade or update a DataMiner Agent i
 
 It is possible to upgrade or update a DMA via the Update Center in DataMiner Cube.
 
-The Update Center supports only the Classic Upgrade flow. It does not support the New Upgrades flow.
+The Update Center supports only the classic upgrade flow. It does not support the new upgrades flow.
 
 To do so:
 
@@ -117,7 +117,7 @@ To do so:
      > [!WARNING]
      > To make sure the system functions correctly, **all DMAs** in a cluster must run the **same DataMiner version**.
      >
-     > This also means that, aside from the Failover options mentioned below, **rolling upgrades are not supported in the Classic Upgrade flow**. Upgrading a local DMA in the DMS while other non-upgraded DMAs remain running is not supported and can potentially cause severe data corruption.
+     > This also means that, aside from the Failover options mentioned below, **rolling updates are not supported in the Update Center**. Upgrading a local DMA in the DMS while other non-upgraded DMAs remain running is not supported and can potentially cause severe data corruption.
 
    - In the *Advanced upgrade options* section, you can change the upgrade options if necessary. For more information on these options, see [default upgrade options](xref:Configuring_the_default_upgrade_options).
 

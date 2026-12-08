@@ -1,6 +1,6 @@
 ---
 uid: Classic_upgrade_in_System_Center
-description: "Use the default Classic Upgrade flow in DataMiner Cube to select an upgrade package, choose the Agents to upgrade, and set a Failover policy."
+description: "Use the default classic upgrade flow in DataMiner Cube to select an upgrade package, choose the Agents to upgrade, and set a Failover policy."
 ---
 
 # Classic upgrade in System Center

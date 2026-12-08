@@ -42,16 +42,16 @@ We highly recommend uploading the upgrade package a few days before the actual m
 
 The *Source* column under *Available packages* indicates which upgrade flow you used to upload the package. This determines whether the prerequisite checks have already run.
 
-- *SLNet* (Classic Upgrade flow): The prerequisite checks are automatically executed after the upload, so you do not need to do anything else.
+- *SLNet* (classic upgrade flow): The prerequisite checks are automatically executed after the upload, so you do not need to do anything else.
 
-  Packages uploaded this way can only be used for upgrades with the Classic Upgrade flow. They cannot be used to start an upgrade with the New Upgrades flow, even if you switch flows afterwards.
+  Packages uploaded this way can only be used for upgrades with the classic upgrade flow. They cannot be used to start an upgrade with the new upgrades flow, even if you switch flows afterwards.
 
   > [!NOTE]
-  > If you are using the Classic Upgrade flow, the *New upgrades* option in the upper-right corner of the *Upgrade* window is either disabled or not available.
+  > If you are using the classic upgrade flow, the *New upgrades* option in the upper-right corner of the *Upgrade* window is either disabled or not available.
 
-- *Orchestrator* (New Upgrades flow): The package is only distributed. No upgrade options are applied and the prerequisite checks are not run. To run them manually, follow the steps below.
+- *Orchestrator* (new upgrades flow): The package is only distributed. No upgrade options are applied and the prerequisite checks are not run. To run them manually, follow the steps below.
 
-  Packages uploaded this way can be used for upgrades with both the New Upgrades flow and the Classic Upgrade flow.
+  Packages uploaded this way can be used for upgrades with both the new upgrades flow and the classic upgrade flow.
 
 #### Run the prerequisite checks manually
 
@@ -71,7 +71,7 @@ This is only necessary for packages with the source *Orchestrator*.
 > [!NOTE]
 >
 > - A successful prerequisite check does not guarantee that the selected upgrade is supported.
-> - If you are using the New Upgrades flow, the prerequisite checks are always run at the start of the upgrade, whether or not you ran them manually beforehand.
+> - If you are using the new upgrades flow, the prerequisite checks are always run at the start of the upgrade, whether or not you ran them manually beforehand.
 
 ### Have a backup at the ready
 

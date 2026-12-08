@@ -1,6 +1,6 @@
 ---
 uid: Classic_upgrade_in_Taskbar_Utility
-description: "Use the Classic Upgrade flow in DataMiner Taskbar Utility to select an upgrade package, choose the Agents to upgrade, and set a Failover policy."
+description: "Use the classic upgrade flow in DataMiner Taskbar Utility to select an upgrade package, choose the Agents to upgrade, and set a Failover policy."
 ---
 
 # Classic upgrade in DataMiner Taskbar Utility
@@ -23,7 +23,7 @@ description: "Use the Classic Upgrade flow in DataMiner Taskbar Utility to selec
    > [!WARNING]
    > To make sure the system functions correctly, **all DMAs** in a cluster must run the **same DataMiner version**.
    >
-   > This also means that, aside from the Failover options mentioned below, rolling upgrades are not supported in the Classic Upgrade flow. Upgrading a local Agent in the DMS while other non-upgraded Agents remain running is not supported and can potentially cause severe data corruption. To perform a rolling upgrade, use [New upgrades in System Center](xref:New_upgrades_in_System_Center#running-the-upgrade).
+   > This also means that, aside from the Failover options mentioned below, rolling updates are not supported in the classic upgrade flow. Upgrading a local Agent in the DMS while other non-upgraded Agents remain running is not supported and can potentially cause severe data corruption. To perform a rolling update, use [New upgrades in System Center](xref:New_upgrades_in_System_Center#running-the-upgrade).
 
 1. If you do not want to use the [default upgrade options](xref:Configuring_the_default_upgrade_options) settings, expand the *Upgrade options* section and select the necessary upgrade options.
 

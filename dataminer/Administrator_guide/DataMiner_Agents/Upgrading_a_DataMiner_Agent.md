@@ -25,7 +25,7 @@ Depending on your DataMiner version, you can use one of two upgrade flows:
 
 - **Classic upgrade**: The default flow, available in all DataMiner versions.
 
-- **New upgrades**: Available from DataMiner 10.7.0/10.7.1 onwards, with Orchestrator DxM 1.11.0 or higher. Orchestrator coordinates the upgrade across the selected Agents in a number of [phases](xref:Upgrade_phases), and you can follow the progress per Agent. In System Center, you can also upgrade individual Agents or upgrade the Agents one at a time (rolling), for [supported version transitions](xref:New_upgrades_in_System_Center#partial-and-rolling-upgrade-support). This flow is not available if your System contains a [DataMiner Probe](xref:Adding_a_DataMiner_Probe) or if you connect via a Remote Cube relay.
+- **New upgrade**: Available from DataMiner 10.7.0/10.7.1 onwards. This DataMiner version includes [Orchestrator](xref:DataMinerCoreModules#orchestrator) 1.16.0, which is required for the new upgrades flow. Orchestrator coordinates the upgrade across the selected Agents in a number of [phases](xref:Upgrade_phases), and you can follow the progress per Agent. In System Center, you can also upgrade individual Agents or upgrade the Agents one at a time (rolling), for [supported version transitions](xref:New_upgrades_in_System_Center#partial-and-rolling-update-support). This flow is not available if your system contains a [DataMiner Probe](xref:Adding_a_DataMiner_Probe) or if you connect via a [remote access URL](xref:Accessing_DMS_remotely_with_Cube).
 
 ### Upgrading a DataMiner Agent in the Update Center
 

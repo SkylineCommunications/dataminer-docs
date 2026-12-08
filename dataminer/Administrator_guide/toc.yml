@@ -79,8 +79,8 @@ items:
                 topicUid: New_upgrades_in_System_Center
           - name: Upgrade phases
             topicUid: Upgrade_phases
-          - name: Using a rolling upgrade script
-            topicUid: Using_a_rolling_upgrade_script
+          - name: Using a rolling update script
+            topicUid: Using_a_rolling_update_script
           - name: Configuring the default upgrade options
             topicUid: Configuring_the_default_upgrade_options
           - name: Upgrading the DataMiner web apps
