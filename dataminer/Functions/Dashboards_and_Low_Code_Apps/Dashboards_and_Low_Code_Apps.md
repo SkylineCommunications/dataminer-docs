@@ -17,7 +17,7 @@ You can also [share a dashboard](xref:Sharing_a_dashboard) with others, includin
 
 Use [DataMiner Apps](xref:DataMiner_Apps) to access functionality and interact with data tailored to your needs. An app can bring together multiple pages and provide interactive controls and actions to support your workflows.
 
-![A searchable table lists Starlink and OneWeb terminals with their connection status, uplink and downlink speeds, latency, and alert counts.](~/dataminer/images/Integrated_App2.png)<br>*Example of a DataMiner app: Terminal Control Center in DataMiner 10.7.1*
+![A stacked bar chart shows daily Starlink data usage by category. A list ranks terminals by data usage, and a table shows usage by service line or product.](~/dataminer/images/Integrated_App.png)<br>*Example of a DataMiner app in DataMiner 10.7.1*
 
 You can open apps from the DataMiner landing page, DataMiner Cube, or another web app.
 
