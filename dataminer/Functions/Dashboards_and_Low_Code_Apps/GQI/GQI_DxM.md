@@ -1,6 +1,6 @@
 ---
 uid: GQI_DxM
-description: "Learn how to configure the DataMiner GQI DxM, including session and CPU limits, logging, message handling, and idle child process termination."
+description: "Configure query session expiration, session and CPU limits, logging, message handling, and idle child process termination for the DataMiner GQI DxM."
 ---
 
 # GQI DxM
@@ -65,7 +65,7 @@ The GQI DxM can be configured via JSON configuration files. The default configur
 To change configuration settings, use the configuration file named `appsettings.custom.json` in `C:\Program Files\Skyline Communications\DataMiner GQI\`. If this file does not exist yet, create it in the mentioned location.
 
 > [!CAUTION]
-> Changing the configuration closes all existing query sessions on that GQI instance.
+> Changing the configuration can close all existing query sessions on that GQI instance.
 
 Below you can find an overview of the settings that can be configured in this file.
 
@@ -131,6 +131,30 @@ Changes apply automatically when you save the configuration file, without restar
 
 > [!CAUTION]
 > Change this setting at your own risk. Allowing too many resource-intensive query sessions can overload the system.
+
+### Query session expiration
+
+Before DataMiner Web 10.7.2, the GQI DxM uses only a fixed five-minute soft timeout renewed by heartbeats.
+
+Starting from DataMiner Web 10.7.2, the GQI DxM supports configurable soft and hard timeouts.<!-- RN 47369 -->
+
+To override the expiration timeouts, set `SessionSoftExpiration` and `SessionHardExpiration` under `GQIOptions` in *appsettings.custom.json*. Specify the values as `TimeSpan` strings. The following example shows the defaults:
+
+```json
+{
+  "GQIOptions": {
+    "SessionSoftExpiration": "00:05:00",
+    "SessionHardExpiration": "1.00:00:00"
+  }
+}
+```
+
+- **SessionSoftExpiration** (default: 5 minutes): This inactivity timeout applies to all sessions and is renewed when the session receives a heartbeat or when data is fetched from the session. It is used to quickly close sessions left behind by clients that disconnect without closing them.
+- **SessionHardExpiration** (default: 1 day): This inactivity timeout applies only to sessions without real-time updates and is renewed only when data is fetched from the session. It is used to close long-running sessions that active clients leave open but that are no longer used.
+
+Both values must be greater than zero, and `SessionHardExpiration` must be at least as long as `SessionSoftExpiration`.
+
+The GQI DxM checks for expired sessions every 30 seconds. Changes to the expiration settings will be picked up automatically on the next check without a service restart.
 
 ### Message handler configuration
 
