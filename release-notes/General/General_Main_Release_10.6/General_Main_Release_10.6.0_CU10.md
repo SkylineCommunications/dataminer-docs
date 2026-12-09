@@ -31,6 +31,10 @@ Before you upgrade to this DataMiner version:
 
   See also: [DataMiner Systems will now use the BrokerGateway-managed NATS solution by default [ID 43526] [ID 43856] [ID 43861] [ID 44035] [ID 44050] [ID 44062]](xref:General_Main_Release_10.6.0_changes#dataminer-systems-will-now-use-the-brokergateway-managed-nats-solution-by-default-id-43526-id-43856-id-43861-id-44035-id-44050-id-44062)
 
+## Important changes
+
+- [Important security fix - Orchestrator 1.16.0](#important-security-fix)
+
 ## Changes
 
 ### Enhancements
@@ -146,11 +150,19 @@ The API Gateway request inactivity timeout is set to the configured NATS timeout
 
 <!-- MR 10.6.0 [CU10]/10.7.0 - FR 10.7.1 -->
 
-The Orchestrator module included in this DataMiner version has been upgraded to version 1.16.0. This version includes the following fixes and enhancements:
+The Orchestrator module included in this DataMiner version has been upgraded to version 1.16.0. This version includes the following fixes and enhancements.
 
-- Before installing a DataMiner Extension Module (DxM) on Windows, Orchestrator now verifies the installer’s Authenticode signature. It blocks unsigned or tampered installers and installers signed with untrusted or revoked certificates. If the cloud signing policy is unavailable, Orchestrator uses the last known policy. If it has not retrieved a policy since starting, it blocks installation until it can.
-- An issue is now prevented where the DataMiner Orchestrator service could fail to start because a service deletion workaround intended for Windows Server 2016 was also executed on other Windows Server versions.
-- Several improvements to support the [new upgrades flow](xref:General_Main_Release_10.7.0_new_features#new-upgrades-flow-id-46961-id-47017-id-47251)
+##### Important security fix
+
+Before installing a DataMiner Extension Module (DxM) on Windows, Orchestrator now verifies the installer’s Authenticode signature. It blocks unsigned or tampered installers and installers signed with untrusted or revoked certificates. If the cloud signing policy is unavailable, Orchestrator uses the last known policy. If it has not retrieved a policy since starting, it blocks installation until it can.
+
+##### Fix: Service could fail to start after an upgrade
+
+After an upgrade, the DataMiner Orchestrator service could fail to start because a service deletion workaround intended for Windows Server 2016 was also executed on other Windows Server versions. The installer now runs this workaround only on Windows Server 2016.
+
+##### Improvements to support the new upgrades flow
+
+Several improvements have been implemented to support the [new upgrades flow](xref:General_Main_Release_10.7.0_new_features#new-upgrades-flow-id-46961-id-47017-id-47251).
 
 ### Fixes
 
