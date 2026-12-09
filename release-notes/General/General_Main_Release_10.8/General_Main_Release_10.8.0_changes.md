@@ -99,12 +99,16 @@ When SLAnalytics received a DVE child element before its parent element, it woul
 
 This could happen, for example, during the weekly alarm template cache cleanup.
 
-#### DataMiner startup: Failure after deployment from a cloned or sysprepped image [ID 47229]
+#### DataMiner configuration: Gateway and service startup issues on prepared images [ID 47229]
 
 <!-- MR 10.8.0 - FR 10.7.2 -->
 
-When DataMiner was deployed from a cloned or sysprepped image, such as the self-hosted VHDX image, *ClusterEndpoints.json* could still contain the IP address of the machine on which the image was created. This prevented BrokerGateway from finding a local address and caused an incorrect NATS configuration. As a result, DataMiner could fail to start and log "Getting the SNMP-Managers interface failed ... The RPC server is unavailable".
+On prepared images, the initial DataMiner configuration tool (FirstStartupChoice) could use stale endpoint information when provisioning BrokerGateway, preventing DataMiner from starting. In addition, DataMiner services were not started automatically in all configuration plans.
 
-The initial DataMiner configuration tool (FirstStartupChoice) will now detect when *ClusterEndpoints.json* contains a single entry whose endpoint is not a local address. It will stop BrokerGateway and NATS, replace the endpoint with the primary local IPv4 address, and restart NATS before continuing the configuration.
+FirstStartupChoice will now repair stale entries in *ClusterEndpoints.json* for single-Agent configurations before provisioning BrokerGateway. This also applies during preflight checks for cloud sign-in. If the endpoint changes, the managed NATS configuration will be regenerated and CloudGateway will be restarted afterwards. Manual NATS configurations and endpoint files for clusters with multiple DataMiner Agents will be preserved.
 
-Fresh installations and clusters with multiple DataMiner Agents are not affected.
+Service startup has also been corrected in all configuration plans:
+
+- DataMiner services will start automatically, with Orchestrator started first. FirstStartupChoice will not start StorageModule.
+- Running services that depend on registration will be restarted.
+- The startup type of SLDataMiner and SLWatchDog will be set to *Automatic (Delayed Start)*.
