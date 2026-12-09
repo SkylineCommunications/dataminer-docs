@@ -106,8 +106,6 @@ The folder that is added to the package is determined as follows:
 
 1. The *dist* folder for *.esproj* projects, or the *wwwroot* folder in the publish directory for other projects.
 
-The output folder must exist and contain files, or the package build will fail.
-
 For example, to use the *build* folder instead:
 
 ```xml
@@ -118,6 +116,8 @@ For example, to use the *build* folder instead:
 ```
 
 The root *App.info.json* from the project is used even if the output folder contains a file with the same name.
+
+The output folder must exist and contain files, or the package build will fail.
 
 The content of the output folder must comply with the [DataMiner app package restrictions](xref:Develop_DataMiner_Apps#package-restrictions). Otherwise, DataMiner rejects the web application when the package is installed.
 
