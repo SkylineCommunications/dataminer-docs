@@ -5,6 +5,10 @@ description: "Release notes for the DataMiner Orchestrator DcM, including versio
 
 # Orchestrator change log
 
+#### 7 December 2026 - Security fix - Orchestrator 1.16.0 - Insufficient validation of Windows DxM installer signatures [ID 47385]
+
+Previously, when installing a DataMiner Extension Module (DxM) on Windows, Orchestrator did not verify the installer's Authenticode signature. Now it will block unsigned or tampered installers and installers signed with untrusted or revoked certificates. If the cloud signing policy is unavailable, Orchestrator uses the last known policy. If it has not retrieved a policy since starting, it blocks installation until it can.
+
 #### 7 December 2026 - Enhancement - Orchestrator 1.16.0 - Improvements to support the new upgrades flow [ID 47205] [ID 47207]
 
 Several improvements have been implemented to support the [new upgrades flow](xref:General_Feature_Release_10.7.1#new-upgrades-flow-id-46961-id-47017-id-47251) introduced in DataMiner 10.7.0/10.7.1.
