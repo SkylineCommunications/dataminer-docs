@@ -1,6 +1,6 @@
 ---
 uid: MediaOps_Plan_2.0.3
-description: "Read the release notes for MediaOps Plan 2.0.3, including fixes for the recurring job panel and duplicate Scheduling categories during setup."
+description: "Read MediaOps Plan 2.0.3 release notes, including fixes for recurring jobs, blocked job changes, legacy saves, and duplicate Scheduling categories."
 ---
 
 # MediaOps Plan 2.0.3 - Preview
@@ -39,3 +39,13 @@ To prevent this issue, the Scheduling app will now pass the lock ID when the rel
 ### Scheduling: Replaced resources remained visible in job workflows [ID 47316]
 
 When a resource was removed from a running job, it could remain visible in the Scheduling workflow even though it no longer appeared in the nodes list. The visual workflow now hides the replaced resource and its connections.
+
+### Legacy saves could restore retired DOM fields [ID 47372]
+
+Saving a job, recurring job, workflow, or resource object with legacy code could recreate or rewrite fields that had been retired from the data model. For example, jobs could gain *Hidden* or *Billable* values when `BulkCreateJobs` saved a duration.
+
+Historical values of retired fields are still read correctly, but they are no longer written back. Writes to active fields are unchanged. Existing instances that already contain stale values are not cleaned up by this change.
+
+### Job changes could show an empty error when resources were unavailable [ID 47373]
+
+When you changed or extended a job, and this operation failed because required resources were unavailable, an empty or unhandled error message could be displayed. The error will now list the conflicting jobs that block the change, helping you identify which jobs hold the required resources and resolve the conflict. Error messages are also formatted consistently across conflict situations.
