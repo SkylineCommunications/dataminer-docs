@@ -167,3 +167,11 @@ Cube will now preserve this marker and correctly display the gap.
 In DataMiner Cube, when you configured an email action for a correlation rule and selected *Include report or dashboard*, the dashboard dropdown list could be empty.
 
 The dashboard list will now be loaded and refreshed each time you open the Correlation module.
+
+#### System Center: Timeout when starting prerequisite checks or upgrades on slower systems [ID 47361]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+On slower systems, starting prerequisite checks or an upgrade using the new upgrade flow in DataMiner Cube could time out because extracting the full upgrade package took longer than 15 seconds.
+
+The timeout for starting prerequisite or upgrade execution has now been increased from 15 to 60 seconds.
