@@ -11,7 +11,7 @@ description: "Find new features, fixes, and NuGet package updates for each relea
 
 #### Credential snippet for automation scripts [ID 46383]
 
-You can now insert a `Credential` XML element in your automation script XML with a snippet instead of writing the element by hand. This element links the script to credentials in the Credentials Library and is supported from DataMiner 10.7.0/10.6.10 onwards.
+You can now insert a `Credential` XML element in your automation script XML with a snippet instead of writing the element by hand. This element links the script to credentials in the Credentials Library and is supported from DataMiner 10.6.10/10.7.0 onwards.
 
 #### clGetDms snippet uses the script runner's permissions [ID 47060]
 
