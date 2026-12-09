@@ -17,7 +17,7 @@ This Feature Release of the DataMiner Cube client application contains the same 
 
 ## Highlights
 
-#### System Center: Upgrade window now allows you to select one of two upgrade flows [ID 46980] [ID 47110] [ID 47133] [ID 47250]
+#### System Center: Upgrade window now allows you to select the new upgrades flow [ID 46980] [ID 47110] [ID 47133] [ID 47250]
 
 <!-- RN 46980 : MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
 <!-- RN 47250 : MR 10.5.0 [CU22] / 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 [CU0] -->

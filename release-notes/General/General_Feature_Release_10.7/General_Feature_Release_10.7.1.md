@@ -31,24 +31,27 @@ Before you upgrade to this DataMiner version:
 
   See also: [DataMiner Systems will now use the BrokerGateway-managed NATS solution by default [ID 43856] [ID 43861] [ID 44035] [ID 44050] [ID 44062]](xref:General_Feature_Release_10.6.1#dataminer-systems-will-now-use-the-brokergateway-managed-nats-solution-by-default-id-43856-id-43861-id-44035-id-44050-id-44062)
 
+- Make sure your system is ready for the [support lifecycle changes](xref:Software_support_life_cycles) implemented in this release. See also:
+
+  - [GQI: GQI via SLHelper disabled by default [ID 46927]](#gqi-gqi-via-slhelper-disabled-by-default-id-46927)
+  - [DataMiner upgrade: Prerequisite check for the end of SLHelper GQI support [ID 46957]](#dataminer-upgrade-prerequisite-check-for-the-end-of-slhelper-gqi-support-id-46957)
+  - [DataMiner upgrade: Prerequisite checks for End of Support and End of Life features [ID 46984]](#dataminer-upgrade-prerequisite-checks-for-end-of-support-and-end-of-life-features-id-46984)
+  - [DataMiner startup: MySQL requires an explicit End of Support override [ID 47000]](#dataminer-startup-mysql-requires-an-explicit-end-of-support-override-id-47000)
+  - [SLNet: Support for .NET Remoting removed [ID 47004]](#slnet-support-for-net-remoting-removed-id-47004)
+  - [QActions: JScript and VBScript are no longer supported [ID 47010]](#qactions-jscript-and-vbscript-are-no-longer-supported-id-47010)
+  - [Security: Atlassian Crowd authentication is no longer supported by default [ID 47014]](#security-atlassian-crowd-authentication-is-no-longer-supported-by-default-id-47014)
+  - [Security: RADIUS authentication is no longer supported by default [ID 47018]](#security-radius-authentication-is-no-longer-supported-by-default-id-47018)
+  - [DataMiner start-up: Cassandra 3.x and earlier require an End of Support override [ID 47024]](#dataminer-start-up-cassandra-3x-and-earlier-require-an-end-of-support-override-id-47024)
+  - [Connectors: dllName and DirectConnection are no longer supported by default [ID 47028]](#connectors-dllname-and-directconnection-are-no-longer-supported-by-default-id-47028)
+  - [DataMiner startup: Elasticsearch requires an explicit End of Support override [ID 47033]](#dataminer-startup-elasticsearch-requires-an-explicit-end-of-support-override-id-47033)
+  - [Legacy Reports and Dashboards: Upgrade prerequisite and IIS cleanup [ID 47135]](#legacy-reports-and-dashboards-upgrade-prerequisite-and-iis-cleanup-id-47135)
+
 ## Important changes
 
 - [Scheduler: Swarmed tasks could execute actions configured for another task [ID 46728]](#scheduler-swarmed-tasks-could-execute-actions-configured-for-another-task-id-46728)
-- [GQI: GQI via SLHelper disabled by default [ID 46927]](#gqi-gqi-via-slhelper-disabled-by-default-id-46927)
 - [Service & Resource Management: Support for legacy reservations removed [ID 46931]](#service--resource-management-support-for-legacy-reservations-removed-id-46931)
 - [Document Intelligence: Assistant permission checks [ID 46944]](#document-intelligence-assistant-permission-checks-id-46944)
-- [DataMiner upgrade: Prerequisite check for the end of SLHelper GQI support [ID 46957]](#dataminer-upgrade-prerequisite-check-for-the-end-of-slhelper-gqi-support-id-46957)
-- [DataMiner upgrade: Prerequisite checks for End of Support and End of Life features [ID 46984]](#dataminer-upgrade-prerequisite-checks-for-end-of-support-and-end-of-life-features-id-46984)
-- [DataMiner startup: MySQL requires an explicit End of Support override [ID 47000]](#dataminer-startup-mysql-requires-an-explicit-end-of-support-override-id-47000)
-- [SLNet: Support for .NET Remoting removed [ID 47004]](#slnet-support-for-net-remoting-removed-id-47004)
-- [QActions: JScript and VBScript are no longer supported [ID 47010]](#qactions-jscript-and-vbscript-are-no-longer-supported-id-47010)
-- [Security: Atlassian Crowd authentication is no longer supported by default [ID 47014]](#security-atlassian-crowd-authentication-is-no-longer-supported-by-default-id-47014)
-- [Security: RADIUS authentication is no longer supported by default [ID 47018]](#security-radius-authentication-is-no-longer-supported-by-default-id-47018)
-- [DataMiner start-up: Cassandra 3.x and earlier require an End of Support override [ID 47024]](#dataminer-start-up-cassandra-3x-and-earlier-require-an-end-of-support-override-id-47024)
-- [Connectors: dllName and DirectConnection are no longer supported by default [ID 47028]](#connectors-dllname-and-directconnection-are-no-longer-supported-by-default-id-47028)
-- [DataMiner startup: Elasticsearch requires an explicit End of Support override [ID 47033]](#dataminer-startup-elasticsearch-requires-an-explicit-end-of-support-override-id-47033)
 - [Automation: Script Runner could load an incorrect assembly version [ID 47069]](#automation-script-runner-could-load-an-incorrect-assembly-version-id-47069)
-- [Legacy Reports and Dashboards: Upgrade prerequisite and IIS cleanup [ID 47135]](#legacy-reports-and-dashboards-upgrade-prerequisite-and-iis-cleanup-id-47135)
 
 ## Highlights
 
@@ -57,6 +60,8 @@ Before you upgrade to this DataMiner version:
 <!-- MR 10.7.0 - FR 10.7.1 -->
 
 [DataMiner Intelligence](xref:DataMiner_Intelligence) is the umbrella term for AI capabilities in DataMiner. It includes the agent framework, [natural language to GQI](xref:Intelligence_NL2GQI), and [Document Intelligence](xref:docintel). **DataMiner Assistant** is the name for the chat integrations you can use to ask agents about operational data, find guidance, or carry out guided actions.
+
+![DataMiner Assistant app showing alarm-generation hotspots over the last 12 hours](~/release-notes/images/heatmap_assistant.png)
 
 ##### Meet the Assistant in your workflow
 
@@ -108,6 +113,8 @@ A new, improved upgrade flow is now available. With this new flow, DataMiner Age
 ##### Enabling the new upgrades flow
 
 At present, the new upgrades flow is not yet enabled by default. To try it out, enable the *New upgrades* option when you run an upgrade using System Center or DataMiner Taskbar Utility.
+
+![System Center upgrade window showing the 'New Upgrades' option](~/release-notes/images/New_Upgrades.png)
 
 ##### Upgrade phases
 
@@ -197,7 +204,7 @@ See also: [Service & Resource Management: Legacy reservation support removed for
 Each Document Intelligence request from SLNet now includes connection information so the Assistant can check the *Intelligence Usage* permission.
 
 > [!IMPORTANT]
-> Document Intelligence in DataMiner 10.6 is incompatible with Assistant versions that enforce these permission checks (i.e., Assistant 4.0.0 or newer).
+> Because of the changes to DataMiner Assistant, the latest versions of this module are not compatible with 10.6.x versions of Document Intelligence. If you are using Document Intelligence, you will therefore need to fully upgrade your DataMiner System to 10.7.1 instead of installing a web upgrade only, make sure the necessary permissions are assigned, and enable the *DataMiner Intelligence* setting. (See also: [Web apps: System-wide DataMiner Intelligence setting [ID 47084]](xref:Web_apps_Feature_Release_10.7.1#web-apps-system-wide-dataminer-intelligence-setting-id-47084).)
 
 #### QActions: JScript and VBScript are no longer supported [ID 47010]
 
@@ -208,6 +215,9 @@ Support for JScript and VBScript in QActions has reached End of Life and has bee
 The default `*.js` and `*.vbs` files in `C:\Skyline DataMiner\ProtocolScripts` are no longer included in upgrade packages and will be removed during an upgrade.
 
 In addition, the SLSite COM component will be uninstalled during an upgrade.
+
+> [!div class="button"]
+> [Read the blog post on our community website](https://community.dataminer.services/dataminer-10-7-jscript-and-vbscript-qactions-reach-end-of-life/)
 
 #### Legacy Reports and Dashboards: Upgrade prerequisite and IIS cleanup [ID 47135]
 
