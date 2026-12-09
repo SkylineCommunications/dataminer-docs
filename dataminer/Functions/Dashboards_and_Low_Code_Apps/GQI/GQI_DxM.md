@@ -149,8 +149,8 @@ To override the expiration timeouts, set `SessionSoftExpiration` and `SessionHar
 }
 ```
 
-- **SessionSoftExpiration** (default: 5 minutes): This inactivity timeout applies to all sessions and is renewed when the session receives a heartbeat or when data is fetched from the session. It is used to quickly close sessions left behind by clients that disconnect without closing them.
-- **SessionHardExpiration** (default: 1 day): This inactivity timeout applies only to sessions without real-time updates and is renewed only when data is fetched from the session. It is used to close long-running sessions that active clients leave open but that are no longer used.
+- **SessionSoftExpiration** (default: 5 minutes): Determines when sessions left behind by clients are automatically closed. The timeout is renewed when the session receives a heartbeat or when data is fetched.
+- **SessionHardExpiration** (default: 1 day): Determines when long-running idle sessions from active clients are closed. The timeout is renewed when data is fetched. The timeout does not apply to sessions that have already fetched data and enabled real-time updates.
 
 Both values must be greater than zero, and `SessionHardExpiration` must be at least as long as `SessionSoftExpiration`.
 
