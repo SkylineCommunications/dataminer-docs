@@ -214,6 +214,8 @@ items:
         topicUid: Investigating_NATS_Issues
       - name: Troubleshooting – Legacy NATS
         topicUid: Investigating_Legacy_NATS_Issues
+      - name: Troubleshooting – New upgrades
+        topicUid: Troubleshooting_New_upgrades
       - name: Troubleshooting – Indexing database
         topicUid: Troubleshooting_Indexing_Database
         items:

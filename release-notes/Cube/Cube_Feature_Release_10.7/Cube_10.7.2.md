@@ -90,7 +90,7 @@ From now on, this field can be left empty.
 
 When, in DataMiner Cube, you clicked the *Monitor* button or the upgrade banner while an Orchestrator-based upgrade was in progress, up to now, the tabs would display IP addresses or node IDs instead of DataMiner Agent names.
 
-From now on, the tabs will display Agent names when available. This requires Orchestrator DxM 1.15.2 or higher. With older Orchestrator versions, the existing tab labels will still be used.
+From now on, the tabs will display Agent names when available. This requires DataMiner Orchestrator 1.15.2 or higher. With older Orchestrator versions, the existing tab labels will still be used.
 
 #### EPM: Information pane below topology diagrams did not match the Cube theme [ID 47171]
 
@@ -108,7 +108,7 @@ Up to now, when you clicked *Upgrade* in *System Center > Agents* when an Orches
 
 From now on, while an Orchestrator-based upgrade is in progress, the *Upgrade* button will be replaced by an *Updating* button that will open the progress of the ongoing upgrade. After the upgrade finishes, the normal *Upgrade* button will be restored.
 
-This requires a DataMiner Agent running DataMiner 10.5.0 [CU20]/10.6.0 [CU8]/10.6.11 or higher and Orchestrator DxM 1.13.0 or higher. On older servers, the *Upgrade* button will retain its existing behavior.
+This requires a DataMiner Agent running DataMiner 10.5.0 [CU20]/10.6.0 [CU8]/10.6.11 or higher and DataMiner Orchestrator 1.13.0 or higher. On older servers, the *Upgrade* button will retain its existing behavior.
 
 #### EPM: Histogram windows did not match the Cube theme [ID 47179]
 
