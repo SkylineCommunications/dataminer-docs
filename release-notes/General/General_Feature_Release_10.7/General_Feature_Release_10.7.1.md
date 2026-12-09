@@ -41,7 +41,7 @@ Before you upgrade to this DataMiner version:
   - [QActions: JScript and VBScript are no longer supported [ID 47010]](#qactions-jscript-and-vbscript-are-no-longer-supported-id-47010)
   - [Security: Atlassian Crowd authentication is no longer supported by default [ID 47014]](#security-atlassian-crowd-authentication-is-no-longer-supported-by-default-id-47014)
   - [Security: RADIUS authentication is no longer supported by default [ID 47018]](#security-radius-authentication-is-no-longer-supported-by-default-id-47018)
-  - [DataMiner start-up: Cassandra 3.x and earlier require an End of Support override [ID 47024]](#dataminer-start-up-cassandra-3x-and-earlier-require-an-end-of-support-override-id-47024)
+  - [DataMiner startup: Cassandra 3.x and earlier require an End of Support override [ID 47024]](#dataminer-startup-cassandra-3x-and-earlier-require-an-end-of-support-override-id-47024)
   - [Connectors: dllName and DirectConnection are no longer supported by default [ID 47028]](#connectors-dllname-and-directconnection-are-no-longer-supported-by-default-id-47028)
   - [DataMiner startup: Elasticsearch requires an explicit End of Support override [ID 47033]](#dataminer-startup-elasticsearch-requires-an-explicit-end-of-support-override-id-47033)
   - [Legacy Reports and Dashboards: Upgrade prerequisite and IIS cleanup [ID 47135]](#legacy-reports-and-dashboards-upgrade-prerequisite-and-iis-cleanup-id-47135)
@@ -494,7 +494,7 @@ To temporarily continue using RADIUS, add the following case-sensitive option to
 </SLNet>
 ```
 
-#### DataMiner start-up: Cassandra 3.x and earlier require an End of Support override [ID 47024]
+#### DataMiner startup: Cassandra 3.x and earlier require an End of Support override [ID 47024]
 
 <!-- MR 10.7.0 - FR 10.7.1 -->
 
