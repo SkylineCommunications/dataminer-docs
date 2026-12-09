@@ -17,9 +17,9 @@ If you want to build your own frontend rather than use the [low-code editor](xre
 
 1. Create an [App.info.json](xref:skyline_dataminer_sdk_web_application_project#appinfojson) file for direct upload.
 
-1. Package the built assets in a ZIP file with *App.info.json* at the root.
+1. Package the built assets in a zip file with *App.info.json* at the root.
 
-1. Once the ZIP file is ready, [upload and publish the app](xref:Uploading_and_publishing_an_app).
+1. Once the zip file is ready, [upload and publish the app](xref:Uploading_and_publishing_an_app).
 
    To include the app in a DataMiner package instead, see [Skyline DataMiner Web Application Project](xref:skyline_dataminer_sdk_web_application_project).
 
