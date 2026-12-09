@@ -92,7 +92,7 @@ When the package project is built, the SDK does the following for each included 
 
 1. It builds the web application project. For *.esproj* projects, the *Build* target is used (e.g., `npm run build`). For other projects, the *Publish* target is used.
 
-1. It creates a ZIP file named *\<ProjectName>_\<ID>.zip* with the same layout as an app export from DataMiner. This ZIP file contains a *content.zip* file, which holds a *version.json* file and an *Apps\\\<ID>* folder with the content of the output folder and the *App.info.json* file. The package must follow the [DataMiner app package restrictions](xref:Develop_DataMiner_Apps#package-restrictions).
+1. It creates a zip file named *\<ProjectName>_\<ID>.zip* with the same layout as an app export from DataMiner. This zip file contains a *content.zip* file, which holds a *version.json* file and an *Apps\\\<ID>* folder with the content of the output folder and the *App.info.json* file. The package must follow the [DataMiner app package restrictions](xref:Develop_DataMiner_Apps#package-restrictions).
 
 1. It adds this zip file to the package, in the *AppInstallContent\ZipFiles\WebApp* folder.
 
