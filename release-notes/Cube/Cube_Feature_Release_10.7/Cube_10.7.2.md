@@ -92,6 +92,14 @@ When, in DataMiner Cube, you clicked the *Monitor* button or the upgrade banner 
 
 From now on, the tabs will display Agent names when available. This requires DataMiner Orchestrator 1.15.2 or higher. With older Orchestrator versions, the existing tab labels will still be used.
 
+#### Trending: Unexpected diagonal lines in detailed trend graphs [ID 47130]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When you viewed a month of trend data with *Show most detailed data* enabled, the average-value curve could show unexpected diagonal lines near the transition between five-minute and hourly records. A missing corner could cause two values to be connected diagonally instead of forming a horizontal line followed by a vertical change.
+
+Cube will now restore missing corners when combining historical averages for detailed trending. Existing corners, gaps, live-data boundaries, and the previous point's minimum, maximum, and exception information will be preserved.
+
 #### EPM: Information pane below topology diagrams did not match the Cube theme [ID 47171]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
@@ -159,3 +167,11 @@ Cube will now preserve this marker and correctly display the gap.
 In DataMiner Cube, when you configured an email action for a correlation rule and selected *Include report or dashboard*, the dashboard dropdown list could be empty.
 
 The dashboard list will now be loaded and refreshed each time you open the Correlation module.
+
+#### System Center: Timeout when starting prerequisite checks or upgrades on slower systems [ID 47361]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+On slower systems, starting prerequisite checks or an upgrade using the new upgrade flow in DataMiner Cube could time out because extracting the full upgrade package took longer than 15 seconds.
+
+The timeout for starting prerequisite or upgrade execution has now been increased from 15 to 60 seconds.

@@ -98,3 +98,17 @@ An initialization alarm will now only be generated if all initialization retries
 When SLAnalytics received a DVE child element before its parent element, it would keep the child element on hold until the parent arrived. If the parent then arrived but had not yet been stored, SLAnalytics could stop working while processing the child elements.
 
 This could happen, for example, during the weekly alarm template cache cleanup.
+
+#### DataMiner configuration: Gateway and service startup issues on prepared images [ID 47229]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+On prepared images, the initial DataMiner configuration tool (FirstStartupChoice) could use stale endpoint information when provisioning BrokerGateway, preventing DataMiner from starting. In addition, DataMiner services were not started automatically in all configuration plans.
+
+FirstStartupChoice will now repair stale entries in *ClusterEndpoints.json* for single-Agent configurations before provisioning BrokerGateway. This also applies during preflight checks for cloud sign-in. If the endpoint changes, the managed NATS configuration will be regenerated and CloudGateway will be restarted afterwards. Manual NATS configurations and endpoint files for clusters with multiple DataMiner Agents will be preserved.
+
+Service startup has also been corrected in all configuration plans:
+
+- DataMiner services will start automatically, with Orchestrator started first. FirstStartupChoice will not start StorageModule.
+- Running services that depend on registration will be restarted.
+- The startup type of SLDataMiner and SLWatchDog will be set to *Automatic (Delayed Start)*.

@@ -127,6 +127,18 @@ When you add a DataMiner Agent to a cluster, DataMiner will now perform the foll
 
 If any of these checks fail, the Agent will not be added, and SLNet will log the reason. The existing compatibility checks also remain in effect.
 
+#### CloudGateway 4.3.0 [ID 47065] [ID 47290] [ID 47358]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+CloudGateway 4.3.0 includes a number of enhancements with regard to the DataMiner Assistant for Microsoft 365:
+
+- The DataMiner Assistant for Microsoft 365 integration has now been improved with server version checks, clearer error messages, and enhanced chat recovery. It warns you to upgrade if your DataMiner server runs a version earlier than the required 10.7.1.
+
+- When a conversation is no longer in local memory, including after a CloudGateway restart, CloudGateway now attempts to restore the context from chat history.
+
+- If an Assistant node becomes unreachable, the current request now makes one attempt to reconnect to an online node so your chat can continue. If reconnection fails, an error message indicates that no Assistant was available.
+
 #### Service & Resource Management: Reduced memory usage when serializing properties [ID 47100]
 
 <!-- MR 10.7.0 - FR 10.7.2 -->
@@ -270,6 +282,20 @@ The default whitelist now preserves this file. Existing *ResetConfig.txt* files 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
 
 In some rare cases, the SLDataMiner process could stop working unexpectedly when a DVE element or virtual function was deleted or disabled.
+
+#### DataMiner configuration: Gateway and service startup issues on prepared images [ID 47229]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+On prepared images, the initial DataMiner configuration tool (FirstStartupChoice) could use stale endpoint information when provisioning BrokerGateway, preventing DataMiner from starting. In addition, DataMiner services were not started automatically in all configuration plans.
+
+FirstStartupChoice will now repair stale entries in *ClusterEndpoints.json* for single-Agent configurations before provisioning BrokerGateway. This also applies during preflight checks for cloud sign-in. If the endpoint changes, the managed NATS configuration will be regenerated and CloudGateway will be restarted afterwards. Manual NATS configurations and endpoint files for clusters with multiple DataMiner Agents will be preserved.
+
+Service startup has also been corrected in all configuration plans:
+
+- DataMiner services will start automatically, with Orchestrator started first. FirstStartupChoice will not start StorageModule.
+- Running services that depend on registration will be restarted.
+- The startup type of SLDataMiner and SLWatchDog will be set to *Automatic (Delayed Start)*.
 
 #### Document Intelligence: 'Connection is closed' error after Failover [ID 47272]
 
