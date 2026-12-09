@@ -125,9 +125,6 @@ The root *App.info.json* from the project is used even if the output folder cont
 
 The web application package can contain **only** files of the following types. Files with any other file type or extension are not allowed:
 
-> [!WARNING]
-> Do not include server configuration files such as `web.config`. These files are not supported and will cause the package to contain an unallowed file type.
-
 | Category | File types |
 |-----------|------------|
 | Web files | `.html` (`text/html`), `.htm` (`text/html`), `.css` (`text/css`), `.js` (`text/javascript`), `.mjs` (`text/javascript`), `.webmanifest` (`application/manifest+json`), `.woff2` (`font/woff2`), `.wasm` (`application/wasm`) |
