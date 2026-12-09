@@ -25,6 +25,8 @@ If you want to build your own frontend rather than use the [low-code editor](xre
 
 ### Package restrictions
 
+When the app is installed, DataMiner checks the package against the restrictions below. If the package exceeds the maximum size or contains a file with an extension that is not allowed, it is rejected.
+
 The ZIP file cannot be larger than **50 MB**, and its unzipped content cannot be larger than **250 MB**.
 
 The package can contain only files of the following types:

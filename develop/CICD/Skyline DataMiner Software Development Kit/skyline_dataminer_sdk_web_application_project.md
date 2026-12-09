@@ -92,7 +92,7 @@ When the package project is built, the SDK does the following for each included 
 
 1. It builds the web application project. For *.esproj* projects, the *Build* target is used (e.g., `npm run build`). For other projects, the *Publish* target is used.
 
-1. It creates a zip file named *\<ProjectName>_\<ID>.zip* with the same layout as an app export from DataMiner. This zip file contains a *content.zip* file, which holds a *version.json* file and an *Apps\\\<ID>* folder with the content of the output folder and the *App.info.json* file. The package must follow the [DataMiner app package restrictions](xref:Develop_DataMiner_Apps#package-restrictions).
+1. It creates a zip file named *\<ProjectName>_\<ID>.zip* with the same layout as an app export from DataMiner. This zip file contains a *content.zip* file, which holds a *version.json* file and an *Apps\\\<ID>* folder with the content of the output folder and the *App.info.json* file.
 
 1. It adds this zip file to the package, in the *AppInstallContent\ZipFiles\WebApp* folder.
 
@@ -118,6 +118,8 @@ For example, to use the *build* folder instead:
 ```
 
 The root *App.info.json* from the project is used even if the output folder contains a file with the same name.
+
+The content of the output folder must comply with the [DataMiner app package restrictions](xref:Develop_DataMiner_Apps#package-restrictions). Otherwise, DataMiner rejects the web application when the package is installed.
 
 > [!NOTE]
 > Previously, web applications were deployed by placing the built website in the *PackageContent/CompanionFiles* folder of the package project and registering it with `installerHelper.WebApplications.RegisterStaticApp()`. Use a web application project to package and deploy the app as described on this page.
