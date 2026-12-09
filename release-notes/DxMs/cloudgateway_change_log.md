@@ -5,7 +5,15 @@ description: "Release notes for the DataMiner Cloud Gateway DxM, covering new fe
 
 # Cloud Gateway change log
 
-#### 22 January 2027 - Enhancement - CloudGateway 4.3.0 - DataMiner server version check for DataMiner Assistant for Microsoft 365 [ID 47065]
+#### 9 December 2026 - Enhancement - CloudGateway 4.3.0 - Recovery when an Assistant node goes offline [ID 47358]
+
+For the DataMiner Assistant for Microsoft 365 integration, CloudGateway now handles Assistant nodes going offline. If a node becomes unreachable, the current request makes one attempt to reconnect to an online Assistant node. If this succeeds, your chat continues as before. Otherwise, an error message indicates that no Assistant was available.
+
+#### 9 December 2026 - Enhancement - CloudGateway 4.3.0 - Restoring DataMiner Assistant for Microsoft 365 chats from history [ID 47290]
+
+When you continue a DataMiner Assistant for Microsoft 365 chat that is no longer stored in CloudGateway's local memory, CloudGateway now attempts to restore the conversation from its history. This helps preserve the conversation context after a CloudGateway restart, including automatic restarts.
+
+#### 9 December 2026 - Enhancement - CloudGateway 4.3.0 - DataMiner server version check for DataMiner Assistant for Microsoft 365 [ID 47065]
 
 DataMiner Assistant for Microsoft 365 now checks the DataMiner server version as part of its compatibility checks. The integration requires DataMiner 10.7.1 or higher. If your server runs an earlier version, a warning prompts you to upgrade.
 
