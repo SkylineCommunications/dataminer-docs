@@ -7,17 +7,17 @@ description: The first time you open the IP Network Explorer, scan your network 
 
 IP Network Explorer displays the network switches and connections managed by your DataMiner System.
 
-## Open the app
+## Opening the app
 
 1. Go to the root page of your DataMiner System.
 
 1. Select *IP Network Explorer*.
 
-   The **Topology** page opens and shows the current network status. The devices and connections are color-coded based on real-time alarm data.
+   The *Topology* page will open and show the current network status. The devices and connections are color-coded based on real-time alarm data.
 
    ![Topology overview showing the network switches managed by the DataMiner System](~/solutions/images/NS_manual_topology.png)
 
-For more information about the other pages and the available options, see the [IP Network Explorer UI overview](xref:IpNetworkExplorer_UI_overview).
+For more information about the other pages and the available options, refer to the [IP Network Explorer UI overview](xref:IpNetworkExplorer_UI_overview).
 
 ## Initial topology data
 
@@ -27,17 +27,17 @@ For a device to appear in the topology, it must be monitored by a supported Data
 
 If the topology is incomplete, refresh the connection information. IP Network Explorer uses the existing Link Layer Discovery Protocol (LLDP) and Cisco Discovery Protocol (CDP) data from known devices.
 
-## Refresh connections
+## Refreshing connections
 
-1. Open the **Topology** page.
+1. Open the *Topology* page.
 
 1. Click *Scan* in the upper-right corner of the page, and then select *Scan connections*.
 
-   IP Network Explorer will analyze the existing LLDP and CDP data and update the connection information when applicable.
-
    ![Scan menu showing the Scan connections option](~/solutions/images/NS_manual_scan-network.png)
 
-## Open the API specification
+   IP Network Explorer will analyze the existing LLDP and CDP data and update the connection information when applicable.
+
+## Opening the API specification
 
 Open the following URL in a browser:
 

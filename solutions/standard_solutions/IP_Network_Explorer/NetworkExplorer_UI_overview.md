@@ -17,7 +17,7 @@ Click any [device](#device-details) or [connection](#connection-details) to view
 
 ### Topology selection
 
-A topology selector is available on the left of the header bar. Use the dropdown list to choose which topology to display.
+A topology selector is available on the left side of the header bar. Use the dropdown list to choose which topology to display.
 
 Topologies make it possible to:
 
@@ -102,7 +102,7 @@ Pinned multicast routes are shown above the multicast list. You can:
 
 - Click the colored dot to change the route color.
 - Use the grid icon to the left of the colored dot to drag a route up or down when routes overlap.
-- Click the icon on the right of a pinned route to remove it.
+- Click the icon to the right of a pinned route to remove it.
 
 ![Flows page showing multicast routes and pinned routes](~/solutions/images/NS_manual_flows.png)
 
@@ -110,7 +110,7 @@ Pinned multicast routes are shown above the multicast list. You can:
 
 The **Ports** page shows an overview of all ports for the selected network device.
 
-To switch devices, use the dropdown list in the upper-right corner.
+To switch devices, use the dropdown list in the upper-left corner.
 
 ![Ports page showing the ports of the selected network device](~/solutions/images/NS_manual_ports.png)
 
