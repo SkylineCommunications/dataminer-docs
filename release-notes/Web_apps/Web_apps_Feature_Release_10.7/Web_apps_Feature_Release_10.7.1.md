@@ -23,6 +23,8 @@ This Feature Release of the DataMiner web applications contains the same new fea
 
 Web applications built outside DataMiner (for example, using AI-assisted coding and frontend frameworks) can now fully be integrated into the DataMiner ecosystem. Build them, upload them, and then manage them alongside apps created in the low-code editor.
 
+![A map of Europe shows Starlink and OneWeb terminal locations. A list beside the map shows whether each terminal is online or offline.](~/dataminer/images/IntegratedApp.png)<br>*Example of a DataMiner app created outside DataMiner and uploaded to the DataMiner System*
+
 Both types of apps, which will now collectively be referred to as **DataMiner apps**, will be deployable directly from the DataMiner Catalog, DataMiner Integration Studio (DIS), the user interface, or even your coding agent. In a later iteration, they will also be deployable via the DataMiner MCP. This means that relying on file transfers or companion files for deployment will become a thing of the past.
 
 On the DataMiner landing page, the *Add* menu now contains the options to upload an app, browse the Catalog, and create an app in the low-code editor. Clicking the *Add* button itself will create an app in the low-code editor.
@@ -214,6 +216,9 @@ A new *DataMiner Intelligence* setting in the web apps' *System settings* allows
 Changes take effect immediately, without reloading the page. Disabling DataMiner Intelligence removes the Assistant app from the app menu and apps overview. If the Assistant app is already open, it displays a "page not found" message. Enabling DataMiner Intelligence makes the app available again.
 
 The *Specialized agents* setting in the Assistant app now also saves changes immediately, without reloading the page. The chat, agent overview, and agent editor update right away. If the selected agent becomes unavailable, the chat switches to the default agent. Changing this setting requires the *Admin tools* permission.
+
+> [!IMPORTANT]
+> Because of these changes, the latest versions of DataMiner Assistant are not compatible with 10.6.x versions of Document Intelligence. If you are using Document Intelligence, you will therefore need to fully upgrade your DataMiner System to 10.7.1 instead of installing a web upgrade only, make sure the necessary permissions are assigned, and enable the *DataMiner Intelligence* setting.
 
 #### DataMiner Intelligence: Conversation history [ID 47090]
 
