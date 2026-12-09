@@ -33,6 +33,7 @@ Before you upgrade to this DataMiner version:
 
 ## Important changes
 
+- [Indexing database: Support for two-site redundant clusters (EMCO) removed [ID 47056]](#indexing-database-support-for-two-site-redundant-clusters-emco-removed-id-47056)
 - [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]](#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086-id-47103)
 
 ## Highlights
@@ -46,6 +47,24 @@ Before you upgrade to this DataMiner version:
 ## Changes
 
 ### Breaking changes
+
+#### Indexing database: Support for two-site redundant clusters (EMCO) removed [ID 47056]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Support for two-site redundant indexing clusters (EMCO), which had reached End of Life, has been removed.
+
+During an upgrade, once the prerequisites confirm that only one active search database is present, the `SearchDatabaseNormalizer` upgrade action converts the indexing database configuration in *DB.xml* to the single-cluster format. It:
+
+- Retains one eligible search database entry.
+- Removes legacy EMCO metadata.
+- Migrates the stored credentials to the standard single-search credential key.
+
+The original *DB.xml* file is saved in the DataMiner RecycleBin. After the upgrade, DataMiner uses a single default search database configuration.
+
+SLNet also no longer handles `SetDBConfigurationMessage`. Requests using this message will now return a not-supported error.
+
+For information on the upgrade prerequisite and migration guidance, see [Verify EMCO End of Life](xref:VerifyEMCOEndOfLife).
 
 #### Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]
 
@@ -72,6 +91,28 @@ These columns relate to reservation definitions, which have been End of Life sin
 See also: [Service & Resource Management: Reservation definitions no longer retrieved in Cube [ID 47086]](xref:Cube_Feature_Release_10.7.2#service--resource-management-reservation-definitions-no-longer-retrieved-in-cube-id-47086)
 
 ### Enhancements
+
+#### API Gateway: Cluster-wide load balancing [ID 46620]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+API Gateway instances in a DataMiner cluster now discover each other automatically and forward requests between nodes. Modules that register for cluster-wide routing can be reached through any API Gateway in the cluster, even if they are not installed on every node.
+
+##### Request routing
+
+- **Local-first routing**: Requests are routed to a local module when one is available. Requests are only forwarded to another node when the module is not available locally.
+- **Load balancing**: When no local module is available and the module runs on multiple other nodes, requests are distributed across the API Gateway instances on those nodes. Each instance then forwards the request to its local module.
+- **Session affinity**: Separate cookies preserve the selected node and module instance across requests.
+
+Communication between nodes requires fully trusted HTTPS (TLS) connections between nodes of the cluster.
+
+##### Access logging
+
+API Gateway now writes a separate access log, *SLAPIGateway.Access.txt*, with one entry per request in the IIS-compatible W3C extended log format.
+
+Entries include the UTC date and time, HTTP method, path and query, authenticated username, client IP address, user agent, HTTP status, response size, request duration in milliseconds, and destination. The destination allows you to verify how requests are distributed.
+
+The log rolls over daily and by file size. The log path, rollover interval, and retention are configurable (in the API Gateway appsettings).
 
 #### Clustering: Additional compatibility checks when adding a DataMiner Agent [ID 47019]
 
@@ -126,6 +167,26 @@ The existing `ReservationIdToIgnore` property remains dedicated to excluding the
 
 You cannot combine complete-reservation and node-specific exclusions in the same context. If both properties are filled in, the context will be rejected and an error of type `ConflictingReservationExclusions` will be added to the response.
 
+#### Edge Nodes: New user permissions [ID 47227] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 - FR 10.7.2 -->
+
+The following user permissions are now available under *Modules > System configuration > Edge*:
+
+- *UI available*: Grants access to the *Edge* page and the information displayed there.
+- *Node lifecycle*: Grants permission to activate, suspend, and remove Edge Nodes from the DataMiner System.
+- *Configure*: Grants permission to rename Edge Nodes.
+
+The permission presets have been updated as follows:
+
+- *Operators*: None of the Edge permissions.
+- *Power users*: Only the *UI available* permission.
+- *Administrators (read-only access to Security)*: All Edge permissions.
+- *Administrators*: All Edge permissions.
+
+> [!IMPORTANT]
+> At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
 #### DataMiner upgrade: Clearer error messages for the VerifyNatsCluster prerequisite [ID 47276]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
@@ -174,6 +235,17 @@ From now on, stopping the queue will also stop its processing thread. DataMiner 
 When SLAnalytics received a DVE child element before its parent element, it would keep the child element on hold until the parent arrived. If the parent then arrived but had not yet been stored, SLAnalytics could stop working while processing the child elements.
 
 This could happen, for example, during the weekly alarm template cache cleanup.
+
+#### SNMP: Infinite loops during table polling [ID 47187]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Table polling could get stuck in an infinite loop if one or more configured column OIDs could not be retrieved from the device. This could happen in either of the following situations:
+
+- An element was stopped while SNMP++ was polling a table using `multipleGetNext` or `multipleGetBulk`. SLSNMPManager could keep polling indefinitely, eventually causing an SLDataMiner runtime error.
+- A GetNext request returned an instance that had already been polled. This could occur with both SNMP++ and WinSNMP, even without stopping the element.
+
+Both issues have now been fixed.
 
 #### Alarm focus: Stale focus events could cause incomplete client data [ID 47219]
 
@@ -232,3 +304,13 @@ When OpenSearch 3.x was used as the indexing database, *SLErrors.txt* incorrectl
 The version check will now correctly recognize OpenSearch 3.x as supported and will no longer log this error.
 
 The minimum supported version reported in logging has also been updated from 1.0.0 to 2.0.0 to align with the OpenSearch support lifecycle.
+
+#### DataMiner Taskbar Utility: Problem when switching to Orchestrator-based upgrades [ID 47322]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Starting an Orchestrator-based upgrade in the DataMiner Taskbar Utility could cause the utility to close unexpectedly if you had selected individual DataMiner Agents before enabling *New upgrades*.
+
+Upgrade target selection will now be synchronized when switching upgrade modes, so Orchestrator-based upgrades target only the local Agent or the full cluster.
+
+Upgrade initialization errors will now be displayed in a pop-up window, or logged during non-interactive execution, instead of causing the utility to close unexpectedly.

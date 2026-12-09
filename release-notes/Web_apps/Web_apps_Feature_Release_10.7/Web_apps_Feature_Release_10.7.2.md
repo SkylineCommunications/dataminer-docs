@@ -27,6 +27,16 @@ This Feature Release of the DataMiner web applications contains the same new fea
 
 ### Enhancements
 
+#### DataMiner Assistant: Cluster-wide REST API access [ID 46639]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+DataMiner Assistant now uses API Gateway's cluster-wide load balancing. The Assistant DxM no longer needs to be installed on every DataMiner Agent in a cluster for its REST API to be available from every Agent.
+
+When a request reaches an Agent without a local Assistant DxM, API Gateway forwards it to an Agent where the DxM is running.
+
+See also: [API Gateway: Cluster-wide load balancing [ID 46620]](xref:General_Feature_Release_10.7.2#api-gateway-cluster-wide-load-balancing-id-46620)
+
 #### GQI DxM: Improved column selection for joined queries [ID 46791]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
@@ -104,6 +114,12 @@ DataMiner Assistant's context has been streamlined to reduce unnecessary loading
 - Element and service guidance is now integrated into the corresponding skills, avoiding separate playbook loads.
 - Alarm-state table formatting guidance is now included in the Insights agent, avoiding separate formatting resource loads.
 
+#### Dashboards app and Monitoring app: Updated header bar [ID 47236]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+The Dashboards app and Monitoring app now use an updated header bar. This is a visual update: the app menu, user menu, search bar, help menu, and home button retain their existing functionality.
+
 #### DataMiner Assistant: Kebab-case front matter fields in schema 2.0 [ID 47239]
 
 DataMiner Assistant now uses front matter schema 2.0 with consistent kebab-case field names. Built-in agents and skills use schema 2.0, and explicitly saving an artifact writes the canonical field names.
@@ -129,6 +145,50 @@ Migration rejects legacy documents containing both spellings of the same field. 
 > [!IMPORTANT]
 > Consumers that only support schema 1.x cannot read schema 2.0 content.
 
+#### DataMiner Assistant: Direct data-source selection [ID 47240]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Agents with access to standard data sources now receive the full list of built-in sources, with descriptions where available, and any explicitly added custom sources in their system prompt. These agents can select a source directly without using a separate data-source discovery tool, reducing the number of steps needed to answer data questions.
+
+Agents without access to standard data sources continue to use only their explicitly added sources.
+
+#### DataMiner Assistant: Unified query previews and CSV exports [ID 47257]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+DataMiner Assistant now generates a query-result preview and a CSV file from a single data retrieval. Rows omitted from the preview can be analyzed using the CSV without running the query again.
+
+The preview follows these limits:
+
+- The CSV header is always included.
+- For results of up to 100 data rows, all rows are included only if they fit within the 16 KiB preview budget.
+- For results with more than 100 data rows, at most the first 15 data rows are included, subject to the same budget.
+
+The header counts toward the preview budget but is retained in full even if it exceeds the limit. The result explicitly indicates whether the preview contains every row in the CSV.
+
+CSV retrieval is limited to 100,000 data rows. The result reports the number of rows written and indicates whether the CSV contains the complete query result or additional rows remain available.
+
+#### DataMiner apps: External HTTPS requests through the network bridge [ID 47311]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Uploaded DataMiner apps can now load third-party resources from external HTTPS services through the network bridge without requesting access or sharing authentication credentials.
+
+The existing `fetch` action now accepts external HTTPS URLs, subject to the following restrictions:
+
+- Only `GET` requests are supported, without custom headers or a request body.
+- Credentials are omitted, the provider's CORS policy applies, and redirects are rejected.
+- Responses retain the existing `type: "fetch"` format, with the body transferred as an `ArrayBuffer`.
+
+External WebSockets remain unsupported. Existing rules for DataMiner API requests are unchanged.
+
+Network connections are also no longer unnecessarily interrupted during iframe navigation. An iframe `load` event alone no longer resets the connection.
+
+Apps can explicitly release the document's pending requests and sockets by sending `{ network: { id: "disconnect-1", action: "disconnect" } }` on `pagehide`, before calling `port.close()`.
+
+Before closing an established channel, the wrapper now sends `{ network: { type: "reset" } }`. Clients should reject pending operations and discard socket handles for that channel when they receive this notification.
+
 #### DataMiner Assistant: 'Recents' sidebar label renamed to 'Recent' [ID 47326]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
@@ -144,6 +204,17 @@ In the Assistant sidebar, the *Recents* label has been renamed to *Recent*.
 When the Web API read settings for an app saved in an older format, for example when you opened the apps list, DataMiner could log a parsing error.
 
 These settings will now be read without logging this error.
+
+#### DataMiner Assistant: Error when sending a message during chat startup or cancellation [ID 47206]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Sending a second message while an Assistant chat was still starting or being canceled could cause an error indicating that a request was already in progress.
+
+From now on, sending another message will be blocked until chat startup or cancellation has completed:
+
+- While a new chat is starting, the *Cancel* button will be hidden and the *Send* button will be disabled with a loading indicator. Pressing Enter will not send another message.
+- After you click *Cancel* on an active response, the *Send* button will remain disabled with a loading indicator, and pressing Enter will not send a message until cancellation has completed on the server.
 
 #### DataMiner apps: Duplicate backup errors during upgrades [ID 47216]
 
@@ -215,6 +286,14 @@ Restoring a connection in a *Node edge graph* component after the node data had 
 
 The component will now display a single edge for that connection.
 
+#### DataMiner Assistant: Replies not displayed after reconnecting [ID 47295]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+After a brief connection interruption, new questions in DataMiner Assistant could remain on *One moment...*, even after the connection had recovered.
+
+Replies will now be displayed in the same conversation after reconnection, without requiring a page refresh.
+
 #### DataMiner Assistant: Previous agent's example questions remained clickable after switching agents [ID 47309]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
@@ -222,3 +301,27 @@ The component will now display a single edge for that connection.
 When you switched agents in the Assistant chat, the previous agent's example questions could remain visible and clickable.
 
 The selected agent's name and example questions will now appear immediately, even on a slow connection. Sending messages and clicking example questions will be disabled until the models and reasoning levels have finished loading.
+
+#### DataMiner Assistant: Loading error when creating a data tool [ID 47338]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When you created a data tool in DataMiner Assistant on a system without ad hoc data sources, a loading error could be displayed.
+
+The data source dropdown list will now be empty instead, matching the behavior of script tools and DOM data tools.
+
+#### Uploaded DataMiner apps: Outdated name, icon, and color after redeployment [ID 47345]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+After you redeployed an uploaded DataMiner app with the same app ID, the app overview could still show its previous name, icon, and color.
+
+The overview will now reflect the updated details without requiring you to remove and redeploy the app. For draft deployments, the published version's details will remain visible until the draft is published.
+
+#### Custom web apps: Repeated sign-in redirects [ID 47348]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+After you signed in to DataMiner, custom web apps hosted under `/public` (such as PTP Monitor) could repeatedly redirect you to the sign-in page instead of opening.
+
+These apps will now open correctly after sign-in, without repeated redirects.
