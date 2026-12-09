@@ -125,14 +125,44 @@ The root *App.info.json* from the project is used even if the output folder cont
 
 The web application package can contain **only** files of the following types. Files with any other file type or extension are not allowed:
 
-| Category | File types |
-|-----------|------------|
-| Web files | `.html` (`text/html`), `.htm` (`text/html`), `.css` (`text/css`), `.js` (`text/javascript`), `.mjs` (`text/javascript`), `.webmanifest` (`application/manifest+json`), `.woff2` (`font/woff2`), `.wasm` (`application/wasm`) |
-| Data files | `.json` (`application/json`), `.xml` (`application/xml`), `.txt` (`text/plain`), `.csv` (`text/csv`), `.pdf` (`application/pdf`) |
-| Image files | `.jpg` (`image/jpeg`), `.jpeg` (`image/jpeg`), `.png` (`image/png`), `.gif` (`image/gif`), `.webp` (`image/webp`), `.avif` (`image/avif`), `.svg` (`image/svg+xml`), `.ico` (`image/x-icon`) |
-| Audio files | `.mp3` (`audio/mpeg`), `.wav` (`audio/wav`), `.ogg` (`audio/ogg`), `.oga` (`audio/ogg`), `.opus` (`audio/opus`), `.m4a` (`audio/mp4`), `.aac` (`audio/aac`), `.flac` (`audio/flac`) |
-| Video files | `.mp4` (`video/mp4`), `.webm` (`video/webm`), `.ogv` (`video/ogg`), `.mov` (`video/quicktime`), `.m4v` (`video/mp4`) |
-| Compression | `.br` (`application/brotli`), `.gz` (`application/gzip`) |
+| Category | Extension | MIME type |
+|----------|-----------|-----------|
+| Web files | `.html` | `text/html` |
+| Web files | `.htm` | `text/html` |
+| Web files | `.css` | `text/css` |
+| Web files | `.js` | `text/javascript` |
+| Web files | `.mjs` | `text/javascript` |
+| Web files | `.webmanifest` | `application/manifest+json` |
+| Web files | `.woff2` | `font/woff2` |
+| Web files | `.wasm` | `application/wasm` |
+| Data files | `.json` | `application/json` |
+| Data files | `.xml` | `application/xml` |
+| Data files | `.txt` | `text/plain` |
+| Data files | `.csv` | `text/csv` |
+| Data files | `.pdf` | `application/pdf` |
+| Image files | `.jpg` | `image/jpeg` |
+| Image files | `.jpeg` | `image/jpeg` |
+| Image files | `.png` | `image/png` |
+| Image files | `.gif` | `image/gif` |
+| Image files | `.webp` | `image/webp` |
+| Image files | `.avif` | `image/avif` |
+| Image files | `.svg` | `image/svg+xml` |
+| Image files | `.ico` | `image/x-icon` |
+| Audio files | `.mp3` | `audio/mpeg` |
+| Audio files | `.wav` | `audio/wav` |
+| Audio files | `.ogg` | `audio/ogg` |
+| Audio files | `.oga` | `audio/ogg` |
+| Audio files | `.opus` | `audio/opus` |
+| Audio files | `.m4a` | `audio/mp4` |
+| Audio files | `.aac` | `audio/aac` |
+| Audio files | `.flac` | `audio/flac` |
+| Video files | `.mp4` | `video/mp4` |
+| Video files | `.webm` | `video/webm` |
+| Video files | `.ogv` | `video/ogg` |
+| Video files | `.mov` | `video/quicktime` |
+| Video files | `.m4v` | `video/mp4` |
+| Compression | `.br` | `application/brotli` |
+| Compression | `.gz` | `application/gzip` |
 
 > [!NOTE]
 > Previously, web applications were deployed by placing the built website in the *PackageContent/CompanionFiles* folder of the package project and registering it with `installerHelper.WebApplications.RegisterStaticApp()`. Use a web application project to package and deploy the app as described on this page.
