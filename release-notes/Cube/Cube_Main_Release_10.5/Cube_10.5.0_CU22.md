@@ -1,6 +1,6 @@
 ---
 uid: Cube_Main_Release_10.5.0_CU22
-description: "Release notes for DataMiner Cube Main Release 10.5.0 CU22, with features, enhancements, and fixes planned for this preview release."
+description: "Release notes for DataMiner Cube Main Release 10.5.0 CU22, with features, enhancements, and fixes."
 ---
 
 # DataMiner Cube Main Release 10.5.0 CU22

@@ -65,14 +65,28 @@ items:
             topicUid: Upgrading_a_DataMiner_Agent_in_the_Update_Center
           - name: Upgrading a DataMiner Agent using DataMiner Taskbar Utility
             topicUid: Upgrading_a_DataMiner_Agent_using_DataMiner_Taskbar_Utility
+            items:
+              - name: Classic upgrade (default)
+                topicUid: Classic_upgrade_in_Taskbar_Utility
+              - name: New upgrades
+                topicUid: New_upgrades_in_Taskbar_Utility
           - name: Upgrading a DataMiner Agent in System Center
             topicUid: Upgrading_a_DataMiner_Agent_in_System_Center
+            items:
+              - name: Classic upgrade (default)
+                topicUid: Classic_upgrade_in_System_Center
+              - name: New upgrades
+                topicUid: New_upgrades_in_System_Center
+          - name: Upgrade phases
+            topicUid: Upgrade_phases
+          - name: Using a rolling update script
+            topicUid: Using_a_rolling_update_script
+          - name: Configuring the default upgrade options
+            topicUid: Configuring_the_default_upgrade_options
           - name: Upgrading the DataMiner web apps
             topicUid: Upgrading_Downgrading_Webapps
           - name: Checking the upgrade history of a DataMiner Agent
             topicUid: Checking_the_upgrade_history_of_a_DataMiner_Agent
-          - name: Configuring the default upgrade options
-            topicUid: Configuring_the_default_upgrade_options
       - name: Obtaining a DataMiner license
         topicUid: DataminerLicenses
         items:

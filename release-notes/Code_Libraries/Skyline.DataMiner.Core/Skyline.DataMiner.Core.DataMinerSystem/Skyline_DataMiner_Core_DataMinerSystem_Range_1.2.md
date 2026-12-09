@@ -7,6 +7,15 @@ uid: Skyline_DataMiner_Core_DataMinerSystem_Range_1.2
 > [!NOTE]
 > Range 1.2.x.x is supported as from **DataMiner 10.4.0**.
 
+### 1.2.1.5
+
+#### New feature - Override IConnection.GetDms in unit tests [ID 47368]
+
+You can now override `GetDms()` on `IConnection` in unit tests, just as you can for `IEngine`, `Engine`, `SLProtocol`, and `SLNetConnection`. Set `ConnectionInterfaceExtensions.OverrideGetDms` to return a fake or mock `IDms` instead of one backed by the supplied connection.
+
+> [!NOTE]
+> The override is shared across calls in the same process. Do not run tests that use it in parallel.
+
 ### 1.2.1.4
 
 #### New feature - Creating views in bulk with IDms.CreateViews [ID 47064]

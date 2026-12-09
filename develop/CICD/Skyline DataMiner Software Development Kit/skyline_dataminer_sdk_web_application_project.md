@@ -12,15 +12,15 @@ A DataMiner web application is a standalone (static) website that fully runs in 
 
 - Use Skyline DataMiner **SDK 2.8.1 or higher** for the package project. The web application template is available starting from **Skyline.DataMiner.VisualStudioTemplates 2.10.0**.
 - The JavaScript template requires **Node.js** and **npm** on the development machine and on any build machine.
-- To install web applications through the package installer’s default ZIP flow, the installation Agent must run **DataMiner 10.6.0 [CU10]/10.7.1 or higher**<!--RN 45878-->, and the package project must use **Skyline.DataMiner.Core.AppPackageInstaller 4.5.0 or higher**. An older installation Agent causes the installer to skip the web application and log a message; other package content can still be installed.
+- To install web applications through the package installer’s default ZIP flow, the installation Agent must run **DataMiner Web 10.6.0 [CU10]/10.7.1 or higher**<!--RN 45878-->, and the package project must use **Skyline.DataMiner.Core.AppPackageInstaller 4.5.2 or higher**. The installer checks the web version of the Agent, not the core version, as the web version can be updated separately. If the web version is too old, the installer skips the web application and logs a message; other package content can still be installed.
 
-To prevent installation on an unsupported Agent, set [MinimumRequiredDmVersion](xref:skyline_dataminer_sdk_project_properties#minimumrequireddmversion) in the package project:
+To prevent installation on an Agent with an unsupported web version, set [MinimumRequiredDmWebVersion](xref:skyline_dataminer_sdk_project_properties#minimumrequireddmwebversion) in the package project:
 
 ```xml
-<MinimumRequiredDmVersion>10.7.1.0 - 17902</MinimumRequiredDmVersion>
+<MinimumRequiredDmWebVersion>10.7.1 (CU0)</MinimumRequiredDmWebVersion>
 ```
 
-If necessary, also set [MinimumRequiredDmWebVersion](xref:skyline_dataminer_sdk_project_properties#minimumrequireddmwebversion) to specify the web version your application requires.
+If your application package also contains content that depends on the DataMiner core version, also set [MinimumRequiredDmVersion](xref:skyline_dataminer_sdk_project_properties#minimumrequireddmversion).
 
 ## Creating a web application project
 
@@ -42,6 +42,9 @@ You can also use an existing *.esproj* or *.csproj* project that builds a static
 
 Make sure the project builds the site into the [output folder](#output-folder) and that asset paths work when the app is hosted under an app-specific path. For example, the Vite template uses `base: './'` for relative asset paths.
 
+> [!TIP]
+> For information on how to upload the resulting web application to a DataMiner System, see [Uploading and publishing an app](xref:Uploading_and_publishing_an_app). For an overview of the ways to get an app, see [Creating an app](xref:Creating_an_app).
+
 ## App.info.json
 
 Each web application project needs an *App.info.json* file in the root of the project. The template creates this file and generates a unique ID. For example:
@@ -56,14 +59,16 @@ Each web application project needs an *App.info.json* file in the root of the pr
 }
 ```
 
-The following fields are mandatory:
+The following fields are mandatory for an SDK package:
 
 - **ID**: A GUID that uniquely identifies the app. Keep the same ID when you update the app; use a different ID for a different app.
 - **Name**: The app's display name.
 - **Color**: The accent color, specified as a hexadecimal or RGB string.
 - **Icon**: An icon name prefixed with `ms-Icon--`, or a relative path to an image in the app assets.
 
-You can also specify `Description`, `DefaultDocument` (the relative or virtual path to the home page), `Manifest` (the relative path to the web app manifest), and `Sections` (a list of landing page section names). Paths refer to files in the built app assets.
+The same fields apply when you [package an app for direct upload](xref:Develop_DataMiner_Apps#building-and-packaging-the-app), except that `ID` is optional for a new app. To update an existing app, use its ID.
+
+You can also specify `Description` (a summary of what the app does), `DefaultDocument` (the relative or virtual path to the home page), `Manifest` (the relative path to the web app manifest), and `Sections` (a list of landing page section names). Paths refer to files in the built app assets. If `Sections` is empty, a directly uploaded app appears in the section where it was uploaded.
 
 When a package is created, the SDK validates that the *App.info.json* file is present and valid, that the mandatory fields have a value, and that the ID is a valid GUID. If this is not the case, the build of the package project fails.
 

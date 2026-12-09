@@ -114,11 +114,3 @@ You can now use partial reads on the MediaOps Plan DevPack repositories to retri
 - Property setting collections
 
 Where supported, you can also filter and sort the results, limit the number of results, and use either the default page size or a custom page size. Partial reads return the same values in the same order as regular reads. Fields that you did not select are not available on the returned objects.
-
-## Fixes
-
-### Unavailable job resources reported without an error message [ID 47125]
-
-When an update caused a resource's reservations to be moved to quarantine, the affected job resource could be reported as unavailable without an error message explaining the issue.
-
-The error now identifies the unavailable resource: "Resource '{name}' is not available during the requested time range." If the resource name cannot be found, the message uses the resource's identifier instead.

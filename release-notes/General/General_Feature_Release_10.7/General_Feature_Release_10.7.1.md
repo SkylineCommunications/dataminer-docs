@@ -1,12 +1,12 @@
 ---
 uid: General_Feature_Release_10.7.1
-description: "Release notes for General Feature Release 10.7.1, including prerequisites, new features, enhancements, and fixes planned for this release."
+description: "Release notes for General Feature Release 10.7.1, including prerequisites, new features, enhancements, and fixes."
 ---
 
-# General Feature Release 10.7.1 - Preview
+# General Feature Release 10.7.1
 
-> [!IMPORTANT]
-> We are still working on this release. Some release notes may still be modified or moved to a later release. Check back soon for updates!
+> [!NOTE]
+> For known issues with this version, refer to [Known issues](xref:Known_issues).
 
 > [!TIP]
 >
@@ -99,6 +99,74 @@ The following new user permissions control access to DataMiner Intelligence feat
 > [!NOTE]
 > The first time a system is upgraded to DataMiner 10.7.0/10.7.1 or later, DataMiner will automatically grant these new permissions to all existing groups with the *Admin Tools* permission.
 
+#### New upgrades flow [ID 46961] [ID 47017] [ID 47251]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+A new, improved upgrade flow is now available. With this new flow, DataMiner Agents will remain **online as long as possible** during an upgrade, and rolling updates are possible.
+
+##### Enabling the new upgrades flow
+
+At present, the new upgrades flow is not yet enabled by default. To try it out, enable the *New upgrades* option when you run an upgrade using System Center or DataMiner Taskbar Utility.
+
+##### Upgrade phases
+
+The new upgrades flow splits DataMiner upgrades into different phases:
+
+- **Prerequisites**: DataMiner checks whether the Agents are ready for the upgrade.
+- **Orchestrator update**: The components that coordinate the upgrade are updated.
+- **Online update**: The parts of DataMiner that can be updated without stopping the Agent are updated.
+- **Offline update**: The parts of DataMiner that require the Agent to stop or restart are updated.
+
+The DataMiner Agents are only offline during the last phase of the upgrade, so this is the most important phase to take into account when planning your maintenance window.
+
+For a detailed overview of the upgrade phases, see [Upgrade phases](xref:Upgrade_phases).
+
+##### Partial upgrades
+
+If you upgrade via System Center using the new upgrades flow, you can choose to only upgrade specific Agents instead of the entire DataMiner System.
+
+If you do so, make sure no additional upgrade operation is started until this first upgrade has been fully completed. Partial upgrades are also only supported in specific cases. See [Partial and rolling update support](#partial-and-rolling-update-support).
+
+##### Parallel or rolling updates
+
+If you upgrade via System Center using the new upgrades flow, you can choose between the following update types to determine how the offline phase is run:
+
+- **Parallel**: All selected Agents go offline and are updated at the same time. This is the default behavior.
+
+- **Rolling**: The Agents are updated one at a time. The other Agents keep running while an Agent is being updated, and the next Agent only starts when the previous one has finished. DataMiner determines the order, and you cannot change it. Rolling updates are only possible for certain version transitions. See [Partial and rolling update support](#partial-and-rolling-update-support).
+
+  You can also [use a rolling update script](#using-a-rolling-update-script), for example to move elements away from an Agent before it goes offline and back afterwards.
+
+> [!NOTE]
+> A rolling update does not guarantee uninterrupted service. Availability depends on your system, the package, and whether you [use a rolling update script](#using-a-rolling-update-script) to move elements away from each Agent before it goes offline.
+
+##### Partial and rolling update support
+
+You can upgrade individual Agents only (a **partial** update) or take Agents offline one at a time (a **rolling** update) for certain version changes:
+
+- **Within the same release series**, both are possible. For example, you can go from one Cumulative Update (CU) to another in the same Main Release, or from one Feature Release to a newer one in the same Feature Release series.
+
+- **To a new Main Release, another release series, or a lower version**, partial and rolling updates are **not possible**. In that case, upgrade all Agents in the cluster at the same time.
+
+For more details, refer to [Partial and rolling update support](xref:New_upgrades_in_System_Center#partial-and-rolling-update-support).
+
+##### Using a rolling update script
+
+During a rolling update, you can have DataMiner run an automation script before and after each Agent goes offline. For example, you can use this script to swarm the elements away from an Agent before it is updated, and to swarm them back afterwards. This helps limit the impact of the upgrade on your monitoring.
+
+The script must be available in the DataMiner System, and it will only be run for full DataMiner upgrades that use rolling updates. DataMiner will run the script before each Agent goes offline, and after the last Agent has finished its update and has reconnected. The Agents are updated one at a time, in an order determined by DataMiner.
+
+By default, DataMiner will look for a script named `Upgrades - Inter-batch script` to use it as the rolling update script, but you can customize this script name. It must be a script with an entry point named `OnBatchedUpgradeStep` that accepts a `BatchedUpgradeStepInput` object. This object tells your script which Agents have already been updated, which Agent is next, and which Agents still have to be updated.
+
+For more details, refer to [Using a rolling update script](xref:Using_a_rolling_update_script).
+
+##### Limitations
+
+- The new upgrades flow is not available for DataMiner Systems that contain a [DataMiner Probe (DMP)](xref:Adding_a_DataMiner_Probe).
+- The new upgrades flow is only available via **System Center** and **DataMiner Taskbar Utility**, not in the Update Center in Cube. In System Center, it is not available if you use a [remote access URL](xref:Accessing_DMS_remotely_with_Cube).
+- Rolling and partial updates are only possible if you upgrade via **System Center**.
+
 ## Changes
 
 ### Breaking changes
@@ -168,7 +236,7 @@ In preparation of service swarming, all load, save, and delete actions for servi
 
 #### SLProtocol: Support for postPonePortInitialisation option removed [ID 46588]
 
-<!-- MR 10.8.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 -->
 
 Support for the [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) communication option has been removed from SLProtocol.
 
@@ -192,7 +260,7 @@ The incompatible connector versions reported, the message shown, and the require
 
 #### Automation: Progress notifications for non-interactive scripts [ID 46778]
 
-<!-- MR 10.8.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.1 -->
 
 From now on, clients can add the `PROGRESS` execution option to an `ExecuteScriptMessage` to receive progress notifications for non-interactive automation scripts. This extends the progress tracking already available for interactive scripts.
 
@@ -517,6 +585,12 @@ The API Gateway request inactivity timeout is set to the configured NATS timeout
 The following remaining reference to the legacy Annotations module, which has reached end of life, have been removed:
 
 - ISAPI filtering no longer takes `/annotations/` into account.
+
+#### Orchestrator 1.16.0 [ID 47205] [ID 47207] [ID 47243]
+
+<!-- MR 10.6.0 [CU10]/10.7.0 - FR 10.7.1 -->
+
+The Orchestrator module included in this DataMiner version has been upgraded to version 1.16.0. This version includes several improvements to support the [new upgrades flow](#new-upgrades-flow-id-46961-id-47017-id-47251), and it prevents an issue where the DataMiner Orchestrator service could fail to start because a service deletion workaround intended for Windows Server 2016 was also executed on other Windows Server versions.
 
 ### Fixes
 

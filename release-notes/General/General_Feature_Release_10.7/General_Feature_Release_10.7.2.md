@@ -1,6 +1,6 @@
 ---
 uid: General_Feature_Release_10.7.2
-description: "Release notes for General Feature Release 10.7.2, including prerequisites, new features, enhancements, and fixes planned for this release."
+description: "Release notes for General Feature Release 10.7.2, including prerequisites, new features, enhancements, and fixes."
 ---
 
 # General Feature Release 10.7.2 - Preview
@@ -33,7 +33,7 @@ Before you upgrade to this DataMiner version:
 
 ## Important changes
 
-- [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086]](#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086)
+- [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]](#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086-id-47103)
 
 ## Highlights
 
@@ -47,7 +47,7 @@ Before you upgrade to this DataMiner version:
 
 ### Breaking changes
 
-#### Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086]
+#### Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 
@@ -57,14 +57,17 @@ SLNet will now throw a `DataMinerException` for reservation definition requests 
 
 The related methods, classes, and properties remain available in SLNetTypes so existing projects can still compile, but they are marked as obsolete and hidden from IntelliSense. On reservation instance objects, properties related to reservation definitions and parent/child reservations will be ignored by the resource manager, cloning, and equality comparisons.
 
-In the GQI booking adapter, the following columns are now marked as legacy and hidden when creating a new query:
+When using the GQI DxM, the following columns in the *Get bookings* data source are now marked as legacy and hidden in the query builder:
 
-- `OccurrenceID`
-- `ParentID`
-- `DerivedFrom`
-- `IsOverride`
+- *OccurrenceID*
+- *ParentID*
+- *DerivedFrom*
+- *IsOverride*
 
-Existing queries will still display these columns.
+These columns relate to reservation definitions, which have been End of Life since DataMiner 10.5.0.
+
+> [!IMPORTANT]
+> At present, the *Get bookings* data source is only available in preview, if the [GenericInterface](xref:Overview_of_Soft_Launch_Options#genericinterface) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
 See also: [Service & Resource Management: Reservation definitions no longer retrieved in Cube [ID 47086]](xref:Cube_Feature_Release_10.7.2#service--resource-management-reservation-definitions-no-longer-retrieved-in-cube-id-47086)
 
@@ -85,7 +88,7 @@ If any of these checks fail, the Agent will not be added, and SLNet will log the
 
 #### Service & Resource Management: Reduced memory usage when serializing properties [ID 47100]
 
-<!-- MR 10.8.0 - FR 10.7.2 -->
+<!-- MR 10.7.0 - FR 10.7.2 -->
 
 Serialization of booking properties and other Service & Resource Management (SRM) property collections has been optimized. SLNet now reuses JSON serialization settings instead of recreating them for each conversion and writes property dictionaries as compact JSON, without indentation or line breaks outside string values.
 
@@ -104,6 +107,47 @@ During a DataMiner upgrade, the following folders used by DIS Inject will now be
 
 - `Scripts\DISInject`, which contains injected automation script assemblies.
 - `ProtocolScripts\DISInject`, which contains injected protocol QActions.
+
+#### MessageBroker: OpenSSL updated to version 3.5.4 [ID 47169]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+The OpenSSL libraries used by MessageBroker (`libssl-3` and `libcrypto-3`) have been updated from version 3.5.0 to version 3.5.4.
+
+#### Service & Resource Management: Excluding entire bookings from eligible resource calculations [ID 47217]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+The `GetEligibleResources` API can now exclude all resource usages from one or more bookings using the new `CompleteReservationIdsToIgnore` property on `EligibleResourceContext`.
+
+Ignored booking usages will be omitted from concurrency, capacity, range-capacity, and time-dependent capability calculations, as well as from returned usage details. Booking IDs in `CompleteReservationIdsToIgnore` that do not match an overlapping booking will be ignored.
+
+The existing `ReservationIdToIgnore` property remains dedicated to excluding the usage of one specific service node and now also works with regular `ReservationInstance` objects.
+
+You cannot combine complete-reservation and node-specific exclusions in the same context. If both properties are filled in, the context will be rejected and an error of type `ConflictingReservationExclusions` will be added to the response.
+
+#### DataMiner upgrade: Clearer error messages for the VerifyNatsCluster prerequisite [ID 47276]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+The *VerifyNatsCluster* upgrade prerequisite check will now report more specific error messages instead of the generic "One or more errors occurred" message. This makes it easier to identify issues such as BrokerGateway not running on a local or remote DataMiner Agent.
+
+#### DataMiner upgrade: Service startup checks after module installation [ID 47281]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+After successful module installations or upgrades, DataMiner will now wait 10 seconds and check whether the services of the following modules are running:
+
+- API Gateway
+- BrokerGateway
+- StorageModule
+- Orchestrator
+
+Only modules that were successfully installed or upgraded are checked. Skipped or failed installations are excluded.
+
+If a checked service is stopped, DataMiner will log a notice and attempt to start it once. If any checked service is stopped or its status cannot be read, all eligible services will be checked again after another 10 seconds. Remaining failures will be logged as errors.
+
+These checks apply to both SLNet-based and Orchestrator-based upgrades.
 
 ### Fixes
 
@@ -131,6 +175,16 @@ When SLAnalytics received a DVE child element before its parent element, it woul
 
 This could happen, for example, during the weekly alarm template cache cleanup.
 
+#### Alarm focus: Stale focus events could cause incomplete client data [ID 47219]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Previously, focus events for alarms on stopped or paused elements, or alarms that were no longer active, could remain in the SLNet alarm focus cache. SLNet sent all cached focus events to each connecting client, for example a Cube session connected via dataminer.services. If a large number of stale focus events caused a client to exceed the limit of 25,000 queued messages, other events could be dropped, resulting in incomplete or inconsistent alarm and element state information.
+
+From now on, focus events will be removed from the cache when their element is stopped, paused, or deleted. Focus events that no longer have a matching active alarm will also be removed. This cleanup runs at SLAnalytics startup and once a day, so stale focus events from before an upgrade will also be removed. To avoid flooding connected clients, these events will be removed gradually, at most 1,000 every 5 seconds, and only if their alarm is still inactive at the time of removal.
+
+When a stopped or paused element is started again, its alarms will be sent again and their focus events will be published again, as before.
+
 #### Factory reset tool: Web version information was deleted [ID 47226]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
@@ -138,3 +192,43 @@ This could happen, for example, during the weekly alarm template cache cleanup.
 When you ran the factory reset tool *SLReset.exe* using the default reset settings, the `C:\Skyline DataMiner\Upgrades\VersionInfoWeb.json` file containing the web version information was incorrectly deleted.
 
 The default whitelist now preserves this file. Existing *ResetConfig.txt* files are not updated automatically.
+
+#### SLDataMiner: Problem when deleting or disabling DVE elements or virtual functions [ID 47228]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+In some rare cases, the SLDataMiner process could stop working unexpectedly when a DVE element or virtual function was deleted or disabled.
+
+#### Document Intelligence: 'Connection is closed' error after Failover [ID 47272]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+The first Document Intelligence request after a Failover switch could fail with a "Connection is closed" error because Document Intelligence reused messaging brokers that had already been disposed of.
+
+Document Intelligence will now recreate its messaging resources during reinitialization, preventing this error on the first subsequent request.
+
+#### Scheduler: Incorrect destination in migration history [ID 47288]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Previously, when you migrated scheduled tasks from XML to database storage, the migration history in the SLNetClientTest tool always showed Cassandra as the destination, even when the DataMiner System used Storage as a Service (STaaS).
+
+The migration history will now show the actual configured destination: *CloudStorage* for STaaS or *Cassandra* for a Cassandra cluster.
+
+#### SLNet: Service state events could be lost after a diagnostic cache refresh [ID 47293]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When a diagnostic `DiagnoseMessageType.RefreshCachedData` request was sent to a DataMiner Agent, SLNet could incorrectly remove cached `ServiceStateEventMessage` objects for migrated services. This affected services of which the DataMiner ID differed from the ID of their hosting Agent.
+
+The cache refresh will now preserve these service state events.
+
+#### OpenSearch: Version 3.x incorrectly reported as unsupported [ID 47294]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When OpenSearch 3.x was used as the indexing database, *SLErrors.txt* incorrectly logged that the version was not officially supported.
+
+The version check will now correctly recognize OpenSearch 3.x as supported and will no longer log this error.
+
+The minimum supported version reported in logging has also been updated from 1.0.0 to 2.0.0 to align with the OpenSearch support lifecycle.
