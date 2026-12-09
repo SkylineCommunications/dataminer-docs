@@ -33,7 +33,7 @@ Before you upgrade to this DataMiner version:
 
 ## Important changes
 
-- [Important security fix - Orchestrator 1.16.0](#important-security-fix)
+- [Security fix - Orchestrator 1.16.0](#security-fix)
 
 ## Changes
 
@@ -152,7 +152,7 @@ The API Gateway request inactivity timeout is set to the configured NATS timeout
 
 The Orchestrator module included in this DataMiner version has been upgraded to version 1.16.0. This version includes the following fixes and enhancements.
 
-##### Important security fix
+##### Security fix
 
 Before installing a DataMiner Extension Module (DxM) on Windows, Orchestrator now verifies the installer’s Authenticode signature. It blocks unsigned or tampered installers and installers signed with untrusted or revoked certificates. If the cloud signing policy is unavailable, Orchestrator uses the last known policy. If it has not retrieved a policy since starting, it blocks installation until it can.
 

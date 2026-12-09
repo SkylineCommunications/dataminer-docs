@@ -12,7 +12,7 @@ description: "Changes in DataMiner General Main Release 10.7.0, including breaki
 
 The following changes may have an impact on your system, so please make sure to check these before you upgrade:
 
-- [Important security fix - Orchestrator 1.16.0](#important-security-fix)
+- [Security fix - Orchestrator 1.16.0](#security-fix)
 - [SNMP trap binding values will now only display plain ASCII characters [ID 44527]](#snmp-trap-binding-values-will-now-only-display-plain-ascii-characters-id-44527)
 - [Service template definitions will no longer be stored alongside services [ID 45370]](#service-template-definitions-will-no-longer-be-stored-alongside-services-id-45370)
 - [Scheduler: Swarmed tasks could execute actions configured for another task [ID 46728]](#scheduler-swarmed-tasks-could-execute-actions-configured-for-another-task-id-46728)
@@ -1274,7 +1274,7 @@ During a DataMiner upgrade, the following folders used by DIS Inject will now be
 
 The Orchestrator module included in this DataMiner version has been upgraded to version 1.16.0. This version includes the following fixes and enhancements.
 
-##### Important security fix
+##### Security fix
 
 Before installing a DataMiner Extension Module (DxM) on Windows, Orchestrator now verifies the installer’s Authenticode signature. It blocks unsigned or tampered installers and installers signed with untrusted or revoked certificates. If the cloud signing policy is unavailable, Orchestrator uses the last known policy. If it has not retrieved a policy since starting, it blocks installation until it can.
 

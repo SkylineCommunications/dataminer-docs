@@ -48,7 +48,7 @@ Before you upgrade to this DataMiner version:
 
 ## Important changes
 
-- [Important security fix - Orchestrator 1.16.0](#important-security-fix)
+- [Security fix - Orchestrator 1.16.0](#security-fix)
 - [Scheduler: Swarmed tasks could execute actions configured for another task [ID 46728]](#scheduler-swarmed-tasks-could-execute-actions-configured-for-another-task-id-46728)
 - [Service & Resource Management: Support for legacy reservations removed [ID 46931]](#service--resource-management-support-for-legacy-reservations-removed-id-46931)
 - [Document Intelligence: Assistant permission checks [ID 46944]](#document-intelligence-assistant-permission-checks-id-46944)
@@ -603,7 +603,7 @@ The following remaining reference to the legacy Annotations module, which has re
 
 The Orchestrator module included in this DataMiner version has been upgraded to version 1.16.0. This version includes the following fixes and enhancements.
 
-##### Important security fix
+##### Security fix
 
 Before installing a DataMiner Extension Module (DxM) on Windows, Orchestrator now verifies the installer’s Authenticode signature. It blocks unsigned or tampered installers and installers signed with untrusted or revoked certificates. If the cloud signing policy is unavailable, Orchestrator uses the last known policy. If it has not retrieved a policy since starting, it blocks installation until it can.
 
