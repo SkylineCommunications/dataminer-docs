@@ -1,17 +1,22 @@
 ---
 uid: Pricing_sizing_guide_use_cases_Teleport
-description: "Use this Teleports & Earth Stations sizing guide to estimate managed object, connector, storage, and hosting volumes for monitoring teleports and satellite earth stations."
+description: "Estimate managed object, connector, storage, and hosting volumes for monitoring teleports and satellite earth stations."
 ---
 
 # Sizing guide: Teleports & Earth Stations
 
-The cost of monitoring a teleport is primarily driven by the **number of devices and systems** DataMiner monitors, which determines the Managed Objects and, through them, the storage and hosting volumes, and by the **number of device and system types**, which determines the Connector Services. The **availability** of the setup determines the additional hosted nodes and the storage redundancy.
+The cost of monitoring a teleport is primarily driven by:
+
+- The **number of devices and systems** DataMiner monitors, which determines the Managed Objects and, through them, the storage and hosting volumes.
+- The **number of device and system types**, which determines the Connector Services.
+
+The **availability** of the setup determines the additional hosted nodes and the storage redundancy.
 
 ## Parameters
 
 | Parameter | Description |
 |-----------|-------------|
-| Devices and systems | Individually monitored devices and software systems, e.g. antenna controllers, HPAs, LNBs, up/down converters, modems, spectrum analyzers, switches, servers, and external platforms such as an OSS or ITSM system |
+| Devices and systems | Individually monitored devices and software systems, e.g., antenna controllers, HPAs, LNBs, up/down converters, modems, spectrum analyzers, switches, servers, and external platforms such as an OSS or ITSM system |
 | Device and system types | Distinct models, vendors, or platforms among the devices and systems. Each type requires one connector |
 | Availability | Standalone, local high availability, or geographic resilience |
 | SaaS | Whether the solution is Skyline-hosted (DaaS) |
@@ -56,7 +61,7 @@ For sizing purposes, the following assumptions were used:
 
 - **Earth stations** as a proxy: Community = 1 earth station, S = 3, M = 5, L = 10. An earth station is one large antenna with its RF hardware (antenna control, RF transmit and receive chains, baseband, switching, and spectrum monitoring). A teleport site can have one or more earth stations.
 - **~25 devices and systems per earth station**, ~30 for L.
-- **Device and system types grow slower than devices and systems**, because the same models and vendors repeat across earth stations: 5, 10, 20, and 28 types.
+- **Device and system types grow more slowly than devices and systems**, because the same models and vendors repeat across earth stations: 5, 10, 20, and 28 types.
 - **Availability** follows the size of the operation: standalone up to S, local high availability for M, geographic resilience for L.
 
 > [!TIP]
