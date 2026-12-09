@@ -5,6 +5,12 @@ description: "Release notes for the DataMiner Cloud Gateway DxM, covering new fe
 
 # Cloud Gateway change log
 
+#### 22 January 2027 - Enhancement - CloudGateway 4.3.0 - DataMiner server version check for DataMiner Assistant for Microsoft 365 [ID 47065]
+
+DataMiner Assistant for Microsoft 365 now checks the DataMiner server version as part of its compatibility checks. The integration requires DataMiner 10.7.1 or higher. If your server runs an earlier version, a warning prompts you to upgrade.
+
+Error handling in CloudGateway has also been improved to provide clearer error messages in Assistant responses.
+
 #### 1 December 2026 - Fix - CloudGateway 4.2.0 - DataMiner Assistant for Microsoft 365 security improvements
 
 The endpoints used for the Assistant integration now take into account what user is calling them to apply improved security rules.
