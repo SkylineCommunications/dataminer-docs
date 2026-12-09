@@ -1,11 +1,13 @@
 ---
 uid: Upgrading_a_DataMiner_Agent_in_the_Update_Center
-description: Select 'Check for updates' in the Cube user icon menu, authenticate, go to the 'software' tab, download the right upgrade, and then click 'Upgrade'.
+description: "Follow these instructions to upgrade or update a DataMiner Agent in DataMiner Cube's Upgrade Center."
 ---
 
 # Upgrading a DataMiner Agent in the Update Center
 
 It is possible to upgrade or update a DMA via the Update Center in DataMiner Cube.
+
+The Update Center supports only the classic upgrade flow. It does not support the new upgrades flow.
 
 To do so:
 
@@ -115,7 +117,7 @@ To do so:
      > [!WARNING]
      > To make sure the system functions correctly, **all DMAs** in a cluster must run the **same DataMiner version**.
      >
-     > This also means that, aside from the Failover options mentioned below, **rolling upgrades are not supported**. Upgrading a local DMA in the DMS while other non-upgraded DMAs remain running is not supported and can potentially cause severe data corruption.
+     > This also means that, aside from the Failover options mentioned below, **rolling updates are not supported in the Update Center**. Upgrading a local DMA in the DMS while other non-upgraded DMAs remain running is not supported and can potentially cause severe data corruption.
 
    - In the *Advanced upgrade options* section, you can change the upgrade options if necessary. For more information on these options, see [default upgrade options](xref:Configuring_the_default_upgrade_options).
 
@@ -137,3 +139,5 @@ To do so:
     Alternatively, you can also click *Upload only*, if you wish to only upload the package for now and execute the upgrade or update later. However, note that if a package contains [prerequisite checks](xref:Preparing_to_upgrade_a_DataMiner_Agent#prerequisite-checks), these will also run when you upload the package.
 
 ***
+
+During a full DMS upgrade, you can connect to any Agent that has completed its local upgrade. Prior to DataMiner 10.6.6/10.7.0<!--RN 45312-->, the only exception is the orchestrating Agent (i.e., the Agent from which the upgrade was triggered), which can only be accessed after all Agents in the cluster have been upgraded.

@@ -1,10 +1,14 @@
 ---
 uid: UD_APIs_Triggering_an_API
+description: "Learn how to send HTTPS requests to trigger user-defined APIs, including authentication, request bodies, responses, and errors."
 ---
 
 # Triggering a user-defined API
 
-To trigger an API, you can send an HTTP or HTTPS request to the *UserDefinableApiEndpoint* DxM.
+To trigger an API, you can send an HTTPS request to the *UserDefinableApiEndpoint* DxM.
+
+> [!IMPORTANT]
+> From DataMiner 10.6.0 [CU10]/10.7.0/10.7.1 onwards, HTTPS is the only officially supported protocol. Existing installations may still accept unsecured HTTP requests through the legacy IIS rewrite rule for a limited time, but these requests expose the bearer token and are not recommended.
 
 > [!NOTE]
 >
@@ -17,25 +21,30 @@ To test sending a request, you can use a tool like Postman.
 
 ### URL
 
-To send a request to *UserDefinableApiEndpoint*, use a URL in the format `http(s)://{hostname}/api/custom/{route}`. (See [Route](xref:UD_APIs_Define_New_API#route).)
+To send a request to *UserDefinableApiEndpoint*, use a URL in the format `https://{hostname}/api/custom/{route}`. (See [Route](xref:UD_APIs_Define_New_API#route).)
 
 > [!NOTE]
 > If your DataMiner System is connected to dataminer.services and [the setting for remote access to the User-Defined APIs](xref:Controlling_remote_access) is enabled, you can also call your user-defined API through dataminer.services. To do so, replace the `{hostname}` part of the URL with the remote access URL of your system (see [Remote access](xref:About_Remote_Access)).
 
-> [!WARNING]
-> Always use HTTPS when calling a user-defined API through dataminer.services. If you use the HTTP protocol, the call may fail, as the HTTP method will be set to GET by default and the request body will be cleared.
-
 Examples:
 
 ```
-http://staging-agent-b3/api/custom/switchers/status
+https://staging-agent-b3/api/custom/switchers/status
 https://production-agent-a1/api/custom/encoder/main/status
 https://ziine-skyline.on.dataminer.services/api/custom/encoder/main/status
 ```
 
 ### HTTP methods
 
-The following HTTP methods are supported: GET, PUT, POST, DELETE.
+The following HTTP methods are supported:
+
+| Method | Supported since |
+|--|--|
+| GET | 10.3.6/10.4.0 |
+| PUT | 10.3.6/10.4.0 |
+| POST | 10.3.6/10.4.0 |
+| DELETE | 10.3.6/10.4.0 |
+| PATCH | 10.6.8/10.7.0 | <!-- RN45542 -->
 
 > [!NOTE]
 > You are free to choose which of these methods your API will support.
@@ -153,6 +162,7 @@ The *errorCode* field of an error contains an error code that can be used by the
 | QueryStringTooLarge | 1011 | 414 | The query string size is limited to 2 KB. This error will be thrown if the size is larger than that. |
 | ResponseHeadersNotAllowed | 1012 | 500 | The response header or headers you are trying to return are not allowed. Check the DxM logging for more info. See [ResponseHeaders](xref:UD_APIs_Define_New_API#responseheaders). |
 | ResponseHeadersInvalid | 1013 | 500 | The response header or headers you are trying to return are invalid. Header names and values cannot contain whitespace, colons (":"), commas (","), or ASCII control characters. Check the DxM logging for the exact error. |
+| RateLimitExceeded | 1014 | 429 | The rate limit configured on the API token used to trigger the API has been exceeded. See [RateLimit](xref:UD_APIs_Objects_ApiToken#ratelimit). |
 
 > [!NOTE]
 > For some of these errors, more information will also be logged in the *UserDefinableApiEndpoint.txt* log file. The location of this log file depends on the [UserDefinableApiEndpoint configuration](xref:UD_APIs_UserDefinableApiEndpoint#consulting-logging-for-the-dxm).

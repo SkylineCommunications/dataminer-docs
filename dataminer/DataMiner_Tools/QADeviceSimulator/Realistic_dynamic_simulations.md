@@ -1,5 +1,6 @@
 ---
 uid: Realistic_dynamic_simulations
+description: "Create realistic dynamic simulations by capturing proxy data, importing it into MySQL or Cassandra, and configuring a DatabaseAgent to poll it."
 ---
 
 # Realistic dynamic simulations
@@ -15,9 +16,9 @@ To configure this, you will need to create a simulation file that looks similar 
 ```xml
 <?xml version="1.0" encoding="utf-8" ?>
 <Simulation>
-	<ProxyAgents>
-		<ProxyAgent ip="10.2.1.22" MacAddress="" SNMPVersion="2" Name="" Port="7001" AutoBuildVersion="1.2" deviceIP="10.3.9.1" maxDuration="0.16666666"/>
-	</ProxyAgents>
+   <ProxyAgents>
+      <ProxyAgent ip="10.2.1.22" MacAddress="" SNMPVersion="2" Name="" Port="7001" AutoBuildVersion="1.2" deviceIP="10.3.9.1" maxDuration="0.16666666"/>
+   </ProxyAgents>
 </Simulation>
 ```
 
@@ -33,8 +34,14 @@ When this simulation containing the *ProxyAgent* is running, the tool will auto
 
 These files will contain all variable bindings coming from the device that the proxy captures. Each line contains a timestamp, OID, binding type, and value. All are separated by #@#. Below is an example of such a proxy simulation file:
 
-![Proxy simulation file example](~/develop/images/QADS_ProxySimulationFile.png)
-<br>
+```bash
+2018-01-25 08:24:07:782#@#1.3.6.1.2.1.2.2.1.2.49#@#OctetString#@#gigabitethernet1/1
+2018-01-25 08:24:07:782#@#1.3.6.1.2.1.2.2.1.3.49#@#OctetString#@#6
+2018-01-25 08:24:07:782#@#1.3.6.1.2.1.2.2.1.7.49#@#Integer32#@#1
+2018-01-25 08:24:07:782#@#1.3.6.1.2.1.2.2.1.8.49#@#Integer32#@#1
+2018-01-25 08:24:07:782#@#1.3.6.1.2.1.2.2.1.5.49#@#Gauge32#@#1000000000
+2018-01-25 08:24:08:130#@#1.3.6.1.2.1.2.2.1.2.50#@#OctetString#@#gigabitethernet1/2
+```
 
 ## Putting real device data in the database
 
@@ -134,12 +141,12 @@ Finally, configure the simulation file to poll the database:
    See the following example:
 
    ```xml
-	<?xml version="1.0" encoding="utf-8" ?>
+   <?xml version="1.0" encoding="utf-8" ?>
       <Simulation>
-		  <DatabaseAgents>
-			<DatabaseAgent ip="10.2.1.22" MacAddress="" SNMPVersion="2" Name="Cisco Switch" Port="7001" AutoBuildVersion="1.2" databaseType="MySQL" databaseServer="localhost" databaseName="demo" databaseTable="cisco" user="root" password="" />
-		  </DatabaseAgents>
-                  <Definitions>
+         <DatabaseAgents>
+            <DatabaseAgent ip="10.2.1.22" MacAddress="" SNMPVersion="2" Name="Cisco Switch" Port="7001" AutoBuildVersion="1.2" databaseType="MySQL" databaseServer="localhost" databaseName="demo" databaseTable="cisco" user="root" password="" />
+         </DatabaseAgents>
+         <Definitions>
    ```
 
 1. Place the simulation file in the folder `C:\QASNMPSimulations`. The tool will now be able to run it.

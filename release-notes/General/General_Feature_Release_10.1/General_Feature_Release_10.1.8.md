@@ -1,8 +1,9 @@
----
+﻿---
 uid: General_Feature_Release_10.1.8
+status: archived
 ---
 
-# General Feature Release 10.1.8
+# General Feature Release 10.1.8 [ARCHIVED]
 
 > [!NOTE]
 > For known issues with this version, refer to [Known issues](xref:Known_issues).
@@ -516,9 +517,9 @@ When you increased the log level of SLDataMiner, high-level log entries would in
 
 When, in Visual Overview, a table control had the SelectionSetVar option specified, in some cases, it would not be possible to select a row.
 
-#### DataMiner Cube - Resources app: No scroll bars would appear when a pane was not able to show all content \[ID 29836\]
+#### DataMiner Cube - Resources app: No scrollbars would appear when a pane was not able to show all content \[ID 29836\]
 
-When, in the Resources app, you selected a resource with e.g., a large number of capacity and/or capability parameters, no scrollbars would appear, even when the pane was not able to show all content.
+When, in the Resources app, you selected a resource with, e.g., a large number of capacity and/or capability parameters, no scrollbars would appear, even when the pane was not able to show all content.
 
 #### HTML5 apps: Incorrect overlay could appear when a timespan field got the focus \[ID 29849\]
 

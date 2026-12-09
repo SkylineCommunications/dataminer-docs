@@ -18,7 +18,7 @@ The folders will be searched in the following order:
 
 1. `C:\Skyline DataMiner\ProtocolScripts`
 
-1. A subfolder of `C:\Skyline DataMiner\ProtocolScripts\DllImport` corresponding with the folders mentioned in the `dllImport` attribute
+1. A subfolder of `C:\Skyline DataMiner\ProtocolScripts\DllImport` corresponding with the folders mentioned in the [dllImport](xref:Protocol.QActions.QAction-dllImport) attribute
 
    Example: In case `dllImport` contains `newtonsoft.json\13.0.3\lib\net45\Newtonsoft.Json.dll`, the `C:\Skyline DataMiner\ProtocolScripts\DllImport\newtonsoft.json\13.0.3\lib\net45` folder is added as a hint path.
 
@@ -39,6 +39,8 @@ For automation scripts (which get executed by the SLAutomation process), the fol
 1. `C:\Skyline DataMiner\ProtocolScripts`
 
 1. The directory of an assembly mentioned in the [Param type="ref"](xref:DMSScript.Script.Exe.Param-type) tags of the automation scripts.
+
+Scripts that run in a separate script runner use a different search order. See [Default assembly hint paths](xref:Script_Runners#default-assembly-hint-paths).
 
 As mentioned under [Compilation-time assembly binding](xref:Compilation_Time_Assembly_Binding), the manifest of a compiled assembly denotes the name and version of any assemblies it has a direct dependency on. At runtime, when the .NET runtime is about to execute code from such a referenced assembly, the runtime will try to find and load that assembly.
 

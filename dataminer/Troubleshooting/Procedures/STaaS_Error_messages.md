@@ -17,7 +17,7 @@ CloudSettings could not be retrieved from the cloud. Retrying in 00:00:05. Excep
 
 To connect your system to dataminer.services, refer to [Connecting your DataMiner System to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud).
 
-### The DMS is not registered to use STaaS
+## The DMS is not registered to use STaaS
 
 If a system is trying to use STaaS while it is not registered to use STaaS, DataMiner will not be able to start up.
 
@@ -28,6 +28,18 @@ CloudSettings could not be retrieved from the cloud. Retrying in 00:00:05. Excep
 ```
 
 To register your system, follow the procedure to [set up STaaS](xref:Setting_up_StaaS).
+
+## The DMS cannot reach STaaS
+
+If a system is configured to use STaaS but cannot reach it, DataMiner will not be able to start up, and migrations or test runs cannot be started.
+
+The following error message will be present in the *SLCloudStorage.txt* log file:
+
+```txt
+CloudSettings could not be retrieved from the cloud. Retrying in 00:00:05. Exception: SLCloudStorageConnection.Repositories.Exceptions.CloudSettingsRepositoryException: Exception while doing a GetConfigurationAsync. (...) A connection attempt failed because the connected party did not properly respond after a period of time, or established connection failed because connected host has failed to respond <IP Address>
+```
+
+To be able to reach STaaS, first make sure that the [dataminer.services connection requirements](xref:Connect_to_cloud_requirements) are met. If you are still unable to reach STaaS, make sure the necessary hostnames or IP addresses are whitelisted. See [Hostnames and IP addresses to whitelist](xref:Setting_up_StaaS#hostnames-and-ip-addresses-to-whitelist).
 
 ## CloudGateway is not running correctly
 
@@ -121,5 +133,7 @@ SLCloudStorage.txt|SLDataGateway|DataGateway.CloudStorage|ERR|0|114|Failed to re
 To resolve this issue:
 
 1. Remove the file `C:\ProgramData\Skyline Communications\DxMs Shared\Data\NodeId.txt`.
+
+1. If the *NodeId.txt* file is also present in the folder `C:\ProgramData\Skyline Communications\DataMiner Orchestrator\Data`, remove it there as well.
 
 1. Restart the DMA.

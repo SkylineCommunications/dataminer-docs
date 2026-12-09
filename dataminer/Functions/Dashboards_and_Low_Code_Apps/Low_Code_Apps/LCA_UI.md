@@ -20,37 +20,19 @@ Note that the sidebar may be absent if the app consists of only one page.
 
 ![Low-Code Apps header bar](~/dataminer/images/LCA_Header_Bar.png)<br>*Low-Code Apps header bar in DataMiner 10.6.4*
 
-The header bar contains the following items, from left to right:
+The look and functionality of the Low-Code Apps header bar are aligned with the [standard web app header bar](xref:Accessing_the_web_apps#web-app-header-bar).
 
-- Apps button: The button in the upper-left corner provides quick access to other DataMiner web apps.
-
-- App name: The name of the app. Clicking this name will remove any arguments from the app URL.
+Specific to low-code apps, the header bar contains the following items:
 
 - Pencil icon: Click this button to access the app's edit mode. See [Editing an app](xref:Editing_custom_apps).
 
 - Ellipsis button: Click this button to open a context menu that provides access to the following options:
 
-  - *Versions*: Allows you to [retrieve an earlier app version](xref:LowCodeApps_earlier_version).
+  - *History*: Allows you to [retrieve an earlier app version](xref:LowCodeApps_earlier_version). Prior to DataMiner 10.6.0 [CU10]/10.7.1<!--RN 46917-->, this option is named *Versions*.
 
   - *Permissions* / *Settings*: Allows you to [configure app security](xref:LowCodeApps_security_config), determining which users and groups are allowed to view and/or edit the app.
 
   - *Duplicate app*: Allows you to create a copy of the currently opened low-code app. After clicking this option, the newly created app will automatically be opened in a new browser tab.
-
-- User button: A button with the initials or an image of the current user is displayed in the upper-right corner. Click this button to open a menu that provides access to the following options:
-
-  - *User settings*: Available from DataMiner 10.4.0 [CU21]/10.5.0 [CU9]/10.5.12 onwards<!--RN 43803-->. Opens the *User settings* pop-up window, where you can change certain user-specific settings directly from the Low-Code Apps interface. As of now, this allows users with the appropriate user permissions to change their password from within an app, without needing to access Cube.
-
-    A user can only access the user settings if the following conditions are met:
-
-    - In *System Center* > *Users*, the user's *User cannot change password* setting must be disabled.
-
-    - The user must have the [*Modules* > *System configuration* > *Security* > *Specific* > *Limited administrator* permission](xref:DataMiner_user_permissions#modules--system-configuration--security--specific--limited-administrator).
-
-    - The user must not be logged in with external or delegated authentication.
-
-  - *About*: Displays information about the app.
-
-  - *Sign out*: Logs you out of the app and returns you to the logon screen.
 
 ## The Low-Code Apps sidebar
 

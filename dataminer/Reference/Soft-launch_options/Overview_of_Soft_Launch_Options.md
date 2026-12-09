@@ -5,7 +5,7 @@ description: DataMiner soft-launch options activate features that are not yet av
 
 # Overview of soft-launch options
 
-The list below contains an overview of all available soft-launch options. Unless otherwise specified, the key must be added in *SoftLaunchOptions.xml* with the value "true" in order to activate the feature.
+The list below contains an overview of all available soft-launch options. Unless otherwise specified, an option must be set to "true" to activate the feature. For details on how to set these options, refer to [Activating soft-launch options](xref:Activating_Soft_Launch_Options).
 
 The list also details the minimum DataMiner version to start using each option and, in case the feature has already been officially released in a later DataMiner version, the "Release version" when it becomes available. From that "Release version" onwards, the feature is active by default and any soft-launch configuration for the feature is ignored. As such, it is not necessary to remove a tag from *SoftLaunchOptions.xml* when the corresponding feature is officially released.
 
@@ -57,6 +57,9 @@ Allows you to disable the ClusterEndpointsManager. This can prevent possible iss
 - **Minimum version**: 10.5.0 [CU5]/10.5.8<!-- RN 43370 -->
 - **Release version**: 10.5.0 [CU5]/10.5.8<!-- RN 43370 -->
 
+> [!IMPORTANT]
+> As the [BrokerGateway migration](xref:BrokerGateway_Migration) must be done before you can upgrade to a DataMiner 10.6.x version, this option **can only be used with 10.5.x DataMiner versions**. Make sure this option is no longer present before you upgrade to DataMiner 10.6.x or higher, and **do not add it in recent DataMiner versions**. Prior to DataMiner 10.6.0 [CU9]/10.6.12<!-- RN 46538 -->, adding it can cause problems with your BrokerGateway setup. In later versions, it will do nothing.
+
 ### CorrectedDisplayKeyOnNaming
 
 Takes exception values into account for display key generation. See [CorrectedDisplayKeyOnNaming soft-launch option](xref:UIComponentsTableDisplayKeys#correcteddisplaykeyonnaming-soft-launch-option)
@@ -64,7 +67,7 @@ Takes exception values into account for display key generation. See [CorrectedDi
 This option is enabled by default when DataMiner is deployed in the cloud ([DaaS](xref:Creating_a_DMS_in_the_cloud)).
 
 - **Minimum version**: 10.0.11/9.6.0 [CU18]/10.0.0 [CU6]
-- **Estimated Release version**: To be determined
+- **Estimated release version**: To be determined
 
 ### CPEIntegration
 
@@ -77,15 +80,16 @@ This option is enabled by default when DataMiner is deployed in the cloud ([DaaS
 
 ### DataAPI
 
-Enables Data API functionality and scripted connectors. This displays the Data Sources module in DataMiner Cube.
+Enables Data API functionality and scripted connectors.
+
+When used together with the latest version of the [DataAggregator](xref:Data_Aggregator_DxM) and [DataAPI](xref:DataMinerExtensionModules#dataapi) DxMs, this displays the [Data Sources](xref:Data_Sources) module in DataMiner Cube.
+
+When used together with the [EdgeManager DxM](xref:Installing_EdgeManager_DxM) and DataAPI DxM, it allows the deployment of [Edge Nodes](xref:About_Edge_Nodes).
 
 This option is enabled by default when DataMiner is deployed in the cloud ([DaaS](xref:Creating_a_DMS_in_the_cloud)).
 
 - **Minimum version**: 10.4.2/10.4.0<!-- RN 36588/38307/38234 -->
-- **Estimated Release version**: To be determined
-
-> [!NOTE]
-> The latest version of the DataAggregator DxM and DataAPI DxM also have to be installed for this feature to work.
+- **Estimated release version**: To be determined
 
 ### Diagnostics
 
@@ -132,6 +136,94 @@ This option is enabled by default when DataMiner is deployed in the cloud ([DaaS
 - **Minimum version**: 10.0.12
 - **Release version**: 10.4.0 [CU10]/10.5.0 [CU0]/10.5.1 ([RN 41436](xref:Cube_Feature_Release_10.5.1#data-display-in-dataminer-cube-now-supports-dynamic-units-by-default-id-41436))
 
+### EndOfSupport.Cassandra3
+
+Allows a DataMiner Agent that uses Cassandra 3.x or earlier as its main database to start. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47024 -->, a DataMiner Agent with Cassandra 3.x or earlier as its main database will not start unless this option is set to *true*. If the option is missing or not set to *true*, DataMiner stops and logs an error. Creating a migration target that uses Cassandra 3.x or earlier is also blocked without this option.
+
+If you are upgrading to DataMiner 10.7.0/10.7.1 or higher, the [Verify Cassandra End of Support](xref:VerifyCassandraEndOfSupport) prerequisite blocks the upgrade unless this option is set to *true*.<!-- RN 46984 -->
+
+> [!CAUTION]
+> Cassandra 3.x has reached [End of Support](xref:Software_support_life_cycles). Only use this option temporarily, and migrate to [Storage as a Service (STaaS)](xref:STaaS) or to [dedicated clustered storage](xref:Dedicated_clustered_storage) with a more recent Cassandra version as soon as possible.
+
+- **Minimum version**: 10.7.0/10.7.1
+
+### EndOfSupport.Crowd
+
+Allows temporarily using [Atlassian Crowd](xref:Configuring_Atlassian_Crowd_settings) authentication and user and group import. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47014 -->, a DataMiner Agent configured to use Crowd for external authentication will not start unless this option is set to *true*. If the option is missing or not set to *true*, DataMiner stops and logs an error. Saving Crowd external authentication settings is also blocked without this option.
+
+If you are upgrading to DataMiner 10.7.0/10.7.1 or higher while Crowd authentication or user and group management is configured, the [Verify Crowd End of Support](xref:VerifyCrowdEndOfSupport) prerequisite blocks the upgrade unless this option is set to *true*<!-- RN 46984 -->.
+
+> [!CAUTION]
+> Atlassian Crowd authentication has reached [End of Support](xref:Software_support_life_cycles). Only use this option temporarily, and switch to a different type of authentication as soon as possible.
+
+- **Minimum version**: 10.7.0/10.7.1
+
+### EndOfSupport.DirectConnection
+
+Allows connectors that use logger tables of type DirectConnection to start. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47028 -->, elements running a connector with such a logger table will not start unless this option is set to *true*. In that case, a "Start Element Failed" error alarm is generated.
+
+If you are upgrading to DataMiner 10.7.0/10.7.1 or higher, the [Verify End of Support Connectors](xref:VerifyEndOfSupportConnectors) prerequisite blocks the upgrade if connector versions with logger tables of type DirectConnection are detected, unless this option is set to *true*.
+
+> [!CAUTION]
+> [Logger tables of type DirectConnection](xref:AdvancedLoggerTablesDefiningDirectConnectionTable) have reached [End of Support](xref:Software_support_life_cycles). Only use this option temporarily, and switch to a connector version that does not use them as soon as possible.
+
+- **Minimum version**: 10.7.0/10.7.1
+
+### EndOfSupport.DllName
+
+Allows connectors that use the [dllName option](xref:Protocol.QActions.QAction-options#dllnamenamedll) in the *options* attribute of a QAction to start. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47028 -->, elements running a connector that uses this option will not start unless this option is set to *true*. In that case, a "Start Element Failed" error alarm is generated.
+
+If you are upgrading to DataMiner 10.7.0/10.7.1 or higher, the [Verify End of Support Connectors](xref:VerifyEndOfSupportConnectors) prerequisite blocks the upgrade if connector versions that use the dllName option are detected, unless this option is set to *true*.
+
+> [!CAUTION]
+> The dllName option has reached [End of Support](xref:Software_support_life_cycles). Only use this option temporarily, and switch to a connector version that does not use it as soon as possible.
+
+- **Minimum version**: 10.7.0/10.7.1
+
+### EndOfSupport.Elastic
+
+Allows a DataMiner Agent that uses Elasticsearch as its indexing database to start. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47033 -->, a DataMiner Agent with Elasticsearch as its indexing database will not start unless this option is set to *true*. If the option is missing or not set to *true*, DataMiner stops and logs an error. Creating a migration target that uses Elasticsearch as its indexing database is also blocked without this option.
+
+If you are upgrading to DataMiner 10.7.0/10.7.1 or higher, the [Verify Elastic End of Support](xref:VerifyElasticEndOfSupport) prerequisite blocks the upgrade unless this option is set to *true*.<!-- RN 46984 -->
+
+> [!CAUTION]
+> Elasticsearch has reached [End of Support](xref:Software_support_life_cycles). Only use this option temporarily, and migrate to [OpenSearch](xref:Migrating_from_Elasticsearch_to_OpenSearch) or [Storage as a Service (STaaS)](xref:STaaS) as soon as possible.
+
+- **Minimum version**: 10.7.0/10.7.1
+
+### EndOfSupport.MySQL
+
+Allows a DataMiner Agent that uses MySQL as its main database to start. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47000 -->, a DataMiner Agent with a MySQL main database will not start unless this option is set to *true*. If the option is missing or not set to *true*, DataMiner stops and logs an error.
+
+If you are upgrading to DataMiner 10.7.0/10.7.1 or higher, the [Verify MySQL End of Support](xref:VerifyMySQLEndOfSupport) prerequisite blocks the upgrade unless this option is set to *true*.<!-- RN 46984 -->
+
+> [!CAUTION]
+> MySQL has reached [End of Support](xref:Software_support_life_cycles#third-party-software-support-lifecycle). Only use this option temporarily, and migrate to [Storage as a Service (STaaS)](xref:STaaS) or a [Cassandra cluster](xref:Migrating_the_general_database_to_Cassandra) as soon as possible.
+
+- **Minimum version**: 10.7.0/10.7.1
+
+### EndOfSupport.RADIUS
+
+Allows temporarily using [RADIUS](xref:Configuring_RADIUS_settings) authentication. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47018 -->, a DataMiner Agent configured to use RADIUS for external authentication will not start unless this option is set to *true*. If the option is missing or not set to *true*, DataMiner stops and logs an error. Saving RADIUS external authentication settings is also blocked without this option.
+
+Allows upgrading to DataMiner 10.7.0/10.7.1 or higher while RADIUS authentication is configured<!-- RN 46984 -->. Otherwise, the [Verify RADIUS End of Support](xref:VerifyRadiusEndOfSupport) prerequisite blocks the upgrade.
+
+> [!CAUTION]
+> RADIUS authentication has reached [End of Support](xref:Software_support_life_cycles). Only use this option temporarily, and switch to a different type of authentication as soon as possible.
+
+- **Minimum version**: 10.7.0/10.7.1
+
+### EndOfSupport.SLHelperGQI
+
+Enables GQI via SLHelper, which is disabled by default from DataMiner 10.7.0/10.7.1 onwards.<!-- RN 46927 -->
+
+If your system still uses GQI via SLHelper, enable this option before upgrading from a version older than 10.7.0/10.7.1. Otherwise, the [End of Support for SLHelper GQI](xref:EndOfSupport_SLHelperGQI) prerequisite blocks the upgrade when it detects recent GQI activity.<!-- RN 46957 -->
+
+> [!CAUTION]
+> GQI via SLHelper has reached [End of Support](xref:Software_support_life_cycles) and will be removed in a future DataMiner version. Only use this option to ease the transition to the [GQI DxM](xref:GQI_DxM).
+
+- **Minimum version**: 10.7.0/10.7.1
+
 ### Functions
 
 This option enabled the Virtual Functions module in Cube. The module and related objects are **End of life** and should no longer be used.
@@ -139,8 +231,6 @@ This option enabled the Virtual Functions module in Cube. The module and related
 ### GenericInterface
 
 Provides access to additional data sources and operators for GQI in the Dashboards app and Low-Code Apps.
-
-This option is enabled by default when DataMiner is deployed in the cloud ([DaaS](xref:Creating_a_DMS_in_the_cloud)).
 
 > [!IMPORTANT]
 > Requires an IIS and DataMiner restart.
@@ -164,6 +254,7 @@ This option is enabled by default when DataMiner is deployed in the cloud ([DaaS
 Enables or disables the legacy Annotations module.
 
 - **Minimum version**: 10.1.10/10.2.0
+- **No longer available as of**: 10.6.0/10.6.1<!-- RN 44183 -->
 
 > [!NOTE]
 > The legacy Annotations module is disabled by default as from DataMiner versions 10.4.0/10.4.1 ([RN 37786](xref:General_Feature_Release_10.4.1#legacy-reports-dashboards-and-annotations-modules-are-now-end-of-life-and-will-be-disabled-by-default-id-37786)). If you want to keep on using this legacy module, before upgrading or uploading a 10.4.x upgrade package, set this soft-launch option to *true* (see [Activating SoftLaunch Options](xref:Activating_Soft_Launch_Options)), then run `C:\Skyline DataMiner\Tools\ConfigureIIS.bat` as Administrator, and restart the DataMiner Agent. However, note that using Annotations is no longer possible from DataMiner 10.6.0/10.6.1 onwards.
@@ -173,12 +264,16 @@ Enables or disables the legacy Annotations module.
 
 ### LegacyReportsAndDashboards
 
-Enables or disables the legacy Reports and Dashboards modules.
+Enables or disables the legacy [Reports](xref:reporter) and [Dashboards](xref:dashboards) modules.
 
 - **Minimum version**: 10.1.10/10.2.0
+- **No longer available as of**: 10.7.0/10.7.1<!-- RN 47136 -->
+
+> [!IMPORTANT]
+> From DataMiner 10.7.0/10.7.1 onwards, these modules are **End of Life** and can no longer be enabled.<!-- RN 47135+47136 --> For upgrade requirements, see [Verify No Legacy Reports Dashboards](xref:Verify_No_Legacy_Reports_Dashboards).
 
 > [!NOTE]
-> The legacy Reports and Dashboards modules are disabled by default as from DataMiner versions 10.4.0/10.4.1 ([RN 37786](xref:General_Feature_Release_10.4.1#legacy-reports-dashboards-and-annotations-modules-are-now-end-of-life-and-will-be-disabled-by-default-id-37786)). If you want to keep on using these legacy modules, before upgrading or uploading a 10.4.x upgrade package, set this soft-launch option to *true* (see [Activating SoftLaunch Options](xref:Activating_Soft_Launch_Options)), then run `C:\Skyline DataMiner\Tools\ConfigureIIS.bat` as Administrator, and restart the DataMiner Agent.
+> From DataMiner 10.4.0/10.4.1 onwards, the legacy Reports and Dashboards modules are disabled by default ([RN 37786](xref:General_Feature_Release_10.4.1#legacy-reports-dashboards-and-annotations-modules-are-now-end-of-life-and-will-be-disabled-by-default-id-37786)). To keep using these modules in versions prior to their End of Life, set this option to *true* before upgrading or uploading an upgrade package (see [Activating SoftLaunch Options](xref:Activating_Soft_Launch_Options)), then run `C:\Skyline DataMiner\Tools\ConfigureIIS.bat` as Administrator and restart the DataMiner Agent.
 
 ### ReportsAndDashboardsAutomationScript
 
@@ -274,6 +369,8 @@ Enables SLProtocol as a 32-bit process. This option is not configured in *SoftLa
 
 Configures the DataMiner System to use SNMP++ for the polling of all three SNMP versions, instead of only for SNMPv3.<!-- RN 37778 -->
 
+From DataMiner 10.5.0 [CU20]/10.6.0 [CU8]/10.6.11 onwards<!-- 46535+46536 -->, enabling this option also allows the use of empty set community strings in DataMiner element configuration and in the [Credentials Library](xref:Credentials_Library).
+
 - **Minimum version**: 10.4.2
 - **Release version**: To be determined.
 
@@ -285,6 +382,8 @@ Configures the DataMiner System to use SNMP++ for the polling of all three SNMP 
 ### Swarming
 
 Enables [Swarming](xref:Swarming) support for eligible systems.
+
+This option is enabled by default when DataMiner is deployed in the cloud ([DaaS](xref:Creating_a_DMS_in_the_cloud)).
 
 - **Minimum version**: 10.3.11
 - **Release version**: DataMiner 10.5.1/10.6.0<!-- RN 41490 -->

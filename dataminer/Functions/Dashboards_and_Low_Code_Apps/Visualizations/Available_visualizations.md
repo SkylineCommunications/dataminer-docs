@@ -20,7 +20,7 @@ Many visualizations are available in the Dashboards app and Low-Code Apps, in th
 | [![Generic map](~/dataminer/images/Generic_Map.svg)](xref:DashboardGenericMap) | A [generic map](xref:DashboardGenericMap) visualizes real-time data from the DataMiner System on top of geographical maps provided by online map services. |
 | [![Clock](~/dataminer/images/Clock.svg)](xref:DashboardClockDigital) | A [digital clock](xref:DashboardClockDigital) displays the current time in a digital format. |
 | [![Clock (Analog)](~/dataminer/images/Clock_Analog.svg)](xref:DashboardClockAnalog) | An [analog clock](xref:DashboardClockAnalog) displays the current time with clock hands. |
-| [![Group](~/dataminer/images/Group.svg)](xref:DashboardGroup) | A [group](xref:DashboardGroup) (obsolete) is used to display multiple components at once. |
+| [![Group](~/dataminer/images/Group.svg)](xref:DashboardGroup) | A [group](xref:DashboardGroup) is used to display multiple components at once. |
 | [![Maps](~/dataminer/images/maps.svg)](xref:DashboardMaps) | A [maps](xref:DashboardMaps) component is used to display markers and/or lines on a map. |
 | [![Query filter](~/dataminer/images/Query_Filter.svg)](xref:DashboardQueryFilter) | A [query filter](xref:DashboardQueryFilter) is used to filter and refine data based on specific criteria. |
 | [![Stepper](~/dataminer/images/Stepper.svg)](xref:DashboardStepper) | A [stepper](xref:DashboardStepper) is used to guide the user through a workflow by splitting it up into different numbered or labeled steps. |
@@ -43,7 +43,7 @@ Many visualizations are available in the Dashboards app and Low-Code Apps, in th
 |:--:|--|
 | [![Parameter table](~/dataminer/images/Parameter_Table.svg)](xref:DashboardParameterTable) | A [parameter table](xref:DashboardParameterTable) displays a data table of an element. |
 | [![Alarm table](~/dataminer/images/Alarm_Table.svg)](xref:DashboardAlarmTable) | An [alarm table](xref:DashboardAlarmTable) displays a list of alarms or information events, which can be filtered in multiple ways. |
-| [![Pivot table](~/dataminer/images/Pivot_Table.svg)](xref:DashboardPivotTable) | A [pivot table](xref:DashboardPivotTable) (obsolete) displays a status report for a number of parameters of the elements using the selected protocol and protocol version. |
+| [![Pivot table](~/dataminer/images/Pivot_Table.svg)](xref:DashboardPivotTable) | A [pivot table](xref:DashboardPivotTable) displays a status report for a number of parameters of the elements using the selected protocol and protocol version. |
 | [![Table](~/dataminer/images/Table.svg)](xref:DashboardTable) | A [table](xref:DashboardTable) displays the results of a query in a structured, row-column format, similar to a spreadsheet. |
 
 ## Charts
@@ -58,6 +58,7 @@ Many visualizations are available in the Dashboards app and Low-Code Apps, in th
 
 | Visualization | Description |
 |:--:|--|
+| [![Assistant chat](~/dataminer/images/Assistant_Chat.svg)](xref:DashboardAssistantChat) | An [assistant chat](xref:DashboardAssistantChat) component is used to interact with the DataMiner Assistant directly from an app or dashboard. |
 | [![Timeline](~/dataminer/images/Timeline.svg)](xref:DashboardTimeline) | A [timeline](xref:DashboardTimeline) is used to visualize and manage bookings, events, and other time-bound data. |
 | [![List](~/dataminer/images/List.svg)](xref:DashboardList) | A [list](xref:DashboardList) allows users to select one or more items in a list. |
 | [![EPM picker](~/dataminer/images/EPM_Picker.svg)](xref:DashboardEPMPicker) | An [EPM picker](xref:DashboardEPMPicker) allows users to make a filter selection for a particular EPM element and EPM chain. |
@@ -78,6 +79,7 @@ Many visualizations are available in the Dashboards app and Low-Code Apps, in th
 |:--:|--|
 | [![Dropdown](~/dataminer/images/Dropdown.svg)](xref:DashboardDropdown) | A [dropdown](xref:DashboardDropdown) allows users to select an item in a dropdown list. |
 | [![Numeric input](~/dataminer/images/Numeric_Input.svg)](xref:DashboardNumericInput) | A [numeric input](xref:DashboardNumericInput) component allows users to enter numbers, which will then be available as data in the dashboard or app. |
+| [![Rich text input](~/dataminer/images/Rich_Text_Input.svg)](xref:RichTextInput) | A [rich text input](xref:RichTextInput) component allows users to enter rich text, which will then be exposed as HTML. |
 | [![Search input](~/dataminer/images/Search_Input.svg)](xref:DashboardSearchInput) | A [search input](xref:DashboardSearchInput) component allows users to enter text for the purpose of searching for something in the dashboard or app. |
 | [![Text input](~/dataminer/images/Text_Input.svg)](xref:DashboardTextInput) | A [text input](xref:DashboardTextInput) component allows users to enter text, which will then be available as data in the dashboard or app. |
 | [![Time range](~/dataminer/images/Time_Range.svg)](xref:TimeRange) | A [time range](xref:TimeRange) is used to enter a specific time range, which can then for example be used as a filter for compatible components. |

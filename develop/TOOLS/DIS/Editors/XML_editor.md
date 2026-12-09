@@ -1,5 +1,6 @@
 ---
 uid: XML_editor
+description: "Use the DIS XML editor in Visual Studio to edit protocol and automation script files, insert XML snippets, and open related code."
 ---
 
 # XML editor
@@ -98,17 +99,23 @@ To publish a protocol or an automation script to another, non-default DMA, click
 
 When you publish a protocol or an automation script, DIS will create either a *.dmprotocol* package (in case of a protocol) or a *.dmapp* package (in case of an automation script) in the background, install that package on the DataMiner Agent, and then automatically remove it again. This way, there is no need to manually copy all required DLL files on the DataMiner Agent in question (e.g., DLL files of NuGet packages that are used in the protocol or automation script).
 
+If you click *Publish* for an automation script that is part of a solution package (i.e., a script of which the `.csproj` file contains a `DataMinerSolutionId`), DIS will publish the entire solution package rather than only the individual script:
+
+- If the script belongs to a single solution package, a confirmation popup will appear, informing you that the entire package will be published.
+- If the script is referenced in multiple solution packages, a selection popup will appear, allowing you to choose which package to publish. The popup will also inform you that the entire package will be published.
+
 > [!TIP]
 > See also: [DMA](xref:DIS_settings#dma)
 
 > [!NOTE]
 >
 > - You cannot click the *Publish* button when Visual Studio is running in debug mode.
+> - If you click *Publish* for a protocol that has a minimum required version mentioned in the [MinimumRequiredVersion](xref:Protocol.Compliancies.MinimumRequiredVersion) tag, DIS will verify that the DataMiner Agent to which the protocol will be published is running at least this version. If this is not the case, a message box will be shown and the publish will not be performed.
 > - DIS will refuse to publish a protocol
->   - when the *Protocol.Type* tag contain an incorrect value,
->   - when the *Protocol.Version* tag is empty, or
->   - when the *Protocol.Name* tag is empty.
-> - When *As Development* is selected, a `_DIS` suffix will be added to the *Protocol.Version* tag before compiling and publishing.
+>   - when the [Protocol.Type](xref:Protocol.Type) tag contain an incorrect value,
+>   - when the [Protocol.Version](xref:Protocol.Version) tag is empty, or
+>   - when the [Protocol.Name](xref:Protocol.Name) tag is empty.
+> - When *As Development* is selected, a `_DIS` suffix will be added to the [Protocol.Version](xref:Protocol.Version) tag before compiling and publishing.
 
 ### Search
 
@@ -345,8 +352,8 @@ In the XML editor, you can click a small *Down* arrow in front of certain XML ta
 | Edit QAction | Create a temporary C# project containing the code of the QAction, and open the QAction in a new C# editor tab. |
 | Edit All QActions | For each of the available QActions, create a temporary C# project containing the code of that QAction, and open each QAction in a new C# editor tab. |
 | Change ID... | Change the ID of a QAction.<br>Note that when you change the ID of a QAction, the following items will be updated:<br>- The id attribute of the \<QAction> tag<br>- The name of the C# project ("QAction_ID")<br>- The name of the main C# file ("QAction_ID.cs")<br>- The name of the default namespace<br>- ("QAction_ID")<br>- The AssemblyInfo.cs file<br>- The name of the project folder on disk |
-| Delete QAction | Delete the entire QAction element as well as the associated C# project.<br> Note: This action cannot be undone as it will also remove all associated C# project files stored on disk. |
-| DLL Imports | Insert references to pre-compiled QActions into the dllImport attribute of the \<QAction> element.<br>The submenu will list<br>- all QActions of which the options attribute contains the "precompile" option,<br>- all QActions of which the C# project has a reference to another C# project in the solution that is not QAction_Helper, QAction_ClassLibrary or another QAction, and<br>- all commonly used system DLL files.<br>Note:<br>- In the submenu, all DLL files already inserted into the dllimport attribute of the \<QAction> element will be indicated by a check mark.<br>- If you want to override the path associated with a DLL import, see the note below. |
+| Delete QAction | Delete the entire [QAction](xref:Protocol.QActions.QAction) element as well as the associated C# project.<br> Note: This action cannot be undone as it will also remove all associated C# project files stored on disk. |
+| DLL Imports | Insert references to pre-compiled QActions into the [dllImport](xref:Protocol.QActions.QAction-dllImport) attribute of the \<QAction> element.<br>The submenu will list<br>- all QActions of which the options attribute contains the "precompile" option,<br>- all QActions of which the C# project has a reference to another C# project in the solution that is not QAction_Helper, QAction_ClassLibrary or another QAction, and<br>- all commonly used system DLL files.<br>Note:<br>- In the submenu, all DLL files already inserted into the dllimport attribute of the \<QAction> element will be indicated by a check mark.<br>- If you want to override the path associated with a DLL import, see the note below. |
 
 > [!NOTE]
 > To override the path associated with a DLL import, do the following:
@@ -445,26 +452,27 @@ When working in the XML editor, you will notice so-called "virtual comments" nex
 
 In the following example, there are "virtual comments" next to the referenced parameters. They contain the names found in the `<Description>` tags of those parameters.
 
-For example, next to `<Param>30</Param>`, you can see `<!-- System Table -->` because, in the parameter definition, the `<Description>` tag contains "System Table".
+For example, next to `<Param>30</Param>`, you can see `<!-- Systems -->` because, in the parameter definition, the `<Description>` tag contains "Systems".
 
 ```xml
 <Group id="2">
-    <Name>Table</Name>
-    <Description>Table</Description>
+    <Name>Systems Polling</Name>
+    <Description>Systems Polling</Description>
     <Content>
-        <Param>30</Param><!-- System Table -->
+        <Param>30</Param><!-- Systems -->
     </Content>
 </Group>
 
 <Param id="30">
-    <Name>systemTable</Name>
-    <Description>System Table</Description>
+    <Name>Systems</Name>
+    <Description>Systems</Description>
     <Type>array</Type>
-    <ArrayOptions index="0" options=";naming=/33">
-        <ColumnOption idx="0" pid="31" type="snmp" options=";save" /><!-- System Index -->
-        <ColumnOption idx="1" pid="32" type="snmp" options=";save" /><!-- System ID -->
-        <ColumnOption idx="2" pid="33" type="snmp" options=";save" /><!-- System Description -->
-        <ColumnOption idx="3" pid="34" type="snmp" options=";save" /><!-- System Up Time -->
+    <ArrayOptions index="0">
+        <NamingFormat>,33</NamingFormat>
+        <ColumnOption idx="0" pid="31" type="snmp" options=";save" /><!-- Index (Systems) -->
+        <ColumnOption idx="1" pid="32" type="snmp" options=";save" /><!-- ID (Systems) -->
+        <ColumnOption idx="2" pid="33" type="snmp" options=";save" /><!-- Description (Systems) -->
+        <ColumnOption idx="3" pid="34" type="snmp" options=";save" /><!-- Up Time (Systems) -->
     </ArrayOptions>
 </Param>
 ```

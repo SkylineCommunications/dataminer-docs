@@ -213,7 +213,7 @@ Also, when the node positions are linked to data, from now on, a *Node edge grap
 
 <!-- MR 10.5.0 [CU13] / 10.6.0 [CU1] - FR 10.6.4 -->
 
-Up to now, Microsoft Windows would lock the assembly files of a GQI extension (i.e. an ad hoc data source or a custom operator) and those of its dependencies. As a result, when such a file needed to be replaced when, for example, a development pack was updated, replacing that file would fail when the extension in question was running.
+Up to now, Microsoft Windows would lock the assembly files of a GQI extension (i.e., an ad hoc data source or a custom operator) and those of its dependencies. As a result, when such a file needed to be replaced when, for example, a development pack was updated, replacing that file would fail when the extension in question was running.
 
 From now on, the GQI DxM will load an extension and its dependencies byte per byte into the `C:\Skyline DataMiner\Scripts\Libraries` and `C:\Skyline DataMiner\ProtocolScripts\DllImport` folders. This will ensure that these files will no longer be locked when the extension is running.
 
@@ -231,11 +231,11 @@ In the *Alarm table* component, a number of minor issues have been fixed:
 
 - In some cases, the *Load next ... alarms* button, which was centered horizontally, would not be visible until you scrolled to the side.
 
-#### Interactive Automation scripts in web apps: Redesigned Date component would incorrectly get a double update when the UI was set to V2 [ID 44665]
+#### Interactive automation scripts in web apps: Redesigned Date component would incorrectly get a double update when the UI was set to V2 [ID 44665]
 
 <!-- MR 10.5.0 [CU13] / 10.6.0 [CU1] - FR 10.6.4 -->
 
-When the interactive Automation script UI was set to version V2, in some cases, the redesigned Date component would get a double update, causing the component to flicker.
+When the interactive automation script UI was set to version V2, in some cases, the redesigned Date component would get a double update, causing the component to flicker.
 
 #### Dashboards/Low-Code Apps - Column & bar chart component: Problem when changing 'Legend > Show' or 'Tooltips > Show' [ID 44667]
 
@@ -430,7 +430,7 @@ From now on, all GQI extension instances will be able to properly release their 
 
 <!-- MR 10.5.0 [CU13] / 10.6.0 [CU1] - FR 10.6.4 [CU0] -->
 
-Cell values from Guid columns are converted to string values when passed to the `IGQIRowOperator.HandleRow` life cycle method of a custom operator.
+Cell values from Guid columns are converted to string values when passed to the `IGQIRowOperator.HandleRow` lifecycle method of a custom operator.
 
 As these string values would then be used throughout the rest of the query, up to now, this could lead to type mismatch errors.
 

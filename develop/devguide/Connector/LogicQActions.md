@@ -1,12 +1,13 @@
 ---
 uid: LogicQActions
+description: "Use C# QActions to implement custom connector logic, define triggers and entry points, and interact with protocol data through SLProtocol APIs."
 ---
 
 # QActions
 
 Quick Actions (often referred to as "QActions") are used to implement custom functionality that cannot be implemented by other protocol constructs (for example, parsing a JSON response received from the device, etc.).
 
-In the past, QActions were written in C#, JScript, or VBScript. However, recent protocols are written exclusively in C# (and VBScript is [no longer supported](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement)), so this section only considers C# QActions.
+In the past, QActions were written in C#, JScript, or VBScript. However, recent protocols are written exclusively in C# (and JScript and VBScript are [no longer supported](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement)<!--RN 47010-->), so this section only considers C# QActions.
 
 A QAction is defined in a connector using the [QAction](xref:Protocol.QActions.QAction) tag.
 
@@ -15,20 +16,20 @@ For example, the following QAction runs when a button (with parameter ID 100) is
 ```xml
 <QAction id="100" name="Count Executions" encoding="csharp" triggers="100">
 <![CDATA[
-    using System;
-    using Skyline.DataMiner.Scripting;
+using System;
+using Skyline.DataMiner.Scripting;
 
-    public static class QAction
+public static class QAction
+{
+    public static void Run(SLProtocol protocol)
     {
-        public static void Run(SLProtocol protocol)
-        {
-            int count = Convert.ToInt32(protocol.GetParameter(10));
-            count++;
-            protocol.SetParameter(10, count);
+        int count = Convert.ToInt32(protocol.GetParameter(10));
+        count++;
+        protocol.SetParameter(10, count);
 
-            protocol.Log("Number of times button was pressed on this element: " + count, LogType.Error, LogLevel.NoLogging);
-        }
+        protocol.Log($"QA{protocol.QActionID}|Run|Number of times button was pressed on this element: {count}", LogType.Error, LogLevel.NoLogging);
     }
+}
 ]]>
 </QAction>
 ```
@@ -46,11 +47,19 @@ The Run method in the example above increments the execution count and writes th
 > [!NOTE]
 >
 > - To access the log files of an element in DataMiner Cube, right-click the element in the Surveyor and select View > Log or click the apps button in the Cube navigation pane and select System Center > Logging > Elements and select the element.
-> - For a complete overview of the SLProtocol interface, see [SLProtocol](xref:Skyline.DataMiner.Scripting.SLProtocol) interface. It is also possible to use the SLProtocolExt interface (see [SLProtocolExt](xref:Skyline.DataMiner.Scripting.SLProtocolExt) interface). This is an extension of the SLProtocol interface, which makes it possible to write more readable code.
 > - The following example protocols are available in the [Protocol Development Guide Companion Files](https://community.dataminer.services/documentation/protocol-development-guide-companion-files/):
 >
 >   - SLC SDF QActions - Column Manipulation
 >   - SLC SDF QActions - Triggering
+
+## SLProtocol and SLProtocolExt interfaces
+
+To interact with a DataMiner element, QActions use the `SLProtocol` or `SLProtocolExt` interface:
+
+- **SLProtocol**: The standard interface in the `Skyline.DataMiner.Scripting` namespace. It provides protocol-independent methods to interact with an element, such as getting and setting parameter values, adding log entries, and triggering actions. For a complete overview, refer to the [SLProtocol](xref:Skyline.DataMiner.Scripting.SLProtocol) interface.
+- **SLProtocolExt**: A protocol-specific interface that extends `SLProtocol`. It is automatically generated and delivered as part of the protocol's `QAction.Helper` assembly. It provides strongly typed wrappers for the connector's parameters and tables, which makes the code cleaner and easier to maintain. For more information, refer to the [SLProtocolExt](xref:Skyline.DataMiner.Scripting.SLProtocolExt) interface.
+
+`SLProtocol` is typically used for logic that is independent of a specific connector, whereas `SLProtocolExt` should be used when working with generated parameters and tables.
 
 ## See also
 

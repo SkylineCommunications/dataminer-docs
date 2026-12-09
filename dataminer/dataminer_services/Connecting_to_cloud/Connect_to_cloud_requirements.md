@@ -1,8 +1,8 @@
 ---
 uid: Connect_to_cloud_requirements
-description: Use at least DataMiner 10.1.12, make sure the necessary endpoints can be reached, and allow HTTPS traffic via port TCP 5100 on the internal network.
+description: "Before connecting your DataMiner System to dataminer.services, verify that the requirements are met."
 keywords: cloud requirements, cloud connection
-reviewer: Alexander Verkest
+reviewer: Cloud Ecosystem
 ---
 
 # Requirements for connection to dataminer.services
@@ -12,7 +12,7 @@ Before connecting your DataMiner System to dataminer.services, verify that the f
 - All DataMiner Agents in the DataMiner System are running DataMiner version 10.1.12 or higher.
 
   > [!Note]
-  > We recommend that you upgrade to **DataMiner 10.2.0 or higher** to optimally benefit from all dataminer.services features and capabilities. You can find the DataMiner server upgrade packages on [DataMiner Dojo](https://community.dataminer.services/dataminer-server-upgrade-packages/).
+  > We recommend that you upgrade to one of the [currently supported DataMiner versions](xref:Software_support_life_cycles) to optimally benefit from all dataminer.services features and capabilities. You can find the DataMiner server upgrade packages on [DataMiner Dojo](https://community.dataminer.services/dataminer-server-upgrade-packages/).
 
 - Each DMA that will be connected to dataminer.services can reach the following endpoints:
 

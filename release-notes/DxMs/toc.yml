@@ -11,8 +11,6 @@ items:
     topicUid: fieldcontrol_change_log
   - name: Communication Gateway release notes
     topicUid: CommunicationGateway_change_log
-  - name: DataMiner Assistant release notes
-    topicUid: DataMinerAssistant_change_log
   - name: Data Aggregator release notes
     topicUid: DataAggregator_change_log
   - name: Data API release notes - preview
@@ -23,7 +21,7 @@ items:
     topicUid: NodeRecovery_change_log
   - name: Orchestrator release notes
     topicUid: orchestrator_change_log
-  - name: Site Manager release notes
-    topicUid: SiteManager_change_log
+  - name: Edge Manager release notes
+    topicUid: EdgeManager_change_log
   - name: Support Assistant release notes
     topicUid: supportassistant_change_log

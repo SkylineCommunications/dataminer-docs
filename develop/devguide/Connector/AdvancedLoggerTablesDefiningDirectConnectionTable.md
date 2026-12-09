@@ -1,13 +1,14 @@
 ---
 uid: AdvancedLoggerTablesDefiningDirectConnectionTable
+description: "Learn about the legacy DirectConnection logger table setup defined with a primary key, indexing, and infinite TTL."
 ---
 
 # Defining a logger table of type DirectConnection with a primary key
 
 > [!IMPORTANT]
-> Avoid using this configuration if possible. Support for this ends in DataMiner 10.7 (see [Software support lifecycles](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement)).
+> Avoid using this configuration if possible. Support for this ends in DataMiner 10.7.0/10.7.1 <!-- RN 47028 -->(see [Software support lifecycles](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement)). From these versions onwards, elements running a connector with a logger table of type DirectConnection will not start, and upgrades to DataMiner 10.7.0/10.7.1 and higher are blocked when such connectors are detected, unless the [EndOfSupport.DirectConnection soft-launch option](xref:Overview_of_Soft_Launch_Options#endofsupportdirectconnection) is set to *true*.
 
-Starting from DataMiner 10.2.3 (RN 32375), it is possible to define a logger table of type DirectConnection with a primary key.
+It is possible to define a logger table of type DirectConnection with a primary key.<!-- RN 32375 -->
 
 In the [Param](xref:Protocol.Params.Param) element of the logger table, do the following:
 

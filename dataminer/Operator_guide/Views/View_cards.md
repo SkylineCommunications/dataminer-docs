@@ -1,5 +1,6 @@
 ---
 uid: View_cards
+description: "Learn how to use view cards in DataMiner Cube to navigate and interact with the items in your DataMiner System."
 ---
 
 # View cards
@@ -38,7 +39,7 @@ Under the *VISUAL* node, one or more pages are displayed that contain a graphic 
 
 Under the BELOW THIS VIEW node, there is a page for each type of item that can be contained within the view. Next to the item name, a number is displayed that indicates how many of these items are in the view. Click a page in the tree view to display a list of the items in question.
 
-![BELOW THIS VIEW](~/dataminer/images/Below_This_View.png)<br>*BELOW THIS VIEW page in DataMiner 10.5.4*
+![BELOW THIS VIEW](~/dataminer/images/Below_This_View.png)<br>*BELOW THIS VIEW page in DataMiner 10.6.5*
 
 The data pages can be displayed in several ways. You can change the way they are displayed by means of the buttons in the lower-right corner of the page.
 
@@ -52,7 +53,7 @@ The data pages can be displayed in several ways. You can change the way they are
 
 In the list view, a detailed list of the items in the view is displayed, with information such as the name, alarm state, alarm count, protocol, alarm and trend template, ID, etc. The information is automatically updated when objects in the view are added, updated or deleted.
 
-![List view](~/dataminer/images/List_View.png)<br>*List view in DataMiner 10.4.5*
+![List view](~/dataminer/images/List_View.png)<br>*List view in DataMiner 10.6.5*
 
 The list can be manipulated to display data according to your preference:
 
@@ -119,7 +120,7 @@ The list consists of the following columns:
 
 - *SLA service*: Relevant for SLAs only. Indicates the service monitored by the SLA.
 
-- *Isolation mode*: Available from DataMiner 10.4.0 [CU15]/10.5.0 [CU3]/10.5.6 onwards<!--RN 42562-->. Relevant for elements only. Indicates whether the element is running in [isolation mode](xref:Adding_elements#adding-elements-in-isolation-mode). Possible values include:
+- *Isolation mode*: Available from DataMiner 10.5.6/10.6.0 onwards<!--RN 42562-->. Relevant for elements only. Indicates whether the element is running in [isolation mode](xref:Adding_elements#adding-elements-in-isolation-mode). Possible values include:
 
   - *None*: Not applicable. For example, when viewing the *All* page of a service.
 
@@ -140,7 +141,7 @@ The list consists of the following columns:
 
 In the summary view, you can choose to view one of four different lists showing limited information about the items in the view. The lists are automatically updated when items in the view are added, updated or deleted.
 
-![Summary view](~/dataminer/images/Summary_View.png)<br>*Summary view in DataMiner 10.4.5*
+![Summary view](~/dataminer/images/Summary_View.png)<br>*Summary view in DataMiner 10.6.5*
 
 | List                 | Description                                                   |
 |----------------------|---------------------------------------------------------------|
@@ -190,12 +191,12 @@ A graphic representation of the alarm distribution, alarm events and alarm state
 > [!TIP]
 > See also: [Viewing the reports page on a card](xref:Viewing_the_reports_page_on_a_card)
 
-### DASHBOARDS
+### DASHBOARDS (deprecated)
 
-This page links to the legacy DMS Dashboards module.
+This page links to the [legacy DMS Dashboards module](xref:dashboards).
 
 > [!NOTE]
-> The legacy Dashboards module is by default disabled from DataMiner 10.4.0/10.4.1 onwards.<!-- RN 37786 --> If you want to keep using this module, you need to enable it with the [*LegacyReportsAndDashboards* soft-launch option](xref:Overview_of_Soft_Launch_Options#legacyreportsanddashboards). Prior to this, starting from DataMiner 10.2.0/10.1.12, the legacy Dashboards module can optionally be disabled with this soft-launch option.
+> This page is no longer available from DataMiner 10.7.0/10.7.1 onwards.<!-- RN 47135+47136 --> Prior to this, starting from DataMiner 10.4.0/10.4.1, the legacy Dashboards module is already disabled by default, but it can still be enabled if necessary using the [*LegacyReportsAndDashboards* soft-launch option](xref:Overview_of_Soft_Launch_Options#legacyreportsanddashboards).<!-- RN 37786 -->
 
 ### AGGREGATION
 

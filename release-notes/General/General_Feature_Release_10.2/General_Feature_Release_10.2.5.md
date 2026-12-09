@@ -1,8 +1,9 @@
----
+﻿---
 uid: General_Feature_Release_10.2.5
+status: archived
 ---
 
-# General Feature Release 10.2.5
+# General Feature Release 10.2.5 [ARCHIVED]
 
 > [!NOTE]
 > For known issues with this version, refer to [Known issues](xref:Known_issues).
@@ -196,7 +197,7 @@ The token counters will be updated every 10 seconds.
 
 The DataMiner application framework allows you to create custom low-code applications that interact with data from a DataMiner System or an external source.
 
-These applications can be created on the root web page of a DataMiner System and can be organized into sections. To place an application in one or more specific sections, open the App.info.json file in the correct application folder (C:\\Skyline DataMiner\\applications\\APP_ID) and add the section names to the Sections array.
+These applications can be created on the root webpage of a DataMiner System and can be organized into sections. To place an application in one or more specific sections, open the App.info.json file in the correct application folder (C:\\Skyline DataMiner\\applications\\APP_ID) and add the section names to the Sections array.
 
 ##### Pages and panels
 
@@ -535,7 +536,7 @@ SLNet tried to load DataMinerInstallerCommunication.XmlSerializers
 When you exported GQI data from a table component to a CSV file, up to now, only the currently loaded page would get exported. From now on, all data in the table will be exported.
 
 > [!NOTE]
-> While the export operation is progress, an “exporting to CSV” notification will be shown in the bottom-right corner of the screen.
+> While the export operation is progress, an “exporting to CSV” notification will be shown in the lower-right corner of the screen.
 
 #### Memory leak in SLElement \[ID 32885\]
 

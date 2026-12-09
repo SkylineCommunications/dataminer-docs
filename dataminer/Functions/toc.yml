@@ -1,19 +1,4 @@
 items:
-  - name: Assistant
-    items:
-      - name: DataMiner Assistant DxM
-        topicUid: Assistant_DxM
-      - name: DataMiner Assistant app
-        topicUid: DataMinerAssistant
-        items:
-        - name: Context structure
-          topicUid: Assistant_Context
-        - name: Adding custom user context
-          topicUid: Assistant_UserContext
-      - name: Natural language to GQI
-        topicUid: NL2GQI
-      - name: Document Intelligence
-        topicUid: docintel
   - name: Augmented Operations
     topicUid: Overview_Augmented_Operations
     items:
@@ -156,6 +141,8 @@ items:
             topicUid: Manually_executing_a_script
           - name: Script execution options
             topicUid: Script_execution_options
+          - name: Script runners
+            topicUid: Script_Runners
       - name: Using C# code in automation scripts
         topicUid: Using_CSharp_code_in_Automation_scripts
         items:
@@ -205,6 +192,8 @@ items:
   - name: Business Intelligence
     topicUid: sla
     items:
+      - name: How SLA monitoring works
+        topicUid: How_SLA_monitoring_works
       - name: Creating an SLA
         items:
           - name: Creating a new SLA
@@ -293,6 +282,15 @@ items:
             topicUid: Grouping_alarms_in_Correlation_rules
       - name: Adding rule conditions in correlation rules
         topicUid: Adding_rule_conditions_in_Correlation_rules
+        items:
+          - name: Combining filter conditions
+            topicUid: Combining_filter_conditions
+          - name: Script condition format
+            topicUid: Condition_format
+          - name: Script condition functions
+            topicUid: Script_condition_functions
+          - name: Examples of script conditions
+            topicUid: Examples_of_script_conditions
       - name: Adding rule actions in correlation rules
         topicUid: Adding_rule_actions_in_Correlation_rules
         items:
@@ -302,6 +300,8 @@ items:
             topicUid: Creating_a_ticket
           - name: Escalating an event
             topicUid: Escalating_an_event
+          - name: Grouping alarms
+            topicUid: Grouping_Alarms
           - name: Triggering a correlated alarm
             topicUid: Triggering_a_correlated_alarm
           - name: Running an automation script from a correlation rule
@@ -318,15 +318,6 @@ items:
         items:
           - name: Responding to element timeouts using Correlation
             topicUid: Correlation_Tutorial_Element_Timeout
-      - name: Correlation rule syntax
-        topicUid: Correlation_rule_syntax
-        items:
-          - name: Condition format
-            topicUid: Condition_format
-          - name: Script condition functions
-            topicUid: Script_condition_functions
-          - name: Examples of script conditions
-            topicUid: Examples_of_script_conditions
       - name: Using correlation analyzers
         topicUid: Using_Correlation_analyzers
         items:
@@ -355,9 +346,86 @@ items:
             topicUid: Viewing_aggregation_information
           - name: Managing aggregation rules
             topicUid: Managing_aggregation_rules
-  - name: Dashboards and Low-Code Apps
+  - name: Dashboards and Apps
     topicUid: Dashboards_and_Low_Code_Apps
     items:
+      - name: DataMiner Apps
+        topicUid: DataMiner_Apps
+        items:
+          - name: Creating apps
+            topicUid: Creating_an_app
+          - name: Uploading and publishing apps
+            topicUid: Uploading_and_publishing_an_app
+          - name: Configuring app security
+            topicUid: LowCodeApps_security_config
+          - name: Organizing the apps on the landing page in sections
+            topicUid: LowCodeApps_organizing_landing_page
+          - name: Low-Code Apps
+            topicUid: Application_framework
+            items:
+              - name: Overview of the Low-Code Apps UI
+                topicUid: LCA_UI
+              - name: Creating apps
+                topicUid: Creating_custom_apps
+              - name: Editing an app
+                topicUid: Editing_custom_apps
+              - name: Configuring apps
+                items:
+                  - name: Configuring the app layout
+                    topicUid: LowCodeApps_Layout
+                  - name: Configuring an app page
+                    topicUid: LowCodeApps_page_config
+                  - name: Configuring an app panel
+                    topicUid: LowCodeApps_panel_config
+                  - name: Changing app settings
+                    topicUid: Changing_low-code_app_settings
+                  - name: Configuring the app header bar
+                    topicUid: LowCodeApps_header_config
+                  - name: Configuring app events
+                    topicUid: LowCodeApps_event_config
+              - name: Retrieving an earlier app version
+                topicUid: LowCodeApps_earlier_version
+              - name: Deleting an app
+                topicUid: Deleting_custom_apps
+              - name: Configuring app actions and behavior via the URL
+                topicUid: Configuring_app_actions_and_behavior_via_URL
+              - name: Tutorials
+                topicUid: Tutorial_Apps
+                items:
+                  - name: Creating and publishing an app
+                    topicUid: Tutorial_Apps_Creating_And_Publishing
+                  - name: Editing an existing app
+                    topicUid: Tutorial_Apps_Edit_Existing_App
+                  - name: Managing the pages in an app
+                    topicUid: Tutorial_Apps_Managing_Pages
+                  - name: Creating and showing a panel
+                    topicUid: Tutorial_Apps_Panel
+                  - name: Using a header bar
+                    topicUid: Tutorial_Apps_Headerbar
+                  - name: Running a script when a page opens
+                    topicUid: Tutorial_Apps_Script_Upon_Page_Load
+                  - name: Chaining actions
+                    topicUid: Tutorial_Apps_Chaining_Actions
+                  - name: Using the stepper component in a low-code app
+                    topicUid: TutorialStepper
+                  - name: Styling a table component
+                    topicUid: Tutorial_Apps_Style_A_Table
+                  - name: Using the maps component in a low-code app
+                    topicUid: MapsTutorial
+                  - name: Getting started with the grid component
+                    topicUid: Tutorial_Apps_Grid
+                  - name: Leveraging feeds in a web component
+                    topicUid: Tutorial_Dashboards_Feeds_Web_Component
+                  - name: Creating a visually appealing and user-friendly low-code app
+                    topicUid: Tutorial_App_Design
+                  - name: Using flows in a low-code app
+                    topicUid: Tutorial_Apps_Flows
+                  - name: Using variables in a low-code app
+                    topicUid: Tutorial_Apps_Variables
+                  - name: Creating a custom event scheduler low-code app
+                    topicUid: Tutorial_Custom_Event_Scheduler_LCA
+                  - name: Visualizing the Starlink location history in DataMiner
+                    topicUid: Tutorial_Visualizing_Starlink_Location_History_in_DataMiner
       - name: Dashboards app
         topicUid: newR_D
         items:
@@ -410,267 +478,217 @@ items:
                 topicUid: Creating_a_parameter_table_connected_to_an_element_feed
               - name: Creating an alarm dashboard for a daily DMS health check
                 topicUid: Tutorial_Alarm_Dashboard_for_your_daily_DMS_health_check
-      - name: Low-Code Apps
-        topicUid: Application_framework
+      - name: Shared dashboard and low-code app features
         items:
-          - name: Overview of the Low-Code Apps UI
-            topicUid: LCA_UI
-          - name: Creating apps
-            topicUid: Creating_custom_apps
-          - name: Editing an app
-            topicUid: Editing_custom_apps
-          - name: Configuring apps
+          - name: Configuring components
+            topicUid: Configuring_components
             items:
-              - name: Configuring the app layout
-                topicUid: LowCodeApps_Layout
-              - name: Configuring an app page
-                topicUid: LowCodeApps_page_config
-              - name: Configuring an app panel
-                topicUid: LowCodeApps_panel_config
-              - name: Changing app settings
-                topicUid: Changing_low-code_app_settings
-              - name: Configuring the app header bar
-                topicUid: LowCodeApps_header_config
-              - name: Configuring app events
-                topicUid: LowCodeApps_event_config
-              - name: Configuring app security
-                topicUid: LowCodeApps_security_config
-              - name: Organizing the apps on the landing page in sections
-                topicUid: LowCodeApps_organizing_landing_page
-          - name: Retrieving an earlier app version
-            topicUid: LowCodeApps_earlier_version
-          - name: Deleting an app
-            topicUid: Deleting_custom_apps
-          - name: Configuring app actions and behavior via the URL
-            topicUid: Configuring_app_actions_and_behavior_via_URL
-          - name: Tutorials
-            topicUid: Tutorial_Apps
+              - name: Applying a visualization
+                topicUid: Apply_Visualization
+              - name: Adding data to a component
+                topicUid: Adding_data_to_component
+              - name: Customizing the component layout
+                topicUid: Customize_Component_Layout
+              - name: Dynamically referencing data in text
+                topicUid: Dynamically_Referencing_Data_in_Text
+              - name: Using the Template Editor
+                topicUid: Template_Editor
+              - name: Deleting a component
+                topicUid: Delete_Component
+          - name: Available visualizations
+            topicUid: Available_visualizations
             items:
-              - name: Creating and publishing an app
-                topicUid: Tutorial_Apps_Creating_And_Publishing
-              - name: Editing an existing app
-                topicUid: Tutorial_Apps_Edit_Existing_App
-              - name: Managing the pages in an app
-                topicUid: Tutorial_Apps_Managing_Pages
-              - name: Creating and showing a panel
-                topicUid: Tutorial_Apps_Panel
-              - name: Using a header bar
-                topicUid: Tutorial_Apps_Headerbar
-              - name: Running a script when a page opens
-                topicUid: Tutorial_Apps_Script_Upon_Page_Load
-              - name: Chaining actions
-                topicUid: Tutorial_Apps_Chaining_Actions
-              - name: Using the stepper component in a low-code app
-                topicUid: TutorialStepper
-              - name: Styling a table component
-                topicUid: Tutorial_Apps_Style_A_Table
-              - name: Using the maps component in a low-code app
-                topicUid: MapsTutorial
-              - name: Getting started with the grid component
-                topicUid: Tutorial_Apps_Grid
-              - name: Leveraging feeds in a web component
-                topicUid: Tutorial_Dashboards_Feeds_Web_Component
-              - name: Creating a visually appealing and user-friendly low-code app
-                topicUid: Tutorial_App_Design
-              - name: Using flows in a low-code app
-                topicUid: Tutorial_Apps_Flows
-              - name: Using variables in a low-code app
-                topicUid: Tutorial_Apps_Variables
-              - name: Creating a custom event scheduler low-code app
-                topicUid: Tutorial_Custom_Event_Scheduler_LCA
-              - name: Visualizing the Starlink location history in DataMiner
-                topicUid: Tutorial_Visualizing_Starlink_Location_History_in_DataMiner
-      - name: Configuring components
-        topicUid: Configuring_components
-        items:
-          - name: Applying a visualization
-            topicUid: Apply_Visualization
-          - name: Adding data to a component
-            topicUid: Adding_data_to_component
-          - name: Customizing the component layout
-            topicUid: Customize_Component_Layout
-          - name: Dynamically referencing data in text
-            topicUid: Dynamically_Referencing_Data_in_Text
-          - name: Using the Template Editor
-            topicUid: Template_Editor
-          - name: Deleting a component
-            topicUid: Delete_Component
-      - name: Available visualizations
-        topicUid: Available_visualizations
-        items:
-          - name: General
-            items:
-              - name: Block
-                topicUid: DashboardBlock
-              - name: Button
-                topicUid: DashboardButton
-              - name: Button panel
-                topicUid: DashboardButtonPanel
-              - name: Form
-                topicUid: DashboardForm
-              - name: Text
-                topicUid: DashboardText
-              - name: Image
-                topicUid: DashboardImage
-              - name: Icon
-                topicUid: DashboardIcon
-              - name: Generic map
-                topicUid: DashboardGenericMap
-              - name: Clock (digital)
-                topicUid: DashboardClockDigital
-              - name: Clock (analog)
-                topicUid: DashboardClockAnalog
-              - name: Group
-                topicUid: DashboardGroup
-              - name: Maps
-                topicUid: DashboardMaps
-              - name: Query filter
-                topicUid: DashboardQueryFilter
-              - name: Stepper
-                topicUid: DashboardStepper
-              - name: Trigger
-                topicUid: DashboardTrigger
-              - name: Web
-                topicUid: DashboardWeb
-              - name: Time range
-                topicUid: DashboardTimeRange
-          - name: States and values
-            items:
-              - name: State
-                topicUid: DashboardState
-              - name: Progress bar
-                topicUid: DashboardProgressBar
-              - name: Gauge
-                topicUid: DashboardGauge
-              - name: Ring
-                topicUid: DashboardRing
-              - name: State timeline
-                topicUid: DashboardStateTimeline
-          - name: Tables
-            items:
-              - name: Parameter table
-                topicUid: DashboardParameterTable
-              - name: Alarm table
-                topicUid: DashboardAlarmTable
-              - name: Pivot table
-                topicUid: DashboardPivotTable
-              - name: Table
-                topicUid: DashboardTable
+              - name: General
                 items:
-                  - name: Filtering table content
-                    topicUid: Filtering_Table_Content
-          - name: Charts
+                  - name: Block
+                    topicUid: DashboardBlock
+                  - name: Button
+                    topicUid: DashboardButton
+                  - name: Button panel
+                    topicUid: DashboardButtonPanel
+                  - name: Form
+                    topicUid: DashboardForm
+                  - name: Text
+                    topicUid: DashboardText
+                  - name: Image
+                    topicUid: DashboardImage
+                  - name: Icon
+                    topicUid: DashboardIcon
+                  - name: Generic map
+                    topicUid: DashboardGenericMap
+                  - name: Clock (digital)
+                    topicUid: DashboardClockDigital
+                  - name: Clock (analog)
+                    topicUid: DashboardClockAnalog
+                  - name: Group
+                    topicUid: DashboardGroup
+                  - name: Maps
+                    topicUid: DashboardMaps
+                  - name: Query filter
+                    topicUid: DashboardQueryFilter
+                  - name: Stepper
+                    topicUid: DashboardStepper
+                  - name: Trigger
+                    topicUid: DashboardTrigger
+                  - name: Web
+                    topicUid: DashboardWeb
+                  - name: Time range
+                    topicUid: DashboardTimeRange
+              - name: States and values
+                items:
+                  - name: State
+                    topicUid: DashboardState
+                  - name: Progress bar
+                    topicUid: DashboardProgressBar
+                  - name: Gauge
+                    topicUid: DashboardGauge
+                  - name: Ring
+                    topicUid: DashboardRing
+                  - name: State timeline
+                    topicUid: DashboardStateTimeline
+              - name: Tables
+                items:
+                  - name: Parameter table
+                    topicUid: DashboardParameterTable
+                  - name: Alarm table
+                    topicUid: DashboardAlarmTable
+                  - name: Pivot table
+                    topicUid: DashboardPivotTable
+                  - name: Table
+                    topicUid: DashboardTable
+                    items:
+                      - name: Filtering table content
+                        topicUid: Filtering_Table_Content
+              - name: Charts
+                items:
+                  - name: Column & Bar chart
+                    topicUid: ColumnAndBarChart
+                  - name: Line & area chart
+                    topicUid: LineAndAreaChart
+                  - name: Pie & donut chart
+                    topicUid: PieAndDonutChart
+              - name: Other
+                items:
+                  - name: Assistant chat
+                    topicUid: DashboardAssistantChat
+                  - name: Timeline
+                    topicUid: DashboardTimeline
+                  - name: List
+                    topicUid: DashboardList
+                  - name: EPM picker
+                    topicUid: DashboardEPMPicker
+                  - name: Grid
+                    topicUid: DashboardGrid
+                  - name: Interactive automation script
+                    topicUid: InteractiveAutomationScript
+                  - name: Node edge graph
+                    topicUid: DashboardNodeEdgeGraph
+                  - name: Parameter page
+                    topicUid: DashboardParameterPage
+                  - name: Service definition
+                    topicUid: DashboardServiceDefinition
+                  - name: Spectrum Analyzer
+                    topicUid: DashboardSpectrumAnalyzer
+                  - name: Visual Overview
+                    topicUid: DashboardVisualOverview
+                  - name: Tree
+                    topicUid: DashboardTree
+                  - name: Parameter picker
+                    topicUid: DashboardParameterPicker
+                  - name: Trend statistics
+                    topicUid: DashboardTrendStatistics
+              - name: Feeds
+                topicUid: Feeds
+              - name: Basic controls
+                items:
+                  - name: Dropdown
+                    topicUid: DashboardDropdown
+                  - name: Numeric input
+                    topicUid: DashboardNumericInput
+                  - name: Rich text input
+                    topicUid: RichTextInput
+                  - name: Search input
+                    topicUid: DashboardSearchInput
+                  - name: Text input
+                    topicUid: DashboardTextInput
+                  - name: Time range
+                    topicUid: TimeRange
+                  - name: Toggle
+                    topicUid: Toggle
+          - name: Available data types
+            topicUid: Available_Data_Types
             items:
-              - name: Column & Bar chart
-                topicUid: ColumnAndBarChart
-              - name: Line & area chart
-                topicUid: LineAndAreaChart
-              - name: Pie & donut chart
-                topicUid: PieAndDonutChart
-          - name: Other
-            items:
-              - name: Timeline
-                topicUid: DashboardTimeline
-              - name: List
-                topicUid: DashboardList
-              - name: EPM picker
-                topicUid: DashboardEPMPicker
-              - name: Grid
-                topicUid: DashboardGrid
-              - name: Interactive automation script
-                topicUid: InteractiveAutomationScript
-              - name: Node edge graph
-                topicUid: DashboardNodeEdgeGraph
-              - name: Parameter page
-                topicUid: DashboardParameterPage
-              - name: Service definition
-                topicUid: DashboardServiceDefinition
-              - name: Spectrum Analyzer
-                topicUid: DashboardSpectrumAnalyzer
-              - name: Visual Overview
-                topicUid: DashboardVisualOverview
-              - name: Tree
-                topicUid: DashboardTree
-              - name: Parameter picker
-                topicUid: DashboardParameterPicker
-              - name: Trend statistics
-                topicUid: DashboardTrendStatistics
-          - name: Feeds
-            topicUid: Feeds
-          - name: Basic controls
-            items:
-              - name: Dropdown
-                topicUid: DashboardDropdown
-              - name: Numeric input
-                topicUid: DashboardNumericInput
-              - name: Search input
-                topicUid: DashboardSearchInput
-              - name: Text input
-                topicUid: DashboardTextInput
-              - name: Time range
-                topicUid: TimeRange
-              - name: Toggle
-                topicUid: Toggle
-      - name: Available data types
-        topicUid: Available_Data_Types
-        items:
-          - name: Booking data
-            topicUid: Booking_Data
-          - name: Component data
-            topicUid: Component_Data
-          - name: Element data
-            topicUid: Element_Data
-          - name: Flows
-            topicUid: Using_flows
-            items:
-              - name: Configuring a flow
-                topicUid: Configuring_a_flow
-              - name: Flow operators
-                topicUid: Flow_operators
-          - name: Index data
-            topicUid: Index_Data
-          - name: Object manager definition data
-            topicUid: Object_Manager_Definition_Data
-          - name: Object manager instance data
-            topicUid: Object_Manager_Instance_Data
-          - name: Parameter table filters
-            topicUid: Parameter_Table_Filters
-          - name: Parameter data
-            topicUid: Parameter_Data
-          - name: Profile parameter data
-            topicUid: Profile_Parameter_Data
-          - name: Protocol data
-            topicUid: Protocol_Data
-          - name: Query data
-            topicUid: Query_Data
-          - name: Redundancy group data
-            topicUid: Redundancy_Group_Data
-          - name: Resource data
-            topicUid: Resource_Data
-          - name: Service definition data
-            topicUid: Service_Definition_Data
-          - name: Service data
-            topicUid: Service_Data
-          - name: Spectrum buffer data
-            topicUid: Spectrum_Buffer_Data
-          - name: Spectrum preset data
-            topicUid: Spectrum_Preset_Data
-          - name: URL data
-            topicUid: URL_data
-          - name: Variables
-            topicUid: Variables
-          - name: View data
-            topicUid: View_Data
-      - name: Specifying data input in a dashboard or app URL
-        topicUid: Specifying_data_input_in_a_URL
+              - name: Booking data
+                topicUid: Booking_Data
+              - name: Component data
+                topicUid: Component_Data
+              - name: Element data
+                topicUid: Element_Data
+              - name: Flows
+                topicUid: Using_flows
+                items:
+                  - name: Configuring a flow
+                    topicUid: Configuring_a_flow
+                  - name: Flow operators
+                    topicUid: Flow_operators
+              - name: Index data
+                topicUid: Index_Data
+              - name: Object manager definition data
+                topicUid: Object_Manager_Definition_Data
+              - name: Object manager instance data
+                topicUid: Object_Manager_Instance_Data
+              - name: Parameter table filters
+                topicUid: Parameter_Table_Filters
+              - name: Parameter data
+                topicUid: Parameter_Data
+              - name: Profile parameter data
+                topicUid: Profile_Parameter_Data
+              - name: Protocol data
+                topicUid: Protocol_Data
+              - name: Query data
+                topicUid: Query_Data
+              - name: Redundancy group data
+                topicUid: Redundancy_Group_Data
+              - name: Resource data
+                topicUid: Resource_Data
+              - name: Service definition data
+                topicUid: Service_Definition_Data
+              - name: Service data
+                topicUid: Service_Data
+              - name: Spectrum buffer data
+                topicUid: Spectrum_Buffer_Data
+              - name: Spectrum preset data
+                topicUid: Spectrum_Preset_Data
+              - name: URL data
+                topicUid: URL_data
+              - name: Variables
+                topicUid: Variables
+              - name: View data
+                topicUid: View_Data
+          - name: Specifying data input in a dashboard or low-code app URL
+            topicUid: Specifying_data_input_in_a_URL
+          - name: Logging
+            topicUid: Dashboards_and_Low_Code_Apps_Logging
+          - name: Style guide
+            topicUid: LCA_Style_guide
       - name: Generic Query Interface (GQI)
         items:
           - name: About the Generic Query Interface
             topicUid: About_GQI
           - name: GQI DxM
             topicUid: GQI_DxM
-          - name: Creating a GQI query
-            topicUid: Creating_GQI_query
+          - name: Working with GQI queries
+            items:
+              - name: Creating a query
+                topicUid: Creating_GQI_query
+              - name: Duplicating a query
+                topicUid: Duplicating_a_query
+              - name: Exporting a query
+                topicUid: Exporting_a_query
+              - name: Importing a query
+                topicUid: Importing_a_query
+              - name: Generating a GQI query with natural language
+                topicUid: Generating_a_GQI_query_with_natural_language
           - name: Query data sources
             topicUid: Query_data_sources
             items:
@@ -698,8 +716,8 @@ items:
                 topicUid: Get_parameter_table_by_ID
               - name: Get parameter relations
                 topicUid: Get_parameter_relations
-              - name: Get parameters for element where
-                topicUid: Get_parameters_for_element_where
+              - name: Get parameters for elements where
+                topicUid: Get_parameters_for_elements_where
               - name: Get profile instances
                 topicUid: Get_profile_instances
               - name: Get relational anomalies
@@ -741,12 +759,6 @@ items:
             topicUid: GQI_Logging
           - name: Query updates
             topicUid: Query_updates
-          - name: Importing a query
-            topicUid: Importing_a_query
-      - name: Logging
-        topicUid: Dashboards_and_Low_Code_Apps_Logging
-      - name: Style guide
-        topicUid: LCA_Style_guide
       - name: Frequently asked questions
         topicUid: Dashboards_and_Low_Code_Apps_FAQ
   - name: DMS Dashboards (legacy)
@@ -870,6 +882,9 @@ items:
             topicUid: DomBehaviorDefinition
       - name: DOM helper class
         topicUid: DomHelper_class
+        items:
+          - name: CRUD methods
+            topicUid: DOM_helper_crud_methods
       - name: DOM module settings
         topicUid: DOM_ModuleSettings
         items:
@@ -971,6 +986,36 @@ items:
             topicUid: DOM_Remove_FieldDescriptor_Definition
           - name: Generating code with the DOM Editor
             topicUid: DOM_Generating_code_with_the_DOM_editor
+  - name: DataMiner Edge
+    topicUid: DataMiner_Edge
+    items:
+      - name: Installing the EdgeManager DxM
+        topicUid: Installing_EdgeManager_DxM
+      - name: Edge Nodes
+        items:
+          - name: About Edge Nodes
+            topicUid: About_Edge_Nodes
+          - name: Installing an Edge Node
+            topicUid: Installing_an_Edge_Node
+            items:
+              - name: Installing on Windows
+                topicUid: Installing_an_Edge_Node_on_Windows
+              - name: Installing on Linux
+                topicUid: Installing_an_Edge_Node_on_Linux
+      - name: Edge Gateways
+        items:
+          - name: About Edge Gateways
+            topicUid: About_Edge_Gateways
+          - name: Getting started
+            topicUid: Getting_started_with_Edge_Gateways
+          - name: Troubleshooting
+            topicUid: Troubleshooting_Edge_Gateways
+  - name: Element Connections
+    items:
+    - name: About the Element Connections module
+      topicUid: Element_Connections_module
+    - name: Configuring virtual elements
+      topicUid: Configuring_virtual_elements
   - name: Experience and Performance Management (EPM)
     topicUid: EPM
     items:
@@ -999,6 +1044,49 @@ items:
         items:
           - name: Getting started with EPM
             topicUid: EPM_Introduction_Tutorial
+  - name: DataMiner Intelligence
+    items:
+      - name: About DataMiner Intelligence
+        topicUid: DataMiner_Intelligence
+      - name: Getting started with DataMiner Intelligence
+        topicUid: Intelligence_Getting_Started
+      - name: DataMiner Assistant app
+        topicUid: Intelligence_Assistant_app
+      - name: DataMiner Assistant for Microsoft 365
+        topicUid: Intelligence_Assistant_M365
+      - name: Agents
+        topicUid: Intelligence_Agents
+        items:
+        - name: Native agents
+          items:
+          - name: Insights agent
+            topicUid: Intelligence_InsightsAgent
+          - name: Documentation agent
+            topicUid: Intelligence_DocumentationAgent
+        - name: Specialized agents
+          topicUid: Intelligence_Specialized_Agents
+      - name: Skills
+        topicUid: Intelligence_Skills
+      - name: Tools
+        topicUid: Intelligence_Tools
+        items:
+        - name: Data tools
+          topicUid: Intelligence_DataTools
+          items:
+          - name: Native data tools
+            topicUid: Intelligence_native_data_tools
+          - name: Custom data tools
+            topicUid: Intelligence_custom_data_tools
+        - name: Script tools
+          topicUid: Intelligence_ScriptTools
+      - name: Natural language to GQI
+        topicUid: Intelligence_NL2GQI
+      - name: Document Intelligence
+        topicUid: docintel
+      - name: Data privacy and security
+        topicUid: Intelligence_Data_Privacy_Security
+      - name: FAQ
+        topicUid: Intelligence_FAQ
   - name: Inventory & Asset Management
     items:
       - name: About DataMiner Inventory & Asset Management
@@ -1294,14 +1382,6 @@ items:
         items:
         - name: Scheduler data storage
           topicUid: SchedulerDataStorage
-  - name: Site Manager
-    items:
-    - name: About Site Manager
-      topicUid: SiteManagerOverview
-    - name: Getting started
-      topicUid: SiteManagerGettingStarted
-    - name: Troubleshooting
-      topicUid: SiteManagerTroubleshooting
   - name: Spectrum Analysis
     topicUid: SpectrumAnalysis
     items:
@@ -1444,6 +1524,8 @@ items:
     items:
       - name: About Visual Overview
         topicUid: About_Visual_Overview
+      - name: Configuring the Visio drawing theme
+        topicUid: Configuring_Visio_drawing_theme
       - name: Managing Visio files linked to protocols
         topicUid: Managing_Visio_files_linked_to_protocols
       - name: Setting the active Visio file for an element, service, or view
@@ -1452,5 +1534,4 @@ items:
         topicUid: Visual_overview_page_priority
       - name: Cleaning up unused Visio files
         topicUid: Cleaning_up_unused_Visio_files
-
 

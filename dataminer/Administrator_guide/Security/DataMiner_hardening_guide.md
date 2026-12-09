@@ -1,6 +1,6 @@
 ---
 uid: DataMiner_hardening_guide
-description: This guide will give you a comprehensive overview to help you make the necessary changes to secure your DataMiner System as much as possible.
+description: "Follow this DataMiner hardening guide to update systems, run BPA security tests, secure communications, and strengthen web and operating system protection."
 keywords: hardening, hardening guide, security
 ---
 
@@ -40,13 +40,16 @@ After you have run a BPA test, it will provide an overview of the detected issue
 
 ### Secure Cube-server communication
 
-From DataMiner 10.5.10/10.6.0 onwards<!-- RN 43260 -->, Cube uses gRPC by default to communicate with DataMiner, which means no further action is needed to secure this communication.
+By default, the latest Cube versions use gRPC over HTTPS to communicate with DataMiner, which means no further action is needed to secure this communication.
 
-However, prior to this or when manually configured to do so, Cube uses .NET Remoting to communicate with DataMiner. This communication is encrypted using the Rijndael algorithm using a 256-bit key, which is negotiated over a 1024-bit RSA encrypted communication channel. However, .NET Remoting is a legacy technology and is widely considered insecure. Therefore, starting from DataMiner 10.3.2/10.3.0, we recommend that you manually enable gRPC for the client-server connection.
+In older versions, .NET Remoting may still be used. This communication is encrypted using the Rijndael algorithm using a 256-bit key, which is negotiated over a 2048-bit RSA encrypted communication channel. However, .NET Remoting is a legacy technology and is widely considered insecure, so we highly recommend that you ensure gRPC is used instead.
 
-From DataMiner 10.5.0 [CU12]/10.6.0/10.6.3 onwards<!--RN 44547-->, when Cube connects to a DMA that is [connected to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud) (i.e., a DMA of which the hostname ends with `.dataminer.services`), gRPC is always used, even if Cube has been manually configured to use .NET Remoting.
+The following behavior applies across the different DataMiner versions:
 
-To manually enable gRPC for the client-server connection, edit the *ConnectionSettings.txt* file on each DataMiner Agent. For detailed information, refer to [ConnectionSettings.txt](xref:ConnectionSettings_txt).
+- Starting from DataMiner 10.7.0/10.7.1<!-- RN 47004 -->, only gRPC can be used.
+- Starting from DataMiner 10.5.0 [CU12]/10.6.0/10.6.3<!--RN 44547-->, when Cube connects to a DMA that is [connected to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud) (i.e., a DMA of which the hostname ends with `.dataminer.services`), gRPC is always used, even if a different connection type has been specified in the Cube settings.
+- Starting from DataMiner 10.5.10/10.6.0, Cube uses gRPC over HTTPS by default to communicate with DataMiner, but a different connection type may still be specified in the Cube settings.
+- For older DataMiner versions, starting from DataMiner 10.3.2/10.3.0, we recommend that you manually enable gRPC for the client-server connection. To do so, edit the *ConnectionSettings.txt* file on each DataMiner Agent. For detailed information, refer to [ConnectionSettings.txt](xref:ConnectionSettings_txt).
 
 > [!IMPORTANT]
 > To use gRPC, your DMAs must use HTTPS connections. If this is not the case yet, make sure to [set up HTTPS](xref:Setting_up_HTTPS_on_a_DMA) first.
@@ -58,27 +61,28 @@ To manually enable gRPC for the client-server connection, edit the *ConnectionSe
 
 #### gRPC
 
-From DataMiner 10.5.10/10.6.0 onwards<!-- RN 43506 -->, gRPC is used by default for communication between DataMiner Agents, which means no further action is needed to secure this communication.
+By default, gRPC is used for communication between DataMiner Agents running recent DataMiner versions, which means no further action is needed to secure this communication.
 
-In earlier DataMiner versions or when manually configured, .NET Remoting is used instead. However, from DataMiner 10.3.2/10.3.0 onwards, we recommend enabling gRPC for the inter-DMA communication.
+In earlier versions, .NET Remoting may still be used. However, .NET Remoting is a legacy technology and is widely considered insecure, so we highly recommend that you ensure gRPC is used instead.
 
-To enable gRPC for the communication between DataMiner Agents in a cluster, add [redirects in DMS.xml](xref:DMS_xml#redirects-subtag) or, from **10.3.6/10.3.0 [CU3] onwards**, disable .NET Remoting completely in [MaintenanceSettings.xml](xref:Configuration_of_DataMiner_processes#disabling-net-remoting).
+The following behavior applies across the different DataMiner versions:
+
+- Starting from DataMiner 10.7.0/10.7.1<!-- RN 47004 -->, only gRPC can be used.
+- Starting from DataMiner 10.5.10/10.6.0<!-- RN 43506 -->, gRPC is used by default for communication between DataMiner Agents.
+- Starting from DataMiner 10.3.2/10.3.0, gRPC can be enabled manually for inter-DMA communication but .NET Remoting is still used by default. We highly recommend enabling gRPC by adding [redirects in DMS.xml](xref:DMS_xml#redirects-subtag) or, from **10.3.6/10.3.0 [CU3] onwards**, disabling .NET Remoting completely in [MaintenanceSettings.xml](xref:Configuration_of_DataMiner_processes#disabling-net-remoting).
 
 > [!NOTE]
 > Prior to DataMiner 10.5.10/10.6.0, the gRPC connection feature is still a beta feature, which means you may still encounter issues and the connection might still be less stable than with .NET Remoting.
 
 #### NATS
 
-By default, NATS does not employ TLS encryption, leaving communication susceptible to eavesdropping. Consequently, we strongly recommend [enabling TLS encryption for enhanced security within your NATS cluster](xref:Security_NATS).
+If you are using a DataMiner version prior to DataMiner 10.6.0/10.6.1, and your system has not yet been [migrated to BrokerGateway](xref:BrokerGateway_Migration), NATS does not employ TLS encryption by default, leaving communication susceptible to eavesdropping. Consequently, in that case we strongly recommend [enabling TLS encryption for enhanced security within your NATS cluster](xref:Security_NATS).
 
-> [!NOTE]
-> When DataMiner is installed with the [v10.5 installer](xref:Installing_DM_using_the_DM_installer), TLS is by default enabled and configured for NATS.
+This does not apply for systems that have been migrated to BrokerGateway, which includes any systems running DataMiner 10.6.0/10.6.1 or higher or systems installed using the [v10.5 installer](xref:Installing_DM_using_the_DM_installer), as TLS is configured automatically in the BrokerGateway-managed NATS solution.
 
 ### Disable legacy components
 
-DataMiner has some components that are considered legacy. They are still around to support existing setups that depend on them, but if you have a new setup or you want to secure your existing setup, we recommend disabling them. Currently we recommend disabling the *Annotations* component, the legacy *Reports and Dashboards* component, and the v0 api.
-
-#### Annotations and legacy Reports and Dashboards
+DataMiner has some components that are considered legacy. They are still around to support existing setups that depend on them, but if you have a new setup or you want to secure your existing setup, we recommend disabling them. Currently we recommend disabling the *Annotations* component and the legacy *Reports and Dashboards* component.
 
 To disable both the *Annotations* component and the legacy *Reports and Dashboards* component:
 
@@ -95,19 +99,6 @@ To disable both the *Annotations* component and the legacy *Reports and Dashboar
 
 > [!NOTE]
 > The legacy *Annotations* and *Reports and Dashboards* modules are disabled by default as from DataMiner versions 10.4.0/10.4.1.
-
-#### v0 API
-
-To disable the v0 API:
-
-1. Open the file `C:\Skyline DataMiner\Webpages\API\Web.config`.
-
-1. Add the tag `<add key="enableLegacyV0Interface" value="false"/>` tag under `<appSettings>`, and save the file.
-
-1. Restart IIS.
-
-> [!NOTE]
-> The v0 API is disabled by default as from DataMiner versions 10.2.0/10.1.6. It is not possible to enable the v0 API when your DMS is connected to dataminer.services.
 
 ## DataMiner Webpages hardening
 
@@ -184,7 +175,7 @@ On DataMiner versions installed using the **DataMiner Installer v10.2**, the Dat
 - TCP 9042: Cassandra (client-server communication)
 
   > [!NOTE]
-  > This rule and the one above for TCP 7000 only apply when the DataMiner System uses a Cassandra database that is installed on the same machine as DataMiner. If Cassandra is configured to use TLS, port 7001 and 9142 are used instead. For detailed information on securing Cassandra, refer to [secure self-managed storage](#secure-self-managed-dataminer-storage).
+  > This rule and the one above for TCP 7000 only apply when the DataMiner System uses a Cassandra database that is installed on the same machine as DataMiner. If Cassandra is configured to use TLS, port 7001 is used instead. For detailed information on securing Cassandra, refer to [secure self-managed storage](#secure-self-managed-dataminer-storage).
 
 - TCP 9200: Elasticsearch (client-server communication)
 
@@ -231,7 +222,7 @@ On DataMiner versions installed using the **DataMiner Installer v10.0 (or older)
 - TCP 9042: Cassandra (client-server communication)
 
   > [!NOTE]
-  > This rule and the one above for TCP 7000 only apply when the DataMiner System uses a Cassandra database that is installed on the same machine as DataMiner. If Cassandra is configured to use TLS, port 7001 and 9142 are used instead. For detailed information on securing Cassandra, refer to [secure self-managed storage](#secure-self-managed-dataminer-storage).
+  > This rule and the one above for TCP 7000 only apply when the DataMiner System uses a Cassandra database that is installed on the same machine as DataMiner. If Cassandra is configured to use TLS, port 7001 is used instead. For detailed information on securing Cassandra, refer to [secure self-managed storage](#secure-self-managed-dataminer-storage).
 
 - TCP 9200: Elasticsearch (client-server communication)
 

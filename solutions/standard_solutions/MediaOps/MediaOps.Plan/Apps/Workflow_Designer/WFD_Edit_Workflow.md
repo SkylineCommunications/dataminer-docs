@@ -1,5 +1,6 @@
 ---
 uid: WFD_Edit_Workflow
+description: "Edit a workflow by clicking the pencil icon for that workflow on the Home page of the Workflow Designer app."
 ---
 
 # Editing a workflow
@@ -41,13 +42,11 @@ To edit the general workflow settings, click the pencil icon next to the title o
 
 ![The pencil icon to edit the general workflow settings](~/solutions/images/Workflow_Designer_Edit_Workflow.png)
 
-You will then be able to adjust the name and description of the workflow, configure its pre-roll and post-roll time, set its priority, and indicate whether it should be considered a favorite.
+You will then be able to adjust the name and description of the workflow, select its job type (which will be inherited by jobs created from this workflow)<!-- RN 46347 -->, configure its pre-roll and post-roll time, set its priority, and indicate whether it should be considered a favorite.
 
 ### Configuring the workflow orchestration settings
 
-To edit the workflow orchestration settings, click the cogwheel next to the title of the workflow section.
-
-<!-- TODO: Add info on orchestration settings -->
+To edit the workflow orchestration settings, click the cogwheel next to the title of the workflow section. This opens the [Scheduling configuration](xref:MO_Scheduling_Configuration) dialog at the workflow (global) level, which allows you to define the required capabilities, capacities, configurations, and automated actions that apply to the workflow as a whole.
 
 ![The cogwheel icon to edit the workflow orchestration settings](~/solutions/images/Workflow_Designer_Configure_Workflow.png)
 
@@ -81,13 +80,13 @@ If you have already customized a node (e.g., configuration, properties, etc.), b
 
 To do so, select the node and click *Swap To Pool* or *Swap to Resource*, depending on whether you want to swap it to another pool or resource, and then select the pool or resource to swap to.
 
+If the new pool has a different scheduling configuration, you will be prompted to choose whether to **Keep** the node's current configuration and automated actions, or **Revert** them to match the new pool.<!-- RN 45924 -->
+
 ![Buttons to swap the selected node to another pool or resource](~/solutions/images/Workflow_Designer_Swap_Node.png)
 
 ### Configuring the node orchestration settings
 
-To edit the node orchestration settings, select the node and click the *Configure* button.
-
-<!-- TODO: Add info on orchestration settings -->
+To edit the node orchestration settings, select the node and click the *Configure* button. This opens the [Scheduling configuration](xref:MO_Scheduling_Configuration) dialog, which allows you to define the required capabilities, capacities, and configurations for the node, as well as automated actions.
 
 ![Button to configure the orchestration settings of the selected node](~/solutions/images/Workflow_Designer_Configure_Node.png)
 
@@ -130,6 +129,11 @@ To insert a node between two already connected nodes, select the connection and 
 ### Editing the general connection settings
 
 To edit the general settings of a connection, select the connection and click the *Edit* button.
+
+When configuring level connections between nodes, you can select one of two options:<!-- RN 45884 -->
+
+- **All**: Connects all levels straight (for example, Audio1 to Audio1, Audio2 to Audio2).
+- **Shuffle**: Defines a custom shuffle by selecting the source level per destination level.
 
 ![Button to edit the settings of the selected connection](~/solutions/images/Workflow_Designer_Edit_Connection.png)
 

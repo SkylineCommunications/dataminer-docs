@@ -1,6 +1,7 @@
 ---
 uid: DOM_Altering_values_of_a_DomInstance
 ---
+
 # Altering and getting values of a DomInstance - examples
 
 This page contains simple examples of how you can get, add, or update values of a `DomInstance`, which are linked to `SectionDefinitions` and their `FieldDescriptors`.
@@ -88,7 +89,7 @@ There is currently no extension method to remove `FieldValues` or `Sections` fro
 - *ListValueWrapper&lt;T&gt;* **GetListFieldValue&lt;T&gt;** (SectionDefinitionID, FieldDescriptorID)
 
 > [!IMPORTANT]
-> When you call these methods, you will retrieve the field values from the local copy of the `DomInstance` that was retrieved during the read operation using the `DomHelper`. No additional calls are done to retrieve the current values in the database. If you require the latest version, you will first need to read the instance again using the [`DomHelper`](xref:DomHelper_class#reading-dom-data).
+> When you call these methods, you will retrieve the field values from the local copy of the `DomInstance` that was retrieved during the read operation using the `DomHelper`. No additional calls are done to retrieve the current values in the database. If you require the latest version, you will first need to read the instance again using the [DomHelper](xref:DOM_helper_crud_methods#reading-dom-data).
 
 #### Examples
 

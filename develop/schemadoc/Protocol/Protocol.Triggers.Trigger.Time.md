@@ -1,5 +1,6 @@
 ---
 uid: Protocol.Triggers.Trigger.Time
+description: "Use the Trigger.Time element together with the Trigger.On element in a DataMiner protocol to define when a trigger goes off."
 ---
 
 # Time element
@@ -32,8 +33,8 @@ Not all Protocol.Triggers.Trigger.Time values can be used in combination with th
 |command|before|The trigger will go off before the specified command is executed.|
 |command|after|The trigger will go off after the specified command is executed.|
 |communication|DATA|The trigger will go off when the connection reports the specified DATA string. See example below\*.|
-|group|before|The trigger will go off before the specified group is executed.|
-|group|after|The trigger will go off after the specified group is executed.|
+|group|before|The trigger will go off before the specified group is executed. Note that, starting from DM 10.4.8 [CU1] and 10.4.0 [CU5], the trigger will only go off if the group condition is evaluated as "true".|
+|group|after| The trigger will go off after the specified group is executed.  Note that, starting from DM 10.4.8 [CU1] and 10.4.0 [CU5], the trigger will only go off if the group condition is evaluated as "true".|
 |pair|succeeded|The trigger will go off when the specified pair has successfully been executed.|
 |pair|timeout|The trigger will go off when a timeout occurs on the specified pair.|
 |pair|timeout after retries|The trigger will go off after the last retry.<!-- RN 8573 -->|

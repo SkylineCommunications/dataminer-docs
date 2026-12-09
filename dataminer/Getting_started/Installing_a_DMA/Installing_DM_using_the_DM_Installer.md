@@ -31,10 +31,10 @@ You can follow the steps below or watch this short video, which shows you how to
 
 1. Check the [DataMiner Compute Requirements](xref:DataMiner_Compute_Requirements) and make sure your system meets the necessary requirements.
 
-   If you do not intend to use the latest Installer (v10.5), make sure the necessary .NET and .NET Framework versions are installed, as mentioned in the requirements. With the v10.5 Installer, these will be included in the installation.
+   If you do not intend to use the v10.6 or v10.5 Installer, make sure the necessary .NET and .NET Framework versions are installed, as mentioned in the requirements. With the v10.6 or v10.5 Installer, these will be included in the installation.
 
    > [!NOTE]
-   > If the .NET Framework is not installed, the v10.5 Installer will install it and prompt you to reboot the system before continuing the installation.
+   > If the .NET Framework is not installed, the v10.6 or v10.5 Installer will install it and prompt you to reboot the system before continuing the installation.
 
 1. Make sure the server is synced with an NTP server. If you intend to install multiple DataMiner Agents in a cluster, make sure all servers are synced with the same NTP server.
 
@@ -46,20 +46,22 @@ You can follow the steps below or watch this short video, which shows you how to
 
    For more details, refer to *Change TCP/IP Settings* under [Essential Network Settings and Tasks in Windows](https://support.microsoft.com/en-us/windows/essential-network-settings-and-tasks-in-windows-f21a9bbc-c582-55cd-35e0-73431160a1b9).
 
-1. If you do not intend to use the latest Installer (v10.5), download and install the DataMiner Cloud Pack from [DataMiner Dojo](https://community.dataminer.services/dataminer-cloud-pack/).
+1. If you do not intend to use the v10.6 or v10.5 Installer, download and install the DataMiner Cloud Pack from [DataMiner Dojo](https://community.dataminer.services/dataminer-cloud-pack/).
 
-   With the v10.5 Installer, this will be included in the installation.
+   With the v10.6 or v10.5 Installer, this will be included in the installation.
 
 1. Download the DataMiner Installer from [DataMiner Dojo](https://community.dataminer.services/dataminer-installer/).
 
 > [!NOTE]
-> If you intend to install a DataMiner Agent that will be used in a [Failover setup](xref:About_DMA_Failover) based on virtual IP, you will also need to install [Npcap](https://nmap.org/npcap/) or WinPcap (deprecated) on the system. For a regular DataMiner Agent or a Failover setup based on hostname, this software will not be needed.
+>
+> - If you intend to install a DataMiner Agent that will be used in a [Failover setup](xref:About_DMA_Failover) based on virtual IP, you will also need to install [Npcap](https://nmap.org/npcap/) or WinPcap (deprecated) on the system. For a regular DataMiner Agent or a Failover setup based on hostname, this software will not be needed.
+> - The v10.5 Installer will install NATS, while the v10.6 Installer will install BrokerGateway. For details on these different setups, refer to [Migrating to BrokerGateway](xref:BrokerGateway_Migration).
 
 ## Running the Installer
 
-### [Installer v10.5](#tab/tabid-1)
+### [Installer v10.6/v10.5](#tab/tabid-1)
 
-To install DataMiner using the DataMiner Installer v10.5, follow the steps below:
+To install DataMiner using v10.6 or v10.5 Installer, follow the steps below:
 
 1. Double-click the setup executable.
 
@@ -74,45 +76,78 @@ To install DataMiner using the DataMiner Installer v10.5, follow the steps below
    > [!IMPORTANT]
    > At this point, the DataMiner core software is fully installed. If you continue with the steps below, the Installer will also automatically take care of the license and data storage configuration. However, if you **do not want a default installation**, you may not want to use this automatic configuration:
    >
-   > - If you intend to **restore a backup** coming from another machine because of e.g., a hardware migration or during disaster recovery, skip the configuration below and follow the steps under [Restoring a backup onto the new installed DataMiner Agent](xref:Restoring_backup_on_newly_installed_DMA).
+   > - If you intend to **restore a backup** coming from another machine, for example, because of a hardware migration or during disaster recovery, skip the configuration below and follow the steps under [Restoring a backup onto the new installed DataMiner Agent](xref:Restoring_backup_on_newly_installed_DMA).
    > - If you are installing a **Failover** Agent, skip the configuration below, and follow the steps under [Configuring the new DataMiner Agent as a new Agent in a Failover pair](xref:Configuring_a_new_DMA_in_Failover_pair).
 
    > [!NOTE]
    > If you have accidentally closed the configuration window, you can run it manually from `C:\Skyline DataMiner\Tools\FirstStartupChoice\FirstStartupChoice.exe`. Make sure to run it with administrator privileges.
 
-1. If you want to proceed with the configuration of your DataMiner Agent, click *Run Configuration Tool* to start the DataMiner Configurator, and then click *Next*.
+1. If you want to proceed with the configuration of your DataMiner Agent, click *Run Configuration Tool* to start the DataMiner Configurator, and then follow the steps for your DataMiner version.
 
-1. On the *Storage* page, select the desired database type:
+   **From DataMiner 10.6.0 [CU10]/10.6.12 onwards<!--RN 45483-->:**
 
-   - [STaaS (Storage as a Service)](xref:STaaS) (recommended).
+   1. Select a commercial model: *Community Edition*, usage-based services, or a perpetual-use license with a DataMiner ID provided by Skyline.
 
-   - *Self Managed - External*: A regular [dedicated clustered storage setup](xref:Configuring_dedicated_clustered_storage). If you select this option, you will also need to fill in the connection details for both Cassandra and OpenSearch.
+      If you select Community Edition, you will need to accept its terms.
 
-     > [!NOTE]
-     > Make sure these clusters are active and reachable from the machine where you are installing DataMiner. You are responsible for the management of these external database clusters.
+   1. Choose the type of storage: [Storage as a Service (STaaS)](xref:STaaS) (recommended), locally hosted storage, or externally hosted storage.
 
-1. Click *Next* to proceed to the *Registration* page, and fill in the required details to connect your DataMiner Agent to dataminer.services:
+      If you select externally hosted storage ([dedicated clustered storage](xref:Configuring_dedicated_clustered_storage)), you will also need to fill in the connection details for both Cassandra and OpenSearch. During this step, you can also enable TLS separately for Cassandra and OpenSearch<!--RN 45881-->.
 
-   - *Organization API Key*: Provide an organization key that has the necessary permissions to add DataMiner Systems in your organization. For more information on how you can add a new organization key to your organization on dataminer.services, see [Managing dataminer.services keys](xref:Managing_dataminer_services_keys).
-   - *System name*: This name will be used to identify the DataMiner System in various dataminer.services applications.
-   - *System URL*: This URL will grant you remote access to your DataMiner System web applications. You can choose to either [disable or enable this remote access feature](xref:Controlling_remote_access) at any time.
-   - *Admin Email*: This email address must be associated with a dataminer.services account that is a member of your organization. It will become the owner of the DMS on dataminer.services.
-   - *STaaS Region*: If you have selected to use [STaaS](xref:STaaS) for data storage, select the region where your data should be hosted.
+      > [!NOTE]
+      > Make sure these clusters are active and reachable from the machine where you are installing DataMiner. You are responsible for the management of these external database clusters.
 
-   ![Registration details when STaaS was selected](~/dataminer/images/Registration_of_DMA_when_StaaS_is_selected.png)<br>*Example with registration details for a STaaS setup*
+   1. Connect to dataminer.services if required.
 
-   > [!NOTE]
-   > By default, if you install DataMiner while connected to the internet, DataMiner is deployed in subscription mode with a [Community Edition](xref:Pricing_Commercial_Models#dataminer-community-edition) license. However, if you want to do an offline installation or if you want to install DataMiner with a [perpetual license](xref:Permanent_license), click the link below the registration fields and enter the DataMiner ID provided by Skyline. If you do not have a DataMiner ID yet, contact <dataminer.licensing@skyline.be>.
-   >
-   > ![Perpetual license configuration](~/dataminer/images/Perpetual_License.png)
-   >
-   > You can also deploy DataMiner in subscription mode first and [switch to a perpetual license](xref:Switching_from_subscription_mode_to_perpetual_license) later.
+      The wizard will open a browser where you can sign in or create an account. After you have signed in, the wizard completes the registration automatically<!--RN 45881-->. After a successful registration, DataMiner restarts automatically.
 
-1. Click *Next*, and verify the configuration settings you entered.
+      A connection is required for Community Edition, usage-based services, and STaaS. For a perpetual-use license with self-hosted storage, registration with dataminer.services is optional.
 
-1. To start the configuration, click *Configure*.
+      On the cloud registration page, you can reopen the sign-in page, retry the registration, or refresh the registration details.
 
-   The configuration progress will now be displayed.
+   1. For a perpetual-use license, supply an existing license file or generate a license request.
+
+      You can generate a license request without having to start and stop DataMiner first.
+
+   1. Complete the applicable configuration details, and review the setup.
+
+   1. Apply the configuration.
+
+      The wizard will show the progress and will stop if a configuration step fails.
+
+   **In earlier versions:**
+
+   1. Click *Next*. Then, on the *Storage* page, select the desired database type:
+
+      - [STaaS (Storage as a Service)](xref:STaaS) (recommended).
+
+      - *Self Managed - External*: A regular [dedicated clustered storage setup](xref:Configuring_dedicated_clustered_storage). If you select this option, you will also need to fill in the connection details for both Cassandra and OpenSearch.
+
+        > [!NOTE]
+        > Make sure these clusters are active and reachable from the machine where you are installing DataMiner. You are responsible for the management of these external database clusters.
+
+   1. Click *Next* to proceed to the *Registration* page, and fill in the required details to connect your DataMiner Agent to dataminer.services:
+
+      - *Organization API Key*: Provide an organization key that has the necessary permissions to add DataMiner Systems in your organization. For more information on how you can add a new organization key to your organization on dataminer.services, see [Managing dataminer.services keys](xref:Managing_dataminer_services_keys).
+      - *System name*: This name will be used to identify the DataMiner System in various dataminer.services applications.
+      - *System URL*: This URL will grant you remote access to your DataMiner System web applications. You can choose to either [disable or enable this remote access feature](xref:Controlling_remote_access) at any time.
+      - *Admin Email*: This email address must be associated with a dataminer.services account that is a member of your organization. It will become the owner of the DMS on dataminer.services.
+      - *STaaS Region*: If you have selected to use [STaaS](xref:STaaS) for data storage, select the region where your data should be hosted.
+
+      ![Registration details when STaaS was selected](~/dataminer/images/Registration_of_DMA_when_StaaS_is_selected.png)<br>*Example with registration details for a STaaS setup*
+
+      > [!NOTE]
+      > By default, if you install DataMiner while connected to the internet, DataMiner is deployed in subscription mode with a [Community Edition](xref:Pricing_Commercial_Models#dataminer-community-edition) license. However, if you want to do an offline installation or if you want to install DataMiner with a [perpetual license](xref:Permanent_license), click the link below the registration fields and enter the DataMiner ID provided by Skyline. If you do not have a DataMiner ID yet, contact <dataminer.licensing@skyline.be>.
+      >
+      > ![Perpetual license configuration](~/dataminer/images/Perpetual_License.png)
+      >
+      > You can also deploy DataMiner in subscription mode first and [switch to a perpetual license](xref:Switching_from_subscription_mode_to_perpetual_license) later.
+
+   1. Click *Next*, and verify the configuration settings you entered.
+
+   1. To start the configuration, click *Configure*.
+
+      The configuration progress will now be displayed.
 
 1. When the configuration is complete, click *Finish* to close the installer.
 
@@ -149,7 +184,7 @@ To install DataMiner using the DataMiner Installer v10.4, follow the steps below
    >   - For the license, see [Permanent license](xref:Permanent_license).
    >   - For the data storage configuration, please refer to [Configuring dedicated clustered storage](xref:Configuring_dedicated_clustered_storage).
    > - The procedure below will deploy DataMiner in subscription mode with a [Community Edition](xref:Pricing_Commercial_Models#dataminer-community-edition) license. To switch to a [perpetual license](xref:Pricing_Perpetual_Use_Licensing), see [Switching from subscription mode to perpetual license](xref:Switching_from_subscription_mode_to_perpetual_license). To immediately install DataMiner with a **perpetual license**, you will need to configure the license and data storage manually, similar to an offline installation.
-   > - If you intend to **restore a backup** coming from another machine because of e.g., a hardware migration or during disaster recovery, skip the configuration below and follow the steps under [Restoring a backup onto the new installed DataMiner Agent](xref:Restoring_backup_on_newly_installed_DMA).
+   > - If you intend to **restore a backup** coming from another machine, for example, because of a hardware migration or during disaster recovery, skip the configuration below and follow the steps under [Restoring a backup onto the new installed DataMiner Agent](xref:Restoring_backup_on_newly_installed_DMA).
    > - If you are installing a **Failover** Agent, skip the configuration below, and follow the steps under [Configuring the new DataMiner Agent as a new Agent in a Failover pair](xref:Configuring_a_new_DMA_in_Failover_pair).
 
 1. To continue with a default installation, click *Start*.

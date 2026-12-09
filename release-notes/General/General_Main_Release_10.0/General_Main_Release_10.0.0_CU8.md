@@ -1,8 +1,9 @@
----
+﻿---
 uid: General_Main_Release_10.0.0_CU8
+status: archived
 ---
 
-# General Main Release 10.0.0 CU8
+# General Main Release 10.0.0 CU8 [ARCHIVED]
 
 > [!NOTE]
 > For known issues with this version, refer to [Known issues](xref:Known_issues).
@@ -140,7 +141,7 @@ When a virtual function was linked or unlinked via the generic linker table, in 
 
 #### Memory leak when using the Chromium browser engine in a browser version of DataMiner Cube \[ID 27789\]
 
-When running a browser version of DataMiner Cube in Microsoft Internet Explorer, in some cases, a memory leak could occur when using the Chromium browser engine to, for example, visualize web pages in Visual Overview.
+When running a browser version of DataMiner Cube in Microsoft Internet Explorer, in some cases, a memory leak could occur when using the Chromium browser engine to, for example, visualize webpages in Visual Overview.
 
 #### Alarm missing from service alarm table after enhanced service was renamed \[ID 27800\]
 

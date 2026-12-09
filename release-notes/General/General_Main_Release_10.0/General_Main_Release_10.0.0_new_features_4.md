@@ -1,8 +1,9 @@
----
+﻿---
 uid: General_Main_Release_10.0.0_new_features_4
+status: archived
 ---
 
-# General Main Release 10.0.0 - New features (part 4)
+# General Main Release 10.0.0 - New features (part 4) [ARCHIVED]
 
 > [!NOTE]
 > For known issues with this version, refer to [Known issues](xref:Known_issues).
@@ -110,7 +111,7 @@ Currently, the following components can be added to a dashboard.
     | Group\]         | Displays a group of components. This allows you to display the same set of components for each item in a group feed, for example for each parameter in a group of parameters.                     |
     | Image           | Shows an image. Note: This component not only allows you to select an image that was uploaded earlier, it also allows you to upload new images.                                               |
     | Text            | Shows a block of static text. In the *Layout* tab, you can configure the styling of the text (font, font size, bold, italic, underline, horizontal alignment). |
-    | Web             | Displays either a block of static HTML or a web page.                                                                                                                                             |
+    | Web             | Displays either a block of static HTML or a webpage.                                                                                                                                             |
 
 - States
 
@@ -353,7 +354,7 @@ Before you send a call, you have to define the alarm template of which you want 
 See the following example:
 
 ```csharp
-AlarmTemplateHelper helper =new AlarmTemplateHelper(Engine.SLNetRaw.HandleMessages);
+AlarmTemplateHelper helper =new AlarmTemplateHelper(engine.GetUserConnection().HandleMessages);
 var id = new AlarmTemplateID("AlarmTemplate", "Protocol", "1.0.0.0");
 var rowId = new AlarmTemplateRowID(1, "condition", "filter");
 var rowList = new List<AlarmTemplateRowID> {rowId};
@@ -665,7 +666,7 @@ CPE tables often contain dummy items, i.e., virtual items that merely act as a l
 To be able to mark items as dummy items in a particular CPE table, add an extra column of type “double”, and specify the “CPEDummyColumn” option in its column definition. See the following example:
 
 ```xml
-<ArrayOptions index="0" displayColumn="1">
+<ArrayOptions index="0">
   ...
   <ColumnOption idx="9" pid="1616" type="retrieved" options=";save;disableHeaderSum;CPEDummyColumn"/>
   ...
@@ -752,9 +753,9 @@ Example:
 </Topologies>
 ```
 
-A typical CPE environment usually contains one front-end manager element and multiple back-end manager elements. All those elements, which contain the same CPE topology and refer to the same data in the background, will by default be polled by the CPE crawler.
+A typical CPE environment usually contains one frontend manager element and multiple backend manager elements. All those elements, which contain the same CPE topology and refer to the same data in the background, will by default be polled by the CPE crawler.
 
-To force the CPE crawler to only poll the front-end manager element, indicate which of the manager elements is the front-end manager. You can do this by adding to it a parameter of type “double” named “ElementManagerType”, and set its value to “1”.
+To force the CPE crawler to only poll the frontend manager element, indicate which of the manager elements is the frontend manager. You can do this by adding to it a parameter of type “double” named “ElementManagerType”, and set its value to “1”.
 
 > [!NOTE]
 >

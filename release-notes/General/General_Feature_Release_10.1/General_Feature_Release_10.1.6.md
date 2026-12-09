@@ -1,8 +1,9 @@
----
+﻿---
 uid: General_Feature_Release_10.1.6
+status: archived
 ---
 
-# General Feature Release 10.1.6
+# General Feature Release 10.1.6 [ARCHIVED]
 
 > [!NOTE]
 > For known issues with this version, refer to [Known issues](xref:Known_issues).
@@ -54,7 +55,7 @@ SimulationHelper(Func<DMSMessage[], DMSMessage[]> messageHandler)
 Example on how to use this in an automation script:
 
 ```csharp
-var simulationHelper = new SimulationHelper(Engine.SLNet.SendMessages);
+var simulationHelper = new SimulationHelper(engine.GetUserConnection().HandleMessages);
 simulationHelper.LoadSimulations();
 ```
 

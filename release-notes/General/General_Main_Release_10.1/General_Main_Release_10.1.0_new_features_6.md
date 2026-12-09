@@ -1,8 +1,9 @@
----
+﻿---
 uid: General_Main_Release_10.1.0_new_features_6
+status: archived
 ---
 
-# General Main Release 10.1.0 - New features (part 6)
+# General Main Release 10.1.0 - New features (part 6) [ARCHIVED]
 
 > [!NOTE]
 > For known issues with this version, refer to [Known issues](xref:Known_issues).
@@ -207,7 +208,7 @@ For every color linked to a selection box value, a VisualFieldEnum object should
 
 #### On mobile devices, the sidebar will now appear at the bottom of the screen \[ID 25225\]
 
-When using a mobile app (Monitoring, Dashboards, Jobs, etc.) on a mobile device, the sidebar, which on a desktop device appears by default on the left-hand side of the screen, will now appear at the bottom of the screen.
+When using a mobile app (Monitoring, Dashboards, Jobs, etc.) on a mobile device, the sidebar, which on a desktop device appears by default on the left side of the screen, will now appear at the bottom of the screen.
 
 #### User picture in upper-right corner \[ID 25257\]
 

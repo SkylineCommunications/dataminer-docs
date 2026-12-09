@@ -1,8 +1,31 @@
 ---
 uid: orchestrator_change_log
+description: "Release notes for the DataMiner Orchestrator DcM, including version history, enhancements, and fixes for deployment and upgrade workflows."
 ---
 
 # Orchestrator change log
+
+#### 7 December 2026 - Enhancement - Orchestrator 1.16.0 - Improvements to support the new upgrades flow [ID 47205] [ID 47207]
+
+Several improvements have been implemented to support the [new upgrades flow](xref:General_Feature_Release_10.7.1#new-upgrades-flow-id-46961-id-47017-id-47251) introduced in DataMiner 10.7.0/10.7.1.
+
+#### 26 November 2026 - Fix - Orchestrator 1.15.4 - Service could fail to start after an upgrade [ID 47243]
+
+After an upgrade, the DataMiner Orchestrator service could fail to start because a service deletion workaround intended for Windows Server 2016 was also executed on other Windows Server versions.
+
+The installer now runs this workaround only on Windows Server 2016.
+
+#### 22 May 2026 - Enhancement - Orchestrator 1.10.0 - Upgrade to .NET 10
+
+Orchestrator has been upgraded to .NET 10. **Make sure .NET 10 is installed** before you upgrade to this version.
+
+#### 22 May 2026 - Enhancement - Orchestrator 1.10.0 - MessageBroker dependency updated: ForcedEndpoints support
+
+Orchestrator now supports the use of the `ForcedEndpoints` setting in *MessageBrokerConfig.json*. See [Configuring forced NATS endpoints](xref:MessageBrokerConfig_ForcedEndpoints).
+
+#### 14 April 2026 - Enhancement - Orchestrator 1.8.2 - Dependencies updated
+
+Several dependencies have been updated.
 
 #### 17 February 2026 - Enhancement - Orchestrator 1.8.1 - General dependency updates
 

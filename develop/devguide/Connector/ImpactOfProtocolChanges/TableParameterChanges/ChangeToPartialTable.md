@@ -1,5 +1,6 @@
 ---
 uid: ChangeToPartialTable
+description: "Review how converting a table to a partial table affects custom reports, automation scripts, and dynamic alarm thresholds."
 ---
 
 # Change to partial table
@@ -11,6 +12,8 @@ Changing a table to a [partial table](xref:Protocol.Params.Param.ArrayOptions-pa
 Existing custom reports may no longer work.
 
 *GetTable* via automation scripts will only be able to retrieve the displayed content.
+
+Alarm monitoring with [dynamic alarm thresholds](xref:Configuring_dynamic_alarm_thresholds) will no longer work.
 
 *DIS MCC*
 

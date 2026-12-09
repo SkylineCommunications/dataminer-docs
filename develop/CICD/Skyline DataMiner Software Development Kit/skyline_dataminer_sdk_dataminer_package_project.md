@@ -34,7 +34,7 @@ You can also add new projects by using the dotnet-cli. For the sake of stability
     dotnet sln add MyUserDefinedApiFromGithub
 ```
 
-Every *Skyline.DataMiner.SDK* project within the solution, except other DataMiner package projects, will by default be included within the .dmapp created by this project. You can customize this behavior using the *PackageContent/ProjectReferences.xml* file. This allows you to add filters to include or exclude projects as needed. See [ProjectReferences.xml](xref:skyline_dataminer_sdk_dataminer_package_project_project_references) for more information.
+By default, supported projects matching `..\*\*.csproj` or `..\*\*.esproj` are included in the .dmapp, including [web application projects](xref:skyline_dataminer_sdk_web_application_project). The package project itself is skipped, but including another package project is not supported. You can customize the matching paths using *PackageContent/ProjectReferences.xml*. See [ProjectReferences.xml](xref:skyline_dataminer_sdk_dataminer_package_project_project_references) for more information.
 
 ### Existing automation script files
 
@@ -266,9 +266,9 @@ With this setup, any push with new content (including the initial creation) to t
 
 If you have used the Skyline.DataMiner.VisualStudioTemplates, your project can include a complete GitHub workflow for Catalog publishing. This comprehensive GitHub workflow adheres to Skyline Communications' quality standards, including static code analysis, custom validation, and unit testing.
 
-1. Make sure you have a **SonarCloud organization**.
+1. Optionally, make sure you have a **SonarCloud organization**.
 
-   If you do not have one yet, you can create it on [sonarcloud.io](https://sonarcloud.io/create-organization).
+   SonarCloud static code analysis is optional but recommended. If you want to enable it and do not have an organization yet, you can create it on [sonarcloud.io](https://sonarcloud.io/create-organization).
 
 1. Create a GitHub repository by going to *Git* > *Create Git Repository* in Visual Studio, selecting GitHub, and filling in the wizard before clicking *Create and Push*.
 

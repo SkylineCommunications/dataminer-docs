@@ -1,7 +1,8 @@
 ---
 uid: Controlling_remote_access
+description: "Learn how you can control remote access for your organization or DataMiner System in the Admin app, including individual feature settings."
 keywords: cloud access, access to the cloud
-reviewer: Alexander Verkest
+reviewer: Cloud Ecosystem
 ---
 
 # Controlling remote access with the Admin app
@@ -42,6 +43,8 @@ If you have the Owner or Admin role on dataminer.services for a DMS, you can ena
    - If you want remote access to be disabled completely, switch off the main *Remote Access* toggle button.
 
    - If you want remote access to be enabled, switch on the main *Remote Access* setting. If it should only be enabled for specific DataMiner features, below this setting, switch off the features for which remote access should be disabled:
+  
+     - *Auto login*: Enable or disable auto login with a [linked DataMiner account](xref:Linking_your_DataMiner_and_dataminer_services_account).
 
      - *DataMiner Cube (desktop app)*: Enable or disable remote access to the DataMiner System(s) via the desktop app.
 
@@ -49,9 +52,12 @@ If you have the Owner or Admin role on dataminer.services for a DMS, you can ena
 
      - *User-Defined APIs*: Enable or disable remote access to the DataMiner System(s) via User-Defined APIs.
 
-   - If you want remote access to be restricted based on IP address for a specific DataMiner features, when you have enabled a feature as detailed above, also switch on the *Restrict by IP address* option, click *Manage*, and specify the public IP addresses for which remote access should be allowed.
+   - If you want remote access to be restricted based on IP address for a specific DataMiner feature, when you have enabled a feature as detailed above, also select the *Restrict by IP address* option for that feature and specify the public IP addresses for which remote access should be allowed. To add more IP addresses, click *Add IP address*.
 
-     ![Managing IP addresses](~/dataminer/images/Managing_IP_Addresses.png)
+     ![Restrict by IP address](~/dataminer/images/Managing_IP_Addresses.png)
+
+     > [!IMPORTANT]
+     > For the *DataMiner Cube (desktop app)* feature, the *Restrict by IP address* option applies to all gRPC connections that dataminer.services forwards to the [DataMiner APIGateway](xref:DataMinerCoreModules#apigateway), not just to connections from DataMiner Cube. Any other client application that connects to the DMS via gRPC through dataminer.services will therefore also only be able to connect from the IP addresses you specify for this feature.
 
      > [!NOTE]
      >

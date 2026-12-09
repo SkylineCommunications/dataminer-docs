@@ -10,6 +10,69 @@ uid: Cloud_Pack_change_log
 > [!TIP]
 > For more information about the Cloud Pack, see [DataMiner Cloud Pack](xref:DataMiner_Cloud_Pack).
 
+#### 08 December 2026 - DataMiner Cloud Pack 3.7.0.0
+
+- [DataMiner ArtifactDeployer 1.11.0](xref:artifactdeployer_change_log)
+- [DataMiner CloudGateway 4.2.0](xref:cloudgateway_change_log)
+- [DataMiner CoreGateway 2.14.17](xref:coregateway_change_log)
+- [DataMiner FieldControl 2.12.2](xref:fieldcontrol_change_log)
+- [DataMiner Orchestrator 1.16.0](xref:orchestrator_change_log)
+- [DataMiner SupportAssistant 1.10.0](xref:supportassistant_change_log)
+
+#### 17 November 2026 - DataMiner Cloud Pack 3.6.0.0
+
+- [DataMiner ArtifactDeployer 1.11.0](xref:artifactdeployer_change_log)
+- [DataMiner CloudGateway 4.1.0](xref:cloudgateway_change_log)
+- [DataMiner CoreGateway 2.14.17](xref:coregateway_change_log)
+- [DataMiner FieldControl 2.12.2](xref:fieldcontrol_change_log)
+- [DataMiner Orchestrator 1.15.0](xref:orchestrator_change_log)
+- [DataMiner SupportAssistant 1.10.0](xref:supportassistant_change_log)
+
+#### 23 September 2026 - DataMiner Cloud Pack 3.5.2.0
+
+- [DataMiner ArtifactDeployer 1.10.0](xref:artifactdeployer_change_log)
+- [DataMiner CloudGateway 3.5.0](xref:cloudgateway_change_log)
+- [DataMiner CoreGateway 2.14.17](xref:coregateway_change_log)
+- [DataMiner FieldControl 2.12.2](xref:fieldcontrol_change_log)
+- [DataMiner Orchestrator 1.11.0](xref:orchestrator_change_log)
+- [DataMiner SupportAssistant 1.9.4](xref:supportassistant_change_log)
+
+#### 10 August 2026 - DataMiner Cloud Pack 3.5.1.0
+
+- [DataMiner ArtifactDeployer 1.10.0](xref:artifactdeployer_change_log)
+- [DataMiner CloudGateway 3.3.2](xref:cloudgateway_change_log)
+- [DataMiner CoreGateway 2.14.17](xref:coregateway_change_log)
+- [DataMiner FieldControl 2.12.2](xref:fieldcontrol_change_log)
+- [DataMiner Orchestrator 1.11.0](xref:orchestrator_change_log)
+- [DataMiner SupportAssistant 1.9.3](xref:supportassistant_change_log)
+
+#### 05 August 2026 - DataMiner Cloud Pack 3.5.0.0
+
+- [DataMiner ArtifactDeployer 1.10.0](xref:artifactdeployer_change_log)
+- [DataMiner CloudGateway 3.3.1](xref:cloudgateway_change_log)
+- [DataMiner CoreGateway 2.14.17](xref:coregateway_change_log)
+- [DataMiner FieldControl 2.12.2](xref:fieldcontrol_change_log)
+- [DataMiner Orchestrator 1.11.0](xref:orchestrator_change_log)
+- [DataMiner SupportAssistant 1.9.3](xref:supportassistant_change_log)
+
+#### 27 April 2026 - DataMiner Cloud Pack 3.4.1.0
+
+- [DataMiner ArtifactDeployer 1.8.8](xref:artifactdeployer_change_log)
+- [DataMiner CloudGateway 3.0.2](xref:cloudgateway_change_log)
+- [DataMiner CoreGateway 2.14.17](xref:coregateway_change_log)
+- [DataMiner FieldControl 2.12.1](xref:fieldcontrol_change_log)
+- [DataMiner Orchestrator 1.8.2](xref:orchestrator_change_log)
+- [DataMiner SupportAssistant 1.9.1](xref:supportassistant_change_log)
+
+#### 17 April 2026 - DataMiner Cloud Pack 3.4.0.0
+
+- [DataMiner ArtifactDeployer 1.8.8](xref:artifactdeployer_change_log)
+- [DataMiner CloudGateway 3.0.1](xref:cloudgateway_change_log)
+- [DataMiner CoreGateway 2.14.17](xref:coregateway_change_log)
+- [DataMiner FieldControl 2.12.1](xref:fieldcontrol_change_log)
+- [DataMiner Orchestrator 1.8.2](xref:orchestrator_change_log)
+- [DataMiner SupportAssistant 1.9.1](xref:supportassistant_change_log)
+
 #### 01 September 2025 - DataMiner Cloud Pack 3.3.4.0
 
 - [DataMiner ArtifactDeployer 1.8.6](xref:artifactdeployer_change_log)

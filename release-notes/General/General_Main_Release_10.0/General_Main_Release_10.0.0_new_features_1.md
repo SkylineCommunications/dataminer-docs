@@ -1,8 +1,9 @@
----
+﻿---
 uid: General_Main_Release_10.0.0_new_features_1
+status: archived
 ---
 
-# General Main Release 10.0.0 - New features (part 1)
+# General Main Release 10.0.0 - New features (part 1) [ARCHIVED]
 
 > [!NOTE]
 > For known issues with this version, refer to [Known issues](xref:Known_issues).
@@ -572,7 +573,7 @@ A Cube user trying to log in to a DataMiner Agent using external authentication 
 
 > [!NOTE]
 >
-> - At present, the authentication web page will always be opened in Internet Explorer.
+> - At present, the authentication webpage will always be opened in Internet Explorer.
 > - DataMiner SAML authentication supports multiple assertion consumer service locations, so that authentication is possible across multiple service addresses.
 
 #### HTML5 apps: External user authentication via SAML \[23905\]
@@ -603,7 +604,7 @@ See the \<Replication> tag in the following example:
 
 ```xml
 <Param id="1">
-  <Name>Parameter 1</Name>
+  <Name>Parameter1</Name>
   <Description>Parameter 1</Description>
   <Type>read</Type>
   <Interprete>

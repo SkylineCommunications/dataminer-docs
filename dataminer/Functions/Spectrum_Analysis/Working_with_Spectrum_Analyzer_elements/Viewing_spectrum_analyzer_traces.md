@@ -55,13 +55,18 @@ To save the real-time display as a .jpg file instead:
 
 If DataMiner Cube detects no activity from the user for some time, the display is set to standby. As soon as you move the mouse pointer over the display, the real-time display of the trace is resumed. You can switch this automatic standby mode on and off, and change the interval after which the display is set to standby.
 
-To do so, on the spectrum analyzer card in DataMiner Cube, go to the *trace* tab. The following options are available in the *Standby* section:
+By default, the display enters standby after 5 minutes of inactivity.
+
+To configure automatic standby, on the spectrum analyzer card in DataMiner Cube, go to the *trace* tab. The following options are available in the *Standby* section:
 
 - To switch standby mode on, select *Automatic standby mode*.
 
 - To switch standby mode off, clear the selection from *Automatic standby mode*.
 
 - To change the number of minutes DataMiner will wait before setting the display to standby, next to *Inactivity period*, enter a different value.
+
+> [!NOTE]
+> From DataMiner 10.5.0 [CU21]/10.6.0 [CU9]/10.6.12 onwards<!-- RN 46574 -->, automatic standby is not applied when a spectrum analyzer is configured to use [shared session mode](xref:Viewing_spectrum_analyzer_traces#enabling-shared-session-mode). In that case, the standby options in the ribbon are disabled.
 
 ## Freezing/unfreezing the trace
 
@@ -161,6 +166,27 @@ It is possible to display the minimum and/or maximum hold of the trace you are c
 > [!NOTE]
 > When you are viewing multiple measurement points at the same time, these options are not available.
 
+## Displaying the reference trace
+
+From DataMiner 10.5.0 [CU18]/10.6.0 [CU6]/10.6.9 onwards<!--RN 45843-->, you can save the current trace as a reference trace and compare subsequent measurements against it.
+
+To do so:
+
+1. On the spectrum analyzer card, go to the *trace* tab of the ribbon.
+
+1. Click *Set reference* to save the current trace as the reference trace.
+
+The reference trace is displayed under *Traces* in the info pane. It remains available until it is reset or replaced by setting a new reference trace.
+
+- To remove the saved reference trace, in the *trace* tab, click *Reset reference*.
+
+- To hide the reference trace, in the *trace* tab, clear the selection from *Show reference*.
+
+- To change the color of the reference trace, in the *Colors* section of the *trace* tab, select a different color in the *Reference trace* dropdown list.
+
+> [!NOTE]
+> Prior to DataMiner 10.5.0 [CU18]/10.6.0 [CU6]/10.6.9, a reference trace can only be loaded from a preset. See [Using Spectrum Analysis presets](xref:Using_Spectrum_Analysis_presets).
+
 ## Displaying the average trace
 
 It is possible to display the average trace, next to or instead of the actual real-time trace.
@@ -242,6 +268,24 @@ To do so:
 It is possible for the same spectrum session to be shared, for instance when multiple users are viewing the same session at the same time, or when one user has multiple cards open showing the same spectrum session.
 
 When session sharing is enabled, all cards showing the same spectrum session will show the same trace using the same settings. The fact that a shared session is being used will be shown in the info pane. If a user changes a setting (e.g., frequency, bandwidth, etc.), this change will immediately be applied to all other cards showing that same session.
+
+From DataMiner 10.6.12/10.7.0 onwards<!--RN 46513-->, selecting or deselecting a measurement point in a shared session is immediately reflected in all other connected clients.
+
+From DataMiner 10.5.0 [CU19]/10.6.0 [CU7]/10.6.10 onwards<!--RN 46113-->, when you close a spectrum analyzer card using shared session mode, its configuration is automatically saved as a shared last-session preset. When another user opens the card, the same configuration will be loaded.
+
+From DataMiner 10.5.0 [CU21]/10.6.0 [CU9]/10.6.12 onwards<!--RN 46514-->, you can **push configuration changes to other users**. Before these versions, changes to the shared last-session preset were not immediately reflected in other clients. To push changes:
+
+1. Right-click the *# clients* button in the top-right corner of the display section.
+
+1. Select *Push to other clients*.
+
+   By default, other clients will then see a banner where they can apply or ignore the changes.
+
+   ![Spectrum analyzer card with a banner reporting that another session changed the analyzer, and Reload preset and Ignore options](~/dataminer/images/Sharing_spectrum_session.png)<br>*Spectrum Analyzer card in DataMiner 10.6.12*
+
+   Closing the Spectrum card also triggers the banner.
+
+   This behavior may be different depending on the *Spectrum card behavior upon last-session preset modification in shared mode* user setting, available under *Settings* > *Card*. For details, see [Card settings](xref:User_settings#card-settings).
 
 ### Enabling shared session mode
 

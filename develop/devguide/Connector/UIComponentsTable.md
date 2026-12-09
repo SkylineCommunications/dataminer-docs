@@ -1,5 +1,6 @@
 ---
 uid: UIComponentsTable
+description: "Explore how to define DataMiner protocol tables and configure primary keys, display keys, foreign keys, relations, row controls, and styling."
 ---
 
 # Table
@@ -7,7 +8,6 @@ uid: UIComponentsTable
 In this section:
 
 - <xref:UIComponentsTableDefinition>
-- <xref:UIComponentsTableColumnOptionTypes>
 - <xref:UIComponentsTablePrimaryKeys>
 - <xref:UIComponentsTableDisplayKeys>
 - <xref:UIComponentsTableForeignKeys>

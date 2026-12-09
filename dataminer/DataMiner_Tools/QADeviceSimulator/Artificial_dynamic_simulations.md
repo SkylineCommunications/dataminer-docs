@@ -1,5 +1,6 @@
 ---
 uid: Artificial_dynamic_simulations
+description: "Configure artificial dynamic simulations with RandomInt and increment ReturnValue commands to generate ranged, patterned, and trend data."
 ---
 
 # Artificial dynamic simulations
@@ -15,7 +16,7 @@ If you want to avoid static values but were not able to capture realistic data, 
     Example:
 
     ```txt
-    ReturnValue= "{INS}RandomInt;309;409{INS}".
+    ReturnValue= "{INS}RandomInt;309;409{INS}"
     ```
 
     > [!NOTE]

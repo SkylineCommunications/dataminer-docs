@@ -1,13 +1,14 @@
 ---
 uid: UD_APIs_UserDefinableApiEndpoint
+description: "Learn how the DataMiner UserDefinableApiEndpoint DxM routes API requests, applies rate limits, configures HTTPS, and manages older IIS rewrite rules."
 ---
 
 # DataMiner UserDefinableApiEndpoint DxM
 
-*DataMiner UserDefinableApiEndpoint* is an extension module that runs an ASP.NET Core web API. It handles the incoming API triggers over HTTP or HTTPS and sends the requests to the DataMiner Agent(s) in a round-robin way.
+*DataMiner UserDefinableApiEndpoint* is an extension module that runs an ASP.NET Core web API. It handles incoming API triggers and sends requests to DataMiner Agents in a round-robin manner.
 
 > [!CAUTION]
-> There is currently no rate limiting or protection in place to prevent malicious users from spamming the endpoint. We recommend only exposing the DMA using a firewall or network protection that prevents unknown IP addresses from sending requests.
+> Although [rate limiting](xref:UD_APIs_Objects_ApiToken#ratelimit) is available, it is not a complete protection against unwanted traffic. You should also protect the endpoint with a firewall or other network security measure that allows requests only from trusted IP addresses or networks.
 
 ## Installing the DxM
 
@@ -28,21 +29,26 @@ Below you can find a list of all the *UserDefinableApiEndpoint* DxM versions and
 
 - **Installed with DataMiner version**: The DataMiner version where the installer for this DxM version was first available. You can use this to know what the best matching DxM version is for a DataMiner Agent.
 
-| DxM version | Required .NET version | Compatible with DataMiner versions | Installed with DataMiner version |
-|-------------|-----------------------|------------------------------------|----------------------------------|
-| 1.0.2       | .NET 5                | 10.3.6 to 10.3.7                   | 10.3.5 (preview)                 |
-| 1.1.0       | .NET 5                | 10.3.6 to 10.3.7                   | 10.3.6                           |
-| 1.1.1       | .NET 6                | 10.3.6 to 10.3.7                   | 10.3.7                           |
-| 2.0.0       | .NET 6                | 10.3.8 to 10.3.12                  | 10.3.8                           |
-| 2.0.2       | .NET 6                | 10.3.8 to 10.3.12                  | 10.3.9                           |
-| 3.1.0       | .NET 6                | 10.4.0+                            | 10.4.1                           |
-| 3.2.0       | .NET 6                | 10.4.0+                            | 10.4.3/10.4.0 (prior to [CU10])  |
-| 3.2.3       | .NET 8<!--RN 40303--> | 10.4.0+                            | 10.4.9                           |
-| 3.2.4       | .NET 8                | 10.4.0+                            | 10.4.10                          |
-| 3.3.0       | .NET 8                | 10.4.0+                            | 10.4.0 [CU10]/10.4.12<!--RN 40797--><!--RN 41466-->    |
-| 3.3.1       | .NET 8                | 10.4.0+                            | 10.5.6                           |
-| 3.5.0       | .NET 8                | 10.4.0+                            | 10.5.12                          |
-| 3.6.0       | .NET 8                | 10.4.0+                            | 10.6.1                           |
+| DxM version | Required .NET version | Compatible with DataMiner versions | Installed with DataMiner version                           |
+|-------------|-----------------------|------------------------------------|------------------------------------------------------------|
+| 1.0.2       | .NET 5                | 10.3.6 to 10.3.7                   | 10.3.5 (preview - Feature Release only)                    |
+| 1.1.0       | .NET 5                | 10.3.6 to 10.3.7                   | 10.3.6 (Feature Release only)                              |
+| 1.1.1       | .NET 6                | 10.3.6 to 10.3.7                   | 10.3.7 (Feature Release only)                              |
+| 2.0.0       | .NET 6                | 10.3.8 to 10.3.12                  | 10.3.8 (Feature Release only)                              |
+| 2.0.2       | .NET 6                | 10.3.8 to 10.3.12                  | 10.3.9 (Feature Release only)                              |
+| 3.1.0       | .NET 6                | 10.4.0+                            | 10.4.1 (Feature Release only)                              |
+| 3.2.0       | .NET 6                | 10.4.0+                            | 10.4.0/10.4.3                                              |
+| 3.2.3       | .NET 8<!--RN 40303--> | 10.4.0+                            | 10.4.9 (Feature Release only)                              |
+| 3.2.4       | .NET 8                | 10.4.0+                            | 10.4.10 (Feature Release only)                             |
+| 3.3.0       | .NET 8                | 10.4.0+                            | 10.4.0 [CU10]/10.4.12/10.5.0<!--RN 40797--><!--RN 41466--> |
+| 3.3.1       | .NET 8                | 10.4.0+                            | 10.5.0 [CU12]/10.5.6                                       |
+| 3.5.0       | .NET 8                | 10.4.0+                            | 10.5.12/10.6.0                                             |
+| 3.6.0       | .NET 8                | 10.4.0+                            | 10.6.1 (Feature Release only)                              |
+| 3.7.0       | .NET 8                | 10.4.0+                            | 10.6.7 (Feature Release only)                              |
+| 3.8.0       | .NET 8                | 10.4.0+                            | 10.6.8 (Feature Release only)                              |
+| 3.11.0      | .NET 10               | 10.4.0+                            | 10.6.10 (Feature Release only)                             |
+| 3.12.1      | .NET 10               | 10.4.0+                            | 10.5.0 [CU20]/10.6.0 [CU8]/10.6.11                         |
+| 4.0.0       | .NET 10               | 10.5.0+ (with API Gateway 0.11)    | 10.6.0 [CU10]/10.7.0/10.7.1                                |
 
 > [!NOTE]
 >
@@ -63,9 +69,7 @@ The *UserDefinableAPIEndpoint* DxM uses **NATS** to communicate with DataMiner. 
 
 ## Configuring HTTPS
 
-Because API triggers contain a secret token, we **strongly recommend that you only allow HTTPS communication**. Using HTTP could expose these tokens.
-
-You will need to configure bindings in IIS, and the firewall needs to allow incoming requests on port 443 (HTTPS). In the IIS binding, you can choose the IP address to listen to. This can be used to only have requests coming from one network interface. Select *All Unassigned* to allow requests from all interfaces. You can also specify a specific hostname here.
+From DataMiner 10.6.0 [CU10]/10.7.0/10.7.1 onwards<!-- RN 47107 -->, HTTPS is the only officially supported protocol. Earlier versions of the *UserDefinableApiEndpoint* DxM support HTTP, and HTTP may continue to work for a limited time after an upgrade to one of these versions. However, HTTP exposes the bearer token and may be blocked in a future version.
 
 For more information on how to set this up, see [Setting up HTTPs on a DMA](xref:Setting_up_HTTPS_on_a_DMA).
 
@@ -81,6 +85,8 @@ The default configuration file can be found in the following location: `%program
 In this file, add the setting or settings that you want to override, with your custom value. The following main blocks of settings are available:
 
 - [Kestrel](#kestrel)
+- [API Gateway registration](#api-gateway-registration)
+- [IIS rewrite rule](#iis-rewrite-rule)
 - [Serilog](#serilog)
 - [UserDefinableAPIs](#userdefinableapis)
 
@@ -117,7 +123,99 @@ For example, this is the default configuration:
 }
 ```
 
-IIS also has a rewrite rule (Reroute User Definable APIs) that forwards API requests to the port used by *UserDefinableApiEndpoint* (5002). **When you specify a custom port in *appsettings.custom.json*, you will also have to update this rule**:
+#### Limits
+
+It is possible to restrict the number of open connections. By default, the DxM will allow 100 concurrent connections, but you can customize this number here.
+
+For example, this is the default configuration:
+
+```json
+{
+  "Kestrel": {
+    "Limits": {
+      "MaxConcurrentConnections": 100
+    }
+  }
+}
+```
+
+### API Gateway registration
+
+From DataMiner 10.6.0 [CU10]/10.7.0/10.7.1 onwards<!-- RN 47107 -->, HTTPS requests are routed through the [DataMiner APIGateway](xref:DataMinerCoreModules#apigateway) DxM. The API Gateway applies a rate limit to all user-defined API triggers.
+
+By default, the API Gateway allows up to 6,000 requests per minute across all `/api/custom` routes on a DataMiner Agent. When the limit is exceeded, the API Gateway returns an HTTP `429 Too Many Requests` response. This limit applies in addition to the per-token [rate limit](xref:UD_APIs_Objects_ApiToken#ratelimit).
+
+To customize this limit, set `RateLimitPerMinute` in *appsettings.custom.json* to a value greater than `0`:
+
+```json
+{
+  "ApiGatewayRegistration": {
+    "RateLimitPerMinute": 6000
+  }
+}
+```
+
+### IIS rewrite rule
+
+Older versions of the *UserDefinableApiEndpoint* DxM rely on an IIS rewrite rule to route incoming HTTP(S) requests. The rule's management depends on the DataMiner version:
+
+- **From DataMiner 10.6.0 [CU10]/10.7.0/10.7.1 onwards**: No rewrite rule is required. Requests are routed through the API Gateway.
+- **In Feature Release versions from DataMiner 10.6.10 up to, but not including, 10.7.1**: The endpoint process managed the rewrite rule and automatically repaired any issues.
+- **In earlier versions that use an IIS rewrite rule**: The installer created and repaired the rule during installation or upgrade.
+
+#### Automatic rewrite rule management
+
+In Feature Release versions from DataMiner 10.6.10 up to, but not including, 10.7.1, the *UserDefinableApiEndpoint* service owns the IIS rewrite rule named `Reroute User Definable APIs`. The rule is created when the service starts and checked at a configurable interval while the service is running. If the rule is missing, disabled, duplicated, or altered, the service restores a single enabled rule with the expected configuration.
+
+The managed rule matches requests under `/api/custom` and forwards them to the local HTTP port configured for Kestrel. When you change the Kestrel HTTP port in *appsettings.custom.json*, restart the service. The service then updates the rewrite target automatically, so you do not need to edit the rule manually in IIS.
+
+The service repairs the rule when any of the following applies:
+
+- The rule is missing, disabled, or duplicated.
+- Request matching has been changed or removed.
+- Processing, conditions, or the rewrite action have been changed in a way that can affect routing.
+- The rewrite target points to the wrong local port or URL.
+
+The service also checks the `web.config` file in the API folder at `C:\Skyline DataMiner\Webpages\API\Web.config` by default. It removes a `<remove>` entry or a `<rule>` entry with the exact name `Reroute User Definable APIs` when the entry suppresses or redefines the inherited rule. Other rewrite rules and configuration remain in place. To skip this folder-level check, set `ApiWebConfigPath` to an empty string.
+
+The following settings are available under `IisRewriteRule`:
+
+| Setting | Default value | Description |
+|--|--|--|
+| `SiteName` | `Default Web Site` | The IIS site that contains the managed rewrite rule. |
+| `ApiWebConfigPath` | `C:\Skyline DataMiner\Webpages\API\Web.config` | The `web.config` file in the API folder to check for entries that suppress or redefine the managed rule. |
+| `CheckIntervalInSeconds` | `900` | The interval, in seconds, between rewrite rule checks. |
+| `DisableChecks` | `false` | Disables rewrite rule validation and repair when set to `true`. |
+
+For example:
+
+```json
+{
+  "IisRewriteRule": {
+    "SiteName": "Default Web Site",
+    "ApiWebConfigPath": "C:\\Skyline DataMiner\\Webpages\\API\\Web.config",
+    "CheckIntervalInSeconds": 900,
+    "DisableChecks": false
+  }
+}
+```
+
+The service reports the current rewrite rule state in the logging and publishes it in the DxM status.
+
+| Status | Description |
+|--|--|
+| `Unknown` | The service has not performed a check yet. |
+| `Healthy` | The latest check succeeded, either without changes or after a repair. |
+| `Degraded` | The service could not check or repair the rule, for example because the IIS site is missing, the configuration is invalid, or the service account does not have the required access. |
+| `Disabled` | Rewrite rule checks are disabled through `DisableChecks`. |
+
+The service logs an informational message when the rule is first confirmed as healthy or when a problem is repaired. It logs an error when a check or repair fails. Repeated successful checks or repeated instances of the same failure use debug-level logging.
+
+In Feature Release versions from DataMiner 10.6.10 up to, but not including, 10.7.1, the running endpoint service creates and repairs the rule instead of an installer custom action. During a major upgrade, the installer leaves the rule in place so the service can continue to maintain it. The installer removes the managed rule only during a full uninstall.
+
+#### Configuring the rewrite rule for older versions
+
+In versions where the installer manages the rewrite rule, the installer does not maintain the rule while the service is running. If you specify a custom Kestrel port in *appsettings.custom.json*, update the rewrite target manually:
 
 1. Open `Internet Information Services (IIS) Manager`.
 
@@ -136,22 +234,6 @@ IIS also has a rewrite rule (Reroute User Definable APIs) that forwards API requ
    ![IIS Manager 3](~/dataminer/images/UDAPIS_IIS_RewriteRule_3.jpg)
 
 1. Click *Apply*.
-
-#### Limits
-
-It is possible to restrict the number of open connections. By default, the DxM will allow 100 concurrent connections, but you can customize this number here.
-
-For example, this is the default configuration:
-
-```json
-{
-  "Kestrel": {
-    "Limits": {
-      "MaxConcurrentConnections": 100
-    }
-  }
-}
-```
 
 ### Serilog
 
@@ -201,9 +283,15 @@ This section contains options specific to this DxM module:
   > [!NOTE]
   > From DataMiner 10.3.7 onwards, NatsSubject is an optional setting.
 
-- **MessageBrokerTimeOutSeconds**: The time the message broker (sending the NATS trigger to SLNet) will wait for a response before it times out. By default, this is set to 90 seconds (i.e., 1.5 minutes). If you increase the timeout value, you will also need to [increase the timeout in IIS](#changing-the-timeout).
+- **MessageBrokerTimeOutSeconds**: The time the message broker (sending the NATS trigger to SLNet) will wait for a response before it times out.
+
+  By default, this is set to 90 seconds (i.e., 1.5 minutes). If you increase this value and you are using a DataMiner version prior to 10.6.0 [CU10]/10.7.0/10.7.1, you will also need to [increase the timeout in IIS](#changing-the-timeout-prior-to-dataminer-1060-cu1010701071-only).
+
 - **SessionConfigPath**: Optional. The path to the NATS config file. The default configuration will be used when this is not filled in.
+
 - **CredentialsConfigPath**: Optional. The path to the credentials file (.creds) used to connect to the NATS message bus. The default credentials will be used when this is not filled in.
+
+- **RateLimitNotificationIntervalSeconds**: Optional. The cooldown time before the endpoint will notify DataMiner when a rate limit is exceeded. Set to 60 seconds by default.
 
 For example, this is the default configuration:
 
@@ -215,14 +303,16 @@ For example, this is the default configuration:
 }
 ```
 
-#### Changing the timeout
+#### Changing the timeout (prior to DataMiner 10.6.0 [CU10]/10.7.0/10.7.1 only)
+
+Prior to DataMiner 10.6.0 [CU10]/10.7.0/10.7.1, if you increase the `MessageBrokerTimeOutSeconds` setting, you also need to increase the IIS timeout for proxied requests. From DataMiner 10.6.0 [CU10]/10.7.0/10.7.1 onwards, requests are no longer routed through IIS, so no additional IIS configuration is needed.
 
 IIS has a timeout set to 120 seconds (2 minutes). When you increase the **MessageBrokerTimeOutSeconds** as mentioned above, you will also need to increase this timeout in IIS.
 
 > [!NOTE]
 > The timeout in IIS should be longer than the **MessageBrokerTimeOutSeconds**, so that there is a margin.
 
-You can change the time-out in IIS as follows:
+You can change the timeout in IIS as follows:
 
 1. Open the *Internet Information Services (IIS) Manager* app in Windows.
 

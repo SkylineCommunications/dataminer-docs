@@ -253,11 +253,11 @@ In web apps, the popup windows that appear in visual overviews have now been red
 
 When you export or import a dashboard or a low-code app, from now on, the theme will now automatically be included in the export or import package.
 
-#### Interactive Automation scripts in web apps: New UsePreviousCollapsedState property will allow tree nodes to restore their IsCollapsed state when the UI is updated [ID 44541]
+#### Interactive automation scripts in web apps: New UsePreviousCollapsedState property will allow tree nodes to restore their IsCollapsed state when the UI is updated [ID 44541]
 
 <!-- MR 10.5.0 [CU12] / 10.6.0 [CU0] - FR 10.6.3 [CU0] -->
 
-When, in an interactive Automation script, a TreeView control was used with the `SupportsLazyLoading` option set to false, up to now, each time the UI was updated, all tree nodes would revert their expanded state back to the `IsCollapsed` setting.
+When, in an interactive automation script, a TreeView control was used with the `SupportsLazyLoading` option set to false, up to now, each time the UI was updated, all tree nodes would revert their expanded state back to the `IsCollapsed` setting.
 
 Tree nodes now have a new `UsePreviousCollapsedState` property. By default, this property will be set to false. When set to true, each time the UI is updated, the previous state of the tree node in question will be restored. If no previous state is available, the current `IsCollapsed` state will be applied.
 
@@ -309,11 +309,11 @@ Also, when using the following data sources, it will now also be possible to use
 > [!IMPORTANT]
 > The sorting behavior of these columns has changed. Up to now, the columns would be sorted according to the internal logic of these reference objects. From now on, they will be sorted by the key (string) value of the reference objects.
 
-#### Dashboards/Low-Code Apps: Icons of the left-hand editor buttons are now aligned vertically [ID 44612]
+#### Dashboards/Low-Code Apps: Icons of the editor buttons on the left are now aligned vertically [ID 44612]
 
 <!-- MR 10.5.0 [CU12] - FR 10.6.3 -->
 
-In the *Browse templates* window, the icons of the left-hand editor buttons are now aligned vertically.
+In the *Browse templates* window, the icons of the editor buttons on the left are now aligned vertically.
 
 ### Fixes
 
@@ -353,13 +353,13 @@ From now on, when a web app is deleted, its info file will be deleted last.
 
 When in a *Line & area chart* component, the *Trend points* option was set to "Average (fixed interval)", in some cases, the trend graph would incorrectly display more data points than necessary.
 
-#### DataMiner web upgrade packages would incorrectly downgrade the DataMiner Assistant DxM when the installed version was more recent [ID 44441]
+#### DataMiner web upgrade packages would incorrectly downgrade the DataMiner Assistant module when the installed version was more recent [ID 44441]
 
 <!-- MR 10.7.0 - FR 10.6.3 -->
 
-When you installed a DataMiner web upgrade package, up to now, the DataMiner Assistant DxM would incorrectly be downgraded when the system found an installed version that was more recent than the one included in the package.
+When you installed a DataMiner web upgrade package, up to now, the DataMiner Assistant module would incorrectly be downgraded when the system found an installed version that was more recent than the one included in the package.
 
-From now on, a DataMiner web upgrade package will no longer be allowed to downgrade the DataMiner Assistant DxM. It will only be allowed to install a new DataMiner Assistant DxM if the installed version is older than the one included in the package.
+From now on, a DataMiner web upgrade package will no longer be allowed to downgrade the DataMiner Assistant module. It will only be allowed to install a new DataMiner Assistant module if the installed version is older than the one included in the package.
 
 #### Dashboards/Low-Code Apps -Timeline component: Scrolling could cause the groups to no longer be aligned with the timeline items [ID 44445]
 

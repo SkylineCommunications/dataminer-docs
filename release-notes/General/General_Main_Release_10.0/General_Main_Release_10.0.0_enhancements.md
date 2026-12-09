@@ -1,8 +1,9 @@
----
+﻿---
 uid: General_Main_Release_10.0.0_enhancements
+status: archived
 ---
 
-# General Main Release 10.0.0 - Enhancements
+# General Main Release 10.0.0 - Enhancements [ARCHIVED]
 
 #### HTML5 apps: Enhanced UI component consistency \[ID 18892\]
 
@@ -868,7 +869,7 @@ In DataMiner Cube, the layout of all app icons has now been enhanced.
 
 Due to a number of enhancements, overall performance has increased when deleting service definitions, especially on systems with a large number of booking instances.
 
-#### Outdated version number removed from DataMinerCubeStandAlone web page \[ID 24871\]
+#### Outdated version number removed from DataMinerCubeStandAlone webpage \[ID 24871\]
 
 Up to now, the following HTML file contained an outdated DataMiner Cube version number. That number has now been removed.
 

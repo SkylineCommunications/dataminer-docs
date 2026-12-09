@@ -77,6 +77,9 @@ On the *General* page, the following settings are available:
   > [!NOTE]
   > When you have modified this setting, reconnect your DataMiner Cube session to make sure the change is applied throughout the UI.
 
+  > [!TIP]
+  > From DataMiner 10.5.0 [CU19]/10.6.0 [CU7]/10.6.10 onwards<!--RN 45961-->, the theme for Visual Overview can be set independently from this setting. See [Configuring the Visio drawing theme](xref:Configuring_Visio_drawing_theme).
+
 - **Show DMA status messages**: Select this setting to no longer be notified when a DMA in your system is not running, disconnected, starting, or switching over to another DMA in Failover.
 
 ### Alarm Console settings
@@ -113,7 +116,7 @@ On the *Alarm Console* page, several settings are available:
 
 - **Enable alarm storm protection by applying a delay on the alarms**: When you enable this setting, as soon as the specified number of alarms occur within the specified time range, these alarms will be delayed until the specified period of time has passed. The alarm storm protection is applied as long as there are more alarms than the number specified next to *Stop delaying below*. As long as the alarms are delayed, they will not be displayed in Cube. If an alarm is cleared before the delay time has passed, it will not be displayed at all.
 
-  While Cube is in alarm storm mode, a red *Alarm storm mode* label is displayed at the top of the window. If you click this label, a card is opened listing all alarms that are currently delayed, in the same layout as in the Alarm Console. This list is not automatically updated, but can be refreshed using a refresh button on the right-hand side.
+  While Cube is in alarm storm mode, a red *Alarm storm mode* label is displayed at the top of the window. If you click this label, a card is opened listing all alarms that are currently delayed, in the same layout as in the Alarm Console. This list is not automatically updated, but can be refreshed using a refresh button on the right.
 
   > [!NOTE]
   > This alarm storm protection is triggered by the total number of alarm updates, information events included.
@@ -223,6 +226,14 @@ On the *Card* page, the settings are divided into four sections, i.e., a section
   - *Skip*: The settings that were originally saved in the preset remain in use.
 
   - *Update automatically*: The new settings saved in the updated preset are automatically loaded.
+
+- **Spectrum card behavior upon last-session preset modification in shared mode**: From DataMiner 10.5.0 [CU21]/10.6.0 [CU9]/10.6.12 onwards<!--RN 46514-->, this setting determines how a spectrum card in shared mode will behave when the last-session spectrum preset is modified outside the spectrum card:
+
+  - *Notify* (default): An information bar is displayed on the element card, which allows the user to apply or ignore the changes.
+
+  - *Skip*: No information bar is displayed. The card continues to use its current settings.
+
+  - *Update automatically*: Changes are applied automatically without displaying an information bar.
 
 ### Connection settings
 

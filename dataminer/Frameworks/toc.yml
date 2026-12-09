@@ -47,6 +47,8 @@ items:
             topicUid: ConnectivityDiscoveryScript
           - name: Implementing the Configuration Backup script
             topicUid: ConfigurationBackupScript
+          - name: Configuring the images shown in the Facilities section
+            topicUid: Configuring_images_IDP
       - name: Reference
         topicUid: Reference1
         items:
@@ -201,7 +203,7 @@ items:
           - name: User interface customization
             topicUid: SRM_user_interface_customization
             items:
-              - name: Creating a custom front end for the Booking Manager
+              - name: Creating a custom frontend for the Booking Manager
                 topicUid: SRM_custom_front_end
               - name: Using custom scripts instead of the default SRM wizards
                 topicUid: SRM_custom_scripts

@@ -1,12 +1,13 @@
 ---
 uid: How_to_configure_multi_threaded_timers
+description: "Discover how you should configure multithreaded timers, from basic configuration to using multiple multithreaded timers and investigating issues."
 ---
 
 # How to configure multithreaded timers
 
 A multithreaded timer, as the name suggests, is a timer that performs action in a multithreaded manner. By using such timers, you can ensure that every row in a table is polled (or executed) in a certain time slot.
 
-Currently, multithreaded timers support the following communication protocols: SNMP, HTTP and Serial. In addition, a multithreaded timer can also be used to execute some QAction logic.
+Currently, multithreaded timers support the following communication protocols: SNMP and HTTP. In addition, a multithreaded timer can also be used to execute some QAction logic.
 
 A multithreaded timer has some similarities with a normal timer, as both will define a Time interval and Content to be executed. The Time interval defines how often the timer will go off, and every time this happens the Group defined in the Content tag will be executed.
 
@@ -66,7 +67,7 @@ In this example, a multithreaded HTTP timer is used. If a complex device is poll
 ![Example of CPU spikes when threads are launched simultaneously](~/develop/images/multi-threaded_timer_graph.png)<br>
 *Example of CPU spikes when threads are launched simultaneously*
 
-To overcome this, you can make use of the `pollingrate` attribute in the options tag. For more information, see [Multithreaded timers](xref:AdvancedMultiThreadedTimers).
+To overcome this, you can make use of the [pollingrate](xref:Protocol.Params.Param.ArrayOptions.ColumnOption-pollingRate) attribute in the options tag. For more information, see [Multithreaded timers](xref:AdvancedMultiThreadedTimers).
 
 By defining the polling rate correctly, you can spread the launch of the threads equally over the timer's time and thereby avoid memory and CPU spikes.
 

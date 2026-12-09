@@ -1,8 +1,9 @@
----
+﻿---
 uid: General_Feature_Release_10.1.11
+status: archived
 ---
 
-# General Feature Release 10.1.11
+# General Feature Release 10.1.11 [ARCHIVED]
 
 > [!NOTE]
 > For known issues with this version, refer to [Known issues](xref:Known_issues).
@@ -709,9 +710,9 @@ All automation scripts will now by default have a reference to the SLAnalyticsTy
 
 Performance has improved for all write and delete queries on Cassandra clusters. This applies to all data handled by the SLDataGateway process, including alarms, trending, element data, etc.
 
-#### Deprecated web pages have been removed [ID 30877]
+#### Deprecated webpages have been removed [ID 30877]
 
-The following web pages have been removed as they are related to deprecated features:
+The following webpages have been removed as they are related to deprecated features:
 
 ```txt
 http://<DMA>/Tools/CustomerLogoCheck.asp

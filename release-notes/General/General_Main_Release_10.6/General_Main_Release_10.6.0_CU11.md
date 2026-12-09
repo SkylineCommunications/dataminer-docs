@@ -1,0 +1,189 @@
+---
+uid: General_Main_Release_10.6.0_CU11
+description: "Release notes for General Main Release 10.6.0 CU11, including prerequisites, enhancements, and fixes."
+---
+
+# General Main Release 10.6.0 CU11 - Preview
+
+> [!IMPORTANT]
+> We are still working on this release. Some release notes may still be modified or moved to a later release. Check back soon for updates!
+
+> [!TIP]
+>
+> - For release notes related to DataMiner Cube, see [DataMiner Cube 10.6.0 CU11](xref:Cube_Main_Release_10.6.0_CU11).
+> - For release notes related to the DataMiner web applications, see [DataMiner web apps Main Release 10.6.0 CU11](xref:Web_apps_Main_Release_10.6.0_CU11).
+> - For information on how to upgrade DataMiner, see [Upgrading a DataMiner Agent](xref:Upgrading_a_DataMiner_Agent).
+
+## Prerequisites
+
+Before you upgrade to this DataMiner version:
+
+- Make sure **version 14.44.35211.0** or higher of the **Microsoft Visual C++ x86/x64 redistributables** is installed. Otherwise, the upgrade will trigger an **automatic reboot** of the DMA in order to complete the installation.
+
+  The latest version of the redistributables can be downloaded from the [Microsoft website](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170#latest-microsoft-visual-c-redistributable-version):
+
+  - [vc_redist.x86.exe](https://aka.ms/vs/17/release/vc_redist.x86.exe)
+  - [vc_redist.x64.exe](https://aka.ms/vs/17/release/vc_redist.x64.exe)
+
+- Make sure all DataMiner Agents in the cluster have been migrated to the BrokerGateway-managed NATS solution.
+
+  For detailed information, see [Migrating to BrokerGateway](xref:BrokerGateway_Migration).
+
+  See also: [DataMiner Systems will now use the BrokerGateway-managed NATS solution by default [ID 43526] [ID 43856] [ID 43861] [ID 44035] [ID 44050] [ID 44062]](xref:General_Main_Release_10.6.0_changes#dataminer-systems-will-now-use-the-brokergateway-managed-nats-solution-by-default-id-43526-id-43856-id-43861-id-44035-id-44050-id-44062)
+
+## Important changes
+
+- [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]](#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086-id-47103)
+
+## Changes
+
+### Breaking changes
+
+#### Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Support for reservation definitions (`ReservationDefinition`) and parent/child reservations has been removed. These features reached End of Life in DataMiner 10.5.0.
+
+SLNet will now throw a `DataMinerException` for reservation definition requests and for calls to `ResourceManagerHelper` methods that add or remove child reservations.
+
+The related methods, classes, and properties remain available in SLNetTypes so existing projects can still compile, but they are marked as obsolete and hidden from IntelliSense. On reservation instance objects, properties related to reservation definitions and parent/child reservations will be ignored by the resource manager, cloning, and equality comparisons.
+
+When using the GQI DxM, the following columns in the *Get bookings* data source are now marked as legacy and hidden in the query builder:
+
+- *OccurrenceID*
+- *ParentID*
+- *DerivedFrom*
+- *IsOverride*
+
+These columns relate to reservation definitions, which have been End of Life since DataMiner 10.5.0.
+
+> [!IMPORTANT]
+> At present, the *Get bookings* data source is only available in preview, if the [GenericInterface](xref:Overview_of_Soft_Launch_Options#genericinterface) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
+See also: [Service & Resource Management: Reservation definitions no longer retrieved in Cube [ID 47086]](xref:Cube_Feature_Release_10.7.2#service--resource-management-reservation-definitions-no-longer-retrieved-in-cube-id-47086)
+
+### Enhancements
+
+#### API Gateway: Cluster-wide load balancing [ID 46620]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+API Gateway instances in a DataMiner cluster now discover each other automatically and forward requests between nodes. Modules that register for cluster-wide routing can be reached through any API Gateway in the cluster, even if they are not installed on every node.
+
+##### Request routing
+
+- **Local-first routing**: Requests are routed to a local module when one is available. Requests are only forwarded to another node when the module is not available locally.
+- **Load balancing**: When no local module is available and the module runs on multiple other nodes, requests are distributed across the API Gateway instances on those nodes. Each instance then forwards the request to its local module.
+- **Session affinity**: Separate cookies preserve the selected node and module instance across requests.
+
+Communication between nodes requires fully trusted HTTPS (TLS) connections between nodes of the cluster.
+
+##### Access logging
+
+API Gateway now writes a separate access log, *SLAPIGateway.Access.txt*, with one entry per request in the IIS-compatible W3C extended log format.
+
+Entries include the UTC date and time, HTTP method, path and query, authenticated username, client IP address, user agent, HTTP status, response size, request duration in milliseconds, and destination. The destination allows you to verify how requests are distributed.
+
+The log rolls over daily and by file size. The log path, rollover interval, and retention are configurable (in the API Gateway appsettings).
+
+#### MessageBroker: OpenSSL updated to version 3.5.4 [ID 47169]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+The OpenSSL libraries used by MessageBroker (`libssl-3` and `libcrypto-3`) have been updated from version 3.5.0 to version 3.5.4.
+
+#### Edge Nodes: New user permissions [ID 47227] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 - FR 10.7.2 -->
+
+The following user permissions are now available under *Modules > System configuration > Edge*:
+
+- *UI available*: Grants access to the *Edge* page and the information displayed there.
+- *Node lifecycle*: Grants permission to activate, suspend, and remove Edge Nodes from the DataMiner System.
+- *Configure*: Grants permission to rename Edge Nodes.
+
+The permission presets have been updated as follows:
+
+- *Operators*: None of the Edge permissions.
+- *Power users*: Only the *UI available* permission.
+- *Administrators (read-only access to Security)*: All Edge permissions.
+- *Administrators*: All Edge permissions.
+
+> [!IMPORTANT]
+> At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
+#### DataMiner upgrade: Clearer error messages for the VerifyNatsCluster prerequisite [ID 47276]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+The *VerifyNatsCluster* upgrade prerequisite check will now report more specific error messages instead of the generic "One or more errors occurred" message. This makes it easier to identify issues such as BrokerGateway not running on a local or remote DataMiner Agent.
+
+### Fixes
+
+#### BrokerGateway: Applying a manual configuration could time out [ID 46939]
+
+<!-- MR 10.7.0 [CU0] / 10.6.0 [CU11] - FR 10.7.2 -->
+
+On large clusters, applying a manual BrokerGateway configuration using `applymanualconfig` could time out because too many `ForceRemoveNode` calls were sent. Each call notified all known nodes that the calling node should be removed.
+
+From now on, only added, removed, or inconsistent nodes will call `ForceRemoveNode`. These actions will also be logged.
+
+#### SLGlobal: Process crash when stopping an asynchronous notification queue [ID 47131]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When SLDMS, SLDataMiner, or SLElement stopped the queue for asynchronous notifications to SLDataMiner, for example during process shutdown, the thread processing that queue could continue running after the queue had been removed. This could cause the process to crash.
+
+From now on, stopping the queue will also stop its processing thread. DataMiner will wait up to 10 seconds for the thread to stop and discard any notifications still in the queue.
+
+#### SNMP: Infinite loops during table polling [ID 47187]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Table polling could get stuck in an infinite loop if one or more configured column OIDs could not be retrieved from the device. This could happen in either of the following situations:
+
+- An element was stopped while SNMP++ was polling a table using `multipleGetNext` or `multipleGetBulk`. SLSNMPManager could keep polling indefinitely, eventually causing an SLDataMiner runtime error.
+- A GetNext request returned an instance that had already been polled. This could occur with both SNMP++ and WinSNMP, even without stopping the element.
+
+Both issues have now been fixed.
+
+#### Factory reset tool: Web version information was deleted [ID 47226]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When you ran the factory reset tool *SLReset.exe* using the default reset settings, the `C:\Skyline DataMiner\Upgrades\VersionInfoWeb.json` file containing the web version information was incorrectly deleted.
+
+The default whitelist now preserves this file. Existing *ResetConfig.txt* files are not updated automatically.
+
+#### SLDataMiner: Problem when deleting or disabling DVE elements or virtual functions [ID 47228]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+In some rare cases, the SLDataMiner process could stop working unexpectedly when a DVE element or virtual function was deleted or disabled.
+
+#### Document Intelligence: 'Connection is closed' error after Failover [ID 47272]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+The first Document Intelligence request after a Failover switch could fail with a "Connection is closed" error because Document Intelligence reused messaging brokers that had already been disposed of.
+
+Document Intelligence will now recreate its messaging resources during reinitialization, preventing this error on the first subsequent request.
+
+#### SLNet: Service state events could be lost after a diagnostic cache refresh [ID 47293]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When a diagnostic `DiagnoseMessageType.RefreshCachedData` request was sent to a DataMiner Agent, SLNet could incorrectly remove cached `ServiceStateEventMessage` objects for migrated services. This affected services of which the DataMiner ID differed from the ID of their hosting Agent.
+
+The cache refresh will now preserve these service state events.
+
+#### OpenSearch: Version 3.x incorrectly reported as unsupported [ID 47294]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When OpenSearch 3.x was used as the indexing database, *SLErrors.txt* incorrectly logged that the version was not officially supported.
+
+The version check will now correctly recognize OpenSearch 3.x as supported and will no longer log this error.
+
+The minimum supported version reported in logging has also been updated from 1.0.0 to 2.0.0 to align with the OpenSearch support lifecycle.

@@ -27,9 +27,6 @@ A StartMonitor method requires:
 
 - The primary key of the row, in case of table manipulation (optional).
 
-    > [!IMPORTANT]
-    > From Skyline.DataMiner.Core.DataMinerSystem version 1.1.1.1 onwards, initial data will not always be returned when a monitor is started. If you need initial data, we recommended retrieving the data using other library calls.
-
 A StopMonitor method requires:
 
 - The SLProtocol object, which it uses to identify your local element and filter this on the MonitorSource.
@@ -39,15 +36,15 @@ The action you provide to the StartMonitor can be written as:
 - A lambda expression. For example:
 
     ```csharp
-    element.StartAlarmLevelMonitor( 
-    protocol,
-    (change) =>
-    {
-        var dms = change.Dms;
-        var myElement = dms.GetElement(new DmsElementId(change.MonitorSource));
-        var detectedElementAlarmParam = myElement.GetStandaloneParameter<string>(303);
-        detectedElementAlarmParam.SetValue(change.Alarm.ToString());
-    });
+    element.StartAlarmLevelMonitor(
+        protocol,
+        (change) =>
+        {
+            var dms = change.Dms;
+            var myElement = dms.GetElement(new DmsElementId(change.MonitorSource));
+            var detectedElementAlarmParam = myElement.GetStandaloneParameter<string>(303);
+            detectedElementAlarmParam.SetValue(change.Alarm.ToString());
+        });
     ```
 
 - A separate method with the correct method parameters. For example:
@@ -55,7 +52,7 @@ The action you provide to the StartMonitor can be written as:
     ```csharp
     thisDms.StartElementStateMonitor(protocol, OnStateChange);
     
-     public static void OnStateChange(ElementStateChange change)
+    public static void OnStateChange(ElementStateChange change)
     {
         var dms = change.Dms;
         var localElement = dms.GetElement(new DmsElementId(change.MonitorSource));

@@ -24,6 +24,8 @@ For troubleshooting related to specific topics:
 
 - [Troubleshooting - Legacy NATS (SLNet-managed NAS/NATS architecture)](xref:Investigating_Legacy_NATS_Issues)
 
+- [Troubleshooting – New upgrades](xref:Troubleshooting_New_upgrades)
+
 - [Troubleshooting – Indexing database](xref:Troubleshooting_Indexing_Database)
 
 - [Troubleshooting – SAML issues](xref:Troubleshooting_SAML_Issues)
@@ -49,3 +51,5 @@ Other troubleshooting procedures:
 - [Re-registering DataMiner services and DLLs](xref:Re-registering_DataMiner_services_and_DLLs)
 
 - ['Sharing dashboard' window does not disappear](xref:Sharing_dashboard_window_does_not_disappear)
+
+- [DxM MSI installation or startup failures](xref:DxM_installation_or_startup_failures)

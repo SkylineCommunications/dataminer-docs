@@ -1,6 +1,6 @@
 ---
 uid: Preparing_to_upgrade_a_DataMiner_Agent
-description: To ensure a successful DataMiner upgrade, first check for known issues and breaking changes, upload the package, and create a backup.
+description: "When preparing to upgrade a DataMiner Agent, first check for known issues and breaking changes, upload the package, and create a backup."
 ---
 
 # Preparing to upgrade a DataMiner Agent
@@ -17,30 +17,61 @@ Make sure you also check the [Breaking changes page](xref:Breaking_changes) to s
 
 ### Upload upgrade packages before an upgrade
 
-We highly recommend that you upload the upgrade package before the actual maintenance window, as this is low risk and does not require a restart of your system, but it will indicate whether all conditions and requirements to upgrade your DataMiner Agent are met, vastly reducing the chance of problems occurring during the eventual upgrade.
+We highly recommend uploading the upgrade package a few days before the actual maintenance window and checking its [prerequisites](#prerequisite-checks). Uploading a package is low risk and does not require a restart of your system. The prerequisite checks will indicate whether all conditions and requirements to upgrade your DataMiner Agents are met, which vastly reduces the chance of problems during the actual upgrade.
 
-To upload an upgrade package:
+#### Upload the package
 
-1. Open DataMiner Cube.
+1. In DataMiner Cube, go to *Apps* > *System Center* > *Agents*.
 
-1. Follow the upgrade procedure described in [Upgrading a DataMiner Agent in System Center](xref:Upgrading_a_DataMiner_Agent_in_System_Center).
+1. Click *Upgrade* in the lower-right corner.
 
-1. During the final step of the upgrade procedure, instead of clicking *Upgrade*, select *Upload only*.
+1. Under *Upgrade package*, select *New package* and choose the upgrade package file.
 
-   ![Upload only](~/dataminer/images/Upload_Only.png)
+1. Click *Upload only*.
 
-1. If the upload was successful, you should receive the following upload report:
+   When the upload is finished, the following report will be displayed:
 
    ```txt
    Upload report
    Upload has been completed successfully.
    ```
 
-> [!NOTE]
-> When you upload a package, several [prerequisite checks](#prerequisite-checks) will be executed, so that you will immediately get informed if certain conditions or requirements for the update are not met yet.
+   The package will now be available under *Available packages*.
 
-> [!TIP]
-> We recommend that you upload the package a few days before you execute the upgrade. This will allow you extra time to perform corrective actions in case any of the prerequisite checks fail.
+#### Check what happens after the upload
+
+The *Source* column under *Available packages* indicates which upgrade flow you used to upload the package. This determines whether the prerequisite checks have already run.
+
+- *SLNet* (classic upgrade flow): The prerequisite checks are automatically executed after the upload, so you do not need to do anything else.
+
+  Packages uploaded this way can only be used for upgrades with the classic upgrade flow. They cannot be used to start an upgrade with the new upgrades flow, even if you switch flows afterwards.
+
+  > [!NOTE]
+  > If you are using the classic upgrade flow, the *New upgrades* option in the upper-right corner of the *Upgrade* window is either disabled or not available.
+
+- *Orchestrator* (new upgrades flow): The package is only distributed. No upgrade options are applied and the prerequisite checks are not run. To run them manually, follow the steps below.
+
+  Packages uploaded this way can be used for upgrades with both the new upgrades flow and the classic upgrade flow.
+
+#### Run the prerequisite checks manually
+
+This is only necessary for packages with the source *Orchestrator*.
+
+1. Under *Available packages*, select the uploaded package.
+
+1. Click *Check prerequisites*.
+
+   When the check is finished, the following report will be displayed if all prerequisites are met:
+
+   ```txt
+   Prerequisite report
+   Prerequisite check is completed successfully.
+   ```
+
+> [!NOTE]
+>
+> - A successful prerequisite check does not guarantee that the selected upgrade is supported.
+> - If you are using the new upgrades flow, the prerequisite checks are always run at the start of the upgrade, whether or not you ran them manually beforehand.
 
 ### Have a backup at the ready
 
@@ -86,15 +117,7 @@ Also, please take into account that the following **exceptions** apply:
 
 If you are about to upgrade across major versions, before proceeding with the upgrade, **ensure the following requirements are met**:
 
-- Depending on the target DataMiner version, make sure the corresponding **Microsoft .NET and ASP.NET Core** packages are installed:
-
-  | DataMiner version | Microsoft .NET | ASP.NET Core |
-  |--|--|--|
-  | DataMiner 10.3.0 [CU19]/10.4.0 [CU7]/10.4.10 and higher | [Microsoft .NET Framework 4.8](https://go.microsoft.com/fwlink/?linkid=2088631) | [ASP.NET Core 8.0](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-aspnetcore-8.0.1-windows-hosting-bundle-installer) |
-  |DataMiner 10.3.0 [CU12] to 10.3.0 [CU18]<br/>DataMiner 10.4.0 to 10.4.0 [CU6]<br/>DataMiner 10.4.3 to 10.4.9| [Microsoft .NET Framework 4.8](https://go.microsoft.com/fwlink/?linkid=2088631) | [ASP.NET Core 6.0.13](https://download.visualstudio.microsoft.com/download/pr/0cb3c095-c4f4-4d55-929b-3b4888a7b5f1/4156664d6bfcb46b63916a8cd43f8305/dotnet-hosting-6.0.13-win.exe)<br/>[ASP.NET Core 8.0](https://dotnet.microsoft.com/en-us/download/dotnet/thank-you/runtime-aspnetcore-8.0.1-windows-hosting-bundle-installer) |
-  | DataMiner 10.3.9/10.4.1/10.4.2 | [Microsoft .NET Framework 4.8](https://go.microsoft.com/fwlink/?linkid=2088631) | [ASP.NET Core 6.0.13](https://download.visualstudio.microsoft.com/download/pr/0cb3c095-c4f4-4d55-929b-3b4888a7b5f1/4156664d6bfcb46b63916a8cd43f8305/dotnet-hosting-6.0.13-win.exe) |
-  | DataMiner 10.3.0 Main Release versions from 10.3.0 [CU3] onwards<br/>DataMiner 10.3.3 to 10.3.8 | [Microsoft .NET Framework 4.8](https://go.microsoft.com/fwlink/?linkid=2088631) | [ASP.NET Core 5.0.11](https://download.visualstudio.microsoft.com/download/pr/df452763-4b7d-490a-bc03-bd1003d3ff4c/665ee1786528809f33e791558b69cf51/dotnet-hosting-5.0.11-win.exe)<br/>[ASP.NET Core 6.0.13](https://download.visualstudio.microsoft.com/download/pr/0cb3c095-c4f4-4d55-929b-3b4888a7b5f1/4156664d6bfcb46b63916a8cd43f8305/dotnet-hosting-6.0.13-win.exe) |
-  | DataMiner 10.3.0 [CU0] up to [CU2]<br/>DataMiner 10.2.0/10.2.x | [Microsoft .NET Framework 4.8](https://go.microsoft.com/fwlink/?linkid=2088631) | [ASP.NET Core 5.0.11](https://download.visualstudio.microsoft.com/download/pr/df452763-4b7d-490a-bc03-bd1003d3ff4c/665ee1786528809f33e791558b69cf51/dotnet-hosting-5.0.11-win.exe) |
+- Depending on the target DataMiner version, make sure the corresponding **Microsoft .NET and ASP.NET Core** packages are installed. See [DataMiner Compute Requirements: Microsoft .NET](xref:DataMiner_Compute_Requirements#microsoft-net).
 
 - Depending on the target DataMiner version, make sure the corresponding minimum version of the **Microsoft Visual C++ x86/x64 redistributables** is installed.
 
@@ -138,20 +161,36 @@ To upgrade from DataMiner 9.6.0 to DataMiner 10.3.0:
 
 ## Prerequisite checks
 
-When you upload a DataMiner upgrade, several prerequisite checks are automatically executed. These will verify whether all the necessary conditions for upgrading DataMiner to the selected version and all requirements for the DataMiner Agent to run are met. If the prerequisite checks detect that this is not the case, the upgrade will be canceled.
+When you upgrade DataMiner, several prerequisite checks are automatically run. These verify whether the conditions for upgrading to the selected version are met and whether the DataMiner Agent meets the requirements for running that version. If a check fails, the upgrade will be blocked.
 
 > [!IMPORTANT]
-> We recommend running the prerequisite checks well in advance of the actual upgrade activity, so that you have time to carry out any actions that are required as reported by the checks.
+> We recommend running the prerequisite checks well in advance of the actual upgrade activity, so that you have time to carry out any actions that are required as reported by the checks. To do so, upload the upgrade package ahead of time. See [Upload upgrade packages before an upgrade](#upload-upgrade-packages-before-an-upgrade).
 
 The following prerequisite checks are currently available:
 
+- [End of Support for SLHelper GQI](xref:EndOfSupport_SLHelperGQI): Verifies whether the DataMiner Agent still uses GQI via SLHelper, which is disabled by default from DataMiner 10.7.0/10.7.1 onwards. This prerequisite is available by default from DataMiner 10.7.0/10.7.1 onwards<!-- RN 46957 -->. It runs automatically when you upgrade from an earlier version.
+
 - [Verify BrokerGateway Migration](xref:VerifyBrokerGatewayMigration): Verifies whether the DataMiner System has migrated from the SLNet-managed NATS solution to the BrokerGateway-managed NATS solution. From DataMiner 10.6.0/10.6.1 onwards<!--RN 43861 -->, this prerequisite is available by default and runs automatically when you upgrade.
+
+- [Verify Cassandra End of Support](xref:VerifyCassandraEndOfSupport): Verifies whether the DataMiner Agent uses a database running Cassandra 3.x or earlier. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46984 -->, this prerequisite is available by default and runs automatically when you upgrade.
 
 - [Verify Cloud DxM Version](xref:Verify_Cloud_DxM_Version): Verifies whether the minimum required version is installed for all DxMs in the system. From DataMiner 10.2.0 [CU6]/10.2.8 onwards, this prerequisite is available by default and runs automatically when you upgrade.
 
+- [Verify Communication Gateway Version](xref:Verify_Communication_Gateway_Version): Verifies whether the installed CommunicationGateway DxM is version 5.3.5 or higher. From DataMiner 10.7.1/10.8.0 onwards<!-- RN 46798 -->, this prerequisite is available by default and runs automatically when you upgrade.
+
 - Verify Cluster Ports: Verifies whether the ports used by DataMiner can be reached in between DataMiner Agents. If this check fails, you will need to install the [VerifyClusterPorts.dmupgrade](xref:VerifyClusterPortsdmupgrade) package. From DataMiner 10.2.0 [CU2]/10.2.5 onwards, this prerequisite is available by default and runs automatically when you upgrade.
 
-- [Verify .NET Version](xref:Verify_ASP_Net_Version): Verifies whether the Microsoft ASP.NET 8.0 Hosting Bundle is installed. From DataMiner 10.3.0 [CU12]/10.4.0/10.4.3 onwards<!--RN 37969-->, this prerequisite is available by default and runs automatically when you upgrade.
+- [Verify Crowd End of Support](xref:VerifyCrowdEndOfSupport): Verifies whether the DataMiner Agent uses Atlassian Crowd for authentication or user and group management. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46984 -->, this prerequisite is available by default and runs automatically when you upgrade.
+
+- [Verify .NET Remoting End of Life](xref:VerifyDotNetRemotingEndOfLife): Verifies whether .NET Remoting is explicitly enabled for communication between DataMiner Agents or between DataMiner Cube and SLNet. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46984 -->, this prerequisite is available by default and runs automatically when you upgrade. If .NET Remoting is enabled, the upgrade is blocked.
+
+- [Verify .NET Version](xref:Verify_ASP_Net_Version): Verifies whether the required Microsoft .NET versions are installed, necessary for guaranteeing DataMiner's access to all requisite security updates. From DataMiner 10.3.0 [CU12]/10.4.0/10.4.3 onwards<!--RN 37969-->, this prerequisite is available by default and runs automatically when you upgrade.
+
+- [Verify End of Support Connectors](xref:VerifyEndOfSupportConnectors): Verifies whether the connector versions on the DataMiner Agent use the *dllName* QAction option, logger tables of type DirectConnection, or JScript or VBScript QActions. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47028 -->, this prerequisite is available by default and runs automatically when you upgrade.
+
+- [Verify Elastic End of Support](xref:VerifyElasticEndOfSupport): Verifies whether the DataMiner Agent uses Elasticsearch as its indexing database. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46984 -->, this prerequisite is available by default and runs automatically when you upgrade.
+
+- [Verify EMCO End of Life](xref:VerifyEMCOEndOfLife): Verifies whether the DataMiner Agent uses a two-site redundant indexing cluster (EMCO). From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46984 -->, this prerequisite is available by default and runs automatically when you upgrade. If such a cluster is configured, the upgrade is blocked.
 
 - [Verify Elastic Storage Type](xref:Verify_Elastic_Storage_Type): Verifies whether the system has successfully switched to an [indexing database](xref:Indexing_Database). From DataMiner 10.4.0/10.4.1 onwards, this prerequisite is available by default and runs automatically when you upgrade.
 
@@ -165,11 +204,15 @@ The following prerequisite checks are currently available:
 
 - [Verify No Legacy Correlation](xref:VerifyNoLegacyCorrelation): Scans the DataMiner System for any legacy correlation rules. From DataMiner 10.5.1/10.6.0 onwards<!--RN 40834-->, this prerequisite is available by default and runs automatically when you upgrade.
 
-- [Verify No Legacy Reports Dashboards](xref:Verify_No_Legacy_Reports_Dashboards): Scans the DataMiner System for any legacy reports and legacy dashboards. From DataMiner 10.4.0/10.4.1 onwards<!--RN 37922-->, this prerequisite is available by default and runs automatically when you upgrade.
+- [Verify No Legacy Reports Dashboards](xref:Verify_No_Legacy_Reports_Dashboards): From DataMiner 10.4.0/10.4.1 onwards<!-- RN 37922 -->, this prerequisite is available by default and runs automatically when you upgrade. It scans for existing legacy reports and dashboards. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47135 -->, it checks whether the *LegacyReportsAndDashboards* soft-launch option is disabled instead.
 
 - [Verify No Obsolete API Deployed](xref:Verify_No_Obsolete_API_Deployed): Verifies whether the obsolete *APIDeployment* [soft-launch option](xref:SoftLaunchOptions) is enabled and obsolete APIs are deployed. From DataMiner 10.4.0 onwards<!--RN 37825-->, this prerequisite is available by default and runs automatically when you upgrade.
 
 - [Verify OS Version](xref:Verify_OS_Version): Verifies whether the DataMiner version in the upgrade package supports the version of the operating system that is installed on the DataMiner Agent. From DataMiner 10.5.12/10.6.0 onwards<!--RN 43356-->, this prerequisite is available by default and runs automatically when you upgrade.
+
+- [Verify MySQL End of Support](xref:VerifyMySQLEndOfSupport): Verifies whether the DataMiner Agent uses MySQL as its main database. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46984 -->, this prerequisite is available by default and runs automatically when you upgrade.
+
+- [Verify RADIUS End of Support](xref:VerifyRadiusEndOfSupport): Verifies whether the DataMiner Agent uses RADIUS authentication. From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46984 -->, this prerequisite is available by default and runs automatically when you upgrade.
 
 - [Service Automatic Properties](xref:Service_Automatic_Properties): Verifies whether the installed SRM framework version is up to date. From DataMiner 10.2.3/10.3.0 onwards, this prerequisite is available by default and runs automatically when you upgrade.
 

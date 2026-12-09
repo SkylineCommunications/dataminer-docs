@@ -1,6 +1,6 @@
 ---
 uid: Cloud_connectivity_and_security
-description: Security is built into the core design of the DataMiner Cloud Connectivity framework, so you can securely access the wealth of cloud features.
+description: "Configure DataMiner cloud connectivity and security with HTTPS, WSS, TLS 1.2, secure tokens, and outgoing access to dataminer.services."
 keywords: cloud security
 ---
 
@@ -51,6 +51,7 @@ Only outgoing traffic needs to be allowed through for the domain *.dataminer.ser
 
 > [!NOTE]
 >
+> - If your DataMiner System uses [Storage as a Service (STaaS)](xref:Setting_up_StaaS), additional hostnames or IP addresses may need to be whitelisted on top of the dataminer.services endpoints and IP addresses listed above, depending on your DataMiner version. For more information, refer to [Hostnames and IP addresses to whitelist](xref:Setting_up_StaaS#hostnames-and-ip-addresses-to-whitelist).
 > - Technical details of this implementation may be subject to change, as we regularly review our security implementations.
 > - Users can disconnect their system from dataminer.services at any given time. For more information, please refer to [Connecting your DataMiner System to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud).
 

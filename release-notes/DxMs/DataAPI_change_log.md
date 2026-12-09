@@ -7,6 +7,52 @@ uid: DataAPI_change_log
 > [!IMPORTANT]
 > At present, the Data API feature is only available in preview, if the soft-launch option *DataAPI* is enabled. For more information, see [Getting started with the Data Sources module](xref:Data_Sources_Setup).
 
+### 3 November 2026 - Enhancement - DataAPI 1.5.1 - Large amounts of connector data can now be exchanged with DataMiner [ID 46777]
+
+Previously, communication between Data API and DataMiner could fail when a message was too big to send in one go. This could happen with a single very large connector, but also when Data API retrieved all its connectors from DataMiner and their combined size was too big.
+
+Now, Data API uses NATS message chunking for this communication, if the DataMiner Agent supports it. If it does not, Data API works as before.
+
+### 3 November 2026 - Fix - DataAPI 1.5.1 - Pushing data to a table of an existing element could fail [ID 46613]
+
+When data was pushed to a table of an existing element using a regular connector, this could fail if the parameter ID of the table's index column was not the table's parameter ID plus one (e.g., a table with ID 1000 and an index column with ID 1005).
+
+### 3 November 2026 - Enhancement - DataAPI 1.5.1 - Pushing data to an existing element can now add new parameters [ID 46405]
+
+When data is pushed to an existing element using a regular connector, the data can now also include parameters that the connector does not have yet. Data API will add these parameters to the connector if both of the following conditions are met:
+
+- The connector allows dynamic parameter creation (i.e., its protocol.xml contains `<AllowDynamicParameterCreation>true</AllowDynamicParameterCreation>`).
+- All parameters of the connector have an ID between 10000000 and 10999999.
+
+Existing parameters remain unchanged. If a connector does not meet these conditions, data can only be pushed to the parameters it already has.
+
+### 17 September 2026 - New feature - DataAPI 1.5.0 - Added support for pushing data to existing elements [ID 45976]
+
+Data API can now push data directly to an existing element, including a specific sub-target of that element. This allows data to be sent to elements that use an existing connector, rather than requiring Data API to create an auto-generated connector and element.
+
+When data is pushed to an existing element, its connector is reused without being changed.
+
+At present, this functionality is reserved for scripts running on an Edge Node.
+
+### 7 July 2026 - Enhancement - DataAPI 1.4.6 - Initialization behavior improvement and lock handling improvements [ID 45737]
+
+The following changes have been made to Data API functionality:
+
+- Processing of data and configuration now only happens once connectors have been retrieved from DataMiner. Until then, the *DataAPI* DxM is marked as not yet initialized. Previously, the DxM would initialize the connector cache as an empty set and therefore recreate all connectors.
+
+- Ownership locking has been updated to prevent possible out-of-sync or retrieval failures:
+
+  - When a lock is taken by other DataAPI nodes to update a connector, it can happen that the node that requested the lock does not send a subsequent request to release it again (e.g., because it crashed some time later). In Data API, a cleanup mechanism exists to release these locks. This functionality has now been extended with logic to try to retrieve the updated connector again from DataMiner. If this succeeds, the lock is cleaned up. If this fails, updates to this connector are prevented until the leader is able to retrieve the connector from DataMiner and update its cache with this new version.
+  - If a request for a lock comes in with a checksum, indicating that the requester already knows about a connector, but the leader does not know about it, the leader will now try to retrieve the connector from DataMiner to update its cache. If this succeeds, the lock is granted. If it fails, the lock is denied until the leader is able to retrieve the connector from DataMiner.
+
+### 7 July 2026 - New feature - DataAPI 1.4.6 - Data API updated to target .NET 10  [ID 45535]
+
+Data API has been updated to target .NET 10.
+
+### 7 July 2026 - Fix - DataAPI 1.4.6 - Dependencies updated [ID 45443]
+
+Data API dependencies have been updated.
+
 ### 13 February 2026 - Fix - DataAPI 1.4.5 - Leader selection could cause a thread leak [ID 44727]
 
 In multi-DataAPI deployments, a thread leak could occur when the leader was selected.

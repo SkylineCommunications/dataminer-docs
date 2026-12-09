@@ -1,8 +1,9 @@
----
+﻿---
 uid: General_Feature_Release_10.0.13_changes
+status: archived
 ---
 
-# General Feature Release 10.0.13 - Changes
+# General Feature Release 10.0.13 - Changes [ARCHIVED]
 
 > [!NOTE]
 > For known issues with this version, refer to [Known issues](xref:Known_issues).
@@ -291,7 +292,7 @@ In some cases, a KeyNotFound exception could be thrown when you opened a ListVie
 
 #### Memory leak when using the Chromium browser engine in a browser version of DataMiner Cube \[ID 27789\]
 
-When running a browser version of DataMiner Cube in Microsoft Internet Explorer, in some cases, a memory leak could occur when using the Chromium browser engine to, for example, visualize web pages in Visual Overview.
+When running a browser version of DataMiner Cube in Microsoft Internet Explorer, in some cases, a memory leak could occur when using the Chromium browser engine to, for example, visualize webpages in Visual Overview.
 
 #### Problem with SLDataMiner at startup when no NICs could be found \[ID 27799\]
 

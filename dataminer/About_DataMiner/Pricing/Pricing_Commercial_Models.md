@@ -1,6 +1,6 @@
 ---
 uid: Pricing_Commercial_Models
-description: DataMiner is available in two commercial models, i.e., perpetual-use licenses or usage-based services, combined with your preferred deploy model.
+description: "Compare DataMiner commercial and deploy models, review perpetual-use and usage-based options, and choose the fit for your system."
 ---
 
 # Commercial & deploy models summary
@@ -31,7 +31,7 @@ DataMiner's usage-based services offer a flexible and transparent software utili
 
 By default, it operates on a Pay-per-Use model, where prepaid credits are deducted monthly based on actual service consumption.
 
-In addition, you also have the option to subscribe to certain services by reserving a fixed number of units per month (Monthly Utilization Allowances or MUA), for the duration of 1 or 3 years, resulting in a well-defined and controlled expenditure and substantial savings on the number of credits consumed.
+In addition, you also have the option to subscribe to certain services by reserving a fixed number of units per month (Monthly Utilization Allowances or MUA), for the duration of 1 to 36 months, resulting in a well-defined and controlled expenditure and substantial savings on the number of credits consumed.
 
 ### DataMiner Community Edition
 
@@ -60,6 +60,7 @@ Usage-based services are charged based on the actual monthly usage of services, 
 | Failover | Server-based license. | Included. Users can deploy additional nodes for Failover without paying additional fees since billing is based on the active number of managed objects or monitored metrics in a month. |
 | Optional functions | Licensed per node. | Not applicable. All optional functions are included. |
 | Automation & orchestration | Based on the volume of concurrent services running. | Based on the automation volume. |
+| Object Modeling | All customer‑specific object models and object instances are included (provided the system is licensed for Tier-2). <br>Exception: objects belonging to Skyline Solutions or Standard Data Models (e.g., MediaOps, Ticketing) are charged as usage‑based services. | Charged as usage-based services. Charges apply for DOM creations (service: Automation Actions) and DOM capacity (service: Unmanaged Objects).|
 | Connectors | Single connector license fee for new and existing connectors. One connector license per different, interfaced product, per DataMiner System (DMS). | Charged per connector used per month. |
 | Support services | Optional annual recurring fee, relative to the value of the deployed Perpetual-Use Licenses. | Included (see [Support plans](xref:Overview_Support_Plans)). |
 | DataMiner Probes | Server-based licenses, each with fixed capacity tiers of managed objects.  | N/A |

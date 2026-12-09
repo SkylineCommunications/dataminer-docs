@@ -1,5 +1,6 @@
 ---
 uid: NodeRecovery_FAQ
+description: "Learn how Node Recovery answers common cluster outage questions and guides setup, network splits, and monitoring checks."
 ---
 
 # Frequently asked questions about Node Recovery
@@ -11,6 +12,12 @@ Yes. See [Maintenance mode](xref:NodeRecovery_States#maintenance-mode) for more 
 ## Can Node Recovery detect DataMiner itself going down?
 
 Not yet. Node Recovery's [outage detection](xref:NodeRecovery_Detection) currently only supports outages where machines cannot reach each other over the network. These scenarios include power or network cuts, but do not cover scenarios where the server is still running but DataMiner is unable to start or is no longer running correctly.
+
+## How does Node Recovery handle manual shutdowns compared to crashes?
+
+When Node Recovery detects a clean shutdown request, such as a manual restart of Windows or the NodeRecovery Windows service, it assumes the node will return shortly. Observing nodes mark it as *Unknown* in their local view and wait for a heartbeat until `FirstHeartbeatThresholdMilliseconds` is exceeded. In contrast, an unexpected NodeRecovery process or system crash or a node disappearing without a clean shutdown notification is detected using `OutageThresholdMilliseconds` for a previously healthy node. Depending on the configured thresholds, this means an outage after a clean shutdown can be detected much later.
+
+For more information, see [Manual shutdowns and unexpected outages](xref:NodeRecovery_Detection#manual-shutdowns-and-unexpected-outages).
 
 ## How does NodeRecovery deal with network splits?
 
@@ -45,6 +52,14 @@ See [Node Recovery troubleshooting](xref:NodeRecovery_Troubleshooting).
 
 NodeRecovery requires a cluster of at least two DataMiner Agents to monitor each other for outages and launch local state change scripts. However, global state change detection requires at least three DataMiner Agents.
 
-## Is there a change log available for Node Recovery?
+## Is a change log available for Node Recovery?
 
 Yes. See [Node Recovery change log](xref:NodeRecovery_change_log) for a detailed list of changes per version.
+
+## Are any other resources available to get me started?
+
+Yes, in the [DataMiner Catalog](https://catalog.dataminer.services), you should find at least these two items when searching for "Node Recovery":
+
+- [Node Recovery Playground](https://catalog.dataminer.services/details/466a5174-e890-4a9d-9ee7-cc4ac7841e58)
+- [Node Recovery - Rebalance across healthy Agents](https://catalog.dataminer.services/details/3de8405e-7156-4a0a-b8c5-80937de0f4ed)
+

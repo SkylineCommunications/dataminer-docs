@@ -1,5 +1,6 @@
 ---
 uid: About_the_DataMiner_Connectivity_Framework
+description: "Learn how to use the DataMiner Connectivity Framework to configure and visualize signal paths throughout your infrastructure."
 ---
 
 # About the DataMiner Connectivity Framework
@@ -24,4 +25,4 @@ Connections can be set in different ways:
 
 - By importing connection data from an external source (e.g., a configuration management database).
 
-- By means of automatic detection (via a DataMiner App, e.g., IP Network Manager).
+- By means of automatic detection (via a DataMiner app, e.g., IP Network Manager).

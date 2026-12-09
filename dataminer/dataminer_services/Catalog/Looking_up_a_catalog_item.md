@@ -1,6 +1,7 @@
----
+﻿---
 uid: Looking_up_an_item_in_the_catalog
-reviewer: Alexander Verkest
+reviewer: Cloud Ecosystem
+description: "Look up a Catalog item by name or tag using the Catalog UI filters or GET API calls to retrieve item and version details."
 ---
 
 # Looking up an item in the Catalog
@@ -42,7 +43,7 @@ When you open up the Catalog, a search box is displayed.
 The Catalog API allows you to retrieve information of a Catalog item.
 
 > [!NOTE]
-> The API calls are authenticated using [organization keys](xref:Managing_dataminer_services_keys#organization-keys). Make sure you use a key that has the *Read Catalog items* permission and add it to the HTTP request in a header called **Ocp-Apim-Subscription-Key**. The API calls use the following rate limiting policy:
+> The API calls are authenticated using [organization keys](xref:Managing_dataminer_services_keys#organization-keys). Make sure you use a key that has the *Read Catalog items* permission and add it to the HTTP request in a header called **DATAMINER-SERVICES-API-KEY**. The API calls use the following rate limiting policy:
 >
 > - Partition key: IP address or hostname of connection
 > - Burst limit: 100 requests
@@ -51,14 +52,14 @@ The Catalog API allows you to retrieve information of a Catalog item.
 
 ### API definition
 
-For a complete definition of the API, go to [Key Catalog API Swagger](https://catalogapi-prod.cca-prod.aks.westeurope.dataminer.services/swagger/index.html?urls.primaryName=Key+Catalog+API+v2.0).
+For a complete definition of the API, go to [Key Catalog API Swagger](https://global.dataminer.services/swagger/catalogapi-web/index.html?urls.primaryName=Key+Catalog+API+v2.0).
 
 This page also provides a quick way to execute the call: Expand the "/api/key-catalog/v2-0/catalogs/{catalogId}" item, and click the *Try it out* button.
 
 > [!IMPORTANT]
 > Clicking the *Try it out* button will execute the call on the production Catalog.
 
-The [Swagger.json](https://catalogapi-prod.cca-prod.aks.westeurope.dataminer.services/swagger/key-catalog_2.0/swagger.json) can be used by e.g., [Swagger CodeGen](https://swagger.io/docs/open-source-tools/swagger-codegen/) or [AutoRest](https://azure.github.io/autorest/generate/) to generate client code.
+The [Swagger.json](https://global.dataminer.services/swagger/catalogapi-web/key-catalog_2.0/swagger.json) can be used by e.g., [Swagger CodeGen](https://swagger.io/docs/open-source-tools/swagger-codegen/) or [AutoRest](https://github.com/Azure/AutoRest) to generate client code.
 
 ### HTTP method
 
@@ -75,7 +76,7 @@ To obtain this ID for an existing Catalog item, navigate to its details page in 
 The *versions* API call allows you to retrieve version information for a Catalog item.
 
 > [!NOTE]
-> The API calls are authenticated using [organization keys](xref:Managing_dataminer_services_keys#organization-keys). Make sure you use a key that has the *Read Catalog items* permission and add it to the HTTP request in a header called **Ocp-Apim-Subscription-Key**. The API calls use the following rate limiting policy:
+> The API calls are authenticated using [organization keys](xref:Managing_dataminer_services_keys#organization-keys). Make sure you use a key that has the *Read Catalog items* permission and add it to the HTTP request in a header called **DATAMINER-SERVICES-API-KEY**. The API calls use the following rate limiting policy:
 >
 > - Partition key: IP address or hostname of connection
 > - Burst limit: 100 requests
@@ -84,14 +85,14 @@ The *versions* API call allows you to retrieve version information for a Catalog
 
 ### API Definition
 
-For a complete definition of the API, go to [Key Catalog API Swagger](https://catalogapi-prod.cca-prod.aks.westeurope.dataminer.services/swagger/index.html?urls.primaryName=Key+Catalog+API+v2.0).
+For a complete definition of the API, go to [Key Catalog API Swagger](https://global.dataminer.services/swagger/catalogapi-web/index.html?urls.primaryName=Key+Catalog+API+v2.0).
 
 This page also provides a quick way to execute the call: Expand the "/api/key-catalog/v2-0/catalogs/{catalogId}/versions" item, and click the *Try it out* button.
 
 > [!IMPORTANT]
 > Clicking the *Try it out* button will execute the call on the production Catalog.
 
-The [Swagger.json](https://catalogapi-prod.cca-prod.aks.westeurope.dataminer.services/swagger/key-catalog_2.0/swagger.json) can be used by e.g., [Swagger CodeGen](https://swagger.io/docs/open-source-tools/swagger-codegen/) or [AutoRest](https://azure.github.io/autorest/generate/) to generate client code.
+The [Swagger.json](https://global.dataminer.services/swagger/catalogapi-web/key-catalog_2.0/swagger.json) can be used by e.g., [Swagger CodeGen](https://swagger.io/docs/open-source-tools/swagger-codegen/) or [AutoRest](https://github.com/Azure/AutoRest) to generate client code.
 
 ### HTTP method
 

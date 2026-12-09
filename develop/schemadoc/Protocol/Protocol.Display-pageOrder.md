@@ -1,5 +1,6 @@
 ---
 uid: Protocol.Display-pageOrder
+description: "Use the Display pageOrder attribute in a DataMiner protocol to order Data Display pages and add separators or web interface links."
 ---
 
 # pageOrder attribute
@@ -41,6 +42,11 @@ The following placeholders can be used:
 
 > [!NOTE]
 > The identifiers used for separators and web interfaces should not match the name of an existing page in the protocol. In case it does, it will not be considered a separator or web interface link.
+
+> [!IMPORTANT]
+>
+> - The web request is sent from the Cube client machine, not from the DMA. The device web page must therefore be reachable from the client machine.
+> - **Replicated elements**: Web interface pages that use the `[Polling IP]` placeholder will fail to load on replicated elements, because the polling IP is not available on those elements. As a workaround, use the `[id:ParameterID]` placeholder instead, with a parameter that has *RTDisplay* set to *true* and that stores the polling IP.
 
 ### Custom order for EPM integration data pages
 

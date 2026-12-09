@@ -1,12 +1,18 @@
 ---
 uid: AdvancedMultiThreadedTimers
+description: "Use multithreaded timers to process table rows periodically with a thread pool for SNMP, serial, HTTP, or QAction logic, with optional pre-request pings."
 ---
 
 # Multithreaded timers
 
 A multithreaded timer can be used to iterate over a table and process the rows of that table in a multithreaded fashion, making sure that each row in the table is processed in a specified interval.
 
-DataMiner currently allows the use of multithreaded timers to perform multithreaded SNMP, serial (including SSH) or HTTP requests. Optionally, a ping can be executed before the actual request is performed. Alternatively, a multithreaded timer can also be used to just execute logic defined in a QAction using multithreading.
+Multithreaded timers can poll rows in parallel using SNMP or HTTP. This lets a request for one row start while another row is still waiting for a response. A timer can optionally ping the device before sending a request. It can also run QAction logic in parallel.
+
+> [!IMPORTANT]
+> Do not poll TCP or SSH via a multithreaded timer. The `qactionBefore` QActions can run in parallel, but requests run one at a time, even when they target different devices. A slow or unresponsive device can delay polling for other rows, and adding worker threads does not remove this bottleneck. <!-- DCP 309682 -->
+>
+> To poll serial TCP or SSH devices in parallel, perform the network requests directly in a QAction instead.
 
 > [!NOTE]
 > Thread synchronization is needed in the QAction when the same items are set or calls to other processes are executed.
@@ -86,20 +92,30 @@ The thread will perform the following steps to process a row:
    - The cell referred to in the "ignoreIf" option
    - The cell referred to in the "instance" option
    - If the Group uses the `col:<columnIdx>:<defaultGroupId>`, notation, the value of the referred column for the row is retrieved. (For more information about this notation, see [Timer.Content.Group](#timercontentgroup).)
+
 1. If the Group uses the `col:<columnIdx>:<defaultGroupId>`, notation and the cell refers to a group, this group is loaded.
+
 1. If the "qactionBefore" option is used, the referred QAction is executed.
+
    > [!NOTE]
    > As the relevant row data is already obtained in the first step, it is not useful to alter this data from the QAction that is referred to by the "qactionBefore" option, as the updated values will only be apparent the next time the row is being processed.
+
 1. If the "ignoreIf" option is used, and the ignore condition matches (i.e., the cell value matches the specified value in the "ignoreIf" option, or the cell is not initialized), no request will be performed and the QAction to process the response will also not be executed. Execution will jump to executing the QActions defined in the "qactionAfter" option.
+
 1. If the "ping" option is used, the ping is executed.
 
    If the ping succeeded, or the "continueSnmpOnTimeout" option is set to "true", the request will be executed in the next step. Otherwise, no request will be executed. However, the QAction to process the response result will be executed where the result will now mention "NO POLLING OCCURED" (sic) and the error will denote "PING FAILED". (For information on all configuration options, see [ping](xref:LogicTimersTimerOptions#ping)).
+
 1. Depending on the type of the connection that is defined for the group (this is either by default the main connection, or a connection defined in the Group@connection attribute):
+
    - For serial (single) or HTTP connections, the content returned by the QAction referred to by the "qactionBefore" option is used to perform a protocol notify call that will execute the request (via the SLPort process).
    - For SNMP connections, a raw SNMP get is performed using the contents of the group (via the SLSNMPManager process).
+
    > [!NOTE]
    > This is why a poll group always needs to be added to a multithreaded timer as this allows DataMiner to obtain the type of connection.
+
 1. The QAction to process the response is executed.
+
 1. If the "qactionAfter" option is used, the referred QAction is executed.
 
 For SNMP, the group defines the OIDs to request:
@@ -122,7 +138,7 @@ For SNMP, the group defines the OIDs to request:
 > - The SNMP parameters need to have the "loadOID" option.
 > - A table (array) parameter cannot be used in this group; when tables are polled, this also needs to be done through a single  parameter with "loadOID".
 
-To process the response, a QAction is defined that has the options="group" attribute and the triggers attribute set to the ID of the group mentioned in the multithreaded timer.
+To process the response, a QAction is defined that has the options="group" attribute and the [triggers](xref:Protocol.QActions.QAction-triggers) attribute set to the ID of the group mentioned in the multithreaded timer.
 
 ```xml
 <QAction id="1011" name="Send Request" encoding="csharp" options="group" triggers="1011" row="true">
@@ -150,7 +166,10 @@ The QAction that constructs the request object then has an entry point method th
 ```csharp
 public class QAction
 {
-  public static object[] Run(SLProtocolExt protocol){ ... }
+    public static object[] Run(SLProtocolExt protocol)
+    {
+        // ...
+    }
 }
 ```
 

@@ -1,11 +1,23 @@
 ---
 uid: EnableSwarming
+description: "Check prerequisites and enable Swarming in your DataMiner System using the SLNetClientTest tool or an automation script."
 ---
 
 # Enabling the Swarming feature
 
 > [!TIP]
 > Instead of following the procedure detailed below, you can also follow the [Enabling Swarming tutorial](xref:Swarming_Tutorial_Enable). This tutorial uses a script to check whether prerequisites are met and provides an example of how to adjust other scripts and protocols in order to prepare your system for Swarming.
+
+## Supported features
+
+In the table below, you will find the required DataMiner version and any other requirements for the currently supported Swarming features.
+
+| Feature | DataMiner version | Note |
+|---------|---------|------|
+| [Basic elements](xref:SwarmingElements) | 10.5.1/10.6.0  | Requires Swarming to be enabled globally, as detailed below. |
+| [Bookings](xref:SwarmingBookings) | 10.4.4/10.5.0 | Requires the [*SwarmingBookings* soft-launch option](xref:SwarmingBookings). Also supported when Swarming is not enabled globally. Note that the same restrictions apply as for other [soft-launch features](xref:SoftLaunchOptions). |
+| DVEs, virtual functions, and parent elements | 10.5.11/10.6.0 | Requires Swarming to be enabled globally, as detailed below. Child elements cannot be swarmed directly; they follow the parent element. |
+| Automatic swarming (via [Node Recovery](xref:NodeRecovery_About)) | 10.6.0/10.6.3 | The [Node Recovery](xref:NodeRecovery_About) extension module must be [installed](xref:NodeRecovery_Installing) and [configured](xref:NodeRecovery_Triggers) to swarm on outages. |
 
 ## Prerequisites
 
@@ -82,13 +94,20 @@ To enable Swarming using SLNetClientTest tool:
 
 1. In the *Message Type* dropdown list, select the message *Skyline.DataMiner.Net.Swarming.EnableSwarmingRequest*.
 
-   This message will need to be sent with its default settings, so do not make any changes to the settings for the message.
+1. Optionally, from DataMiner 10.6.11/10.7.0 onwards<!--RN 46340-->, set the *AnalyzeAlarmIDUsage* property to "false" to skip the analysis of legacy alarm ID usage in scripts and protocols.
+
+   By default, this analysis is performed. Skipping it can significantly reduce the execution time if you have already run a separate [*SwarmingPrerequisitesCheckRequest*](#running-a-prerequisites-check) and resolved all reported alarm ID issues.
+
+   > [!WARNING]
+   > Only disable this analysis after resolving all alarm ID usage issues reported by the prerequisite check. Otherwise, these issues will not be detected during the enablement process.
+
+   The other prerequisite checks will still be performed.
 
 1. Click *Send Message*.
 
    If a confirmation box appears, click *Yes*.
 
-   The prerequisites, including the usage of legacy alarm IDs in scripts, will be checked for all Agents in the system, which can take several minutes. If the prerequisites are met, Swarming will be enabled and all Agents in the DMS will be **restarted**.
+   The prerequisites will be checked for all Agents in the system, which can take several minutes. Unless you disabled the *AnalyzeAlarmIDUsage* property, this includes checking the usage of legacy alarm IDs in scripts and protocols. If the prerequisites are met, Swarming will be enabled and all Agents in the DMS will be **restarted**.
 
    If SLNetClientTest tool is unable to reach any of the Agents at the time of the check, for example because an Agent is stopped, Swarming will not be enabled.<!-- RN 41217 -->
 
@@ -101,10 +120,10 @@ To enable Swarming using SLNetClientTest tool:
 
 1. Make sure that the [Swarming](xref:DataMiner_user_permissions#modules--swarming) user permission is enabled for users that need to be able to swarm DataMiner objects (see [Configuring a user group](xref:Configuring_a_user_group)).
 
-   Users that have the [Import DELT](xref:DataMiner_user_permissions#general--elements--import-delt) and [Export DELT](xref:DataMiner_user_permissions#general--elements--import-delt) user permissions will automatically also get the *Swarming* user permission when DataMiner is upgraded to version 10.5.1/10.6.0 or higher.
+   Users that have the [Import DELT](xref:DataMiner_user_permissions#general--elements--import-delt) and [Export DELT](xref:DataMiner_user_permissions#general--elements--export-delt) user permissions will automatically also get the *Swarming* user permission when DataMiner is upgraded to version 10.5.1/10.6.0 or higher.
 
 > [!IMPORTANT]
-> The migrated element files will be **temporarily** backed up in the *Recycle Bin* (e.g., *2024_11_20 11_03_12_300_ElementFolder_BeforeSwarmingMigration.zip*). We recommend that you store these files somewhere safe if you ever want to access these again later or if you want to be able to [partially roll back Swarming](wref:SwarmingRollback).
+> The migrated element files will be **temporarily** backed up in the *Recycle Bin* (e.g., *2024_11_20 11_03_12_300_ElementFolder_BeforeSwarmingMigration.zip*). We recommend that you store these files somewhere safe if you ever want to access these again later or if you want to be able to [partially roll back Swarming](xref:SwarmingRollback).
 
 ## Verifying whether Swarming has been activated
 

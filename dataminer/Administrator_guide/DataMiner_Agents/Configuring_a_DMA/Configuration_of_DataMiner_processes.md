@@ -1,6 +1,7 @@
 ---
 uid: Configuration_of_DataMiner_processes
 keywords: enabling gRPC, gRPC configuration
+description: "Follow these instructions to configure different DataMiner processes in order to enhance overall system performance."
 ---
 
 # Configuring DataMiner processes
@@ -68,7 +69,7 @@ However, note that from DataMiner 10.5.4/10.6.0 onwards<!--RN 41757-->, there is
 As soon as you have concluded the investigation for which you needed this setting to be enabled, disable it again. From DataMiner 10.5.4/10.6.0 onwards<!--RN 41757-->, an alarm will be generated when this feature is active to remind you of this.
 
 > [!WARNING]
-> Never use this option in a production environment. This feature is meant for testing/debugging purposes only.
+> This feature is intended for investigation purposes only. If you are not sure whether this option should be activated, please [contact Support](xref:Contacting_tech_support).
 
 To have separate SLProtocol processes created for every protocol being used, do the following.
 
@@ -93,7 +94,7 @@ To have separate SLProtocol processes created for every protocol being used, do 
 If you suspect that a particular protocol is causing a problem in the SLScripting process, then you can have separate SLScripting processes created for every protocol being used. This will then allow you to pinpoint the protocol that is causing the problem.
 
 > [!WARNING]
-> Never use this option in a production environment. This feature is meant for testing/debugging purposes only.
+> This feature is intended for investigation purposes only. If you are not sure whether this option should be activated, please [contact Support](xref:Contacting_tech_support).
 
 To have separate SLScripting processes created for every protocol being used, do the following.
 
@@ -152,7 +153,7 @@ When a protocol is flagged to run in separate instances, every element using tha
 > [!NOTE]
 >
 > - From DataMiner 10.2.7/10.3.0 onwards, this behavior can also be configured in the protocol itself using the [RunInSeparateInstance](xref:Protocol.SystemOptions.RunInSeparateInstance) tag. In that case, no DataMiner restart is required.
-> - From DataMiner 10.4.0 [CU13]/10.5.0 [CU1]/10.5.4 onwards<!--RN 41758-->, you can configure a specific element to run in its own SLProtocol and SLScripting process using the [*Run in isolation mode* option](xref:Adding_elements#adding-elements-in-isolation-mode). This allows you to isolate individual elements without affecting all elements using the same protocol.
+> - From DataMiner 10.5.4/10.6.0 onwards<!--RN 41758-->, you can configure a specific element to run in its own SLProtocol and SLScripting process using the [*Run in isolation mode* option](xref:Adding_elements#adding-elements-in-isolation-mode). This allows you to isolate individual elements without affecting all elements using the same protocol.
 
 To configure this:
 
@@ -244,9 +245,9 @@ Note that from DataMiner 10.6.0 [CU3]/10.6.3<!--RN 44420--> onwards, the default
 ## Running SLScripting as a service
 
 > [!IMPORTANT]
-> This configuration is no longer supported. See [Software support lifecycles](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement).
+> From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46869 -->, SLScripting always runs as a server and can no longer run as a service. The procedures below apply only to earlier DataMiner versions. See [Software support lifecycles](xref:Software_support_life_cycles#dataminer-functionality-evolution-and-retirement).
 
-By default, the SLScripting process runs as a server. However, in some cases, it needs to run as a service. It is possible to configure this in the file *DataMiner.xml*:
+In versions prior to DataMiner 10.7.0/10.7.1, the SLScripting process runs as a server by default, but you can configure it to run as a service in the file *DataMiner.xml*:
 
 ### To register SLScripting as a service
 
@@ -307,23 +308,27 @@ In Windows Task Manager, the DataMiner processes all have names starting with "S
 
 In this case, SLWatchdog will do the following:
 
-1. Send an email message stating the name of the DataMiner process toward all recipients specified in the SLWatchdog configuration settings. By default, this message will include a dump file containing copies of all DataMiner log files found on the DataMiner Agent the moment the problem was detected.
+- Send an email message stating the name of the DataMiner process toward all recipients specified in the SLWatchdog configuration settings. By default, this message will include a dump file containing copies of all DataMiner log files found on the DataMiner Agent the moment the problem was detected.
 
-1. Restart the process (in case the process that disappeared was SLScripting, SLProtocol, or SLAutomation), or restart the DataMiner Agent as a whole (in case the process that disappeared was one of the other processes, which in many cases have a number of dependencies).
+- Either restart the process, or restart the DataMiner Agent completely, depending on which process disappeared.
 
-   > [!NOTE]
-   >
-   > - **SLScripting**: The process is restarted automatically without restarting the entire DataMiner Agent.
-   > - **SLProtocol** (from DataMiner 10.4.12/10.5.0 onwards): When an SLProtocol process disappears, a new SLProtocol process will be started automatically, and all elements that were hosted by the disappeared process will be migrated to the newly created process. Affected elements will be restarted to ensure data synchronization. There is a one-minute delay between the disappearance of an SLProtocol process and the creation of a new one. A notice alarm will also be created indicating the process disappearance and number of affected elements.
-   > - **SLAutomation**: The process will be restarted automatically with a one-minute delay, without restarting the entire DataMiner Agent. This delay is necessary to ensure that processes are not restarted while the DMA is in the process of shutting down.
+  For the following processes, no full DataMiner restart is needed:
 
-1. Create two information messages:
+  - **SLScripting**/**SLASPConnection**/**SLHelper**: The process is restarted automatically without restarting the entire DataMiner Agent.
+  - **SLProtocol** (from DataMiner 10.4.12/10.5.0 onwards): When an SLProtocol process disappears, a new SLProtocol process will be started automatically, and all elements that were hosted by the disappeared process will be migrated to the newly created process. Affected elements will be restarted to ensure data synchronization. There is a one-minute delay between the disappearance of an SLProtocol process and the creation of a new one. A notice alarm will also be created indicating the process disappearance and number of affected elements.
+  - **SLAutomation**: The process will be restarted automatically with a one-minute delay, without restarting the entire DataMiner Agent. This delay is necessary to ensure that processes are not restarted while the DMA is in the process of shutting down.
 
-   - One at the moment the DataMiner Agent is stopped.
+  Most [DxMs and DcMs](xref:DataMinerExtensionModules) can also be restarted without triggering a full DataMiner restart, with the exception of DataMiner StorageModule, which does require a full DataMiner restart. Note that if DataMiner APIGateway is restarted, all client and inter-server connections will temporarily be dropped.
 
-   - One at the moment the DataMiner Agent is restarted.
+  Other processes often have a number of dependencies, making a full DataMiner restart necessary.
 
-   Both messages will be displayed in the DataMiner Alarm Console.
+- In case a DataMiner restart was needed, create two information messages:
+
+  - One at the moment the DataMiner Agent is stopped.
+
+  - One at the moment the DataMiner Agent is restarted.
+
+  Both messages will be displayed in the DataMiner Alarm Console.
 
 #### When an anomaly has been detected in a DataMiner process
 
@@ -601,7 +606,7 @@ Example:
 
 It is possible to have an information event generated whenever a connection fails to be authenticated. From DataMiner 10.1.8/10.2.0 onwards, this is enabled by default.
 
-To enable this option in older systems, add an `EnableFailedAuthenticationInfoEvents` element in the `SLNet` section of the *MaintenanceSettings.xml* file, and set it to `true`.
+To enable this option in older systems, add an [EnableFailedAuthenticationInfoEvents](xref:MaintenanceSettings.SLNet.EnableFailedAuthenticationInfoEvents) element in the `SLNet` section of the *MaintenanceSettings.xml* file, and set it to `true`.
 
 Example:
 
@@ -618,7 +623,7 @@ Example:
 
 ### Configuring a cluster transition state timeout
 
-In the `ClusterTransitionStateTimeout` element, you can specify a cluster transition state timeout (in seconds).
+In the [ClusterTransitionStateTimeout](xref:MaintenanceSettings.SLNet.ClusterTransitionStateTimeout) element, you can specify a cluster transition state timeout (in seconds).
 
 DataMiner Agents leaving the DataMiner System (i.e., cluster) will leave the transition state after the specified timeout delay, starting from the last received notification from any of the DataMiner processes.
 
@@ -637,15 +642,15 @@ Example:
 
 ### Fine-tuning NATS settings
 
-From DataMiner 10.1.0/10.1.1 onwards, DataMiner processes use the NATS open-source messaging system to communicate with each other. Some settings for NATS can be fine-tuned in *MaintenanceSettings.xml*, using the following tags:
+DataMiner processes use the NATS open-source messaging system to communicate with each other. Some settings for NATS can be fine-tuned in *MaintenanceSettings.xml*, using the tags listed below. However, note that these settings should ideally be changed [using SLNetClientTest tool](xref:SLNetClientTest_finetuning_nats_settings) instead.
 
 - *NATSDisasterCheck*: Set this to true or false in order to respectively activate or deactivate automatic detection and triggering of NATS cluster self-healing (default: false).
 
 - *NATSResetWindow*: Specify a value in seconds to set a window during which only one NATS reset can occur. This prevents situations where NATS disaster recovery is triggered too often. The minimum value is 60. If a lower value is specified, 60 will be used instead.
 
-- *NATSLogFileCleanupMs*: Supported from DataMiner 10.1.0 \[CU9\]/10.1.8 onwards. Determines the time (in milliseconds) between NATS log file cleanup attempts. This timing will only be applied after the next cleanup attempt after the configuration change. For example, if the next cleanup attempt is in 15 minutes, and you change this value, the next cleanup will still be in 15 minutes, but all subsequent cleanups will happen after 1-minute intervals. The default value of this setting is 900000 (15 minutes).
+- *NATSLogFileCleanupMs*: Determines the time (in milliseconds) between NATS log file cleanup attempts. This timing will only be applied after the next cleanup attempt after the configuration change. For example, if the next cleanup attempt is in 15 minutes, and you change this value, the next cleanup will still be in 15 minutes, but all subsequent cleanups will happen after 1-minute intervals. The default value of this setting is 900000 (15 minutes).
 
-- *NATSLogFileAmountToKeep*: Supported from DataMiner 10.1.0 \[CU9\]/10.1.8 onwards. The number of log files to keep (default =10). This value only applies to the log files that do not have the .log extension.
+- *NATSLogFileAmountToKeep*: The number of log files to keep (default =10). This value only applies to the log files that do not have the .log extension.
 
 Example:
 
@@ -664,17 +669,14 @@ Example:
 </MaintenanceSettings>
 ```
 
-> [!NOTE]
-> From DataMiner 10.1.0/10.1.3 onwards, you can instead configure this using the SLNetClientTest tool. See [Fine-tuning NATS settings](xref:SLNetClientTest_finetuning_nats_settings).
-
 > [!TIP]
 > See also: [Increasing the timeout for the NATS connection](xref:SLCloud_xml#increasing-the-timeout-for-the-nats-connection)
 
 ### Fine-tuning message throttling
 
-From DataMiner 10.2.0/10.1.2 onwards, message throttling is enabled on connections from web applications (e.g., Monitoring app, Dashboards app, Web APIs, etc.) to SLNet. This is a mechanism that avoids an excessive number of parameter update messages being sent at the same time.
+On connections from web applications (e.g., Monitoring app, Dashboards app, Web APIs, etc.) to SLNet, message throttling is enabled. This is a mechanism that avoids an excessive number of parameter update messages being sent at the same time.
 
-From DataMiner 10.1.3 onwards, the following settings can be fine-tuned for this in *MaintenanceSettings.xml:*
+The following settings can be fine-tuned for this in *MaintenanceSettings.xml:*
 
 - *MessageThrottlingThreshold*: Time interval in ms. The default and minimum value is 250. If two updates for the same parameter are received within this interval, message throttling is activated. The first of the parameter updates is sent immediately, but messages for the same parameter that come after this are throttled until no more parameter updates have been received for this same time interval. Once the throttling has stopped, the last update is also sent after at most this time interval.
 
@@ -721,6 +723,8 @@ Example:
 ### Disabling .NET Remoting
 
 .NET Remoting is used by default for communication between DMAs prior to DataMiner 10.5.10/10.6.0<!-- RN 43506 -->. From 10.5.10/10.6.0 onwards, gRPC is used by default.
+
+From DataMiner 10.7.0/10.7.1 onwards<!-- RN 47004 -->, .NET Remoting is no longer available. The configuration below only applies to older DataMiner versions.
 
 If you are using a DataMiner version between 10.3.2/10.3.0 and 10.5.10/10.6.0, you can make gRPC the default for communication between DMAs by either [adding Redirect tags in DMS.xml](xref:DMS_xml#redirects-subtag) or disabling .NET Remoting in *MaintenanceSettings.xml*. However, note that the latter is **only recommended from DataMiner 10.3.6/10.3.0 [CU3] onwards**, as prior to this there is no support for DataMiner upgrades over gRPC.
 
@@ -802,7 +806,7 @@ If you do want information events to be generated when scripts are triggered by 
 
 ## Configuring the port for .NET Remoting
 
-On a DMA, you can specify the port to be used for .NET Remoting.
+In DataMiner versions prior to 10.7.0/10.7.1<!-- RN 47004 -->, you can specify the port to be used for .NET Remoting on a DMA.
 
 1. Go to the `C:\Skyline DataMiner\Files` directory of the DMA.
 
@@ -825,3 +829,49 @@ On a DMA, you can specify the port to be used for .NET Remoting.
 1. Save and close the file.
 
 1. Restart DataMiner.
+
+## Configuring .NET runtime settings for SLNet
+
+In the `runtime` section of the file [SLNet.exe.config](xref:SLNet_exe_config), you can configure .NET runtime settings for the SLNet process, such as the garbage collection settings below. These settings can improve SLNet performance on some servers, but the optimal configuration depends on the hardware and workload, so evaluate the effect of any change on the system.
+
+> [!NOTE]
+> Prior to DataMiner 10.7.0/10.7.1<!-- RN 46905 -->, DataMiner upgrades will overwrite these settings, so any changes you make in the `runtime` section are lost after an upgrade. With later DataMiner versions, customized [gcServer](#gcserver) and [GCHeapCount](#gcheapcount) settings in *SLNet.exe.config* are retained when you upgrade.
+
+### gcServer
+
+The *gcServer* element in *SLNet.exe.config* determines whether SLNet uses server or workstation garbage collection. Garbage collection itself is always active; this setting only selects the mode. The *enabled* attribute defaults to *false*, which selects workstation garbage collection.
+
+Server garbage collection uses one heap and one dedicated garbage collection thread for each processor available to the process. This can improve performance on multiprocessor systems, but can also use more memory and CPU.
+
+To enable server garbage collection, set the *enabled* attribute to *true*:
+
+```xml
+<runtime>
+    ...
+    <gcServer enabled="true" />
+    ...
+</runtime>
+```
+
+After you have made changes to *SLNet.exe.config*, restart DataMiner for the changes to take effect.
+
+For more information, refer to [gcServer element](https://learn.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/runtime/gcserver-element).
+
+### GCHeapCount
+
+The *GCHeapCount* element in *SLNet.exe.config* limits the number of heaps and garbage collection threads used by server garbage collection. It only applies when *gcServer* is enabled. The actual number of heaps is the lower of the configured value and the number of processors the process is allowed to use.
+
+Despite its name, the *enabled* attribute of this element takes the number of heaps. For example, to enable server garbage collection and use at most eight heaps:
+
+```xml
+<runtime>
+    ...
+    <gcServer enabled="true" />
+    <GCHeapCount enabled="8" />
+    ...
+</runtime>
+```
+
+After you have made changes to *SLNet.exe.config*, restart DataMiner for the changes to take effect.
+
+For more information, refer to [GCHeapCount element](https://learn.microsoft.com/en-us/dotnet/framework/configure-apps/file-schema/runtime/gcheapcount-element).

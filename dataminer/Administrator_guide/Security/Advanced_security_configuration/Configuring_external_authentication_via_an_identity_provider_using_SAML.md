@@ -1,6 +1,7 @@
 ---
 uid: Configuring_external_authentication_via_an_identity_provider_using_SAML
 keywords: Azure AD, AzureAD, Microsoft Entra ID, SAML, Okta, Azure B2C
+description: "Explore how to configure your DataMiner System to use external authentication via an identity provider using SAML."
 ---
 
 # Configuring SAML settings
@@ -34,7 +35,7 @@ Please note the following:
 
 - DataMiner will expect one of the claims provided by the identity provider to be the "name" claim: `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/name`. This field must contain either the username or the email address.
 
-- If a default username is not in email format or if DataMiner is unable to locate it, add a `<PreferredEmailClaim>` element to the `<AutomaticUserCreation>` element in *DataMiner.xml* that refers to a claim containing a valid email address tag. See [Configuring DataMiner.xml to use external authentication](xref:SAML_using_Entra_ID#configuring-dataminerxml-to-use-external-authentication).
+- If a default username is not in email format or if DataMiner is unable to locate it, add a `<PreferredEmailClaim>` element to the [AutomaticUserCreation](xref:DataMiner.ExternalAuthentication.AutomaticUserCreation) element in *DataMiner.xml* that refers to a claim containing a valid email address tag. See [Configuring DataMiner.xml to use external authentication](xref:SAML_using_Entra_ID#configuring-dataminerxml-to-use-external-authentication).
 
 - If there are two DataMiner users who share the same email address, both users will not be able to log in. To prevent this from happening, we recommended not using more than one method to add users. For example, do not add Windows domain users if the Entra ID users use the same email address.
 
@@ -43,6 +44,8 @@ Please note the following:
 - For **DataMiner Cube**, it is possible to bypass the external authentication provider by entering an explicit username/password combination. However, prior to DataMiner 10.1.11/10.2.0, this is only possible for the Administrator user.
 
 - For the **Web apps**:
+
+  - From DataMiner 10.6.0 [CU10]/10.7.1 onwards<!-- RN 46589 -->, an upgrade action automatically adds a `Set-Cookie` header to `WebPages/web.config` when SAML is enabled. This configures web authentication to use redirects instead of an embedded iframe, supporting identity providers that do not allow their sign-in pages in an iframe. The upgrade action leaves the configuration unchanged if SAML is disabled or the required cookie header is already configured. Existing custom headers, including `Set-Cookie` headers for other cookies, are preserved. Earlier upgrades do not perform this action.
 
   - From DataMiner web 10.5.0 [CU10]/10.6.1 onwards<!-- RN 44152 -->, when external authentication is enabled, but you want to sign in with a local user, add the `skipAutoLogin=true` argument to the URL of the app. You will then be able to choose between signing in using an identity provider or a local account. Once you are signed in using external authentication, you can still authenticate with a local user using the *Sign in with another user* option in the user menu.
 

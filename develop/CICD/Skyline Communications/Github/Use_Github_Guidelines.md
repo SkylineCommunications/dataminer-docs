@@ -19,7 +19,7 @@ You can use GitHub to:
 
 ## Creating an account in GitHub's Skyline organization
 
-See [Creating a GitHub account](https://internaldocs.skyline.be/Corporate/OfficeConventions/OC_Corporate/IT/IT_GitHub.html).
+See [Creating a GitHub account](https://aka.dataminer.services/slc-create-github-account).
 
 ## Creating a repository in the Skyline organization
 
@@ -46,7 +46,7 @@ If the repository is private, the name should look like this (using "-" as separ
 > [!NOTE]
 > When working on a repository that will have projects with different types, consider this as a Solution (see below).
 
-- For a list of **customer acronyms**, refer to [DCP](https://dcp-ui.azurewebsites.net/customers). For generic repositories, use the Skyline Communications acronym (SLC).
+- For a list of **customer acronyms**, refer to [DCP](https://aka.dataminer.services/customers). For generic repositories, use the Skyline Communications acronym (SLC).
 
 - The following **item types** are currently supported (this list is to be extended):
 
