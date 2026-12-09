@@ -95,3 +95,22 @@ MediaOps Plan now requires SDM DevPack 1.1.0, which is installed with SDM Regist
 The full solution installer now checks that SDM DevPack 1.1.0 is present and reports SDM Registration 2.2.0 as the minimum required version. Upgrade SDM before installing this release if your system is running an older version.
 
 This check applies only to the full solution installer. The scripts-only package does not run prerequisite checks.
+
+### Plan API: Partial reads to retrieve only the fields you need [ID 47318]
+
+You can now use partial reads on the MediaOps Plan DevPack repositories to retrieve only the fields you need, instead of complete objects. This allows significant performance improvements. To do so, use the new `ReadPartial` and `ReadPartialPaged` methods, which are available for the following objects:
+
+- Jobs
+- Recurring jobs
+- Workflows
+- Relationships
+- Resources
+- Resource pools
+- Resource properties
+- Properties
+- Capabilities
+- Capacities
+- Configurations
+- Property setting collections
+
+Where supported, you can also filter and sort the results, limit the number of results, and use either the default page size or a custom page size. Partial reads return the same values in the same order as regular reads. Fields that you did not select are not available on the returned objects.
