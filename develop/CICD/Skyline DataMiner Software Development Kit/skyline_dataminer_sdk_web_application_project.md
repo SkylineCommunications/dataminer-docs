@@ -92,11 +92,9 @@ When the package project is built, the SDK does the following for each included 
 
 1. It builds the web application project. For *.esproj* projects, the *Build* target is used (e.g., `npm run build`). For other projects, the *Publish* target is used.
 
-1. It creates a file named *\<ProjectName>_\<ID>.zip* with the same layout as an app export from DataMiner. This zip file contains a *content.zip* file, which holds a *version.json* file and an *Apps\\\<ID>* folder with the content of the output folder and the *App.info.json* file.
+1. It creates a ZIP file named *\<ProjectName>_\<ID>.zip* with the same layout as an app export from DataMiner. This ZIP file contains a *content.zip* file, which holds a *version.json* file and an *Apps\\\<ID>* folder with the content of the output folder and the *App.info.json* file. The package must follow the [DataMiner app package restrictions](xref:Develop_DataMiner_Apps#package-restrictions).
 
 1. It adds this zip file to the package, in the *AppInstallContent\ZipFiles\WebApp* folder.
-
-The ZIP file cannot be larger than **50 MB**, and its unzipped content cannot be larger than **250 MB**.
 
 The resulting *.dmapp* is written to the package project's output folder, typically *bin*. You can [install the application package](xref:Installing_an_app_package) on a DataMiner System or [publish it to the Catalog](xref:skyline_dataminer_sdk_dataminer_package_project#publishing-to-the-catalog).
 
@@ -120,49 +118,6 @@ For example, to use the *build* folder instead:
 ```
 
 The root *App.info.json* from the project is used even if the output folder contains a file with the same name.
-
-### Supported asset types
-
-The web application package can contain **only** files of the following types. Files with any other file type or extension are not allowed:
-
-| Category | Extension (MIME type) |
-|----------|-----------------------|
-| Web files | `.html` (`text/html`) |
-| | `.htm` (`text/html`) |
-| | `.css` (`text/css`) |
-| | `.js` (`text/javascript`) |
-| | `.mjs` (`text/javascript`) |
-| | `.webmanifest` (`application/manifest+json`) |
-| | `.woff2` (`font/woff2`) |
-| | `.wasm` (`application/wasm`) |
-| Data files | `.json` (`application/json`) |
-| | `.xml` (`application/xml`) |
-| | `.txt` (`text/plain`) |
-| | `.csv` (`text/csv`) |
-| | `.pdf` (`application/pdf`) |
-| Image files | `.jpg` (`image/jpeg`) |
-| | `.jpeg` (`image/jpeg`) |
-| | `.png` (`image/png`) |
-| | `.gif` (`image/gif`) |
-| | `.webp` (`image/webp`) |
-| | `.avif` (`image/avif`) |
-| | `.svg` (`image/svg+xml`) |
-| | `.ico` (`image/x-icon`) |
-| Audio files | `.mp3` (`audio/mpeg`) |
-| | `.wav` (`audio/wav`) |
-| | `.ogg` (`audio/ogg`) |
-| | `.oga` (`audio/ogg`) |
-| | `.opus` (`audio/opus`) |
-| | `.m4a` (`audio/mp4`) |
-| | `.aac` (`audio/aac`) |
-| | `.flac` (`audio/flac`) |
-| Video files | `.mp4` (`video/mp4`) |
-| | `.webm` (`video/webm`) |
-| | `.ogv` (`video/ogg`) |
-| | `.mov` (`video/quicktime`) |
-| | `.m4v` (`video/mp4`) |
-| Compression | `.br` (`application/brotli`) |
-| | `.gz` (`application/gzip`) |
 
 > [!NOTE]
 > Previously, web applications were deployed by placing the built website in the *PackageContent/CompanionFiles* folder of the package project and registering it with `installerHelper.WebApplications.RegisterStaticApp()`. Use a web application project to package and deploy the app as described on this page.

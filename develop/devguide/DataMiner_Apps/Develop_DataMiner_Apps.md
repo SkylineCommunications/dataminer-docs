@@ -23,6 +23,51 @@ If you want to build your own frontend rather than use the [low-code editor](xre
 
    To include the app in a DataMiner package instead, see [Skyline DataMiner Web Application Project](xref:skyline_dataminer_sdk_web_application_project).
 
+### Package restrictions
+
+The ZIP file cannot be larger than **50 MB**, and its unzipped content cannot be larger than **250 MB**.
+
+The package can contain only files of the following types:
+
+| Category | Extension (MIME type) |
+|----------|-----------------------|
+| Web files | `.html` (`text/html`) |
+| | `.htm` (`text/html`) |
+| | `.css` (`text/css`) |
+| | `.js` (`text/javascript`) |
+| | `.mjs` (`text/javascript`) |
+| | `.webmanifest` (`application/manifest+json`) |
+| | `.woff2` (`font/woff2`) |
+| | `.wasm` (`application/wasm`) |
+| Data files | `.json` (`application/json`) |
+| | `.xml` (`application/xml`) |
+| | `.txt` (`text/plain`) |
+| | `.csv` (`text/csv`) |
+| | `.pdf` (`application/pdf`) |
+| Image files | `.jpg` (`image/jpeg`) |
+| | `.jpeg` (`image/jpeg`) |
+| | `.png` (`image/png`) |
+| | `.gif` (`image/gif`) |
+| | `.webp` (`image/webp`) |
+| | `.avif` (`image/avif`) |
+| | `.svg` (`image/svg+xml`) |
+| | `.ico` (`image/x-icon`) |
+| Audio files | `.mp3` (`audio/mpeg`) |
+| | `.wav` (`audio/wav`) |
+| | `.ogg` (`audio/ogg`) |
+| | `.oga` (`audio/ogg`) |
+| | `.opus` (`audio/opus`) |
+| | `.m4a` (`audio/mp4`) |
+| | `.aac` (`audio/aac`) |
+| | `.flac` (`audio/flac`) |
+| Video files | `.mp4` (`video/mp4`) |
+| | `.webm` (`video/webm`) |
+| | `.ogv` (`video/ogg`) |
+| | `.mov` (`video/quicktime`) |
+| | `.m4v` (`video/mp4`) |
+| Compression | `.br` (`application/brotli`) |
+| | `.gz` (`application/gzip`) |
+
 ## How DataMiner hosts the app
 
 DataMiner displays your frontend in a sandboxed iframe with an **opaque origin**. This means the browser treats the app and the host page as separate origins, even though DataMiner serves both. Your app cannot access the host page's DOM, cookies, or browser storage directly. DataMiner handles sign-in and permissions and renders the surrounding interface, including the header bar.
