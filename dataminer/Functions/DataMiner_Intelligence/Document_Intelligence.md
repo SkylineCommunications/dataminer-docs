@@ -5,7 +5,7 @@ description: "Use Document Intelligence, a DataMiner Intelligence capability, to
 
 # Document Intelligence
 
-Document Intelligence is a [DataMiner Intelligence](xref:DataMiner_Intelligence) capability that analyzes documents and extracts structured information based on instructions you provide. You can use the Document Intelligence API in DataMiner Automation with version 2.0.7 or later of the [DataMiner Assistant module](xref:DataMinerCoreModules#assistant). This feature is supported from DataMiner 10.6.0/10.6.1 onwards<!-- RN 44016 -->.
+Document Intelligence is a [DataMiner Intelligence](xref:DataMiner_Intelligence) capability that analyzes documents and extracts structured information based on instructions you provide.
 
 Typical use cases include:
 
@@ -15,8 +15,13 @@ Typical use cases include:
 
 - Extracting order data from a bill of materials (BOM) Excel document.
 
-> [!TIP]
-> Starting from DataMiner 10.7.0/10.7.1, the general requirements and user permissions for DataMiner Intelligence are needed for the Document Intelligence feature. For details, see [Getting started with DataMiner Intelligence](xref:Intelligence_Getting_Started).
+## Requirements
+
+You can use the Document Intelligence API in DataMiner Automation with version 2.0.7 or later of the [DataMiner Assistant module](xref:DataMinerCoreModules#assistant). This feature is supported from DataMiner 10.6.0/10.6.1 onwards<!-- RN 44016 -->.
+
+However, keep in mind that recent versions of DataMiner Assistant are not compatible with 10.6.x versions of Document Intelligence, so fully upgrading to the latest DataMiner version is highly recommended.<!-- RN 46944 -->
+
+Starting from DataMiner 10.7.0/10.7.1, the general requirements and user permissions for DataMiner Intelligence are needed for the Document Intelligence feature. For details, see [Getting started with DataMiner Intelligence](xref:Intelligence_Getting_Started).
 
 ## Processing documents
 
@@ -119,51 +124,7 @@ ADDITIONAL INFORMATION:
 
 From DataMiner 10.6.0/10.6.1 onwards, you can integrate Document Intelligence directly into [DataMiner Automation](xref:automation).
 
-For the full API reference, see [Document Intelligence API reference](xref:DocumentIntelligence).
-
-The following code snippet shows how to use the built-in API call, including error handling. The namespaces shown below require the NuGet package `Skyline.DataMiner.Dev.Automation` (version 10.6.0 or higher) to be included in your automation script project.
-
-```csharp
-using System.Collections.Generic;
-using System.IO;
-using Skyline.DataMiner.Net.Apps.DocumentIntelligence;
-using Skyline.DataMiner.Net.Apps.DocumentIntelligence.Objects;
-
-public void Run(IEngine engine)
-{
-    // Read file content
-    var filepath = "C://myFolder//myFile.pdf";
-    var fileBytes = File.ReadAllBytes(filepath);
-
-    // Write instructions
-    var instructions = "Extract the start and end time of my streaming event";
-
-    // Create Document Intelligence helper
-    var docIntelHelper = new DocumentIntelligenceHelper(engine.SendSLNetMessages);
-
-    // Request Document Intelligence analysis
-    var result = docIntelHelper.AnalyzeDocuments(instructions, new List<Document>()
-    {
-        new Document()
-        {
-            Name = "myFile.pdf",
-            Content = fileBytes
-        },
-    });
-
-    // Check for errors
-    var traceData = docIntelHelper.GetTraceDataLastCall();
-    if (!traceData.HasSucceeded())
-    {
-        var errors = traceData.GetErrorDataOfType<DocumentIntelligenceError>();
-        engine.ExitFail($"Document Intelligence analysis failed: {string.Join(", ", errors.ConvertAll(e => e.Message))}");
-        return;
-    }
-
-    // Use the analysis result
-    engine.GenerateInformation($"Analysis result: {result}");
-}
-```
+For the API reference and code examples, refer to the [Document Intelligence API reference](xref:Skyline.DataMiner.Net.Apps.DocumentIntelligence).
 
 <div style="display: flex; align-items: center; justify-content: space-between; margin: 0 auto; max-width: 100%;">
   <div style="border: 1px solid #ccc; border-radius: 10px; padding: 10px; flex-grow: 1; background-color: #DEF7FF; margin-right: 20px; color: #000000;">

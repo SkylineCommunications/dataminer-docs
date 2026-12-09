@@ -1,12 +1,12 @@
 ---
 uid: General_Main_Release_10.6.0_CU10
-description: "Release notes for General Main Release 10.6.0 CU10, including prerequisites, enhancements, and fixes planned for this release."
+description: "Release notes for General Main Release 10.6.0 CU10, including prerequisites, enhancements, and fixes."
 ---
 
-# General Main Release 10.6.0 CU10 - Preview
+# General Main Release 10.6.0 CU10
 
-> [!IMPORTANT]
-> We are still working on this release. Some release notes may still be modified or moved to a later release. Check back soon for updates!
+> [!NOTE]
+> For known issues with this version, refer to [Known issues](xref:Known_issues).
 
 > [!TIP]
 >
@@ -141,6 +141,12 @@ The API Gateway request inactivity timeout is set to the configured NATS timeout
 
 > [!IMPORTANT]
 > This UserDefinableApiEndpoint version requires API Gateway 0.11.0 or later, which supports module-specific rate limits. With an older API Gateway version, the default shared limit of 60 requests per minute will also apply to user-defined API triggers. Also, with an older API Gateway version, the API Gateway request inactivity timeout will be set to 100s.
+
+#### Orchestrator 1.16.0 [ID 47205] [ID 47207] [ID 47243]
+
+<!-- MR 10.6.0 [CU10]/10.7.0 - FR 10.7.1 -->
+
+The Orchestrator module included in this DataMiner version has been upgraded to version 1.16.0. This version includes several improvements to support the [new upgrades flow](xref:General_Main_Release_10.7.0_new_features#new-upgrades-flow-id-46961-id-47017-id-47251), and it prevents an issue where the DataMiner Orchestrator service could fail to start because a service deletion workaround intended for Windows Server 2016 was also executed on other Windows Server versions.
 
 ### Fixes
 

@@ -39,3 +39,7 @@ From this page, you can:
 
 > [!NOTE]
 > The [Modules > System configuration > Tools > Admin tools](xref:DataMiner_user_permissions#modules--system-configuration--tools--admin-tools) user permission is not required to view existing tools, but it is required to create or edit tools.
+
+## Authoring tools through an Intelligence project
+
+For source-controlled or deployment-automated artifacts, refer to [Getting started with Intelligence artifacts](xref:Creating_Intelligence_artifacts) and [Authoring tools](xref:Authoring_Intelligence_tools).

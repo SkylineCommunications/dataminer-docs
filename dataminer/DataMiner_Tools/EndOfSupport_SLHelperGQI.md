@@ -5,7 +5,9 @@ description: "Find out how the GQI in SLHelper upgrade prerequisite verifies whe
 
 # End of Support for SLHelper GQI
 
-From DataMiner 10.7.0/10.7.1 onwards, GQI via SLHelper is disabled by default.<!-- RN 46927 --> Upgrade packages from that version onwards include the *EndOfSupport.SLHelperGQI* prerequisite check, which verifies whether a DataMiner Agent running a version older than 10.7.0/10.7.1 is ready for this change.<!-- RN 46957 -->
+From DataMiner 10.7.0/10.7.1 onwards<!-- RN 46927 -->, GQI via SLHelper is disabled by default. Upgrade packages from those versions onwards include the *EndOfSupport.SLHelperGQI* prerequisite check<!-- RN 46957 -->, which verifies whether a DataMiner Agent running a version older than 10.7.0/10.7.1 is ready for this change.
+
+The check is skipped if the Agent already runs DataMiner 10.7.0/10.7.1 or higher.
 
 ## Fixing a failing prerequisite check
 

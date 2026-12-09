@@ -28,7 +28,9 @@ The following changes may have an impact on your system, so please make sure to 
 - [DataMiner start-up: Cassandra 3.x and earlier require an End of Support override [ID 47024]](#dataminer-start-up-cassandra-3x-and-earlier-require-an-end-of-support-override-id-47024)
 - [Connectors: dllName and DirectConnection are no longer supported by default [ID 47028]](#connectors-dllname-and-directconnection-are-no-longer-supported-by-default-id-47028)
 - [DataMiner startup: Elasticsearch requires an explicit End of Support override [ID 47033]](#dataminer-startup-elasticsearch-requires-an-explicit-end-of-support-override-id-47033)
+- [Indexing database: Support for two-site redundant clusters (EMCO) removed [ID 47056]](#indexing-database-support-for-two-site-redundant-clusters-emco-removed-id-47056)
 - [Automation: Script Runner could load an incorrect assembly version [ID 47069]](#automation-script-runner-could-load-an-incorrect-assembly-version-id-47069)
+- [Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]](#service--resource-management-support-for-reservation-definitions-and-parentchild-reservations-removed-id-47086-id-47103)
 - [Legacy Reports and Dashboards: Upgrade prerequisite and IIS cleanup [ID 47135]](#legacy-reports-and-dashboards-upgrade-prerequisite-and-iis-cleanup-id-47135)
 
 ## Changes
@@ -96,6 +98,48 @@ Support for JScript and VBScript in QActions has reached End of Life and has bee
 The default `*.js` and `*.vbs` files in `C:\Skyline DataMiner\ProtocolScripts` are no longer included in upgrade packages and will be removed during an upgrade.
 
 In addition, the SLSite COM component will be uninstalled during an upgrade.
+
+#### Indexing database: Support for two-site redundant clusters (EMCO) removed [ID 47056]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Support for two-site redundant indexing clusters (EMCO), which had reached End of Life, has been removed.
+
+During an upgrade, once the prerequisites confirm that only one active search database is present, the `SearchDatabaseNormalizer` upgrade action converts the indexing database configuration in *DB.xml* to the single-cluster format. It:
+
+- Retains one eligible search database entry.
+- Removes legacy EMCO metadata.
+- Migrates the stored credentials to the standard single-search credential key.
+
+The original *DB.xml* file is saved in the DataMiner RecycleBin. After the upgrade, DataMiner uses a single default search database configuration.
+
+SLNet also no longer handles `SetDBConfigurationMessage`. Requests using this message will now return a not-supported error.
+
+For information on the upgrade prerequisite and migration guidance, see [Verify EMCO End of Life](xref:VerifyEMCOEndOfLife).
+
+#### Service & Resource Management: Support for reservation definitions and parent/child reservations removed [ID 47086] [ID 47103]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Support for reservation definitions (`ReservationDefinition`) and parent/child reservations has been removed. These features reached End of Life in DataMiner 10.5.0.
+
+SLNet will now throw a `DataMinerException` for reservation definition requests and for calls to `ResourceManagerHelper` methods that add or remove child reservations.
+
+The related methods, classes, and properties remain available in SLNetTypes so existing projects can still compile, but they are marked as obsolete and hidden from IntelliSense. On reservation instance objects, properties related to reservation definitions and parent/child reservations will be ignored by the resource manager, cloning, and equality comparisons.
+
+When using the GQI DxM, the following columns in the *Get bookings* data source are now marked as legacy and hidden in the query builder:
+
+- *OccurrenceID*
+- *ParentID*
+- *DerivedFrom*
+- *IsOverride*
+
+These columns relate to reservation definitions, which have been End of Life since DataMiner 10.5.0.
+
+> [!IMPORTANT]
+> At present, the *Get bookings* data source is only available in preview, if the [GenericInterface](xref:Overview_of_Soft_Launch_Options#genericinterface) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
+See also: [Service & Resource Management: Reservation definitions no longer retrieved in Cube [ID 47086]](xref:Cube_Feature_Release_10.7.2#service--resource-management-reservation-definitions-no-longer-retrieved-in-cube-id-47086)
 
 #### Legacy Reports and Dashboards: Upgrade prerequisite and IIS cleanup [ID 47135]
 
@@ -854,6 +898,12 @@ All STaaS traffic from DataGateway will now pass through a single endpoint per r
 
 If this single endpoint is not reachable, DataMiner will continue to use the existing endpoints.
 
+#### SLProtocol: Support for postPonePortInitialisation option removed [ID 46588]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+Support for the [postPonePortInitialisation](xref:Protocol.Type-communicationOptions#postponeportinitialisation) communication option has been removed from SLProtocol.
+
 #### SLLogCollector now collects additional Elasticsearch and OpenSearch cluster information [ID 46618]
 
 <!-- MR 10.7.0 - FR 10.6.12 -->
@@ -868,6 +918,28 @@ The generated package now includes the following files in the `Elastic` folder f
 - `_cluster.settings.json`
 - `_cat.recovery.txt`
 - `_cat.pending_tasks.txt`
+
+#### API Gateway: Cluster-wide load balancing [ID 46620]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+API Gateway instances in a DataMiner cluster now discover each other automatically and forward requests between nodes. Modules that register for cluster-wide routing can be reached through any API Gateway in the cluster, even if they are not installed on every node.
+
+##### Request routing
+
+- **Local-first routing**: Requests are routed to a local module when one is available. Requests are only forwarded to another node when the module is not available locally.
+- **Load balancing**: When no local module is available and the module runs on multiple other nodes, requests are distributed across the API Gateway instances on those nodes. Each instance then forwards the request to its local module.
+- **Session affinity**: Separate cookies preserve the selected node and module instance across requests.
+
+Communication between nodes requires fully trusted HTTPS (TLS) connections between nodes of the cluster.
+
+##### Access logging
+
+API Gateway now writes a separate access log, *SLAPIGateway.Access.txt*, with one entry per request in the IIS-compatible W3C extended log format.
+
+Entries include the UTC date and time, HTTP method, path and query, authenticated username, client IP address, user agent, HTTP status, response size, request duration in milliseconds, and destination. The destination allows you to verify how requests are distributed.
+
+The log rolls over daily and by file size. The log path, rollover interval, and retention are configurable (in the API Gateway appsettings).
 
 #### Protocol: NotifyDataMiner(Queued) failures are now logged without internal offsets [ID 46709]
 
@@ -891,6 +963,42 @@ Error messages returned when saving an automation script now provide more detail
 
 For example, when you import a script in DataMiner Cube and a dummy references an unavailable protocol or protocol version, the error message will now identify the dummy, protocol, and version instead of showing a generic error.
 
+#### Automation: Progress notifications for non-interactive scripts [ID 46778]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+From now on, clients can add the `PROGRESS` execution option to an `ExecuteScriptMessage` to receive progress notifications for non-interactive automation scripts. This extends the progress tracking already available for interactive scripts.
+
+This is especially useful when scripts are executed asynchronously using the `DEFER:TRUE` option, as clients can track when a script starts and finishes.
+
+Before sending the `ExecuteScriptMessage`, the client must subscribe to `ScriptProgressEventMessage` events. Use the returned `ScriptID` and the DataMiner ID to identify events associated with that script execution.
+
+For example:
+
+```csharp
+var executeMessage = new ExecuteScriptMessage("MyScript")
+{
+    DataMinerID = dmaId,
+    Options = new SA(new[] { "DEFER:TRUE", "PROGRESS" })
+};
+
+var response = (ExecuteScriptResponseMessage)connection.HandleSingleResponseMessage(executeMessage);
+var scriptId = response.ScriptID;
+```
+
+For scripts executed with `PROGRESS`, SLAutomation can send the following `ScriptProgressEventMessage` notifications:
+
+- `Started`: The script has started executing.
+- `Completed`: The script has finished executing. The notification includes the execution result.
+- `RunStatus` or `DelayInfo`: Additional execution status information, for example, when the script is waiting for locked resources or an error occurs.
+- `Progress`: Progress explicitly communicated by the script.
+
+The existing behavior for interactive scripts remains unchanged. Scripts executed with the `INTERACTIVE` option can additionally receive the following notifications:
+
+- `InteractiveUI`: The script is paused and requires input from the client.
+- `Detached`: The client has detached from the script.
+- `Hidden`: The client interface should be hidden.
+
 #### TCP server ports: Multiple elements can now receive data from the same allowed IP address [ID 46784]
 
 <!-- MR 10.7.0 - FR 10.6.12 -->
@@ -906,6 +1014,14 @@ If an element explicitly lists a client's IP address as allowed, elements that d
 <!-- MR 10.7.0 - FR 10.7.1 -->
 
 From now on, SLScripting will no longer be able to run as a service. It will always run as a server instead.
+
+#### Scheduler: Removed unnecessary DMAObjects dependency from SLNetTypes [ID 46914]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+The `ScheduledTaskDetails` class, which is used only to migrate scheduled tasks from local storage to database storage, has been moved from SLNetTypes to SLNet.
+
+As a result, SLNetTypes no longer depends on *Skyline.DataMiner.Core.DMAObjects.Config.dll*.
 
 #### GQI: GQI via SLHelper disabled by default [ID 46927]
 
@@ -1094,6 +1210,19 @@ Requests are routed to the DataMiner Agent hosting the element and support syste
 
 This update also fixes an issue where an element's *EPMConfig.xml* configuration was not imported during a DELT import on systems with Swarming enabled.
 
+#### Service & Resource Management: Reduced memory usage when serializing properties [ID 47100]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Serialization of booking properties and other Service & Resource Management (SRM) property collections has been optimized. SLNet now reuses JSON serialization settings instead of recreating them for each conversion and writes property dictionaries as compact JSON, without indentation or line breaks outside string values.
+
+These changes reduce temporary memory usage when bookings are created, updated, exchanged between DataMiner Agents, or read from or written to the database, especially during bursts of booking property updates.
+
+Property values, JSON structure, and type information remain unchanged. Existing data, including data written by earlier DataMiner versions, remains readable. No data migration is required.
+
+> [!NOTE]
+> Custom scripts or integrations that compare the exact JSON text returned by `JSONSerializableDictionary.ToJson()` or `ToElasticJson()` may need to account for the removed whitespace.
+
 #### User-Defined APIs: Requests now routed through API Gateway [ID 47107]
 
 <!-- MR 10.7.0 [CU0] / 10.6.0 [CU10] - FR 10.7.1 -->
@@ -1137,6 +1266,49 @@ During a DataMiner upgrade, the following folders used by DIS Inject will now be
 
 - `Scripts\DISInject`, which contains injected automation script assemblies.
 - `ProtocolScripts\DISInject`, which contains injected protocol QActions.
+
+#### Orchestrator 1.16.0 [ID 47205] [ID 47207] [ID 47243]
+
+<!-- MR 10.6.0 [CU10]/10.7.0 - FR 10.7.1 -->
+
+The Orchestrator module included in this DataMiner version has been upgraded to version 1.16.0. This version includes several improvements to support the [new upgrades flow](xref:General_Main_Release_10.7.0_new_features#new-upgrades-flow-id-46961-id-47017-id-47251), and it prevents an issue where the DataMiner Orchestrator service could fail to start because a service deletion workaround intended for Windows Server 2016 was also executed on other Windows Server versions.
+
+#### Edge Nodes: New user permissions [ID 47227] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 - FR 10.7.2 -->
+
+The following user permissions are now available under *Modules > System configuration > Edge*:
+
+- *UI available*: Grants access to the *Edge* page and the information displayed there.
+- *Node lifecycle*: Grants permission to activate, suspend, and remove Edge Nodes from the DataMiner System.
+- *Configure*: Grants permission to rename Edge Nodes.
+
+The permission presets have been updated as follows:
+
+- *Operators*: None of the Edge permissions.
+- *Power users*: Only the *UI available* permission.
+- *Administrators (read-only access to Security)*: All Edge permissions.
+- *Administrators*: All Edge permissions.
+
+> [!IMPORTANT]
+> At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
+#### DataMiner upgrade: Service startup checks after module installation [ID 47281]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+After successful module installations or upgrades, DataMiner will now wait 10 seconds and check whether the services of the following modules are running:
+
+- API Gateway
+- BrokerGateway
+- StorageModule
+- Orchestrator
+
+Only modules that were successfully installed or upgraded are checked. Skipped or failed installations are excluded.
+
+If a checked service is stopped, DataMiner will log a notice and attempt to start it once. If any checked service is stopped or its status cannot be read, all eligible services will be checked again after another 10 seconds. Remaining failures will be logged as errors.
+
+These checks apply to both SLNet-based and Orchestrator-based upgrades.
 
 ### Fixes
 
@@ -1374,6 +1546,14 @@ Both online and offline Agents will now keep their XML-based services in memory 
 
 During a DataMiner upgrade, the `<runtime>` section of *SLNet.exe.config* was replaced with the version from the upgrade package. This could overwrite the machine-specific `gcServer` and `GCHeapCount` settings.
 
+#### BrokerGateway: Applying a manual configuration could time out [ID 46939]
+
+<!-- MR 10.7.0 [CU0] / 10.6.0 [CU11] - FR 10.7.2 -->
+
+On large clusters, applying a manual BrokerGateway configuration using `applymanualconfig` could time out because too many `ForceRemoveNode` calls were sent. Each call notified all known nodes that the calling node should be removed.
+
+From now on, only added, removed, or inconsistent nodes will call `ForceRemoveNode`. These actions will also be logged.
+
 #### API Gateway: Missing proxy routes after a restart could cause persistent HTTP 404 errors [ID 46956]
 
 <!-- MR 10.7.0 [CU0] / 10.6.0 [CU10] - FR 10.6.12 -->
@@ -1413,3 +1593,41 @@ If you move a scripted connector to another Edge Node while the original Edge No
 
 > [!IMPORTANT]
 > At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
+#### SLScripting: Outdated SLNetTypes.dll could cause authentication errors [ID 47212]
+
+<!-- MR 10.7.0 - FR 10.7.1 [CU0] -->
+
+After SLScripting was moved to a dedicated folder, it could use an older version of *SLNetTypes.dll* than the one in `C:\Skyline DataMiner\Files`. This could slow down its login to other server processes and cause authentication errors.
+
+The version of *SLNetTypes.dll* in `C:\Skyline DataMiner\Files\SLScripting\x86` will now match the version in `C:\Skyline DataMiner\Files`.
+
+In addition, the old *SLScripting.exe* executable and its dependency files left in `C:\Skyline DataMiner\Files` will be removed during an upgrade.
+
+#### Alarm focus: Stale focus events could cause incomplete client data [ID 47219]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Previously, focus events for alarms on stopped or paused elements, or alarms that were no longer active, could remain in the SLNet alarm focus cache. SLNet sent all cached focus events to each connecting client, for example a Cube session connected via dataminer.services. If a large number of stale focus events caused a client to exceed the limit of 25,000 queued messages, other events could be dropped, resulting in incomplete or inconsistent alarm and element state information.
+
+From now on, focus events will be removed from the cache when their element is stopped, paused, or deleted. Focus events that no longer have a matching active alarm will also be removed. This cleanup runs at SLAnalytics startup and once a day, so stale focus events from before an upgrade will also be removed. To avoid flooding connected clients, these events will be removed gradually, at most 1,000 every 5 seconds, and only if their alarm is still inactive at the time of removal.
+
+When a stopped or paused element is started again, its alarms will be sent again and their focus events will be published again, as before.
+
+#### Scheduler: Incorrect destination in migration history [ID 47288]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Previously, when you migrated scheduled tasks from XML to database storage, the migration history in the SLNetClientTest tool always showed Cassandra as the destination, even when the DataMiner System used Storage as a Service (STaaS).
+
+The migration history will now show the actual configured destination: *CloudStorage* for STaaS or *Cassandra* for a Cassandra cluster.
+
+#### DataMiner Taskbar Utility: Problem when switching to Orchestrator-based upgrades [ID 47322]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Starting an Orchestrator-based upgrade in the DataMiner Taskbar Utility could cause the utility to close unexpectedly if you had selected individual DataMiner Agents before enabling *New upgrades*.
+
+Upgrade target selection will now be synchronized when switching upgrade modes, so Orchestrator-based upgrades target only the local Agent or the full cluster.
+
+Upgrade initialization errors will now be displayed in a pop-up window, or logged during non-interactive execution, instead of causing the utility to close unexpectedly.

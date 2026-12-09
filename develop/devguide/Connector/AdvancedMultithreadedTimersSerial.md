@@ -5,6 +5,11 @@ description: "Build multithreaded serial requests with qactionBefore, process re
 
 # Serial
 
+> [!IMPORTANT]
+> Do not poll serial TCP with a multithreaded timer. The `qactionBefore` and `qactionAfter` QActions can run in parallel, but requests run one at a time, even when they target different devices. A slow or unresponsive device can delay polling for other rows, and adding worker threads does not remove this bottleneck. <!-- DCP 309682 -->
+>
+> To poll serial TCP devices in parallel, perform the network requests directly in a QAction instead.
+
 To set up multithreaded serial communication in a QAction, perform the following steps:<!-- RN 9290 -->
 
 1. [Build the request](#step-1-build-the-request)
