@@ -232,6 +232,16 @@ During a DataMiner upgrade, the web backup tool could incorrectly log "Version f
 
 The web backup tool will now skip uploaded DataMiner apps instead of logging these unnecessary warnings. Low-code apps will still be backed up as before.
 
+#### DataMiner Assistant: Incorrect back navigation after canceling a discard confirmation [ID 47233]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+In the DataMiner Assistant editors for agents, tools, and skills, canceling the discard confirmation after clicking the browser's back button could incorrectly change the browser history. The next click of the back button could then navigate to the wrong page.
+
+Repeated clicks of the back button could also open multiple discard confirmations and move back several pages.
+
+Canceling the confirmation will now leave the browser history unchanged. Repeated clicks will show only one confirmation, and discarding the changes will navigate back only one page.
+
 #### Low-Code Apps: Unwanted border below the header bar [ID 47238]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
