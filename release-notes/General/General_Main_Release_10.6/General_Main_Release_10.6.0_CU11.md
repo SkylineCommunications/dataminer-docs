@@ -87,6 +87,18 @@ Entries include the UTC date and time, HTTP method, path and query, authenticate
 
 The log rolls over daily and by file size. The log path, rollover interval, and retention are configurable (in the API Gateway appsettings).
 
+#### CloudGateway 4.3.0 [ID 47065] [ID 47290] [ID 47358]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+CloudGateway 4.3.0 includes a number of enhancements with regard to the DataMiner Assistant for Microsoft 365:
+
+- The DataMiner Assistant for Microsoft 365 integration has now been improved with server version checks, clearer error messages, and enhanced chat recovery. It warns you to upgrade if your DataMiner server runs a version earlier than the required 10.7.1.
+
+- When a conversation is no longer in local memory, including after a CloudGateway restart, CloudGateway now attempts to restore the context from chat history.
+
+- If an Assistant node becomes unreachable, the current request now makes one attempt to reconnect to an online node so your chat can continue. If reconnection fails, an error message indicates that no Assistant was available.
+
 #### MessageBroker: OpenSSL updated to version 3.5.4 [ID 47169]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->

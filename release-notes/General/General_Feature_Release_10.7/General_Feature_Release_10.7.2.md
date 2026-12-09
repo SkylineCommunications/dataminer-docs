@@ -127,6 +127,18 @@ When you add a DataMiner Agent to a cluster, DataMiner will now perform the foll
 
 If any of these checks fail, the Agent will not be added, and SLNet will log the reason. The existing compatibility checks also remain in effect.
 
+#### CloudGateway 4.3.0 [ID 47065] [ID 47290] [ID 47358]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+CloudGateway 4.3.0 includes a number of enhancements with regard to the DataMiner Assistant for Microsoft 365:
+
+- The DataMiner Assistant for Microsoft 365 integration has now been improved with server version checks, clearer error messages, and enhanced chat recovery. It warns you to upgrade if your DataMiner server runs a version earlier than the required 10.7.1.
+
+- When a conversation is no longer in local memory, including after a CloudGateway restart, CloudGateway now attempts to restore the context from chat history.
+
+- If an Assistant node becomes unreachable, the current request now makes one attempt to reconnect to an online node so your chat can continue. If reconnection fails, an error message indicates that no Assistant was available.
+
 #### Service & Resource Management: Reduced memory usage when serializing properties [ID 47100]
 
 <!-- MR 10.7.0 - FR 10.7.2 -->
