@@ -7,24 +7,24 @@ description: "Close a serial or smart-serial network port, or disconnect a speci
 
 Set `On` to `protocol`.
 
-The `close` action closes the port selected by `Type@nr`. On a smart-serial TCP server, set `Type@id` to close only the matching client session on that port.
+The `close` action closes the connection selected by `Type@nr`. On a smart-serial TCP server, add `Type@id` to close a specified client session on that connection.
 
 > [!NOTE]
-> The action does not close physical serial ports. For serial network connections, it requires a connection-oriented transport such as TCP, not UDP.
+> The action does not close physical serial ports. For IP connections, only the connection-oriented TCP protocol is supported, not UDP.
 
 ## Attributes
 
 ### Type@nr
 
-(Optional.) Selects the connection for either operation. Use `0` for the main connection (the default), `1` for the first additional connection, and so on.
+(Optional) Selects the connection. Use `0` for the main connection (the default), `1` for the second connection, and so on.
 
 ### Type@id
 
-(Optional.) On a smart-serial TCP server, specifies the ID of the parameter containing the client's remote endpoint (`IP:port`). The value must match the endpoint reported by the server.
+(Optional) On a smart-serial TCP server, specifies the ID of the parameter containing the client's remote endpoint (`IP:port`).
 
 ## Examples
 
-Close the first additional connection:
+Close the second connection:
 
 ```xml
 <Action id="8">
@@ -33,7 +33,7 @@ Close the first additional connection:
 </Action>
 ```
 
-Disconnect a client from a smart-serial TCP server on the first additional connection:
+Disconnect a client from the second connection's smart-serial TCP server. Parameter 4102 contains the remote endpoint of the client to disconnect:
 
 ```xml
 <Action id="8">
