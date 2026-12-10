@@ -73,7 +73,8 @@ The SDK requires the following fields to be present as strings with a non-empty 
 The `Icon` value can be:
 
 - An icon name prefixed with `ms-Icon--`, for example `ms-Icon--Globe`.
-- The relative path to an image in the built app assets, for example `app-icon.png`.
+- A [Material Symbols](https://fonts.google.com/icons) icon name, for example `calendar_month`.
+- The relative path to an image in the built app assets, for example `app-icon.png`. The path is relative to the root of the [output folder](#output-folder), not the project folder. In a Vite project, for example, put the image in the *public* folder.
 
 The SDK does not verify that the icon name exists or that an image path points to an existing file. Check the icon on the DataMiner landing page after installation.
 
