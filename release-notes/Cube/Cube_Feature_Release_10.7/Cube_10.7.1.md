@@ -27,7 +27,7 @@ When, in System Center, you click *Upgrade* after selecting an Agent on the *Age
 - The (default) **classic** flow upgrades Agents using the traditional upgrade process.
 - The (optional) **new upgrades** flow offers increased System availability during upgrades, optional separate prerequisite checks, and rolling updates.
 
-For more information about the new upgrades feature, see [New upgrades flow [ID 46961] [ID 47017] [ID 47251]](xref:General_Feature_Release_10.7.1#new-upgrades-flow-id-46961-id-47017-id-47251).
+For more information about the new upgrades feature, see [New upgrades flow [ID 46556] [ID 46961] [ID 47017] [ID 47251]](xref:General_Feature_Release_10.7.1#new-upgrades-flow-id-46556-id-46961-id-47017-id-47251).
 
 > [!NOTE]
 > The new upgrades flow is not available if you use a [remote access URL](xref:Accessing_DMS_remotely_with_Cube) to access Cube.

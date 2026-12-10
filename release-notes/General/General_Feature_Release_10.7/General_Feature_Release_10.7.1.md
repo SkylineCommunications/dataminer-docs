@@ -56,56 +56,7 @@ Before you upgrade to this DataMiner version:
 
 ## Highlights
 
-#### Introducing DataMiner Intelligence [ID 46765] [ID 46817] [ID 47196]
-
-<!-- MR 10.7.0 - FR 10.7.1 -->
-
-[DataMiner Intelligence](xref:DataMiner_Intelligence) is the umbrella term for AI capabilities in DataMiner. It includes the agent framework, [natural language to GQI](xref:Intelligence_NL2GQI), and [Document Intelligence](xref:docintel). **DataMiner Assistant** is the name for the chat integrations you can use to ask agents about operational data, find guidance, or carry out guided actions.
-
-![DataMiner Assistant app showing alarm-generation hotspots over the last 12 hours](~/release-notes/images/heatmap_assistant.png)
-
-##### Meet the Assistant in your workflow
-
-- **In DataMiner**: Open the Assistant app from the DataMiner landing page to start a conversation or return to an earlier session. Choose a native or specialized agent, select an available AI model and reasoning level, or dictate a question with speech-to-text. Suggested prompts help you get started with native agents, and the chat shows the tools being used as it works. See [Assistant app](xref:Intelligence_Assistant_app) and [Agents](xref:Intelligence_Agents).
-
-- **In Microsoft Teams or Microsoft Copilot**: Chat with agents available on your DataMiner System without opening the DataMiner web interface. Sign in with your linked DataMiner account, select the organization and system you want to use, and ask questions about DataMiner or request live system information. You can change agents in natural language, configure the model, and follow links in responses to the relevant monitoring page. See [DataMiner Assistant for Microsoft 365](xref:Intelligence_Assistant_M365).
-
-- **In dashboards and low-code apps**: Add an Assistant chat component so you can ask questions without leaving your workflow. Depending on the configuration, select an agent and model, choose a response style, or use voice input. An app event can also start a conversation with a fixed prompt or a dynamic value, such as text entered in another component or a URL parameter. See [Assistant chat component](xref:DashboardAssistantChat).
-
-##### Explore system information and guidance
-
-The built-in [DataMiner Insights agent](xref:Intelligence_InsightsAgent) helps you understand and investigate operational data. It can summarize information and surface comparisons, trends, and patterns across alarms, elements, parameters, services, views, service-level agreements, connectivity, and anomalies. The available data depends on the configured sources, system setup, and your user permissions. DataMiner Insights is read-only and does not change the DataMiner System.
-
-The built-in [DataMiner Docs agent](xref:Intelligence_DocumentationAgent) searches the official DataMiner documentation to answer product questions and help you find feature, configuration, and troubleshooting guidance.
-
-##### Tailor agents for your workflows
-
-You can create [specialized agents](xref:Intelligence_Specialized_Agents) for an operational domain or workflow, with tailored instructions and a chosen set of capabilities. Reusable [skills](xref:Intelligence_Skills) provide domain knowledge and step-by-step procedures. [Data tools](xref:Intelligence_DataTools) give agents access to selected information sources; custom tools can expose supported Object Manager data or registered GQI data sources.
-
-When a workflow needs to do more than retrieve information, [script tools](xref:Intelligence_ScriptTools) let a specialized agent run selected DataMiner automation scripts, for example to start maintenance or apply a configuration. A tool can be configured to request user confirmation before it runs. DataMiner permissions continue to govern access and actions.
-
-##### Availability
-
-DataMiner Intelligence is available when the following requirements are met:
-
-- Your DataMiner System is [connected to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud).
-
-- The *DataMiner Intelligence* system setting is enabled via the web apps user menu. To use specialized agents, the *Specialized agents* setting must also be enabled in the system settings of the Assistant app. (See [Web apps: System-wide DataMiner Intelligence setting [ID 47084]](xref:Web_apps_Feature_Release_10.7.1#web-apps-system-wide-dataminer-intelligence-setting-id-47084).)
-
-> [!TIP]
-> For more details, see [Getting started with DataMiner Intelligence](xref:Intelligence_Getting_Started) and the [FAQ](xref:Intelligence_FAQ).
-
-#### User permissions
-
-The following new user permissions control access to DataMiner Intelligence features:
-
-- *General > DataMiner Intelligence > Access*: Grants access to DataMiner Intelligence features.
-- *General > DataMiner Intelligence > Assistant app*: Grants access to the Assistant app, if the *Access* permission mentioned above is also granted.
-
-> [!NOTE]
-> The first time a system is upgraded to DataMiner 10.7.0/10.7.1 or later, DataMiner will automatically grant these new permissions to all existing groups with the *Admin Tools* permission.
-
-#### New upgrades flow [ID 46961] [ID 47017] [ID 47251]
+#### New upgrades flow [ID 46556] [ID 46961] [ID 47017] [ID 47251]
 
 <!-- MR 10.7.0 - FR 10.7.1 -->
 
@@ -174,6 +125,55 @@ For more details, refer to [Using a rolling update script](xref:Using_a_rolling_
 - The new upgrades flow is not available for DataMiner Systems that contain a [DataMiner Probe (DMP)](xref:Adding_a_DataMiner_Probe).
 - The new upgrades flow is only available via **System Center** and **DataMiner Taskbar Utility**, not in the Update Center in Cube. In System Center, it is not available if you use a [remote access URL](xref:Accessing_DMS_remotely_with_Cube).
 - Rolling and partial updates are only possible if you upgrade via **System Center**.
+
+#### Introducing DataMiner Intelligence [ID 46765] [ID 46817] [ID 47196]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+[DataMiner Intelligence](xref:DataMiner_Intelligence) is the umbrella term for AI capabilities in DataMiner. It includes the agent framework, [natural language to GQI](xref:Intelligence_NL2GQI), and [Document Intelligence](xref:docintel). **DataMiner Assistant** is the name for the chat integrations you can use to ask agents about operational data, find guidance, or carry out guided actions.
+
+![DataMiner Assistant app showing alarm-generation hotspots over the last 12 hours](~/release-notes/images/heatmap_assistant.png)
+
+##### Meet the Assistant in your workflow
+
+- **In DataMiner**: Open the Assistant app from the DataMiner landing page to start a conversation or return to an earlier session. Choose a native or specialized agent, select an available AI model and reasoning level, or dictate a question with speech-to-text. Suggested prompts help you get started with native agents, and the chat shows the tools being used as it works. See [Assistant app](xref:Intelligence_Assistant_app) and [Agents](xref:Intelligence_Agents).
+
+- **In Microsoft Teams or Microsoft Copilot**: Chat with agents available on your DataMiner System without opening the DataMiner web interface. Sign in with your linked DataMiner account, select the organization and system you want to use, and ask questions about DataMiner or request live system information. You can change agents in natural language, configure the model, and follow links in responses to the relevant monitoring page. See [DataMiner Assistant for Microsoft 365](xref:Intelligence_Assistant_M365).
+
+- **In dashboards and low-code apps**: Add an Assistant chat component so you can ask questions without leaving your workflow. Depending on the configuration, select an agent and model, choose a response style, or use voice input. An app event can also start a conversation with a fixed prompt or a dynamic value, such as text entered in another component or a URL parameter. See [Assistant chat component](xref:DashboardAssistantChat).
+
+##### Explore system information and guidance
+
+The built-in [DataMiner Insights agent](xref:Intelligence_InsightsAgent) helps you understand and investigate operational data. It can summarize information and surface comparisons, trends, and patterns across alarms, elements, parameters, services, views, service-level agreements, connectivity, and anomalies. The available data depends on the configured sources, system setup, and your user permissions. DataMiner Insights is read-only and does not change the DataMiner System.
+
+The built-in [DataMiner Docs agent](xref:Intelligence_DocumentationAgent) searches the official DataMiner documentation to answer product questions and help you find feature, configuration, and troubleshooting guidance.
+
+##### Tailor agents for your workflows
+
+You can create [specialized agents](xref:Intelligence_Specialized_Agents) for an operational domain or workflow, with tailored instructions and a chosen set of capabilities. Reusable [skills](xref:Intelligence_Skills) provide domain knowledge and step-by-step procedures. [Data tools](xref:Intelligence_DataTools) give agents access to selected information sources; custom tools can expose supported Object Manager data or registered GQI data sources.
+
+When a workflow needs to do more than retrieve information, [script tools](xref:Intelligence_ScriptTools) let a specialized agent run selected DataMiner automation scripts, for example to start maintenance or apply a configuration. A tool can be configured to request user confirmation before it runs. DataMiner permissions continue to govern access and actions.
+
+##### Availability
+
+DataMiner Intelligence is available when the following requirements are met:
+
+- Your DataMiner System is [connected to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud).
+
+- The *DataMiner Intelligence* system setting is enabled via the web apps user menu. To use specialized agents, the *Specialized agents* setting must also be enabled in the system settings of the Assistant app. (See [Web apps: System-wide DataMiner Intelligence setting [ID 47084]](xref:Web_apps_Feature_Release_10.7.1#web-apps-system-wide-dataminer-intelligence-setting-id-47084).)
+
+> [!TIP]
+> For more details, see [Getting started with DataMiner Intelligence](xref:Intelligence_Getting_Started) and the [FAQ](xref:Intelligence_FAQ).
+
+#### User permissions
+
+The following new user permissions control access to DataMiner Intelligence features:
+
+- *General > DataMiner Intelligence > Access*: Grants access to DataMiner Intelligence features.
+- *General > DataMiner Intelligence > Assistant app*: Grants access to the Assistant app, if the *Access* permission mentioned above is also granted.
+
+> [!NOTE]
+> The first time a system is upgraded to DataMiner 10.7.0/10.7.1 or later, DataMiner will automatically grant these new permissions to all existing groups with the *Admin Tools* permission.
 
 ## Changes
 
@@ -613,7 +613,7 @@ After an upgrade, the DataMiner Orchestrator service could fail to start because
 
 ##### Improvements to support the new upgrades flow
 
-Several improvements have been implemented to support the [new upgrades flow](xref:General_Main_Release_10.7.0_new_features#new-upgrades-flow-id-46961-id-47017-id-47251).
+Several improvements have been implemented to support the [new upgrades flow](xref:General_Feature_Release_10.7.1#new-upgrades-flow-id-46556-id-46961-id-47017-id-47251).
 
 ### Fixes
 

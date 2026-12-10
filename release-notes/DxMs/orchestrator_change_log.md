@@ -11,7 +11,7 @@ Previously, when installing a DataMiner Extension Module (DxM) on Windows, Orche
 
 #### 7 December 2026 - Enhancement - Orchestrator 1.16.0 - Improvements to support the new upgrades flow [ID 47205] [ID 47207]
 
-Several improvements have been implemented to support the [new upgrades flow](xref:General_Feature_Release_10.7.1#new-upgrades-flow-id-46961-id-47017-id-47251) introduced in DataMiner 10.7.0/10.7.1.
+Several improvements have been implemented to support the [new upgrades flow](xref:General_Feature_Release_10.7.1#new-upgrades-flow-id-46556-id-46961-id-47017-id-47251) introduced in DataMiner 10.7.0/10.7.1.
 
 #### 26 November 2026 - Fix - Orchestrator 1.15.4 - Service could fail to start after an upgrade [ID 47243]
 
