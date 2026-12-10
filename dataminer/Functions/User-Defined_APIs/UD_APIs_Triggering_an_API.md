@@ -59,6 +59,18 @@ Example of the header:
 Bearer 24te8bRBOhrDj6TkXkim4qh9GpDXsdGudib57j7C/CU=
 ```
 
+### Request headers
+
+From DataMiner 10.7.0/10.7.2 onwards, HTTP request headers are available to an automation script that uses the `OnApiTrigger` entry point. The script can read them from `ApiTriggerInput.RequestHeaders`. For script-side details, see [Request headers](xref:UD_APIs_Define_New_API#request-headers).
+
+The *UserDefinableApiEndpoint* DxM does not forward the following headers to the script:
+
+- **Authentication and cookies:** `Authorization` and `Cookie`.
+- **Host and connection:** `Host` and `Connection`.
+- **API Gateway identity:** Various headers related to the API Gateway (or legacy IIS) proxying and validation of the requests.
+
+Note that headers are case insensitive. If two headers are provided with the same key but varying casing, the values will be automatically joined with a comma separator to the first key in the collection.
+
 ### Content-Type
 
 In case the API needs input from the user using the HTTP body, you need to specify a Content-Type header.
