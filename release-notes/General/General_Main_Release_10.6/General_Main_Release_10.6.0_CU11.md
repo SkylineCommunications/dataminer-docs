@@ -105,6 +105,12 @@ CloudGateway 4.3.0 includes a number of enhancements with regard to the DataMine
 
 The OpenSSL libraries used by MessageBroker (`libssl-3` and `libcrypto-3`) have been updated from version 3.5.0 to version 3.5.4.
 
+#### Security enhancements [ID 47222]
+
+<!-- 47222: MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+A number of security enhancements have been made.
+
 #### Edge Nodes: New user permissions [ID 47227] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 - FR 10.7.2 -->
