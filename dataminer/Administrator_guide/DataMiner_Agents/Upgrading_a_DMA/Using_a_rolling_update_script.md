@@ -5,7 +5,7 @@ description: "Run an automation script before and after each Agent goes offline 
 
 # Using a rolling update script
 
-During a [rolling update](xref:Upgrade_phases#offline-update), Agents go offline one at a time. You can have DataMiner run an automation script before and after each Agent goes offline. For example, you can use this script to swarm the elements away from an Agent before it is updated, and to swarm them back afterwards. This helps limit the impact of the upgrade on your monitoring.
+During a [rolling update](xref:Upgrade_phases#offline-update), Agents go offline one at a time. You can have DataMiner run an automation script before and after each Agent goes offline. For example, you can use this script to swarm the elements away from an Agent before it is updated, and to swarm them back afterwards. This helps limit the impact of the upgrade on your monitoring.<!-- RN 46556 -->
 
 To start a rolling update, see [New upgrades in System Center](xref:New_upgrades_in_System_Center#running-the-upgrade).
 

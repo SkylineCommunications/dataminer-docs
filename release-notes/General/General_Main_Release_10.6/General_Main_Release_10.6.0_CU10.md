@@ -162,7 +162,7 @@ After an upgrade, the DataMiner Orchestrator service could fail to start because
 
 ##### Improvements to support the new upgrades flow
 
-Several improvements have been implemented to support the [new upgrades flow](xref:General_Main_Release_10.7.0_new_features#new-upgrades-flow-id-46961-id-47017-id-47251).
+Several improvements have been implemented to support the [new upgrades flow](xref:General_Feature_Release_10.7.1#new-upgrades-flow-id-46556-id-46961-id-47017-id-47251).
 
 ### Fixes
 
