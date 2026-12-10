@@ -41,7 +41,7 @@ CloudGateway now supports connecting to multiple dataminer.services regions, pav
 
 After downgrading CloudGateway, the application could be installed without being configured as a service. This issue has now been resolved.
 
-#### 28 October 2026 - Fix - CloudGateway 4.0.3 - DataMiner Assistant for Microsoft 365 endpoint fixes
+#### 28 October 2026 - Fix - CloudGateway 4.0.3 - DataMiner Assistant for Microsoft 365 endpoint fixes [ID 46854]
 
 Several issues with the communication between the CloudGateway and Assistant modules have been fixed. Errors during Assistant startup are no longer cached, and all sessions are now properly disposed of and recreated on reset.
 
