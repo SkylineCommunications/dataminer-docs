@@ -19,8 +19,6 @@ You can only switch to a Main Release with a **higher base version number** than
 
 ### From Main Release to Feature Release
 
-You can switch to a Feature Release with the same major and minor version numbers as your Main Release. Choose a Feature Release published **on or after the release date of your installed Main Release version**, including its CU if applicable. This helps prevent losing critical bug fixes or reintroducing security vulnerabilities.
+You can switch to a Feature Release with the same major and minor version numbers as your Main Release. Choose a Feature Release published **on or after the release date of your installed Main Release version**. This helps prevent losing critical bug fixes or reintroducing security vulnerabilities.
 
 For example, the March 2027 release schedule lists DataMiner 10.7.0 [CU1] and Feature Release 10.7.4 on the same date. If you are running 10.7.0 [CU1], choose 10.7.4 or later, not 10.7.3. Use the [Core DataMiner updates calendar](xref:Release_overview#core-dataminer-updates-calendar) to compare release dates.
-
-For instructions on changing the selected track in DataMiner Cube, see [Upgrading a DataMiner Agent in the Update Center](xref:Upgrading_a_DataMiner_Agent_in_the_Update_Center).
