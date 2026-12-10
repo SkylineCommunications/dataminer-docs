@@ -1,21 +1,43 @@
 ---
 uid: LogicActionClearOnDisplay
-description: "Use the 'clear on display' action to reset a parameter's displayed value to 'Not initialized'. Pair it with the clear action to clear the value in memory."
+description: "Use the 'clear on display' action to reset a standalone parameter's displayed value without changing its value in connector (SLProtocol.exe) memory."
 ---
 
 # clear on display
 
-This action can be executed on parameters only.
+This action clears the displayed value of a standalone parameter without changing its value in protocol memory. DataMiner Cube displays the cleared read value as "Not initialized".
 
-This action clears the displayed value of the parameter. Consequently, in the user interface, the value will be displayed as "Not initialized".
+This action does not clear table rows or cells.
 
-This action is normally used in combination with the "clear" action, which clears the value in memory.
+To clear both the value in protocol memory and the displayed value, run the `clear` action first, followed by `clear on display`.
+
+## What 'on display' means
+
+The displayed value is the value the SLProtocol process publishes to the SLElement process for DataMiner Cube and external reads. To publish a standalone read parameter, set [RTDisplay](xref:Protocol.Params.Param.Display.RTDisplay) to `true` in the parameter's `Display` element:
+
+```xml
+<Display>
+   <RTDisplay>true</RTDisplay>
+</Display>
+```
+
+Suppose that you have a parameter with ID 1 and a value of `42` and you execute the `clear on display` action. The result depends on how you read the parameter:
+
+| Read path | Result |
+| --- | --- |
+| QAction: `protocol.GetParameter(1)` | Returns `42` from SLProtocol. |
+| Automation: `engine.FindElement(dmaId, elementId).GetParameter(1)` | Returns `null` when `RunTimeFlags.AllowUndef` is set (the default for scripts created in DataMiner Cube). Without the flag, the read throws `DataMinerException`. |
+| SLNet: Send `new GetParameterMessage(dmaId, elementId, 1)`. | The response's `Value.IsEmpty` is `true`. |
+
+Cube displays the label "Not initialized" for the empty value. SLNet and Automation do not return that text.
 
 ## Attributes
 
+The `On` element must contain `parameter`.
+
 ### On@id
 
-Specifies the ID(s) of the parameter(s) of which the displayed value needs to be cleared.
+Specifies which parameter's displayed value to clear. To target multiple parameters, separate their IDs with semicolons.
 
 ## Examples
 
