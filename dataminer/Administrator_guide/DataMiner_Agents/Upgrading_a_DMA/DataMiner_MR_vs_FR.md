@@ -1,6 +1,6 @@
 ---
 uid: DataMiner_MR_vs_FR
-description: "Compare the DataMiner Main Release and Feature Release tracks, and find out which version to upgrade to when switching between them."
+description: "Compare DataMiner Main Release and Feature Release, choose the right upgrade track for your needs, and find out which versions you can switch to."
 ---
 
 # DataMiner Main Release vs. Feature Release
