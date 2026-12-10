@@ -94,7 +94,7 @@ Relative paths for `Icon`, `DefaultDocument`, and `Manifest` are resolved from t
 
 Keep the `ID` unchanged when you update an existing app. Use a new GUID when you create a new app.
 
-For a [directly uploaded app](xref:Develop_DataMiner_Apps#building-and-packaging-the-app), `ID` is optional when the app is new.
+For a [directly uploaded app](xref:Develop_DataMiner_Apps#building-and-packaging-the-app), `ID` is optional when the app is new. To update an existing app through direct upload, set `ID` to the GUID of that app.
 
 Changing `Name` updates the display name.
 
