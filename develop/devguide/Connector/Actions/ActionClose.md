@@ -1,6 +1,6 @@
 ---
 uid: LogicActionClose
-description: "Close a serial or smart-serial network port, or disconnect a specific client from a smart-serial TCP server."
+description: "Close a serial or smart-serial connection, or disconnect a specific client from a smart-serial TCP server."
 ---
 
 # close
