@@ -47,7 +47,7 @@ Make sure the project builds the site into the [output folder](#output-folder) a
 
 ## App.info.json
 
-Each web application project needs an *App.info.json* file in the root of the project. The template creates this file and generates a unique ID. For example:
+Each web application project needs an *App.info.json* file in the root of the project. The template creates this file and initializes its required fields. For example:
 
 ```json
 {
@@ -59,18 +59,50 @@ Each web application project needs an *App.info.json* file in the root of the pr
 }
 ```
 
-The following fields are mandatory for an SDK package:
+### Mandatory fields
 
-- **ID**: A GUID that uniquely identifies the app. Keep the same ID when you update the app; use a different ID for a different app.
-- **Name**: The app's display name.
-- **Color**: The accent color, specified as a hexadecimal or RGB string.
-- **Icon**: An icon name prefixed with `ms-Icon--`, or a relative path to an image in the app assets.
+The SDK requires the following fields to be present as strings with a non-empty value:
 
-The same fields apply when you [package an app for direct upload](xref:Develop_DataMiner_Apps#building-and-packaging-the-app), except that `ID` is optional for a new app. To update an existing app, use its ID.
+| Field | Description |
+|-------|-------------|
+| `ID` | A GUID that uniquely identifies the app. |
+| `Name` | The app's display name on the DataMiner landing page. |
+| `Color` | The accent color used for the app. Specify it as a hexadecimal or RGB string, for example `#2563EB` or `rgb(37, 99, 235)`. |
+| `Icon` | The icon displayed for the app on the DataMiner landing page. |
 
-You can also specify `Description` (a summary of what the app does), `DefaultDocument` (the relative or virtual path to the home page), `Manifest` (the relative path to the web app manifest), and `Sections` (a list of landing page section names). Paths refer to files in the built app assets. If `Sections` is empty, a directly uploaded app appears in the section where it was uploaded.
+Property names are matched case-insensitively by the SDK.
 
-When a package is created, the SDK validates that the *App.info.json* file is present and valid, that the mandatory fields have a value, and that the ID is a valid GUID. If this is not the case, the build of the package project fails.
+The `Icon` value can be:
+
+- An icon name prefixed with `ms-Icon--`, for example `ms-Icon--Globe`.
+- The relative path to an image in the built app assets, for example `app-icon.png`.
+
+Paths refer to files in the root of the built app, where *App.info.json* is located. The image must use a file type allowed by the [DataMiner app package restrictions](xref:Develop_DataMiner_Apps#package-restrictions).
+
+The SDK only verifies that `Icon` is a non-empty string. It does not verify that the icon name exists or that an image path points to an existing file. Check the icon on the DataMiner landing page after installation.
+
+### Optional fields
+
+You can add the following fields:
+
+| Field | Description |
+|-------|-------------|
+| `Description` | A summary of what the app does. |
+| `DefaultDocument` | The relative or virtual path to the app's home page in the built assets. |
+| `Manifest` | The relative path to the web app manifest in the built assets. |
+| `Sections` | A list of landing page section names in which the app should be available. |
+
+Paths for `Icon`, `DefaultDocument`, and `Manifest` are resolved from the root of the built app assets. If `Sections` is an empty list, a directly uploaded app is placed in the section where it was uploaded.
+
+### App identity and updates
+
+Keep the `ID` unchanged when you update an existing app. Use a new GUID when you create a new app.
+
+For SDK packages, `ID` is mandatory. For a [directly uploaded app](xref:Develop_DataMiner_Apps#building-and-packaging-the-app), `ID` is optional when the app is new. To update an existing app through direct upload, set `ID` to the GUID of that app.
+
+Changing `Name` updates the display name, while keeping `ID` identifies the package or upload as the same app.
+
+When a package is created, the SDK validates the manifest and all four mandatory fields. The package build fails if *App.info.json* is missing or invalid, a mandatory field is missing or not a string, or `ID` is not a valid GUID.
 
 ## Deploying a web application
 
