@@ -4,6 +4,18 @@ uid: supportassistant_change_log
 
 # Support Assistant change log
 
+#### 10 December 2026 - Fix - SupportAssistant 1.10.1 - SupportAssistant not configured as a service after a downgrade [ID 46880]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+After downgrading SupportAssistant, the application could be installed without being configured as a service.
+
+#### 10 December 2026 - Enhancement - SupportAssistant 1.10.1 - Improved rollback when an upgrade fails or is canceled [ID 46715]
+
+<!-- MR 10.5.0 [CU21] / 10.6.0 [CU9] / 10.7.0 [CU0] - FR 10.6.12 -->
+
+Uninstalling the previous version is now part of the upgrade transaction. If an upgrade fails or is canceled after the previous version has been uninstalled, that version will now be restored.
+
 #### 14 October 2026 - Enhancement - SupportAssistant 1.10.0 - Improved remote log collection uploads [ID 46681]
 
 SupportAssistant will now try the cloud endpoint, then the configured proxy, and finally direct access, so remote log collection uploads continue working when one route is unavailable.
