@@ -312,6 +312,23 @@ When you switched agents in the Assistant chat, the previous agent's example que
 
 The selected agent's name and example questions will now appear immediately, even on a slow connection. Sending messages and clicking example questions will be disabled until the models and reasoning levels have finished loading.
 
+#### DataMiner Assistant: Incorrect column type validation for DOM and ad hoc tools [ID 47328]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+DOM data-source tools could incorrectly reject the native `long`, `ResourceId`, `reservationInstanceId`, and `serviceDefinitionId` column types. Schema 2.0 now accepts these types when creating, updating, loading, importing, or synchronizing definitions with the live DOM schema, while preserving existing column metadata.
+
+Schema 2.0 now validates DOM and ad hoc data-source definitions against their respective supported GQI column types:
+
+- The unsupported column type names `int32`, `int64`, `number`, `date`, and `dropdown` are rejected rather than converted.
+- Ad hoc columns also reject DOM-only types.
+
+Schemas 1.0, 1.1, and 1.2 retain their original shared list of allowed column types. Files without a schema version still default to schema 1.0. DOM definitions using the newly supported types must explicitly declare `schema-version: '2.0'`.
+
+When loading or importing legacy definitions, Assistant first validates them against their declared schema, then validates them against schema 2.0 after migration. Type aliases are not converted, and source files are not rewritten. Definitions using column types unsupported by schema 2.0 must be corrected to match the live source.
+
+Argument behavior is unchanged, and custom DOM input parameters remain unsupported.
+
 #### DataMiner Assistant: Loading error when creating a data tool [ID 47338]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
