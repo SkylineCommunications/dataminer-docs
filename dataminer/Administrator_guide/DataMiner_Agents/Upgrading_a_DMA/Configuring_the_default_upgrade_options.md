@@ -1,13 +1,11 @@
 ---
 uid: Configuring_the_default_upgrade_options
-description: "Configure classic upgrade defaults in System Center, including startup behavior, the Failover policy, and whether Agents reboot."
+description: "Configure the default upgrade options for classic upgrades in System Center, including startup behavior, the Failover policy, and whether Agents reboot."
 ---
 
-# Configuring the default classic upgrade options
+# Configuring the default upgrade options for classic upgrades
 
 In System Center, you can configure the default options for the classic upgrade flow. These settings do not apply to the [new upgrades flow](xref:Upgrading_a_DataMiner_Agent#when-to-choose-the-new-upgrades-flow).
-
-To do so:
 
 1. In DataMiner Cube, go to *System Center* > *System settings* > *Upgrade*.
 

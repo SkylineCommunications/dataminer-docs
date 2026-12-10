@@ -7,7 +7,7 @@ description: "Follow these instructions to upgrade or update a DataMiner Agent i
 
 It is possible to upgrade or update a DMA via the Update Center in DataMiner Cube.
 
-The Update Center supports only the classic upgrade flow. To use the new upgrades flow, see the [upgrade procedures for System Center and DataMiner Taskbar Utility](xref:Upgrading_a_DataMiner_Agent#upgrade-procedures).
+The Update Center supports only the classic upgrade flow. To use the new upgrades flow, [use System Center](xref:New_upgrades_in_System_Center) or the [DataMiner Taskbar Utility](xref:New_upgrades_in_Taskbar_Utility).
 
 To do so:
 
