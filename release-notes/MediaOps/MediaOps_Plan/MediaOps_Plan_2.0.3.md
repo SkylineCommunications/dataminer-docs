@@ -3,10 +3,7 @@ uid: MediaOps_Plan_2.0.3
 description: "Read MediaOps Plan 2.0.3 release notes, including fixes for recurring jobs, blocked job changes, legacy saves, and duplicate Scheduling categories."
 ---
 
-# MediaOps Plan 2.0.3 - Preview
-
-> [!IMPORTANT]
-> We are still working on this release. Release notes may still be modified, added, or moved to a later release. Check back soon for updates!
+# MediaOps Plan 2.0.3
 
 > [!NOTE]
 > This version requires:
