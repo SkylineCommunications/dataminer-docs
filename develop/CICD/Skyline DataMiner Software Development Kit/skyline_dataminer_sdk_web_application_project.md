@@ -87,7 +87,7 @@ You can add the following fields:
 | `Description` | A summary of what the app does. |
 | `DefaultDocument` | The relative or virtual path to the app's home page in the built assets. |
 | `Manifest` | The relative path to the web app manifest in the built assets. |
-| `Sections` | A list of landing page section names in which the app should be available. |
+| `Sections` | A list of names of landing page sections in which the app should be available. |
 
 Relative paths for `Icon`, `DefaultDocument`, and `Manifest` are resolved from the root of the built app, where *App.info.json* is located. If `Sections` is an empty list, a directly uploaded app is placed in the section where it was uploaded.
 
@@ -99,7 +99,7 @@ For a [directly uploaded app](xref:Develop_DataMiner_Apps#building-and-packaging
 
 Changing `Name` updates the display name.
 
-The package build fails if *App.info.json* is missing or invalid, a mandatory field is missing or not a non-empty string, or `ID` is not a valid GUID.
+The package build fails if *App.info.json* is missing or invalid, a mandatory field is missing or is not a non-empty string, or `ID` is not a valid GUID.
 
 ## Deploying a web application
 
