@@ -11,7 +11,7 @@ This action does not clear table rows or cells.
 
 To clear both the value in protocol memory and the displayed value, run the `clear` action first, followed by `clear on display`.
 
-## What "on display" means
+## What 'on display' means
 
 The displayed value is the value the SLProtocol process publishes to the SLElement process for DataMiner Cube and external reads. To publish a standalone read parameter, set [RTDisplay](xref:Protocol.Params.Param.Display.RTDisplay) to `true` in the parameter's `Display` element:
 
