@@ -12,7 +12,7 @@ A DataMiner web application is a standalone (static) website that fully runs in 
 
 - Use Skyline DataMiner **SDK 2.8.1 or higher** for the package project. The web application template is available starting from **Skyline.DataMiner.VisualStudioTemplates 2.10.0**.
 - The JavaScript template requires **Node.js** and **npm** on the development machine and on any build machine.
-- To install web applications through the package installer’s default ZIP flow, the installation Agent must run **DataMiner Web 10.6.0 [CU10]/10.7.1 or higher**<!--RN 45878-->, and the package project must use **Skyline.DataMiner.Core.AppPackageInstaller 4.5.2 or higher**. The installer checks the web version of the Agent, not the core version, as the web version can be updated separately. If the web version is too old, the installer skips the web application and logs a message; other package content can still be installed.
+- To install web applications through the package installer’s default ZIP flow, the installation Agent must run **DataMiner Web 10.6.0 [CU10]/10.7.1 or higher**<!--RN 45878-->, and the package project must use **Skyline.DataMiner.Core.AppPackageInstaller 4.5.2 or higher**. The installer checks the web version of the Agent, not the server version, as the web version can be updated separately. If the web version is too old, the installer skips the web application and logs a message; other package content can still be installed.
 
 To prevent installation on an Agent with an unsupported web version, set [MinimumRequiredDmWebVersion](xref:skyline_dataminer_sdk_project_properties#minimumrequireddmwebversion) in the package project:
 
@@ -20,7 +20,7 @@ To prevent installation on an Agent with an unsupported web version, set [Minimu
 <MinimumRequiredDmWebVersion>10.7.1 (CU0)</MinimumRequiredDmWebVersion>
 ```
 
-If your application package also contains content that depends on the DataMiner core version, also set [MinimumRequiredDmVersion](xref:skyline_dataminer_sdk_project_properties#minimumrequireddmversion).
+If your application package also contains content that depends on the DataMiner server version, also set [MinimumRequiredDmVersion](xref:skyline_dataminer_sdk_project_properties#minimumrequireddmversion).
 
 ## Creating a web application project
 
