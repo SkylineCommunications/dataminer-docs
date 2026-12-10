@@ -477,6 +477,10 @@ This applies to:
 
 To give a node a fixed, recognizable name, you can set an alias for the node.
 
+#### Code library extension to manipulate Scheduling and Workflow Designer objects [ID 46726]
+
+The MediaOps Plan NuGet package now includes additional helper classes and methods for manipulating objects in the Scheduling and Workflow Designer apps.
+
 ### Fixes
 
 #### DevPack: Resource reservations could appear to start before job confirmation [ID 45889]
