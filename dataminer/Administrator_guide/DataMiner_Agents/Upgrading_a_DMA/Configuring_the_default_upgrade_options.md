@@ -1,11 +1,11 @@
 ---
 uid: Configuring_the_default_upgrade_options
-description: "Configure the default upgrade options in System Center to control startup behavior, failover policy, and reboot handling."
+description: "Configure classic upgrade defaults in System Center, including startup behavior, the Failover policy, and whether Agents reboot."
 ---
 
-# Configuring the default upgrade options
+# Configuring the default classic upgrade options
 
-In System Center, you can configure the default settings for upgrade options.
+In System Center, you can configure the default options for the classic upgrade flow. These settings do not apply to the [new upgrades flow](xref:Upgrading_a_DataMiner_Agent#when-to-choose-the-new-upgrades-flow).
 
 To do so:
 

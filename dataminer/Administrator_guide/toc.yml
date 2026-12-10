@@ -81,7 +81,7 @@ items:
             topicUid: Upgrade_phases
           - name: Using a rolling update script
             topicUid: Using_a_rolling_update_script
-          - name: Configuring the default upgrade options
+          - name: Configuring the default classic upgrade options
             topicUid: Configuring_the_default_upgrade_options
           - name: Upgrading the DataMiner web apps
             topicUid: Upgrading_Downgrading_Webapps

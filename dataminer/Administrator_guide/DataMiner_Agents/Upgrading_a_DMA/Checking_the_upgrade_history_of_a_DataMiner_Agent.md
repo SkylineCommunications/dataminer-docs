@@ -5,7 +5,7 @@ description: "Check the upgrade history of a DataMiner Agent in VersionHistory.t
 
 # Checking the upgrade history of a DataMiner Agent
 
-You can easily check which upgrades have been performed on a particular DataMiner Agent.
+You can easily check which upgrades have been performed on a particular DataMiner Agent. The upgrade history is updated by both the classic and new upgrades flows.
 
 ## In the Upgrades folder
 
