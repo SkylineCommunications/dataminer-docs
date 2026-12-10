@@ -47,6 +47,7 @@ Below you can find an overview of the main features that have been added to Data
 | Cube: [Large Alarm Trees](xref:BPA_LargeAlarmTrees) BPA test | DataMiner 10.5.9/10.6.0 <!-- [ID 42952] --> |
 | Cube: [Opening Cube from a session link](xref:Connecting_to_a_DMA_with_Cube#using-a-shared-session-link) | DataMiner Cube 10.4.0 [CU14]/10.5.0 [CU2]/10.5.5 <!-- [ID 42389] --> |
 | Cube: [Configuring SMTP settings](xref:Configuring_outgoing_email#configuration-via-dataminer-cube) | DataMiner 10.5.0 [CU13]/10.6.0 [CU1]/10.6.4 <!-- [ID 44478] [ID 44594] --> |
+| Cube: [Saving a default column layout for Alarm Console tabs](xref:ChangingTheAlarmConsoleLayout#saving-a-default-column-layout) | DataMiner Cube 10.6.0 [CU10]/10.7.0/10.7.1 <!-- [ID 46958] --> |
 | Cube: [*UseInitialArgumentsAfterDisconnect* URL argument](xref:Options_for_opening_DataMiner_Cube#useinitialargumentsafterdisconnecttrue) | DataMiner Cube 10.2.0 [CU22]/10.3.0 [CU10]/10.4.1 <!-- [ID 37888] --> |
 | Dashboards: [*Alarm table* component](xref:DashboardAlarmTable) | DataMiner 10.1.5/10.2.0 |
 | Dashboards: [JSON input in URL parameters](xref:Specifying_data_input_in_a_URL) | DataMiner 10.2.0/10.2.2 <!-- [ID 31833] [ID 31885] -->|
@@ -55,6 +56,7 @@ Below you can find an overview of the main features that have been added to Data
 | Dashboards: [*Progress bar* component](xref:DashboardProgressBar) | DataMiner 10.1.7/10.2.0 <!-- [ID 29773] --> |
 | Dashboards: [Sharing dashboards using the Live Sharing Service](xref:Sharing_a_dashboard#sharing-a-live-dashboard-via-cloud-share) | DataMiner 10.1.12/10.2.0 <!-- [ID 29047] [ID 31476] -->|
 | Dashboards: [*Trigger* component](xref:DashboardTrigger) | DataMiner 10.1.1/10.2.0 <!-- [ID 28136] --> |
+| Dashboards/Low-Code Apps: [*Assistant chat* component](xref:DashboardAssistantChat) | DataMiner 10.7.0/10.7.1 <!-- [ID 46765] [ID 46817] [ID 47196] --> |
 | Dashboards/Low-Code Apps: [*Button panel* component](xref:DashboardButtonPanel) | DataMiner 10.3.9/10.4.0<br>DataMiner 10.0.3 with [soft-launch option](xref:Overview_of_Soft_Launch_Options#reportsanddashboardsbuttonpanel) <!-- [ID 36775] --> |
 | Dashboards/Low-Code Apps: [Configuring node and edge labels](xref:DashboardNodeEdgeGraph#configuring-node-and-edge-labels) for the node edge graph component | DataMiner 10.5.0 [CU11]/10.6.2  <!-- [ID 44218] --> |
 | Dashboards/Low-Code Apps: [Customizing timeline groups](xref:DashboardTimeline#customizing-timeline-groups) using the Template Editor | DataMiner web 10.5.0 [CU12]/10.6.3 <!-- [ID 44557] --> |
@@ -86,6 +88,13 @@ Below you can find an overview of the main features that have been added to Data
 | Databases: [OpenSearch indexing database](xref:OpenSearch_database) | DataMiner 10.3.0/10.3.3 |
 | Databases: [Resource migration to Elasticsearch](xref:Resources_migration_to_elastic) | DataMiner 10.3.0/10.3.2 <!-- [ID 33797] -->|
 | Databases: [Standalone Cassandra Backup tool](xref:Standalone_Cassandra_Backup_Tool) | DataMiner 10.1.8/10.2.0 <!-- [ID 29005] [ID 30234] -->|
+| DataMiner Apps: [Uploading and publishing an app built outside DataMiner](xref:Uploading_and_publishing_an_app) | DataMiner web 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 <!-- [ID 45878] --> |
+| DataMiner Edge: [Edge Nodes](xref:About_Edge_Nodes) | DataMiner 10.6.10/10.7.0 <!-- [ID 46037] [ID 46072] [ID 46142] --> |
+| [DataMiner Intelligence](xref:DataMiner_Intelligence) | DataMiner 10.7.0/10.7.1 <!-- [ID 46765] [ID 46817] [ID 47196] --> |
+| DataMiner Intelligence: [Assistant app](xref:Intelligence_Assistant_app) | DataMiner 10.7.0/10.7.1 <!-- [ID 46765] [ID 46817] [ID 47196] --> |
+| DataMiner Intelligence: [DataMiner Assistant for Microsoft 365](xref:Intelligence_Assistant_M365) | DataMiner 10.7.0/10.7.1 <!-- [ID 46765] [ID 46817] [ID 47196] --> |
+| DataMiner Intelligence: [DataMiner Docs agent](xref:Intelligence_DocumentationAgent) and [DataMiner Insights agent](xref:Intelligence_InsightsAgent) | DataMiner 10.7.0/10.7.1 <!-- [ID 46765] [ID 46817] [ID 47196] --> |
+| DataMiner Intelligence: [Specialized agents](xref:Intelligence_Specialized_Agents), [skills](xref:Intelligence_Skills), [data tools](xref:Intelligence_DataTools), and [script tools](xref:Intelligence_ScriptTools) | DataMiner 10.7.0/10.7.1 <!-- [ID 46765] [ID 46817] [ID 47196] --> |
 | DataMiner processes: [Customization of number of simultaneous SLScripting processes](xref:Configuration_of_DataMiner_processes#setting-the-number-of-simultaneously-running-slscripting-processes) | DataMiner 10.2.7/10.3.0 <!-- [ID 33358] -->|
 | DataMiner processes: [Fine-tuning message throttling](xref:Configuration_of_DataMiner_processes#fine-tuning-message-throttling) | DataMiner 10.1.3/10.2.0 <!-- [ID 28335] -->|
 | DataMiner processes: [Running elements in isolation mode](xref:Adding_elements#adding-elements-in-isolation-mode) | DataMiner 10.5.4/10.6.0<!-- [ID 41757] --> |
@@ -93,7 +102,6 @@ Below you can find an overview of the main features that have been added to Data
 | DataMiner processes: [SLProtocol as a 64-bit process](xref:Activating_SLProtocol_as_a_64_Bit_Process) |  DataMiner 10.3.9/10.4.0<br>DataMiner 10.1.8 with [soft-launch option](xref:Overview_of_Soft_Launch_Options#slprotocolasx64) |
 | [DMS connection to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud) | DataMiner 10.1.12/10.2.0 |
 | DataMiner Systems: [Generating BrokerGateway client secrets](xref:Generating_BrokerGateway_client_secrets) | DataMiner 10.5.0 [CU14]/10.6.0 [CU2]/10.6.5 <!-- [ID 44757] [ID 44778] --> |
-| DataMiner Edge: [Edge Nodes](xref:About_Edge_Nodes) | DataMiner 10.6.10/10.7.0 <!-- [ID 46037] [ID 46072] [ID 46142] --> |
 | [DOM](xref:DOM) (DataMiner Object Models) | DataMiner 10.1.2/10.2.0 <!-- [ID 28460] --> |
 | DOM: [Actions](xref:DOM_actions) | DataMiner 10.1.11/10.2.0 <!-- [ID 30923] --> |
 | DOM: [Attachments](xref:DomHelper_class#attachments) | DataMiner 10.1.3/10.2.0 <!-- [ID 28739] --> |
@@ -172,6 +180,9 @@ Below you can find an overview of the main features that have been added to Data
 | [Storage as a Service (STaaS)](xref:STaaS) | DataMiner 10.4.0/10.4.1 |
 | [Swarming](xref:Swarming) | DataMiner 10.5.1/10.6.0<br>DataMiner 10.3.11 with [soft-launch option](xref:Overview_of_Soft_Launch_Options#swarming) (Feature Release only)<!-- [ID 41490] --> |
 | Swarming: [Swarming scheduled tasks](xref:SwarmingScheduledTasks) | DataMiner 10.6.3/10.7.0 <!-- [ID 44620] --> |
+| Upgrades: [New upgrades flow in DataMiner Taskbar Utility](xref:New_upgrades_in_Taskbar_Utility) | DataMiner 10.7.0/10.7.1 <!-- [ID 46961] [ID 47017] [ID 47251] --> |
+| Upgrades: [New upgrades flow in System Center](xref:New_upgrades_in_System_Center) | DataMiner 10.7.0/10.7.1 <!-- [ID 46961] [ID 47017] [ID 47251] --> |
+| Upgrades: [Using a rolling update script](xref:Using_a_rolling_update_script) | DataMiner 10.7.0/10.7.1 <!-- [ID 46961] [ID 47017] [ID 47251] --> |
 | Visual Overview: [Background color for static shapes](xref:Setting_the_background_color_of_a_static_shape) | DataMiner 10.1.11/10.2.0 <!-- [ID 30964] --> |
 | Visual Overview: [*BookingData* component](xref:Linking_a_shape_to_a_booking#making-the-booking-shape-display-booking-information) | DataMiner Cube 10.3.8/10.4.0<br>DataMiner 10.2.7 with [soft-launch option](xref:Overview_of_Soft_Launch_Options#bookingdata)<!-- [ID 33215] [ID 36489] --> |
 | Visual Overview: [Control to set duration in session variable](xref:Adding_options_to_a_session_variable_control#creating-a-control-to-set-a-duration-in-a-session-variable) | DataMiner 10.3.0/10.2.4 <!-- [ID 32716] -->|
