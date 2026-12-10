@@ -224,6 +224,12 @@ These checks apply to both SLNet-based and Orchestrator-based upgrades.
 
 ### Fixes
 
+#### CloudGateway: CloudGateway service not configured after a downgrade [ID 46880]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+After downgrading CloudGateway, the application could be installed without being configured as a service.
+
 #### BrokerGateway: Applying a manual configuration could time out [ID 46939]
 
 <!-- MR 10.7.0 [CU0] / 10.6.0 [CU11] - FR 10.7.2 -->
