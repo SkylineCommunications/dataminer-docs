@@ -29,6 +29,12 @@ Previously, the CloudGateway service could start silently with default values wh
 
 Now, configuration errors are logged and the service will not start if its configuration is invalid or cannot be loaded.
 
+#### 5 November 2026 - Fix - CloudGateway 4.1.0 - CloudGateway not configured as a service after a downgrade [ID 46880]
+
+<!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
+
+After downgrading CloudGateway, the application could be installed without being configured as a service.
+
 #### 5 November 2026 - Enhancement - CloudGateway 4.1.0 - Improved memory usage
 
 An underlying dependency was updated to improve CloudGateway memory usage.
@@ -37,13 +43,15 @@ An underlying dependency was updated to improve CloudGateway memory usage.
 
 CloudGateway now supports connecting to multiple dataminer.services regions, paving the way for improved cloud connection redundancy once this capability becomes available on dataminer.services.
 
-#### 5 November 2026 - Fix - CloudGateway 4.1.0 - CloudGateway service not configured after a downgrade [ID 46880]
-
-After downgrading CloudGateway, the application could be installed without being configured as a service. This issue has now been resolved.
-
 #### 28 October 2026 - Fix - CloudGateway 4.0.3 - DataMiner Assistant for Microsoft 365 endpoint fixes [ID 46854]
 
 Several issues with the communication between the CloudGateway and Assistant modules have been fixed. Errors during Assistant startup are no longer cached, and all sessions are now properly disposed of and recreated on reset.
+
+#### 8 October 2026 - Enhancement - CloudGateway 4.0.1 - Improved rollback when an upgrade fails or is canceled [ID 46715]
+
+<!-- MR 10.5.0 [CU21] / 10.6.0 [CU9] / 10.7.0 [CU0] - FR 10.6.12 -->
+
+Uninstalling the previous version is now part of the upgrade transaction. If an upgrade fails or is canceled after the previous version has been uninstalled, that version will now be restored.
 
 #### 5 October 2026 - Fix - CloudGateway 4.0.0 - DataMiner Assistant for Microsoft 365 unable to communicate with CloudGateway
 

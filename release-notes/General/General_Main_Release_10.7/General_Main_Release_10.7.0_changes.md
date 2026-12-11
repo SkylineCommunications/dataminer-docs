@@ -964,6 +964,18 @@ Error messages returned when saving an automation script now provide more detail
 
 For example, when you import a script in DataMiner Cube and a dummy references an unavailable protocol or protocol version, the error message will now identify the dummy, protocol, and version instead of showing a generic error.
 
+#### DxMs upgraded: Improved rollback when an upgrade fails or is canceled [ID 46715]
+
+<!-- MR 10.5.0 [CU21] / 10.6.0 [CU9] / 10.7.0 [CU0] - FR 10.6.12 -->
+
+For the following DataMiner Extension Modules (DxMs), uninstalling the previous version is now part of the upgrade transaction:
+
+- ArtifactDeployer
+- CloudGateway
+- Orchestrator
+
+If an upgrade fails or is canceled after the previous version has been uninstalled, that version will now be restored.
+
 #### Automation: Progress notifications for non-interactive scripts [ID 46778]
 
 <!-- MR 10.7.0 - FR 10.7.1 -->
@@ -1564,6 +1576,12 @@ The retry scheduler will increase the delay between attempts up to a maximum of 
 When services or elements were updated in a DataMiner cluster, offline Agents in a Failover setup would experience a memory and CPU spike in the StorageModule process for each update. The size of the spike depended on the number of services and elements in the cluster.
 
 Both online and offline Agents will now keep their XML-based services in memory at all times. The service cache in the StorageModule backend will only be reinitialized during a Failover switch or in exceptional circumstances.
+
+#### CloudGateway DxM not configured as a service after a downgrade [ID 46880]
+
+<!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
+
+After downgrading the CloudGateway DxM, the application could be installed without being configured as a service.
 
 #### DataMiner upgrade: SLNet garbage collection settings could be overwritten [ID 46905]
 
