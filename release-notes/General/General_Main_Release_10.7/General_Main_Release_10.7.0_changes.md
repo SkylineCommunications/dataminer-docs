@@ -1698,3 +1698,11 @@ Starting an Orchestrator-based upgrade in the DataMiner Taskbar Utility could ca
 Upgrade target selection will now be synchronized when switching upgrade modes, so Orchestrator-based upgrades target only the local Agent or the full cluster.
 
 Upgrade initialization errors will now be displayed in a pop-up window, or logged during non-interactive execution, instead of causing the utility to close unexpectedly.
+
+#### SupportAssistant: File offloads could stop after re-registering a system [ID 47382]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When a DataMiner System was unregistered from dataminer.services and then registered again while SupportAssistant remained running, file offloads could stop because a timer was not fully reset.
+
+SupportAssistant has been upgraded to version 1.10.1, which updates a dependency to ensure that the timer is fully reset and file offloads continue after re-registration.

@@ -229,3 +229,11 @@ When OpenSearch 3.x was used as the indexing database, *SLErrors.txt* incorrectl
 The version check will now correctly recognize OpenSearch 3.x as supported and will no longer log this error.
 
 The minimum supported version reported in logging has also been updated from 1.0.0 to 2.0.0 to align with the OpenSearch support lifecycle.
+
+#### SupportAssistant: File offloads could stop after re-registering a system [ID 47382]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When a DataMiner System was unregistered from dataminer.services and then registered again while SupportAssistant remained running, file offloads could stop because a timer was not fully reset.
+
+SupportAssistant has been upgraded to version 1.10.1, which updates a dependency to ensure that the timer is fully reset and file offloads continue after re-registration.
