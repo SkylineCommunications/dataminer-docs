@@ -29,6 +29,12 @@ Previously, the CloudGateway service could start silently with default values wh
 
 Now, configuration errors are logged and the service will not start if its configuration is invalid or cannot be loaded.
 
+#### 5 November 2026 - Fix - CloudGateway 4.1.0 - CloudGateway not configured as a service after a downgrade [ID 46880]
+
+<!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
+
+After downgrading CloudGateway, the application could be installed without being configured as a service.
+
 #### 5 November 2026 - Enhancement - CloudGateway 4.1.0 - Improved memory usage
 
 An underlying dependency was updated to improve CloudGateway memory usage.

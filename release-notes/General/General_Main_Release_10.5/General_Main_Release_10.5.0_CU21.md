@@ -53,7 +53,6 @@ For the following DataMiner Extension Modules (DxMs), uninstalling the previous 
 - ArtifactDeployer
 - CloudGateway
 - Orchestrator
-- SupportAssistant
 
 If an upgrade fails or is canceled after the previous version has been uninstalled, that version will now be restored.
 
