@@ -53,7 +53,7 @@ For example, there will be no global detection while a four-node cluster is temp
 
 In the following three-node example, node A cannot tell whether nodes B and C are down or just unreachable. Since B and C can still reach each other, they form a majority and can elect a leader to calculate the global state and trigger a configured global state change script. Node A cannot do so on its own. If B and C were actually down, node A would still be unable to form a majority and trigger a global state change script.
 
-![Three-node network split showing why global outage detection requires a majority and how conflicting actions can occur](~/dataminer/images/NodeRecovery_NetworkSplit.svg)
+![Three-node network split showing why global outage detection requires a majority and how conflicting actions can occur](../../images/NodeRecovery_NetworkSplit.svg)
 
 At all times, each individual node will still calculate and update its local view of the cluster, and it can still [trigger a script](xref:NodeRecovery_Triggers) when this local view changes.
 
