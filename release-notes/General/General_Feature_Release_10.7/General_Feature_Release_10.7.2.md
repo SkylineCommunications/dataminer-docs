@@ -42,7 +42,33 @@ Before you upgrade to this DataMiner version:
 
 ## New features
 
-*No new features have been added yet.*
+#### User-Defined APIs: Triggering APIs in user context [ID 47268]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+User-defined APIs can now be triggered in the context of an authenticated DataMiner user, in addition to the existing API-token context.
+
+##### Configuration and authorization
+
+API definitions can specify which DataMiner security groups are allowed to trigger the API in user context. A user must belong to at least one allowed group. An empty or missing list does not grant group-based access.
+
+Requests through the API Gateway must carry an active, authenticated SLNet connection ID and a valid gateway authentication signature. Invalid gateway authentication, invalid or inactive connections, unauthenticated connections, and users outside the allowed groups are rejected with an authorization error, without executing the script.
+
+You can also trigger an API from the SLNetClientTest tool or by sending a `TriggerUserDefinableApiRequestMessage` without a token secret. The API will run in the context of the user sending the request, provided that user has access. An administrator connection can trigger any API.
+
+##### Automation script execution
+
+The linked automation script runs using the user's connection, so the user's DataMiner permissions apply. This supports both scripts with an `OnApiTrigger` entry point and script actions without an entry point.
+
+For scripts with an `OnApiTrigger` entry point, the token ID in the trigger context is empty. If a script returns HTTP 401 in user context, the response is treated as invalid Automation output instead of being returned to the API caller.
+
+##### Rate limiting and compatibility
+
+User-context requests do not require an API token and are not subject to token rate limiting. The general API Gateway limit still applies.
+
+User-context triggers are handled only by the local DataMiner Agent, rather than being load-balanced across the cluster.
+
+Existing API-token triggering, token authorization, and token rate limiting remain unchanged. When no user-context connection is supplied, the existing token-based flow is used.
 
 ## Changes
 
@@ -205,6 +231,19 @@ The permission presets have been updated as follows:
 > [!IMPORTANT]
 > At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
+#### UserDefinableApiEndpoint DxM: User-context API triggering [ID 47270]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+The UserDefinableApiEndpoint DxM has been upgraded to version 4.1.0. This version adds support for triggering user-defined APIs through the API Gateway in the context of an authenticated DataMiner user, without an API token.
+
+Requests must carry an SLNet connection ID and a valid gateway authentication signature. Requests with missing or invalid gateway authentication are rejected with an authorization error.
+
+User-context requests are not subject to token rate limiting. The general API Gateway limit still applies. Existing API-token triggering remains available.
+
+> [!IMPORTANT]
+> User-context triggering also requires the server-side support introduced in DataMiner 10.7.2/10.8.0. For authorization and automation script execution details, see [User-Defined APIs: Triggering APIs in user context [ID 47268]](xref:General_Feature_Release_10.7.2#user-defined-apis-triggering-apis-in-user-context-id-47268).
+
 #### DataMiner upgrade: Clearer error messages for the VerifyNatsCluster prerequisite [ID 47276]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
@@ -357,3 +396,11 @@ Starting an Orchestrator-based upgrade in the DataMiner Taskbar Utility could ca
 Upgrade target selection will now be synchronized when switching upgrade modes, so Orchestrator-based upgrades target only the local Agent or the full cluster.
 
 Upgrade initialization errors will now be displayed in a pop-up window, or logged during non-interactive execution, instead of causing the utility to close unexpectedly.
+
+#### SupportAssistant: File offloads could stop after re-registering a system [ID 47382]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When a DataMiner System was unregistered from dataminer.services and then registered again while SupportAssistant remained running, file offloads could stop because a timer was not fully reset.
+
+SupportAssistant has been upgraded to version 1.10.1, which updates a dependency to ensure that the timer is fully reset and file offloads continue after re-registration.

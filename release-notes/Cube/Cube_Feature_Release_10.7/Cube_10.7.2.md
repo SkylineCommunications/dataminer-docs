@@ -33,6 +33,19 @@ This Feature Release of the DataMiner Cube client application contains the same 
 
 A number of security enhancements have been made.
 
+#### System Center: Clearer reasons when adding a DataMiner Agent to a cluster fails [ID 47034]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When you try to add a DataMiner Agent to a cluster in *System Center*, DataMiner Cube will now display a more specific reason if the operation fails.
+
+This makes it easier to identify issues such as:
+
+- Connection problems.
+- An Agent that is not running or is still starting up.
+- A mismatch in the *ServiceSwarming* soft-launch option between the Agent and the cluster.
+- A DataMiner version mismatch.
+
 #### Service & Resource Management: Reservation definitions no longer retrieved in Cube [ID 47086]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->

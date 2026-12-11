@@ -131,6 +131,19 @@ The permission presets have been updated as follows:
 > [!IMPORTANT]
 > At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
+#### UserDefinableApiEndpoint DxM: User-context API triggering [ID 47270]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+The UserDefinableApiEndpoint DxM has been upgraded to version 4.1.0. This version adds support for triggering user-defined APIs through the API Gateway in the context of an authenticated DataMiner user, without an API token.
+
+Requests must carry an SLNet connection ID and a valid gateway authentication signature. Requests with missing or invalid gateway authentication are rejected with an authorization error.
+
+User-context requests are not subject to token rate limiting. The general API Gateway limit still applies. Existing API-token triggering remains available.
+
+> [!IMPORTANT]
+> User-context triggering also requires the server-side support introduced in DataMiner 10.7.2/10.8.0. For authorization and automation script execution details, see [User-Defined APIs: Triggering APIs in user context [ID 47268]](xref:General_Feature_Release_10.7.2#user-defined-apis-triggering-apis-in-user-context-id-47268).
+
 #### DataMiner upgrade: Clearer error messages for the VerifyNatsCluster prerequisite [ID 47276]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
@@ -216,3 +229,11 @@ When OpenSearch 3.x was used as the indexing database, *SLErrors.txt* incorrectl
 The version check will now correctly recognize OpenSearch 3.x as supported and will no longer log this error.
 
 The minimum supported version reported in logging has also been updated from 1.0.0 to 2.0.0 to align with the OpenSearch support lifecycle.
+
+#### SupportAssistant: File offloads could stop after re-registering a system [ID 47382]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When a DataMiner System was unregistered from dataminer.services and then registered again while SupportAssistant remained running, file offloads could stop because a timer was not fully reset.
+
+SupportAssistant has been upgraded to version 1.10.1, which updates a dependency to ensure that the timer is fully reset and file offloads continue after re-registration.

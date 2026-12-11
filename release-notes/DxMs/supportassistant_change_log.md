@@ -1,8 +1,15 @@
 ---
 uid: supportassistant_change_log
+description: "Release notes for the DataMiner SupportAssistant DxM, covering enhancements and fixes."
 ---
 
 # Support Assistant change log
+
+#### 9 December 2026 - Fix - SupportAssistant 1.10.1 - File offloads could stop after re-registering a system [ID 47382]
+
+When a DataMiner System was unregistered from dataminer.services and then registered again while SupportAssistant remained running, file offloads could stop because a timer was not fully reset.
+
+A dependency has been updated to ensure that the timer is fully reset and file offloads continue after re-registration.
 
 #### 14 October 2026 - Enhancement - SupportAssistant 1.10.0 - Improved remote log collection uploads [ID 46681]
 
