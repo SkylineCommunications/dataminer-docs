@@ -361,3 +361,11 @@ The overview will now reflect the updated details without requiring you to remov
 After you signed in to DataMiner, custom web apps hosted under `/public` (such as PTP Monitor) could repeatedly redirect you to the sign-in page instead of opening.
 
 These apps will now open correctly after sign-in, without repeated redirects.
+
+#### Web DcM: Dashboard PDF exports could time out [ID 47396]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Dashboard PDF exports that took more than 30 seconds to finish could time out.
+
+The Web DcM now allows 60 seconds instead of 30 for exports to complete, giving slower reports more time to finish.
