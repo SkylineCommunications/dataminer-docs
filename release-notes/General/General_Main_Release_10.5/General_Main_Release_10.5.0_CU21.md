@@ -52,7 +52,6 @@ For the following DataMiner Extension Modules (DxMs), uninstalling the previous 
 
 - ArtifactDeployer
 - CloudGateway
-- CoreGateway
 - Orchestrator
 - SupportAssistant
 

@@ -6,7 +6,7 @@ uid: supportassistant_change_log
 
 #### 10 December 2026 - Fix - SupportAssistant 1.10.1 - SupportAssistant not configured as a service after a downgrade [ID 46880]
 
-<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+<!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
 
 After downgrading SupportAssistant, the application could be installed without being configured as a service.
 

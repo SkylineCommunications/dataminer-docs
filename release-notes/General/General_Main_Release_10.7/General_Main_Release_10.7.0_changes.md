@@ -972,7 +972,6 @@ For the following DataMiner Extension Modules (DxMs), uninstalling the previous 
 
 - ArtifactDeployer
 - CloudGateway
-- CoreGateway
 - Orchestrator
 - SupportAssistant
 
@@ -1581,13 +1580,10 @@ Both online and offline Agents will now keep their XML-based services in memory 
 
 #### DxMs not configured as a service after a downgrade [ID 46880]
 
-<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+<!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
 
 After downgrading the following DataMiner Extension Modules (DxMs), these applications could be installed without being configured as a service.
 
-- ArtifactDeployer
-- CloudGateway
-- CoreGateway
 - Orchestrator
 - SupportAssistant
 

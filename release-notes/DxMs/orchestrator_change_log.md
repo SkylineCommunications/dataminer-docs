@@ -19,6 +19,12 @@ After an upgrade, the DataMiner Orchestrator service could fail to start because
 
 The installer now runs this workaround only on Windows Server 2016.
 
+#### 22 October 2026 - Fix - Orchestrator 1.14.0 - Orchestrator not configured as a service after a downgrade [ID 46880]
+
+<!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
+
+After downgrading Orchestrator, the application could be installed without being configured as a service.
+
 #### 22 October 2026 - Enhancement - Orchestrator 1.14.0 - Improved rollback when an upgrade fails or is canceled [ID 46715]
 
 <!-- MR 10.5.0 [CU21] / 10.6.0 [CU9] / 10.7.0 [CU0] - FR 10.6.12 -->
