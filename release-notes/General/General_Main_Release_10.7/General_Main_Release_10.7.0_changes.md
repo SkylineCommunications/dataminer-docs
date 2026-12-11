@@ -1619,6 +1619,17 @@ If you move a scripted connector to another Edge Node while the original Edge No
 > [!IMPORTANT]
 > At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
+#### Edge Nodes: First scheduled execution of newly deployed scripted connectors could fail [ID 47161] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When a schedule was created on an Edge Node before the corresponding scripted connector had been deployed, the first scheduled execution could fail with an error indicating that the scripted connector could not be found.
+
+Schedules are now saved without starting until the matching connector version has been initialized. Enabled schedules then start immediately. Disabled schedules and schedules for other connector versions remain inactive.
+
+> [!IMPORTANT]
+> At present, scripted connectors are only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
 #### SLScripting: Outdated SLNetTypes.dll could cause authentication errors [ID 47212]
 
 <!-- MR 10.7.0 - FR 10.7.1 [CU0] -->
