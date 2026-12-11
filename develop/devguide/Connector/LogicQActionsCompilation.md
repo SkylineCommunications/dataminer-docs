@@ -115,7 +115,7 @@ The previous section explained how you can use managed assemblies in a QAction. 
 > [!IMPORTANT]
 >
 > Never put native DLLs in `C:\Skyline DataMiner\Files` or a subfolder thereof. Although putting these there would result in the DLLs to be found by the SLScripting process, this directory is intended to contain solely the DataMiner assemblies, not assemblies used by e.g. connectors.
-Also, DLLs in this directory are not synchronized across Agents in the System. Instead, the DLLs should end up in a (subfolder) of the `C:\Skyline DataMiner\ProtocolScripts\DllImport` folder as this folder does get synchronized across the System.
+Also, DLLs in this directory are not synchronized across Agents in the system. Instead, the DLLs should end up in a (subfolder) of the `C:\Skyline DataMiner\ProtocolScripts\DllImport` folder as this folder does get synchronized across the system.
 
 When developing a connector in a connector solution, you can put the native DLL in the `Dlls` folder (or a subfolder thereof if you need to ensure that the native dlls must be put in a version-specific destination folder). These Dlls then are put in the `C:\Skyline DataMiner\ProtocolScripts\DllImport` directory (or a subfolder thereof if you used a subfolder in the `Dlls` folder).
 
