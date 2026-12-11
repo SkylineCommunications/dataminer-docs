@@ -51,6 +51,12 @@ Global outage detection requires at least three nodes and will only be active wh
 
 For example, there will be no global detection while a four-node cluster is temporarily split up into two parts of two nodes each. Alternatively, if a six-node cluster gets split into a group of four nodes and a group of two nodes because of a network split, the group of four nodes will still calculate the global state while reporting the other two nodes as being in outage.
 
+In the following three-node example, node A cannot tell whether nodes B and C are down or just unreachable. Since B and C can still reach each other, they form a majority and can elect a leader to calculate the global state and trigger a configured global state change script. Node A cannot do so on its own. If B and C were actually down, node A would still be unable to form a majority and trigger a global state change script.
+
+![Three-node network split showing why global outage detection requires a majority and how conflicting actions can occur](~/dataminer/images/NodeRecovery_NetworkSplit.svg)
+
 At all times, each individual node will still calculate and update its local view of the cluster, and it can still [trigger a script](xref:NodeRecovery_Triggers) when this local view changes.
+
+The majority requirement applies to global detection and its scripts, not to all automatic or user-initiated actions. Before intervening manually, use independent information to establish which nodes are running and coordinate with others and any configured automation to avoid conflicting actions. A manual action does not by itself guarantee that it is safe or that the required resources are available.
 
 Local detection can be used in a two-node setup to let the nodes work together and provide redundancy when one of the servers fails. However, during a network split, both nodes can independently detect a change in their local view and take conflicting actions, so make sure to take this split-brain risk into consideration if you use local detection.

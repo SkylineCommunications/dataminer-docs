@@ -23,6 +23,10 @@ For more information, see [Manual shutdowns and unexpected outages](xref:NodeRec
 
 Only the part of the cluster that has more than half of the total nodes will be able to detect outages using the global detection mechanism. See [Network splits](xref:NodeRecovery_Detection#network-splits) for more information.
 
+## Why does a single node not trigger global recovery when the other two nodes are unreachable?
+
+In a three-node cluster, a single node cannot form the majority required for global outage detection. It cannot distinguish an outage of the other nodes from a network split, where those nodes might still be running. See [Network splits](xref:NodeRecovery_Detection#network-splits) for an illustrated example and information about manual intervention.
+
 ## What technology does Node Recovery use behind the scenes?
 
 - Heartbeats are sent over the NATS communication bus.
