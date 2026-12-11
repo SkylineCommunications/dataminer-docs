@@ -74,9 +74,11 @@ namespace UserDefinableApiScripts.CreateToken
 
 To create an API definition, instantiate a new instance of the `ApiDefinition` class.
 
-You will need to provide a route, action type, and action meta alongside a collection of the token IDs that have access to this API.
+You will need to provide a route, action type, and action meta alongside security settings that define which tokens and DataMiner security groups can trigger this API.
 
 The definition can then be passed to the `Create` method of the helper.
+
+From DataMiner 10.7.0/10.7.2 onwards<!-- RN 47268 -->, you can allow user-context triggering by adding the names of the allowed DataMiner security groups to `AllowedGroups`. The example below allows both the specified token and members of the `API Users` group to trigger the API.
 
 ```csharp
 // Define the API
@@ -93,7 +95,8 @@ var definition = new ApiDefinition()
     },
     SecuritySettings = new SecuritySettings()
     {
-        AllowedTokens = { token.ID }
+        AllowedTokens = { token.ID },
+        AllowedGroups = { "API Users" }
     }
 };
 
