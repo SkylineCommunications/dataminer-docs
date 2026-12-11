@@ -140,7 +140,7 @@ A vendor-supported mechanism is preferred because the vendor can ensure that:
 
 Consult the vendor documentation to determine whether such a setting is available and whether it also applies to the dependencies of the native DLL.
 
-#### Specifying a path with DllImportAttribute
+#### Using DllImportAttribute
 
 [Platform Invoke (P/Invoke)](https://learn.microsoft.com/dotnet/standard/native-interop/pinvoke) allows managed code to call functions implemented in an unmanaged DLL. The [`DllImportAttribute`](https://learn.microsoft.com/dotnet/api/system.runtime.interopservices.dllimportattribute?view=netframework-4.8.1) identifies the native DLL and the function to invoke. The DLL name can be specified as an absolute path:
 
