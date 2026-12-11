@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1450" viewBox="0 0 1600 1450" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="115%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#1f2328" flood-opacity="0.08"/>
+    </filter>
+    <g id="xmark">
+      <circle r="13" fill="#ffffff" stroke="#cf222e" stroke-width="2.5"/>
+      <path d="M-5 -5 L5 5 M5 -5 L-5 5" stroke="#cf222e" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#57606a"/>
+    </marker>
+  </defs>
+
+  <rect width="1600" height="1450" fill="#f6f8fa"/>
+
+  <!-- Title -->
+  <text x="30" y="52" font-size="30" font-weight="700" fill="#1f2328">Split brain in a 3-node cluster</text>
+  <text x="30" y="82" font-size="17" fill="#57606a">Why global outage detection needs a majority during a network split</text>
+
+  <!-- ============ Intro: user perspective vs system perspective ============ -->
+  <rect x="30" y="100" width="1540" height="250" rx="14" fill="#ffffff" stroke="#d0d7de" filter="url(#shadow)"/>
+  <line x1="800" y1="120" x2="800" y2="330" stroke="#d0d7de" stroke-width="2"/>
+  <circle cx="800" cy="225" r="20" fill="#ffffff" stroke="#d0d7de" stroke-width="2"/>
+  <text x="800" y="231" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">vs</text>
+
+  <text x="60" y="142" font-size="21" font-weight="600" fill="#1f2328">User perspective</text>
+  <rect x="60" y="162" width="700" height="50" rx="12" fill="#ddf4ff" stroke="#54aeff"/>
+  <text x="410" y="194" font-size="18" font-style="italic" fill="#0a3069" text-anchor="middle">"B and C are down, so A should obviously recover their work."</text>
+  <text x="60" y="250" font-size="15" fill="#57606a">A person has context from outside the cluster network: monitoring dashboards,</text>
+  <text x="60" y="274" font-size="15" fill="#57606a">the cloud console, the datacenter, a colleague who just rebooted the servers.</text>
+  <text x="60" y="298" font-size="15" fill="#57606a">From that point of view, an automatic recovery on A looks like the logical thing to do.</text>
+
+  <text x="840" y="142" font-size="21" font-weight="600" fill="#1f2328">System perspective (node A)</text>
+  <rect x="840" y="162" width="250" height="40" rx="10" fill="#f6f8fa" stroke="#afb8c1"/>
+  <text x="965" y="188" font-size="15" fill="#1f2328" text-anchor="middle">Reality 1: B and C crashed</text>
+  <rect x="840" y="222" width="250" height="40" rx="10" fill="#f6f8fa" stroke="#afb8c1"/>
+  <text x="965" y="248" font-size="15" fill="#1f2328" text-anchor="middle">Reality 2: network link is cut</text>
+  <path d="M1090 182 L1135 207" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M1090 242 L1135 217" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <rect x="1140" y="192" width="230" height="40" rx="10" fill="#fff8c5" stroke="#d4a72c"/>
+  <text x="1255" y="218" font-size="15" font-weight="600" fill="#7d4e00" text-anchor="middle">Observed: no heartbeats</text>
+  <path d="M1370 212 L1428 212" stroke="#57606a" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <circle cx="1470" cy="212" r="30" fill="#0969da"/>
+  <text x="1470" y="222" font-size="26" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+  <circle cx="1495" cy="186" r="13" fill="#bf8700"/>
+  <text x="1495" y="192" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">?</text>
+  <text x="840" y="298" font-size="15" fill="#57606a">Node A only knows what reaches it over the network. Both realities produce</text>
+  <text x="840" y="322" font-size="15" fill="#57606a">exactly the same silence, so A cannot tell whether B and C are down or unreachable.</text>
+
+  <g transform="translate(0,270)">
+  <!-- ============ Panel 1: Normal operation ============ -->
+  <rect x="30" y="100" width="760" height="380" rx="14" fill="#ffffff" stroke="#d0d7de" filter="url(#shadow)"/>
+  <circle cx="62" cy="135" r="15" fill="#1f2328"/>
+  <text x="62" y="141" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+  <text x="88" y="142" font-size="21" font-weight="600" fill="#1f2328">Normal operation</text>
+  <rect x="590" y="118" width="180" height="32" rx="16" fill="#dafbe1"/>
+  <text x="680" y="139" font-size="14" font-weight="600" fill="#1a7f37" text-anchor="middle">Quorum: 3 of 3 ✓</text>
+
+  <line x1="230" y1="275" x2="550" y2="210" stroke="#2da44e" stroke-width="4"/>
+  <line x1="230" y1="275" x2="550" y2="340" stroke="#2da44e" stroke-width="4"/>
+  <line x1="550" y1="210" x2="550" y2="340" stroke="#2da44e" stroke-width="4"/>
+  <circle cx="230" cy="275" r="40" fill="#0969da"/><text x="230" y="285" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+  <circle cx="550" cy="210" r="40" fill="#0969da"/><text x="550" y="220" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+  <circle cx="550" cy="340" r="40" fill="#0969da"/><text x="550" y="350" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+
+  <text x="60" y="430" font-size="15" fill="#57606a">All three nodes see each other. A leader can calculate the global state</text>
+  <text x="60" y="454" font-size="15" fill="#57606a">and trigger a configured global state change script.</text>
+
+  <!-- ============ Panel 2: Network split ============ -->
+  <rect x="810" y="100" width="760" height="380" rx="14" fill="#ffffff" stroke="#d0d7de" filter="url(#shadow)"/>
+  <circle cx="842" cy="135" r="15" fill="#1f2328"/>
+  <text x="842" y="141" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+  <text x="868" y="142" font-size="21" font-weight="600" fill="#1f2328">Network split</text>
+  <rect x="1370" y="118" width="180" height="32" rx="16" fill="#fff8c5"/>
+  <text x="1460" y="139" font-size="14" font-weight="600" fill="#9a6700" text-anchor="middle">Who is in charge?</text>
+
+  <line x1="1010" y1="275" x2="1330" y2="210" stroke="#afb8c1" stroke-width="3" stroke-dasharray="8 7"/>
+  <line x1="1010" y1="275" x2="1330" y2="340" stroke="#afb8c1" stroke-width="3" stroke-dasharray="8 7"/>
+  <line x1="1330" y1="210" x2="1330" y2="340" stroke="#2da44e" stroke-width="4"/>
+  <path d="M1170 160 L1160 195 L1180 230 L1160 265 L1180 300 L1160 335 L1170 370" fill="none" stroke="#cf222e" stroke-width="4" stroke-linejoin="round"/>
+  <use href="#xmark" x="1170" y="242.5"/>
+  <use href="#xmark" x="1170" y="307.5"/>
+  <text x="1170" y="395" font-size="13" font-weight="700" fill="#cf222e" text-anchor="middle">NETWORK SPLIT</text>
+
+  <circle cx="1010" cy="275" r="40" fill="#0969da"/><text x="1010" y="285" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+  <circle cx="1330" cy="210" r="40" fill="#0969da"/><text x="1330" y="220" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+  <circle cx="1330" cy="340" r="40" fill="#0969da"/><text x="1330" y="350" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+
+  <!-- thought bubbles -->
+  <rect x="925" y="172" width="170" height="40" rx="20" fill="#f6f8fa" stroke="#d0d7de"/>
+  <path d="M1000 212 L1010 226 L1020 212 Z" fill="#f6f8fa" stroke="#d0d7de"/>
+  <rect x="1000" y="210" width="20" height="3" fill="#f6f8fa"/>
+  <text x="1010" y="198" font-size="15" font-style="italic" fill="#1f2328" text-anchor="middle">"Are B and C down?"</text>
+
+  <rect x="1392" y="255" width="150" height="40" rx="20" fill="#f6f8fa" stroke="#d0d7de"/>
+  <path d="M1392 268 L1378 275 L1392 282 Z" fill="#f6f8fa" stroke="#d0d7de"/>
+  <rect x="1391" y="267" width="3" height="16" fill="#f6f8fa"/>
+  <text x="1467" y="281" font-size="15" font-style="italic" fill="#1f2328" text-anchor="middle">"Is A down?"</text>
+
+  <text x="840" y="430" font-size="15" fill="#57606a">The links to A break, but every node is still running and healthy.</text>
+  <text x="840" y="454" font-size="15" fill="#57606a">Each side only sees that the other side stopped answering.</text>
+
+  <!-- ============ Panel 3: Without quorum ============ -->
+  <rect x="30" y="500" width="760" height="380" rx="14" fill="#ffffff" stroke="#ff8182" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="62" cy="535" r="15" fill="#cf222e"/>
+  <text x="62" y="541" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+  <text x="88" y="542" font-size="21" font-weight="600" fill="#1f2328">Without a quorum rule</text>
+  <rect x="590" y="518" width="180" height="32" rx="16" fill="#ffebe9"/>
+  <text x="680" y="539" font-size="14" font-weight="600" fill="#cf222e" text-anchor="middle">Split brain ✕</text>
+
+  <line x1="230" y1="675" x2="550" y2="610" stroke="#afb8c1" stroke-width="3" stroke-dasharray="8 7"/>
+  <line x1="230" y1="675" x2="550" y2="740" stroke="#afb8c1" stroke-width="3" stroke-dasharray="8 7"/>
+  <rect x="495" y="560" width="110" height="230" rx="18" fill="none" stroke="#cf222e" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="550" y1="610" x2="550" y2="740" stroke="#2da44e" stroke-width="4"/>
+  <path d="M390 560 L380 595 L400 630 L380 665 L400 700 L380 735 L390 770" fill="none" stroke="#cf222e" stroke-width="4" stroke-linejoin="round"/>
+  <use href="#xmark" x="390" y="642.5"/>
+  <use href="#xmark" x="390" y="707.5"/>
+  <text x="390" y="795" font-size="13" font-weight="700" fill="#cf222e" text-anchor="middle">⚠ CONFLICTING ACTIONS</text>
+
+  <circle cx="230" cy="675" r="40" fill="#cf222e"/><text x="230" y="685" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+  <circle cx="550" cy="610" r="40" fill="#cf222e"/><text x="550" y="620" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+  <circle cx="550" cy="740" r="40" fill="#cf222e"/><text x="550" y="750" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+
+  <rect x="60" y="651" width="110" height="48" rx="10" fill="#ffebe9" stroke="#ff8182"/>
+  <text x="115" y="671" font-size="14" font-weight="700" fill="#cf222e" text-anchor="middle">ACTIVE</text>
+  <text x="115" y="690" font-size="12" fill="#82071e" text-anchor="middle">acts on its own</text>
+  <rect x="630" y="651" width="130" height="48" rx="10" fill="#ffebe9" stroke="#ff8182"/>
+  <text x="695" y="671" font-size="14" font-weight="700" fill="#cf222e" text-anchor="middle">ACTIVE</text>
+  <text x="695" y="690" font-size="12" fill="#82071e" text-anchor="middle">act together</text>
+
+  <text x="60" y="830" font-size="15" fill="#57606a">If both sides independently recover work, they can run the same work,</text>
+  <text x="60" y="854" font-size="15" fill="#57606a">claim the same resources, or cause data to diverge.</text>
+
+  <!-- ============ Panel 4: With majority quorum ============ -->
+  <rect x="810" y="500" width="760" height="380" rx="14" fill="#ffffff" stroke="#4ac26b" stroke-width="2" filter="url(#shadow)"/>
+  <circle cx="842" cy="535" r="15" fill="#1a7f37"/>
+  <text x="842" y="541" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+  <text x="868" y="542" font-size="21" font-weight="600" fill="#1f2328">With a majority quorum rule</text>
+  <rect x="1370" y="518" width="180" height="32" rx="16" fill="#dafbe1"/>
+  <text x="1460" y="539" font-size="14" font-weight="600" fill="#1a7f37" text-anchor="middle">Global detection ✓</text>
+
+  <line x1="1010" y1="675" x2="1330" y2="610" stroke="#afb8c1" stroke-width="3" stroke-dasharray="8 7"/>
+  <line x1="1010" y1="675" x2="1330" y2="740" stroke="#afb8c1" stroke-width="3" stroke-dasharray="8 7"/>
+  <rect x="1275" y="560" width="110" height="230" rx="18" fill="none" stroke="#2da44e" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="1330" y1="610" x2="1330" y2="740" stroke="#2da44e" stroke-width="4"/>
+  <path d="M1170 560 L1160 595 L1180 630 L1160 665 L1180 700 L1160 735 L1170 770" fill="none" stroke="#cf222e" stroke-width="4" stroke-linejoin="round"/>
+  <use href="#xmark" x="1170" y="642.5"/>
+  <use href="#xmark" x="1170" y="707.5"/>
+  <text x="1170" y="795" font-size="13" font-weight="700" fill="#cf222e" text-anchor="middle">NETWORK SPLIT</text>
+
+  <circle cx="1010" cy="675" r="40" fill="#8c959f"/><text x="1010" y="685" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">A</text>
+  <circle cx="1330" cy="610" r="40" fill="#2da44e"/><text x="1330" y="620" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">B</text>
+  <circle cx="1330" cy="740" r="40" fill="#2da44e"/><text x="1330" y="750" font-size="28" font-weight="700" fill="#fff" text-anchor="middle">C</text>
+
+  <rect x="840" y="651" width="110" height="48" rx="10" fill="#f6f8fa" stroke="#afb8c1"/>
+  <text x="895" y="671" font-size="14" font-weight="700" fill="#57606a" text-anchor="middle">NO LEADER</text>
+  <text x="895" y="690" font-size="12" fill="#57606a" text-anchor="middle">1 of 3 nodes</text>
+  <rect x="1410" y="651" width="130" height="48" rx="10" fill="#dafbe1" stroke="#4ac26b"/>
+  <text x="1475" y="671" font-size="14" font-weight="700" fill="#1a7f37" text-anchor="middle">MAJORITY</text>
+  <text x="1475" y="690" font-size="12" fill="#116329" text-anchor="middle">2 of 3 nodes</text>
+
+  <text x="840" y="830" font-size="15" fill="#57606a">B and C have a majority (2 of 3) and can calculate the global state.</text>
+  <text x="840" y="854" font-size="15" fill="#57606a">A cannot trigger a global state change script without a majority.</text>
+
+  <!-- ============ Key point banner ============ -->
+  <rect x="30" y="905" width="1540" height="110" rx="14" fill="#ddf4ff" stroke="#54aeff"/>
+  <text x="60" y="940" font-size="19" font-weight="700" fill="#0a3069">Why can't a single node act on its own when the other two go down?</text>
+  <text x="60" y="970" font-size="16" fill="#0a3069">From inside node A, "B and C crashed" and "my network link to B and C is cut" look exactly the same: the heartbeats just stop.</text>
+  <text x="60" y="996" font-size="16" fill="#0a3069">Without a majority, A cannot trigger a global state change script. Local scripts may still run and must account for conflicting actions.</text>
+    </g>
+
+    <!-- ============ Closing: manual actions ============ -->
+    <rect x="30" y="1305" width="1540" height="120" rx="14" fill="#dafbe1" stroke="#4ac26b"/>
+    <circle cx="72" cy="1340" r="16" fill="#1a7f37"/>
+    <text x="72" y="1346" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">✓</text>
+    <text x="100" y="1347" font-size="19" font-weight="700" fill="#116329">Manual intervention requires care</text>
+    <text x="60" y="1380" font-size="16" fill="#116329">Use independent information to establish which nodes are running before taking action.</text>
+    <text x="60" y="1406" font-size="16" fill="#116329">Coordinate with others and configured automation to avoid conflicts; a manual action is not automatically safe.</text>
+</svg>
