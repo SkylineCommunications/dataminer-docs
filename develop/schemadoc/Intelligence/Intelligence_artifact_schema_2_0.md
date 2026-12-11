@@ -38,7 +38,7 @@ In an Intelligence SDK project, the folder determines the artifact type:
 - Unknown fields produce warnings and are retained. A warning does not mean that the runtime uses an unknown field.
 - Malformed YAML, cyclic aliases, nesting beyond 64 levels, and alias expansion beyond 100,000 nodes are rejected.
 
-## Agent fields
+## Agent schema
 
 | Field | Required | Shape and constraints |
 |--|--|--|
@@ -53,7 +53,7 @@ Tool references identify Intelligence tool artifacts, not the names of backing a
 
 The `user-facing` field controls whether clients show an agent in agent selectors. It does not prevent direct chat or delegation, and it cannot be changed for DataMiner-provided agents.
 
-## Skill fields
+## Skill schema
 
 | Field | Required | Shape and constraints |
 |--|--|--|
@@ -62,7 +62,7 @@ The `user-facing` field controls whether clients show an agent in agent selector
 
 Put reusable instructions in the body. A skill describes knowledge or a procedure; it does not by itself expose a callable tool.
 
-## Script tool fields
+## Script tool schema
 
 | Field | Required | Shape and constraints |
 |--|--|--|
@@ -78,14 +78,14 @@ Put reusable instructions in the body. A skill describes knowledge or a procedur
 
 Script input argument entries do not define a `type` field. Derive argument identities and formats from the backing script's XML definition and code. Schema validation does not verify that the script exists, that inputs bind correctly, or that execution is authorized. Do not expose an operator-interactive script as a non-interactive tool.
 
-## Ad hoc data source tool fields
+## Ad hoc data source tool schema
 
 | Field | Required | Shape and constraints |
 |--|--|--|
 | `name` | Yes | Kebab-case scalar; maximum 128 characters. |
 | `description` | No | Scalar description. |
 | `data-source` | No | YAML string containing the serialized JSON reference for the backing GQI implementation, not its display name. |
-| `columns` | No | List of [column mappings](#column-fields). |
+| `columns` | No | List of ad hoc column mappings. |
 | `input-arguments` | No | List of mappings with the fields below. |
 | `input-arguments[].name` | Yes, per entry | Non-empty scalar input identity. |
 | `input-arguments[].type` | Yes, per entry | One of the input types below. |
@@ -94,11 +94,28 @@ Script input argument entries do not define a `type` field. Derive argument iden
 
 Input types are case-insensitive: `string`, `int`, `int32`, `double`, `float`, `boolean`, `bool`, `datetime`, and `dropdown`.
 
+### Ad hoc column fields
+
+| Field | Required | Shape and constraints |
+|--|--|--|
+| `columns[].name` | Yes, per column | Non-empty scalar column identity. |
+| `columns[].type` | No | Case-insensitive; one of `string`, `int`, `double`, `boolean`, `datetime`, or `timeSpan`. |
+| `columns[].description` | No | Scalar description; maximum 1,024 characters. |
+| `columns[].strict-discretes` | No | Boolean. |
+| `columns[].discretes` | No | List of mappings describing discrete values. |
+| `columns[].discretes[].value` | Yes, per entry | Scalar; an empty string is allowed. |
+| `columns[].discretes[].display-value` | No | Scalar display label. |
+| `columns[].numeric` | No | Mapping with the fields below. |
+| `columns[].numeric.kind` | Yes, when `columns[].numeric` is supplied | `Int`, `Long`, or `Double`; case-sensitive. |
+| `columns[].numeric.unit` | No | Scalar unit. |
+| `columns[].numeric.min`, `columns[].numeric.max`, `columns[].numeric.step` | No | Decimal values. |
+| `columns[].numeric.decimals` | No | Integer value. |
+
 The official item template's `data-source` JSON contains `DataSourceInterface`, `ScriptName`, `LibraryName`, `TypeFullName`, and `TypeName`. Preserve the exact reference supplied by GQI for the deployed implementation and store it as a string, for example by enclosing the JSON in YAML single quotes. These properties identify the implementation, not its input argument values. See [Authoring tools](xref:Authoring_Intelligence_tools) for the JSON structure and field explanations.
 
 Match arguments and columns to the source declarations, including optional and conditional arguments. Source resolution and comparison with live GQI columns are service-side checks, not schema rules.
 
-## DOM tool fields
+## DOM tool schema
 
 | Field | Required | Shape and constraints |
 |--|--|--|
@@ -106,32 +123,26 @@ Match arguments and columns to the source declarations, including optional and c
 | `description` | No | Scalar description. |
 | `module` | Yes | Non-empty scalar module identity. |
 | `definition` | Yes | Non-empty scalar definition identity. |
-| `columns` | No | List of [column mappings](#column-fields). |
+| `columns` | No | List of DOM column mappings. |
 
 Resolve module and definition identities against the target DOM model. These fields being non-empty does not prove that the model exists.
 
-## Column fields
-
-Ad hoc data source and DOM tools share this column metadata:
+### DOM column fields
 
 | Field | Required | Shape and constraints |
 |--|--|--|
-| `name` | Yes, per column | Non-empty scalar column identity. |
-| `type` | No | One of the column types below. |
-| `description` | No | Scalar description. |
-| `strict-discretes` | No | Boolean. |
-| `discretes` | No | List of mappings describing discrete values. |
-| `discretes[].value` | Yes, per entry | Scalar; an empty string is allowed. |
-| `discretes[].display-value` | No | Scalar display label. |
-| `numeric` | No | Mapping with the fields below. |
-| `numeric.kind` | Yes, when `numeric` is supplied | `Int`, `Long`, or `Double`; case-sensitive. |
-| `numeric.unit` | No | Scalar unit. |
-| `numeric.min`, `numeric.max`, `numeric.step` | No | Decimal values without exponents or thousands separators. |
-| `numeric.decimals` | No | 32-bit integer without leading zeros. |
-
-Column types are case-insensitive: `string`, `int`, `int32`, `int64`, `double`, `number`, `boolean`, `datetime`, `date`, `timeSpan`, `dropdown`, `domInstanceId`, and `domDefinitionId`.
-
-A column type can be omitted for live GQI backfill. Numeric values must fit in a .NET decimal. Use quoted decimal strings such as `'0.5'` when you need to preserve their exact YAML representation.
+| `columns[].name` | Yes, per column | Non-empty scalar column identity. |
+| `columns[].type` | No | Case-insensitive; one of `string`, `int`, `double`, `boolean`, `datetime`, `timeSpan`, `long`, `domInstanceId`, `domDefinitionId`, `ResourceId`, `reservationInstanceId`, or `serviceDefinitionId`. |
+| `columns[].description` | No | Scalar description; maximum 1,024 characters. |
+| `columns[].strict-discretes` | No | Boolean. |
+| `columns[].discretes` | No | List of mappings describing discrete values. |
+| `columns[].discretes[].value` | Yes, per entry | Scalar; an empty string is allowed. |
+| `columns[].discretes[].display-value` | No | Scalar display label. |
+| `columns[].numeric` | No | Mapping with the fields below. |
+| `columns[].numeric.kind` | Yes, when `columns[].numeric` is supplied | `Int`, `Long`, or `Double`; case-sensitive. |
+| `columns[].numeric.unit` | No | Scalar unit. |
+| `columns[].numeric.min`, `columns[].numeric.max`, `columns[].numeric.step` | No | Decimal values. |
+| `columns[].numeric.decimals` | No | Integer value. |
 
 ## Migration from schema 1.x
 
