@@ -1,28 +1,30 @@
 ---
 uid: LogicActionClose
-description: "Use the close action to close a serial connector port by connection number or disconnect a smart-serial client identified by IP address and port."
+description: "Close a serial or smart-serial connection, or disconnect a specific client from a smart-serial TCP server."
 ---
 
 # close
 
-This action must be executed on protocol.
+To use this action type, set [Action.On](xref:Protocol.Actions.Action.On) to `protocol`.
 
-This action either closes the port of which the connection number is specified in the nr attribute of the Type tag or (smart-serial only) disconnects a connected client (specified in Type@id).
+The `close` action closes the connection selected by [Type@nr](xref:Protocol.Actions.Action.Type-nr). On a smart-serial TCP server, add [Type@id](xref:Protocol.Actions.Action.Type-id) to close a specified client session on that connection.
 
 > [!NOTE]
-> Only applicable to serial connectors.
+> The action does not close physical serial ports. For IP connections, only the connection-oriented TCP protocol is supported, not UDP.
 
 ## Attributes
 
 ### Type@nr
 
-(Optional.) Specifies the connection number. Default: 0.
+Optional. Selects the connection. Use `0` for the main connection (the default), `1` for the second connection, and so on.
 
 ### Type@id
 
-(Optional.) Applicable for smart IP only. Specifies the ID of the parameter that holds the client IP and port (IP:port).
+Optional. On a smart-serial TCP server, specifies the ID of the parameter containing the client's remote endpoint (`IP:port`).
 
 ## Examples
+
+Close the second connection:
 
 ```xml
 <Action id="8">
@@ -31,11 +33,11 @@ This action either closes the port of which the connection number is specified i
 </Action>
 ```
 
-Example of closing a connected client:
+Disconnect a client from the second connection's smart-serial TCP server. Parameter 4102 contains the remote endpoint of the client to disconnect:
 
 ```xml
 <Action id="8">
    <On>protocol</On>
-   <Type id="4102">close</Type>
+   <Type nr="1" id="4102">close</Type>
 </Action>
 ```

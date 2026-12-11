@@ -237,6 +237,9 @@ Malformed XML or file-access errors will also block the upgrade. The prerequisit
 
 In addition, IIS configuration will now remove existing legacy `/Reports` and `/Dashboards` application entries and will no longer create or restore them, regardless of the soft-launch settings. The modern `/Dashboard` application and modern reporting/PDF functionality will remain unaffected.
 
+> [!div class="button"]
+> [Read the blog post on our community website](https://community.dataminer.services/your-next-steps-beyond-legacy-reporter-and-dashboards/)
+
 ### Enhancements
 
 #### Load, save, and delete actions for services have been rerouted from SLXml to the StorageModule DcM [ID 46134]

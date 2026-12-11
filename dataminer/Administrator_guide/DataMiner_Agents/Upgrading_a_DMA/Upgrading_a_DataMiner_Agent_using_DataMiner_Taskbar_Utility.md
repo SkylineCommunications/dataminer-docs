@@ -20,6 +20,9 @@ There are two ways to upgrade DataMiner Agents using DataMiner Taskbar Utility:
 
 DataMiner Taskbar Utility opens each upgrade window with the *New upgrades* option disabled. To make use of the new upgrades flow instead, enable this option.
 
+> [!TIP]
+> To find out which flow to choose, see [When to choose the new upgrades flow](xref:Upgrading_a_DataMiner_Agent#when-to-choose-the-new-upgrades-flow).
+
 ## Before upgrading your DataMiner System
 
 If you intend to upgrade your entire DataMiner System (i.e., all DMAs in the cluster), first log on to the DataMiner System with administrative privileges:
@@ -35,7 +38,7 @@ To start an upgrade, right-click the DataMiner Taskbar Utility icon in the Windo
 You can also double-click an upgrade package that is saved in a temporary folder on one of the DataMiner Agents. In that case, the upgrade window will open with that package already selected. Continue with the procedure for the upgrade flow you want to use:
 
 - [Classic upgrade flow](xref:Classic_upgrade_in_Taskbar_Utility)
-- [New upgrade flow](xref:New_upgrades_in_Taskbar_Utility)
+- [New upgrade flow](xref:New_upgrades_in_Taskbar_Utility) (recommended)
 
 > [!CAUTION]
 > If an upgrade is started using DataMiner Taskbar Utility, a button allows you to abort the upgrade in progress. However, be very careful with this functionality, as aborting an upgrade can potentially cause a DMA to no longer start up.
