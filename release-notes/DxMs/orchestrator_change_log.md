@@ -19,6 +19,12 @@ After an upgrade, the DataMiner Orchestrator service could fail to start because
 
 The installer now runs this workaround only on Windows Server 2016.
 
+#### 22 October 2026 - Enhancement - Orchestrator 1.14.0 - Improved rollback when an upgrade fails or is canceled [ID 46715]
+
+<!-- MR 10.5.0 [CU21] / 10.6.0 [CU9] / 10.7.0 [CU0] - FR 10.6.12 -->
+
+Uninstalling the previous version is now part of the upgrade transaction. If an upgrade fails or is canceled after the previous version has been uninstalled, that version will now be restored.
+
 #### 22 May 2026 - Enhancement - Orchestrator 1.10.0 - Upgrade to .NET 10
 
 Orchestrator has been upgraded to .NET 10. **Make sure .NET 10 is installed** before you upgrade to this version.

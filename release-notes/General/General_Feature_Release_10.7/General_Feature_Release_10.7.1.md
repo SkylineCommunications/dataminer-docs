@@ -702,6 +702,12 @@ When services or elements were updated in a DataMiner cluster, offline Agents in
 
 Both online and offline Agents will now keep their XML-based services in memory at all times. The service cache in the StorageModule backend will only be reinitialized during a Failover switch or in exceptional circumstances.
 
+#### CloudGateway DxM not configured as a service after a downgrade [ID 46880]
+
+<!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
+
+After downgrading the CloudGateway DxM, the application could be installed without being configured as a service.
+
 #### DataMiner upgrade: SLNet garbage collection settings could be overwritten [ID 46905]
 
 <!-- MR 10.7.0 - FR 10.7.1 -->

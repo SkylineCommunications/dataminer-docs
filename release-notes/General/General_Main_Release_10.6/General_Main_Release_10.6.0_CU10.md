@@ -214,6 +214,12 @@ From now on, elements that used the disappeared SLScripting process will be rest
 
 While DataMiner is stopping, no SLScripting or SLProtocol processes will be recovered or started.
 
+#### CloudGateway DxM not configured as a service after a downgrade [ID 46880]
+
+<!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
+
+After downgrading the CloudGateway DxM, the application could be installed without being configured as a service.
+
 #### SLNet: Initial parameter event could be missing after updating a subscription set [ID 46913]
 
 <!-- MR 10.6.0 [CU10] - FR 10.7.1 -->
