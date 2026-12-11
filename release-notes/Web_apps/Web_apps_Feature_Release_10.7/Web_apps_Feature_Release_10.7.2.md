@@ -195,6 +195,15 @@ Before closing an established channel, the wrapper now sends `{ network: { type:
 
 In the Assistant sidebar, the *Recents* label has been renamed to *Recent*.
 
+#### Web apps: Improved header bar styling [ID 47360]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+The header bar in the Dashboards app, Monitoring app, and low-code apps has been refined:
+
+- Background and font colors are now based on the app's theme color, so header bar components blend in better and foreground elements have more contrast.
+- The connection status icon is now positioned closer to the lower-right corner of the user icon.
+
 ### Fixes
 
 #### Web API: Error logged when reading settings for apps saved in an older format [ID 47193]
