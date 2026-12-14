@@ -55,6 +55,6 @@ A feature does not necessarily go through both stages. For example, an experimen
 
 ## Giving feedback
 
-If you would like to submit feedback on a preview or experimental feature, you can use [this feedback form](https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=kVYXXxyNMkm3yM6ZCDmsQIL75UzP2YNAmDg89_hi80hURTlZTExXRDREWFM4RTNSTTQ3RU5EVlFCUi4u).
+If you would like to submit feedback on a preview or experimental feature, you can use [this feedback form](https://aka.dataminer.services/feedback-cube).
 
 If you encounter bugs or technical problems while working with preview features, please [contact support](xref:Contacting_tech_support).
