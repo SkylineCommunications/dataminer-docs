@@ -1,6 +1,6 @@
 ---
 uid: UD_APIs_Triggering_an_API
-description: "Learn how to send HTTPS requests to trigger user-defined APIs, including authentication, request bodies, responses, and errors."
+description: "Learn how to send HTTPS requests to trigger user-defined APIs, including authentication, request bodies, cluster handling, responses, and errors."
 ---
 
 # Triggering a user-defined API
@@ -14,6 +14,22 @@ To trigger an API, you can send an HTTPS request to the *UserDefinableApiEndpoin
 >
 > - You can also trigger a user-defined API through the [SLNetClientTest Tool](xref:SLNetClientTest_triggering_api) for testing. This will bypass the endpoint DxM and go directly to the API manager in SLNet, which can be useful to efficiently test and verify API scripts without the need to send an HTTP request. However, note that you should always be extremely careful when using this tool, as it can have far-reaching consequences on the functionality of your DataMiner System.
 > - API triggers are handled in parallel. To protect DataMiner, there is a limit to the number of concurrent triggers. As soon as that limit is reached, new triggers are added to a queue, to be handled as soon as another trigger is finished. It is not possible to adjust this limit, as it is automatically set based on the number of logical processors in the system (with a minimal concurrency of 4). The exact limit is logged in the file `C:\Skyline DataMiner\Logging\SLUserDefinableApiManager.txt`. Apart from this limit implemented by DataMiner, IIS for Windows 10 also has a concurrency limit of 10. IIS for Windows Server has no limits.
+
+## Load balancing of API triggers
+
+By default, an API trigger sent using an API token can be handled by a different Agent from the one that received the request. This load-balancing behavior distributes API trigger handling across the cluster.
+
+From DataMiner 10.7.0/10.7.2 onwards<!-- RN 47405 -->, you can prevent a specific Agent from handling these triggers by setting the `UserDefinedApiHandling` soft-launch option to `false` on that Agent. The endpoint on this Agent continues to accept the triggers, and other Agents where handling remains enabled will still process them.
+
+Requests sent through the endpoint in a user-connection context to that same Agent remain targeted and are still handled. Triggers sent via `TriggerUserDefinableApiRequestMessage` on that Agent are also still handled.
+
+To disable handling, add the following tag inside the `<SLNet>` element in `C:\Skyline DataMiner\SoftLaunchOptions.xml` on the Agent and restart the Agent. For more information on configuring soft-launch options, see [Activating soft-launch options](xref:Activating_Soft_Launch_Options).
+
+```xml
+<SLNet>
+  <UserDefinedApiHandling>false</UserDefinedApiHandling>
+</SLNet>
+```
 
 ## Building the HTTP request
 
