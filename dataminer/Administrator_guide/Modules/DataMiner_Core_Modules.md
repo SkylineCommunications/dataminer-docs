@@ -78,7 +78,7 @@ The StorageModule DcM is responsible for the storage of element configuration da
 
 ### SupportAssistant
 
-The SupportAssistant module is responsible for features allowing Skyline Communications to provide better and faster support.
+The SupportAssistant module is responsible for features allowing Skyline Communications to provide better and faster support, as well as for reporting usage to dataminer.services for [usage-based billing and metering](xref:Pricing_billing_and_metering).
 
 This DcM is included in DataMiner upgrade packages from DataMiner 10.3.7/10.4.0 onwards.<!-- RN 36085 -->
 

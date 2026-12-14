@@ -24,7 +24,7 @@ Optionally, a subscription can be **scoped to a specific DataMiner System** to r
 
 ## Metering requirements
 
-Metering and billing require an **active connection to dataminer.services** to ensure accurate usage reporting. In the event of a short-term connection loss (e.g., a few days), usage data is not lost.
+Metering and billing require an [**active connection**](xref:Connect_to_dataminer_services) **to dataminer.services** and the [**SupportAssistant** module](xref:DataMinerCoreModules#supportassistant) running on the DataMiner System to ensure accurate usage reporting. In the event of a short-term connection loss (e.g., a few days), usage data is not lost.
 
 For offline or air-gapped environments, local usage logging is supported through the following options:
 
