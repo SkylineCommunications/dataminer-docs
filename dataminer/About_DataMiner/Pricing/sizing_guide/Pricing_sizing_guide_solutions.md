@@ -14,3 +14,5 @@ The solution sizing guides cover packaged DataMiner deployments. Each guide prov
 | [SLA Manager](xref:Pricing_sizing_guide_solutions_SLA_Manager) | Service level agreement tracking: compliance, outages, and violations per service | Number of SLAs created (one-time onboarding)<br>Number of SLAs in the system |
 | [Starlink](xref:Pricing_sizing_guide_solutions_Starlink) | Enterprise fleet monitoring and management for Starlink user terminals | Active terminals |
 | [Ticketing](xref:Pricing_sizing_guide_solutions_Ticketing) | Incident and ticket management, standalone or integrated with a third-party platform | Tickets per month |
+
+Additional sizing guides are also available, including the [GV AMPP sizing guide](xref:Pricing_sizing_guide_use_cases_GV_AMPP).
