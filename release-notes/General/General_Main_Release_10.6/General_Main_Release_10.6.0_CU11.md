@@ -142,7 +142,7 @@ Requests must carry an SLNet connection ID and a valid gateway authentication si
 User-context requests are not subject to token rate limiting. The general API Gateway limit still applies. Existing API-token triggering remains available.
 
 > [!IMPORTANT]
-> User-context triggering also requires the server-side support introduced in DataMiner 10.7.2/10.8.0. For authorization and automation script execution details, see [User-Defined APIs: Triggering APIs in user context [ID 47268]](xref:General_Feature_Release_10.7.2#user-defined-apis-triggering-apis-in-user-context-id-47268).
+> User-context triggering also requires the server-side support introduced in DataMiner 10.7.0/10.7.2. For authorization and automation script execution details, see [User-Defined APIs: Triggering APIs in user context [ID 47268]](xref:General_Main_Release_10.7.0_new_features#user-defined-apis-triggering-apis-in-user-context-id-47268).
 
 #### DataMiner upgrade: Clearer error messages for the VerifyNatsCluster prerequisite [ID 47276]
 
