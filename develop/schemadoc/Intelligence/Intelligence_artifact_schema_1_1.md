@@ -82,7 +82,7 @@ Script input argument entries do not define a `type` field. Derive argument iden
 | `name` | Yes | Kebab-case scalar; maximum 128 characters. |
 | `description` | No | Scalar description. |
 | `dataSource` | No | YAML string containing the serialized JSON reference for the backing GQI implementation, not its display name. |
-| `columns` | No | List of ad hoc column mappings. |
+| `columns` | No | List of ad hoc column mappings. See [Ad hoc column fields](#ad-hoc-column-fields). |
 | `inputArguments` | No | List of mappings with the fields below. |
 | `inputArguments[].name` | Yes, per entry | Non-empty scalar input identity. |
 | `inputArguments[].type` | Yes, per entry | One of the input types below. |
@@ -91,12 +91,14 @@ Script input argument entries do not define a `type` field. Derive argument iden
 
 Input types are case-insensitive: `string`, `int`, `int32`, `double`, `float`, `boolean`, `bool`, `datetime`, and `dropdown`.
 
+The official item template's `dataSource` JSON contains `DataSourceInterface`, `ScriptName`, `LibraryName`, `TypeFullName`, and `TypeName`. Preserve the exact reference supplied by GQI for the deployed implementation and store it as a string, for example by enclosing the JSON in YAML single quotes. These properties identify the implementation, not its input argument values. See [Authoring tools](xref:Authoring_Intelligence_tools) for the JSON structure and field explanations.
+
 ### Ad hoc column fields
 
 | Field | Required | Shape and constraints |
 |--|--|--|
 | `columns[].name` | Yes, per column | Non-empty scalar column identity. |
-| `columns[].type` | No | One of the column types below. |
+| `columns[].type` | Yes | One of the column types below. |
 | `columns[].description` | No | Scalar description. |
 | `columns[].strictDiscretes` | No | Boolean. |
 | `columns[].discretes` | No | List of mappings describing discrete values. |
@@ -110,11 +112,6 @@ Input types are case-insensitive: `string`, `int`, `int32`, `double`, `float`, `
 
 Column types are case-insensitive: `string`, `int`, `int32`, `int64`, `double`, `number`, `boolean`, `datetime`, `date`, `timeSpan`, `dropdown`, `domInstanceId`, and `domDefinitionId`.
 
-Column types can be omitted for live GQI backfill. Numeric values must fit in a .NET decimal. Use quoted decimal strings such as `'0.5'` when you need to preserve their exact YAML representation.
-
-The official item template's `dataSource` JSON contains `DataSourceInterface`, `ScriptName`, `LibraryName`, `TypeFullName`, and `TypeName`. Preserve the exact reference supplied by GQI for the deployed implementation and store it as a string, for example by enclosing the JSON in YAML single quotes. These properties identify the implementation, not its input argument values. See [Authoring tools](xref:Authoring_Intelligence_tools) for the JSON structure and field explanations.
-
-Match arguments and columns to the source declarations, including optional and conditional arguments. Source resolution and comparison with live GQI columns are service-side checks, not schema rules.
 
 ## DOM tool schema
 
@@ -124,7 +121,7 @@ Match arguments and columns to the source declarations, including optional and c
 | `description` | No | Scalar description. |
 | `module` | Yes | Non-empty scalar module identity. |
 | `definition` | Yes | Non-empty scalar definition identity. |
-| `columns` | No | List of DOM column mappings. |
+| `columns` | No | List of DOM column mappings. See [DOM column fields](#dom-column-fields). |
 
 Resolve module and definition identities against the target DOM model. These fields being non-empty does not prove that the model exists.
 
@@ -133,7 +130,7 @@ Resolve module and definition identities against the target DOM model. These fie
 | Field | Required | Shape and constraints |
 |--|--|--|
 | `columns[].name` | Yes, per column | Non-empty scalar column identity. |
-| `columns[].type` | No | One of the column types below. |
+| `columns[].type` | Yes | One of the column types below. |
 | `columns[].description` | No | Scalar description. |
 | `columns[].strictDiscretes` | No | Boolean. |
 | `columns[].discretes` | No | List of mappings describing discrete values. |
@@ -147,4 +144,3 @@ Resolve module and definition identities against the target DOM model. These fie
 
 Column types are case-insensitive: `string`, `int`, `int32`, `int64`, `double`, `number`, `boolean`, `datetime`, `date`, `timeSpan`, `dropdown`, `domInstanceId`, and `domDefinitionId`.
 
-Column types can be omitted for live GQI backfill. Numeric values must fit in a .NET decimal. Use quoted decimal strings such as `'0.5'` when you need to preserve their exact YAML representation.

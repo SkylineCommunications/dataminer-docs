@@ -85,7 +85,7 @@ Script input argument entries do not define a `type` field. Derive argument iden
 | `name` | Yes | Kebab-case scalar; maximum 128 characters. |
 | `description` | No | Scalar description. |
 | `data-source` | No | YAML string containing the serialized JSON reference for the backing GQI implementation, not its display name. |
-| `columns` | No | List of ad hoc column mappings. |
+| `columns` | No | List of ad hoc column mappings. See [Ad hoc column fields](#ad-hoc-column-fields). |
 | `input-arguments` | No | List of mappings with the fields below. |
 | `input-arguments[].name` | Yes, per entry | Non-empty scalar input identity. |
 | `input-arguments[].type` | Yes, per entry | One of the input types below. |
@@ -94,12 +94,14 @@ Script input argument entries do not define a `type` field. Derive argument iden
 
 Input types are case-insensitive: `string`, `int`, `int32`, `double`, `float`, `boolean`, `bool`, `datetime`, and `dropdown`.
 
+The official item template's `data-source` JSON contains `DataSourceInterface`, `ScriptName`, `LibraryName`, `TypeFullName`, and `TypeName`. Preserve the exact reference supplied by GQI for the deployed implementation and store it as a string, for example by enclosing the JSON in YAML single quotes. These properties identify the implementation, not its input argument values. See [Authoring tools](xref:Authoring_Intelligence_tools) for the JSON structure and field explanations.
+
 ### Ad hoc column fields
 
 | Field | Required | Shape and constraints |
 |--|--|--|
 | `columns[].name` | Yes, per column | Non-empty scalar column identity. |
-| `columns[].type` | No | Case-insensitive; one of `string`, `int`, `double`, `boolean`, `datetime`, or `timeSpan`. |
+| `columns[].type` | Yes | Case-insensitive; one of `string`, `int`, `double`, `boolean`, `datetime`, or `timeSpan`. |
 | `columns[].description` | No | Scalar description; maximum 1,024 characters. |
 | `columns[].strict-discretes` | No | Boolean. |
 | `columns[].discretes` | No | List of mappings describing discrete values. |
@@ -111,9 +113,6 @@ Input types are case-insensitive: `string`, `int`, `int32`, `double`, `float`, `
 | `columns[].numeric.min`, `columns[].numeric.max`, `columns[].numeric.step` | No | Decimal values. |
 | `columns[].numeric.decimals` | No | Integer value. |
 
-The official item template's `data-source` JSON contains `DataSourceInterface`, `ScriptName`, `LibraryName`, `TypeFullName`, and `TypeName`. Preserve the exact reference supplied by GQI for the deployed implementation and store it as a string, for example by enclosing the JSON in YAML single quotes. These properties identify the implementation, not its input argument values. See [Authoring tools](xref:Authoring_Intelligence_tools) for the JSON structure and field explanations.
-
-Match arguments and columns to the source declarations, including optional and conditional arguments. Source resolution and comparison with live GQI columns are service-side checks, not schema rules.
 
 ## DOM tool schema
 
@@ -123,7 +122,7 @@ Match arguments and columns to the source declarations, including optional and c
 | `description` | No | Scalar description. |
 | `module` | Yes | Non-empty scalar module identity. |
 | `definition` | Yes | Non-empty scalar definition identity. |
-| `columns` | No | List of DOM column mappings. |
+| `columns` | No | List of DOM column mappings. See [DOM column fields](#dom-column-fields). |
 
 Resolve module and definition identities against the target DOM model. These fields being non-empty does not prove that the model exists.
 
@@ -132,7 +131,7 @@ Resolve module and definition identities against the target DOM model. These fie
 | Field | Required | Shape and constraints |
 |--|--|--|
 | `columns[].name` | Yes, per column | Non-empty scalar column identity. |
-| `columns[].type` | No | Case-insensitive; one of `string`, `int`, `double`, `boolean`, `datetime`, `timeSpan`, `long`, `domInstanceId`, `domDefinitionId`, `ResourceId`, `reservationInstanceId`, or `serviceDefinitionId`. |
+| `columns[].type` | Yes | Case-insensitive; one of `string`, `int`, `double`, `boolean`, `datetime`, `timeSpan`, `long`, `domInstanceId`, `domDefinitionId`, `ResourceId`, `reservationInstanceId`, or `serviceDefinitionId`. |
 | `columns[].description` | No | Scalar description; maximum 1,024 characters. |
 | `columns[].strict-discretes` | No | Boolean. |
 | `columns[].discretes` | No | List of mappings describing discrete values. |
