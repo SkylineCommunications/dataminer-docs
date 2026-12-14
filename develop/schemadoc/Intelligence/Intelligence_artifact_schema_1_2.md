@@ -115,7 +115,6 @@ The official item template's `dataSource` JSON contains `DataSourceInterface`, `
 
 Column types are case-insensitive: `string`, `int`, `int32`, `int64`, `double`, `number`, `boolean`, `datetime`, `date`, `timeSpan`, `dropdown`, `domInstanceId`, and `domDefinitionId`.
 
-
 ## DOM tool schema
 
 | Field | Required | Shape and constraints |
