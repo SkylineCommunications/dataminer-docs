@@ -4,7 +4,11 @@ uid: CommunicationGateway_change_log
 
 # CommunicationGateway change log
 
-#### 30 July 2026 - Enhancement - CommunicationGateway 5.3.5 - CommunicationGate updated to target .NET 10 [ID 45315]
+#### 7 December 2026 - Fix - CommunicationGateway 5.3.6 - CommunicationGateway [ID 47424]
+
+Servicing update.
+
+#### 30 July 2026 - Enhancement - CommunicationGateway 5.3.5 - CommunicationGateway updated to target .NET 10 [ID 45315]
 
 CommunicationGateway now targets .NET 10.
 
