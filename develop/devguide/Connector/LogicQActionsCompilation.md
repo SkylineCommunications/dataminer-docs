@@ -164,9 +164,7 @@ These alternatives can affect the entire SLScripting process. For more informati
 
 ### Isolating conflicting native library versions
 
-Note that different connectors can execute QActions in the same SLScripting process. If different connectors use native DLLs with the same name but require different versions, Windows could reuse the version that is already loaded in the process.
-
-If a connector must use a specific native DLL version without being affected by other connectors, make sure the native DLLs are deployed in a version-specific folder (see [Deploying native DLLs on a DataMiner Agent](#deploying-native-dlls-on-a-dataminer-agent)), and configure the protocol to run in its own SLScripting process using [`RunInSeparateInstance`](xref:Protocol.SystemOptions.RunInSeparateInstance). From DataMiner 10.5.4/10.6.0 onwards, an individual element can instead be configured to [run in isolation mode](xref:Adding_elements#adding-elements-in-isolation-mode).
+Loading different versions of the same native DLL within the same process is prone to errors. If you have multiple connectors that each need to use a different version of a specific native DLL, make sure the native DLLs are deployed in a version-specific folder (see [Deploying native DLLs on a DataMiner Agent](#deploying-native-dlls-on-a-dataminer-agent)), and consider using [`RunInSeparateInstance`](xref:Protocol.SystemOptions.RunInSeparateInstance) or [run in isolation mode](xref:Adding_elements#adding-elements-in-isolation-mode) to ensure the each connector runs in its own SLScripting process.
 
 ## Preprocessor directives
 
