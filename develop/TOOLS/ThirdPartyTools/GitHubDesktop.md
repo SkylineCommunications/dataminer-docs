@@ -1,5 +1,6 @@
 ---
 uid: GitHubDesktop
+description: "Use GitHub Desktop to manage Git repositories and complete common GitHub workflows in a graphical interface without using the command line."
 ---
 
 # GitHub Desktop

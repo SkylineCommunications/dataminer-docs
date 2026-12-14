@@ -1,5 +1,6 @@
 ---
 uid: GitHubCopilot
+description: "Use GitHub Copilot to get AI-powered help understanding, writing, reviewing, and improving software throughout your development workflow."
 ---
 
 # GitHub Copilot

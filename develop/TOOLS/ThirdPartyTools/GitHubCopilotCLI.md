@@ -1,5 +1,6 @@
 ---
 uid: GitHubCopilotCLI
+description: "Use GitHub Copilot CLI to understand, modify, and troubleshoot code from your terminal, and visit its official documentation for installation guidance."
 ---
 
 # GitHub Copilot CLI
