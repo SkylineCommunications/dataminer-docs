@@ -18,13 +18,13 @@ When a [scheduled task is swarmed](xref:SwarmingScheduledTasks) and subsequently
 Install DataMiner 10.7.0/10.7.1<!-- RN 46728 -->.
 
 > [!IMPORTANT]
-> Scheduled tasks that were swarmed and edited on a version without the fix may remain affected after the upgrade. Editing an affected task again will not resolve the issue, it must be recreated.
+> Scheduled tasks that were swarmed and edited on a version without the fix may remain affected after the upgrade. Editing an affected task again will not resolve the issue; it must be recreated.
 
 ## Workaround
 
-Recreate the affected scheduled task so that it is assigned a new action ID.
-
 To prevent the issue on versions without the fix, avoid swarming scheduled tasks. If a task has already been swarmed, avoid editing it.
+
+If a scheduled task is affected by the issue, recreate it so that it is assigned a new action ID.
 
 ## Description
 
