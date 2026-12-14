@@ -15,4 +15,5 @@ The solution sizing guides cover packaged DataMiner deployments. Each guide prov
 | [Starlink](xref:Pricing_sizing_guide_solutions_Starlink) | Enterprise fleet monitoring and management for Starlink user terminals | Active terminals |
 | [Ticketing](xref:Pricing_sizing_guide_solutions_Ticketing) | Incident and ticket management, standalone or integrated with a third-party platform | Tickets per month |
 
-Additional sizing guides are also available, including the [GV AMPP sizing guide](xref:Pricing_sizing_guide_use_cases_GV_AMPP).
+> [!TIP]
+> For sizing guides for specific use cases, such as the [GV AMPP sizing guide](xref:Pricing_sizing_guide_use_cases_GV_AMPP), refer to [Sizing guide: Use cases](xref:Pricing_sizing_guide_use_cases).
