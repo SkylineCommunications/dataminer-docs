@@ -28,7 +28,7 @@
   <rect x="60" y="162" width="700" height="50" rx="12" fill="#ddf4ff" stroke="#54aeff"/>
   <text x="410" y="194" font-size="18" font-style="italic" fill="#0a3069" text-anchor="middle">"B and C are down, so A should obviously recover their work."</text>
   <text x="60" y="250" font-size="15" fill="#57606a">A person has context from outside the cluster network: monitoring dashboards,</text>
-  <text x="60" y="274" font-size="15" fill="#57606a">the cloud console, the datacenter, a colleague who just rebooted the servers.</text>
+  <text x="60" y="274" font-size="15" fill="#57606a">the admin app, the data center, a colleague who just rebooted the servers.</text>
   <text x="60" y="298" font-size="15" fill="#57606a">From that point of view, an automatic recovery on A looks like the logical thing to do.</text>
 
   <text x="840" y="142" font-size="21" font-weight="600" fill="#1f2328">System perspective (node A)</text>
