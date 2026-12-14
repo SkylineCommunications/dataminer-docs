@@ -6,7 +6,7 @@ uid: CommunicationGateway_change_log
 
 #### 7 December 2026 - Fix - CommunicationGateway 5.3.6 - CommunicationGateway [ID 47424]
 
-Servicing update.
+The release pipeline for the CommunicationGateway module has been improved. This only affects the way the package is built and released but has no influence on user setups.
 
 #### 30 July 2026 - Enhancement - CommunicationGateway 5.3.5 - CommunicationGateway updated to target .NET 10 [ID 45315]
 
