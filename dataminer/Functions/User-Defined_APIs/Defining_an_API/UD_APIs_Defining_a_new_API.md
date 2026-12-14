@@ -88,7 +88,7 @@ You can pass input data to the API in query parameters, request body or request 
 
 - You can use [query parameters](#query-parameters), which allow you to pass data in a key-value format.
 - You can use the [request body](#request-body), which you can either deserialize yourself in your script, or you can have deserialized to a key-value format by the built-in deserialization.
-- You can use [request headers](#request-headers), which allows you to pass data via the HTTP request header format in you request.
+- You can use [request headers](#request-headers), which allows you to pass data via the HTTP request header format in your request.
 
 ##### Query parameters
 
