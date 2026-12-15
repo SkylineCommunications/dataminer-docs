@@ -89,6 +89,8 @@ The connection consists of two ends:
 
    For example, create an element in DataMiner that connects to one of the data sources, and check that it can communicate with it. If it cannot, check the tunnel status on your VPN device and the firewall rules in your network, and contact <daas@dataminer.services> if the problem persists.
 
+### Gateway SKUs
+
 By default, DaaS deployments use the [generation 1 VPN Gateway SKU *VpnGw1AZ*](https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus):
 
 - At most 30 tunnels can be created.
