@@ -27,6 +27,7 @@ A DataMiner System makes extensive use of TCP/IP communication. Below, you find 
 | N/A     | 9200/tcp | OpenSearch/Elasticsearch |
 | N/A     | 9300/tcp | OpenSearch/Elasticsearch (inter-node communication) |
 | Multiple protocols | 4222/tcp<br> 6222/tcp | NATS |
+| Multiple protocols | 7222/tcp<br> 7422/tcp | Only [if automatic NATS configuration has been disabled](xref:Disabling_automatic_NATS_config).<br/> Gateway port and leaf-node port respectively. Consult Skyline.  |
 | Multiple protocols | 8222/tcp | NATS Monitoring |
 | NAS    | 9090/tcp  | NATS Account Server. No longer needed from 10.6.0/10.6.1 onwards or after [migration to BrokerGateway](xref:BrokerGateway_Migration). |
 | HTTP(S) | 5100/tcp (internal) | [dataminer.services endpoint](xref:Custom_cloud_endpoint_configuration) hosted in [DataMiner CloudGateway](xref:DataMinerExtensionModules#cloudgateway) (by default required from DataMiner 10.3.6/10.4.0/CloudGateway 2.10.0 onwards) |
