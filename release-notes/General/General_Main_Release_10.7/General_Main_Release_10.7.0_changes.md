@@ -1336,8 +1336,6 @@ The permission presets have been updated as follows:
 
 The UserDefinableApiEndpoint DxM has been upgraded to version 4.1.0. This version adds support for triggering user-defined APIs through the API Gateway in the context of an authenticated DataMiner user, without an API token.
 
-Requests must carry an SLNet connection ID and a valid gateway authentication signature. Requests with missing or invalid gateway authentication are rejected with an authorization error.
-
 User-context requests are not subject to token rate limiting. The general API Gateway limit still applies. Existing API-token triggering remains available.
 
 > [!NOTE]
