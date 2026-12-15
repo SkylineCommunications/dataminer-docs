@@ -69,6 +69,16 @@ When you add a DataMiner Agent to a cluster, DataMiner will now perform the foll
 
 If any of these checks fail, the Agent will not be added, and SLNet will log the reason. The existing compatibility checks also remain in effect.
 
+#### Storage as a Service: More efficient write operations [ID 47088]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+DataMiner now groups operations into batches earlier in the write process when using Storage as a Service (STaaS). This reduces the overhead of sending individual requests to cloud storage.
+
+For data types written directly to storage, delete operations can now be batched together with write operations instead of being sent separately and pausing writes. Operations affecting the same ID retain their order.
+
+For data types sent through the event hub, queued operations can now be offloaded to files if the database becomes unhealthy, preventing these operations from being lost when DataMiner restarts.
+
 #### Service & Resource Management: Excluding entire bookings from eligible resource calculations [ID 47217]
 
 <!-- MR 10.8.0 - FR 10.7.2 -->

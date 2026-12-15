@@ -163,6 +163,16 @@ CloudGateway 4.3.0 includes a number of enhancements with regard to the DataMine
 
 - If an Assistant node becomes unreachable, the current request now makes one attempt to reconnect to an online node so your chat can continue. If reconnection fails, an error message indicates that no Assistant was available.
 
+#### Storage as a Service: More efficient write operations [ID 47088]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+DataMiner now groups operations into batches earlier in the write process when using Storage as a Service (STaaS). This reduces the overhead of sending individual requests to cloud storage.
+
+For data types written directly to storage, delete operations can now be batched together with write operations instead of being sent separately and pausing writes. Operations affecting the same ID retain their order.
+
+For data types sent through the event hub, queued operations can now be offloaded to files if the database becomes unhealthy, preventing these operations from being lost when DataMiner restarts.
+
 #### Service & Resource Management: Reduced memory usage when serializing properties [ID 47100]
 
 <!-- MR 10.7.0 - FR 10.7.2 -->
