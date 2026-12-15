@@ -88,7 +88,7 @@ Below you can find an overview of the main features that have been added to Data
 | Databases: [OpenSearch indexing database](xref:OpenSearch_database) | DataMiner 10.3.0/10.3.3 |
 | Databases: [Resource migration to Elasticsearch](xref:Resources_migration_to_elastic) | DataMiner 10.3.0/10.3.2 <!-- [ID 33797] -->|
 | Databases: [Standalone Cassandra Backup tool](xref:Standalone_Cassandra_Backup_Tool) | DataMiner 10.1.8/10.2.0 <!-- [ID 29005] [ID 30234] -->|
-| DataMiner Apps: [Uploading and publishing an app built outside DataMiner](xref:Uploading_and_publishing_an_app) | DataMiner web 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 <!-- [ID 45878] --> |
+| DataMiner Apps: [Uploading and publishing an app built outside DataMiner](xref:Uploading_and_publishing_an_app) | DataMiner web 10.6.0 [CU10]/10.7.1 <!-- [ID 45878] --> |
 | DataMiner Edge: [Edge Nodes](xref:About_Edge_Nodes) | DataMiner 10.6.10/10.7.0 <!-- [ID 46037] [ID 46072] [ID 46142] --> |
 | [DataMiner Intelligence](xref:DataMiner_Intelligence) | DataMiner 10.7.0/10.7.1 <!-- [ID 46765] [ID 46817] [ID 47196] --> |
 | DataMiner Intelligence: [Assistant app](xref:Intelligence_Assistant_app) | DataMiner 10.7.0/10.7.1 <!-- [ID 46765] [ID 46817] [ID 47196] --> |

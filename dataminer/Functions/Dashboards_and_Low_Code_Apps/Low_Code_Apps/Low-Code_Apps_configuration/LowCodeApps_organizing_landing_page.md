@@ -15,7 +15,7 @@ At present, it is only possible to [create new sections](#adding-an-app-to-a-new
 
 To add an app to an existing section on the DataMiner landing page:
 
-- From DataMiner 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 onwards<!--RN 45878-->:
+- From DataMiner 10.6.0 [CU10]/10.7.1 onwards<!--RN 45878-->:
 
   1. Open the tab in which you want the app to appear.
 
@@ -31,7 +31,7 @@ To add an app to an existing section on the DataMiner landing page:
 
      The app will be added to the selected section automatically. An app that specifies other sections itself will be placed in those sections instead.
 
-- From DataMiner 10.4.0 [CU18]/10.5.0 [CU6]/10.5.9 onwards<!--RN 43226-->, up to the versions mentioned above:
+- From DataMiner 10.4.0 [CU18]/10.5.0 [CU6]/10.5.9 onwards<!--RN 43226-->, but before the versions mentioned above:
 
   1. Open the tab in which you want the app to appear.
 
