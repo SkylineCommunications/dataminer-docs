@@ -21,6 +21,7 @@ uid: Known_issues
 | [SLElement issues caused by parameter name overrides](xref:KI_SLElement_issues_caused_by_parameter_name_overrides) | TBD | | November 25, 2022 |
 | [NATS not starting if DMS name contains special characters](xref:KI_NATS_not_starting_special_chars) | From DataMiner 10.1.0/10.1.2 <br>onwards | | November 8, 2022 |
 | [Upgrade fails because of VerifyClusterPort.dll prerequisite](xref:KI_Upgrade_fails_VerifyClusterPorts_prerequisite) | From 10.2.0 [CU1] and 10.2.4 onwards | | September 2, 2022 |
+| [StorageModule installer flagged as Trojan during upgrade to 10.6.0 CU9](xref:KI_StorageModule_installer_flagged_as_Trojan_during_upgrade_to_10.6.0_CU9) | DataMiner 10.6.0 [CU9] | DataMiner 10.6.0 [CU10] | December 15, 2026 |
 | [Cassandra Cluster migration finalizer fails with TypeLoadException](xref:KI_Cassandra_Cluster_migration_finalizer_TypeLoadException) | From DataMiner 10.5.0 [CU20]/10.6.0 [CU8]/10.6.11 onwards | DataMiner 10.6.0 [CU10]/10.7.1 | November 25, 2026 |
 | [DxMs fail to start with .NET 10.0.12](xref:KI_DxM_startup_failure_NET_10_0_12) | Any DataMiner version with affected DxMs running on .NET 10.0.12 | .NET 10.0.13 | November 16, 2026 |
 | [DELT export of elements returns unfiltered data after a STaaS cost estimation](xref:KI_DELT_export_unfiltered_after_STaaS_cost_estimation) | From DataMiner 10.4.0 [CU17]/10.5.0 [CU5]/10.5.8 onwards | DataMiner 10.5.0 [CU21]/10.6.0 [CU9]/10.6.12 | October 9, 2026 |
