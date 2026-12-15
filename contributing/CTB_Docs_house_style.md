@@ -37,7 +37,7 @@ This page describes general rules for DataMiner documentation, including spellin
 
 - When referring to a DataMiner Agent (also known as a DataMiner node), always capitalize "Agent". This differentiates DataMiner Agents from other types of agents, which are not capitalized.
 
-- When referring to a DataMiner System (i.e., one or more DataMiner Agents working together as a cohesive unit), always capitalize "System". Do not capitalize generic, unrelated uses of the word "system", such as "system tray" or "system requirements".
+- When referring to a DataMiner System (i.e., one or more DataMiner Agents working together as a cohesive unit), always capitalize "DataMiner System". Do not capitalize "system" when it is used on its own or when "system" has a different meaning.
 
 - When referring to a specific instance of an automation script, correlation rule, dashboard, low-code app, or user-defined API, do not use capitalization except where required by sentence context, for example, at the beginning of a sentence. Use the capitalized forms "Automation", "Correlation", "Dashboards", "Low-Code Apps", and "User-Defined APIs" when referring to the respective DataMiner module names, not to specific instances created with those modules.
 
