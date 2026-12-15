@@ -16,7 +16,7 @@ DataMiner uses the .NET Compiler Platform (version 2.9) to compile QActions, all
 
 DataMiner detects the most recent version of the .NET Framework that is installed and uses this version to compile the QActions against and to execute these in the SLScripting process. The compiled QActions will then target this version of the .NET Framework.
 
-QActions are executed by the SLScripting process, which is 32-bit process.
+QActions are executed by the SLScripting process, which is a 32-bit process.
 
 > [!NOTE]
 >
@@ -31,7 +31,7 @@ A QAction can make use of functionality defined in another DLL. In order to be a
 <QAction id="6" name="Process Response" encoding="csharp" triggers="6" dllImport="System.xml.dll">
 ```
 
-Multiple entries in the `dllImport` attribute need to be separated by a semicolon.
+To specify multiple entries in the `dllImport` attribute, use a semicolon as separator.
 
 A QAction can also reference another QAction of the connector. When referencing another QAction, use the [ProtocolName] and [ProtocolVersion] placeholders in the [dllImport](xref:Protocol.QActions.QAction-dllImport) attribute. With these placeholders, you can avoid having to update the references every time the protocol name or version is updated.
 
@@ -94,7 +94,7 @@ public static class QAction
 </QAction>
 ```
 
-There is an important difference between QAction DLLs and third-party DLLs. When a protocol is updated, the QActions are recompiled and the new versions of these QActions are loaded in the application domain. The protocol will then start using these new versions of the QActions. This allows the editing of QActions of protocols without needing a restart of the SLScripting process (which requires a DataMiner restart). Restarting the elements that run the protocol suffices to start using the edited QAction.
+There is an important difference between QAction DLLs and third-party DLLs. When a protocol is updated, the QActions are recompiled, and the new versions of these QActions are loaded in the application domain. The protocol will then start using these new versions of the QActions. This allows the editing of QActions of protocols without needing a restart of the SLScripting process (which requires a DataMiner restart). Restarting the elements that run the protocol suffices to start using the edited QAction.
 
 This is not the case for third-party DLLs, unless the assembly version of the third-party changed.
 Once a specific version of an assembly was loaded in the application domain, these cannot be unloaded, so a DataMiner restart is required in order to start using an edited third-party DLL that has the same assembly version.
@@ -102,36 +102,35 @@ Once a specific version of an assembly was loaded in the application domain, the
 ![QAction DLLs](~/develop/images/QAction_loading_in_SLScripting.svg)
 
 > [!NOTE]
-> When developing connectors in a Visual Studio solution (typically using [DIS](xref:Developing_connectors_as_Visual_Studio_solutions)), you do not need to manually specify the `dllImport` attribute.
-Instead, if you want to reference another QAction, add a project reference to the other QAction project. If you want to reference an external DLL, add the DLL to the Dlls folder of the solution and an assembly reference to that assembly. Alternatively, add a NuGet package reference to the QAction project.
-> You also do not need to explicitly specify the `precompile` option or put the QAction XML elements in the correct order: When DIS or the CI/CD pipeline constructs the assembled protoccl XML from the connector solution, it will automatically put the QActions in the correct order, add the `precompile` option where needed and populate the `dllImport` attribute.
+> When developing connectors in a Visual Studio solution (typically using [DIS](xref:Developing_connectors_as_Visual_Studio_solutions)), you do not need to manually specify the `dllImport` attribute. Instead, if you want to reference another QAction, add a project reference to the other QAction project. If you want to reference an external DLL, add the DLL to the `Dlls` folder of the solution and an assembly reference to that assembly. Alternatively, add a NuGet package reference to the QAction project.
+>
+> You also do not need to explicitly specify the `precompile` option or put the QAction XML elements in the correct order: When DIS or the CI/CD pipeline constructs the assembled protocol XML from the connector solution, it will automatically put the QActions in the correct order, add the `precompile` option where needed, and populate the `dllImport` attribute.
 
 ## Using native DLLs in QActions
 
-The previous section explained how you can use managed assemblies in a QAction. It is also possible to use unmanaged, or native, DLLs in a QAction.
+In addition to managed assemblies, you can also use unmanaged (or native) DLLs in a QAction.
 
 ### Deploying native DLLs on a DataMiner Agent
 
-> [!IMPORTANT]
->
-> Never put native DLLs in `C:\Skyline DataMiner\Files` or a subfolder thereof. Although putting these there would result in the DLLs to be found by the SLScripting process, this directory is intended to contain solely the DataMiner assemblies, not assemblies used by e.g. connectors.
-Also, DLLs in this directory are not synchronized across Agents in the system. Instead, the DLLs should end up in a (subfolder) of the `C:\Skyline DataMiner\ProtocolScripts\DllImport` folder as this folder does get synchronized across the system.
+When developing a connector in a connector solution, you can put the native DLL in the `Dlls` folder (or in one of its subfolders if you need to ensure that the native DLLs are put in a version-specific destination folder).
 
-When developing a connector in a connector solution, you can put the native DLL in the `Dlls` folder (or a subfolder thereof if you need to ensure that the native dlls must be put in a version-specific destination folder). These Dlls then are put in the `C:\Skyline DataMiner\ProtocolScripts\DllImport` directory (or a subfolder thereof if you used a subfolder in the `Dlls` folder).
+These DLLs then are put in the `C:\Skyline DataMiner\ProtocolScripts\DllImport` folder of the DataMiner Agent (or one of its subfolders if you used a subfolder in the `Dlls` folder).
+
+> [!IMPORTANT]
+> Never put native DLLs in `C:\Skyline DataMiner\Files` or one of its subfolders. Although putting these there would result in the DLLs being found by the SLScripting process, this folder is intended to only contain the DataMiner assemblies, not assemblies used by, e.g., connectors. Also, DLLs in this folder are not synchronized across DataMiner Agents in the system. Instead, the DLLs should be placed in the `C:\Skyline DataMiner\ProtocolScripts\DllImport` folder (or one of its subfolders), as this folder does get synchronized across the system.
 
 > [!NOTE]
-> DIS currently only processes DLLs in the `lib` folder of a NuGet package. Native DLLs stored elsewhere in the package, for example in the `runtimes` folder, are not processed automatically. Extract these files from the package and add them to the `Dlls` folder of the connector solution. When extracting native DLLs from the package, make sure to extract the correct ones that match the architecture (e.g. win-x86).
+> DIS currently only processes DLLs in the `lib` folder of a NuGet package. Native DLLs stored elsewhere in the package, for example in the `runtimes` folder, are not processed automatically. Extract these files from the package and add them to the `Dlls` folder of the connector solution. When extracting native DLLs from the package, make sure to extract the correct ones that match the architecture (e.g., win-x86).
 
 ### Loading native DLLs from a QAction
 
 #### Using a vendor-supported native library path
 
-If the vendor of the native library or its managed wrapper provides a documented setting for specifying the native library directory, use that setting.
-Such a setting can, for example, be exposed through an initialization method, configuration property, or environment variable.
+If the vendor of the native library or its managed wrapper provides a documented setting for specifying the native library directory, use that setting. Such a setting can, for example, be exposed through an initialization method, configuration property, or environment variable.
 
 For example, to load the native `librdkafka.dll` from the managed [Confluent.Kafka](https://www.nuget.org/packages/Confluent.Kafka/) wrapper, you can use the [Load](https://docs.confluent.io/platform/current/clients/confluent-kafka-dotnet/_site/api/Confluent.Kafka.Library.html#Confluent_Kafka_Library_Load_System_String_) method.
 
-A vendor-supported mechanism is preferred because the vendor can ensure that:
+A vendor-supported mechanism is preferred because the vendor can ensure the following:
 
 - The correct top-level native DLL is loaded.
 - Indirect native dependencies are located.
@@ -149,7 +148,7 @@ Consult the vendor documentation to determine whether such a setting is availabl
 private static extern int Initialize();
 ```
 
-An absolute path ensures that the specified top-level DLL is loaded from that location. This allows to specify the path where the native DLL was deployed. Note that the path must be a compile-time constant and cannot be selected from the connector configuration at runtime. Environment variables are not automatically expanded either.
+An absolute path ensures that the specified top-level DLL is loaded from that location. This allows you to specify the path where the native DLL was deployed. Note that the path must be a compile-time constant and cannot be selected from the connector configuration at runtime. Environment variables are not automatically expanded either.
 
 #### Other native DLL loading options
 
@@ -164,27 +163,27 @@ These alternatives can affect the entire SLScripting process. For more informati
 
 ### Isolating conflicting native library versions
 
-Loading different versions of the same native DLL within the same process is prone to errors. If you have multiple connectors that each need to use a different version of a specific native DLL, make sure the native DLLs are deployed in a version-specific folder (see [Deploying native DLLs on a DataMiner Agent](#deploying-native-dlls-on-a-dataminer-agent)), and consider using [`RunInSeparateInstance`](xref:Protocol.SystemOptions.RunInSeparateInstance) or [run in isolation mode](xref:Adding_elements#adding-elements-in-isolation-mode) to ensure the each connector runs in its own SLScripting process.
+Loading different versions of the same native DLL within the same process is prone to errors. If you have multiple connectors that each need to use a different version of a specific native DLL, make sure the native DLLs are deployed in a version-specific folder (see [Deploying native DLLs on a DataMiner Agent](#deploying-native-dlls-on-a-dataminer-agent)), and consider using [`RunInSeparateInstance`](xref:Protocol.SystemOptions.RunInSeparateInstance) or [run in isolation mode](xref:Adding_elements#adding-elements-in-isolation-mode) to ensure that each connector runs in its own SLScripting process.
 
 ## Preprocessor directives
 
 During QAction compilation, DataMiner automatically adds the following preprocessor directives:
 
-- **DCFv1**: <!-- RN 10061 --> Indicates that this DataMiner version supports DCFv1.
-- **DBInfo**: <!-- RN 10395 --> The presence of this directive indicates that the [GetLocalDatabaseType](xref:Skyline.DataMiner.Scripting.SLProtocol.GetLocalDatabaseType) method can be used to get the type of the local database.
-- **ALARM_SQUASHING**:<!-- RN 29549 --> Indicates that this DataMiner version supports alarm squashing code.
+- **DCFv1**<!-- RN 10061 -->: Indicates that this DataMiner version supports DCFv1.
+- **DBInfo**<!-- RN 10395 -->: The presence of this directive indicates that the [GetLocalDatabaseType](xref:Skyline.DataMiner.Scripting.SLProtocol.GetLocalDatabaseType) method can be used to get the type of the local database.
+- **ALARM_SQUASHING**<!-- RN 29549 -->: Indicates that this DataMiner version supports alarm squashing code (see [AlarmSettings.MustSquashAlarms](xref:MaintenanceSettings.AlarmSettings.MustSquashAlarms)).
 
-These preprocessor directives were introduced together with the corresponding feature. This allowed connector developers to conditionally include functionality in a connector depending on whether the DataMiner Agent on which the QAction was compiled against supported the feature (i.e. defined the preprocessor directive).
+These preprocessor directives were introduced together with the corresponding feature. This allowed connector developers to conditionally include functionality in a connector depending on whether the DataMiner Agent that the QAction was compiled against supported the feature (i.e., defined the preprocessor directive).
 
-For example, it was good practice to use "#if DBInfo" in order to check whether the method was supported on the DataMiner Agent.
+For example, it was good practice to use `#if DBInfo` in order to check whether the method was supported on the DataMiner Agent.
 
-  ```csharp
-  #if DBInfo
-  string databaseType = protocol.GetLocalDatabaseType();
-  protocol.Log($"QA{protocol.QActionID}|Run|Local DB type is: {databaseType}", LogType.Information, LogLevel.NoLogging);
-  #else
-  protocol.Log($"QA{protocol.QActionID}|Run|This version cannot check local DB.", LogType.Information, LogLevel.NoLogging);
-  #endif
-  ```
+```csharp
+#if DBInfo
+string databaseType = protocol.GetLocalDatabaseType();
+protocol.Log($"QA{protocol.QActionID}|Run|Local DB type is: {databaseType}", LogType.Information, LogLevel.NoLogging);
+#else
+protocol.Log($"QA{protocol.QActionID}|Run|This version cannot check local DB.", LogType.Information, LogLevel.NoLogging);
+#endif
+```
 
-However, since the minimum supported DataMiner version now already supports all these features, checking for the availability of the feature (e.g. via `#if DBInfo`) as illustrated above is no longer required.
+However, as the current minimum supported DataMiner version already supports all these features, checking for the availability of the feature (e.g., via `#if DBInfo`) as illustrated above is no longer required.
