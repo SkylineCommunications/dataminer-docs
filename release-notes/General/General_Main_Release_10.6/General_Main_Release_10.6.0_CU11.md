@@ -265,3 +265,11 @@ The minimum supported version reported in logging has also been updated from 1.0
 When a DataMiner System was unregistered from dataminer.services and then registered again while SupportAssistant remained running, file offloads could stop because a timer was not fully reset.
 
 SupportAssistant has been upgraded to version 1.10.1, which updates a dependency to ensure that the timer is fully reset and file offloads continue after re-registration.
+
+#### SLDataMiner: Incorrect counters in progress log messages [ID 47431]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+During long-running batches of actions, such as starting elements during DataMiner startup or a Failover switch, or loading protocols, elements, or services, *SLDataMiner.txt* logged progress every 30 seconds as `Waiting for completion of <stage> : X/Y completed`. However, `X` always remained zero while `Y` decreased, making it impossible to follow progress.
+
+These messages will now show the actual number of completed actions against a fixed total, for example `350/1200 completed` followed by `900/1200 completed`.

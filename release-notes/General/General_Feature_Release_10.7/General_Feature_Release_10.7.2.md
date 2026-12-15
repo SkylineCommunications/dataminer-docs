@@ -448,3 +448,11 @@ SupportAssistant has been upgraded to version 1.10.1, which updates a dependency
 When an element was moved to another DataMiner Agent through swarming, its active alarms could incorrectly be removed from their incidents (alarm groups), causing those incidents to shrink or disappear.
 
 Active alarms will now remain in their incidents when the element is swarmed.
+
+#### SLDataMiner: Incorrect counters in progress log messages [ID 47431]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+During long-running batches of actions, such as starting elements during DataMiner startup or a Failover switch, or loading protocols, elements, or services, *SLDataMiner.txt* logged progress every 30 seconds as `Waiting for completion of <stage> : X/Y completed`. However, `X` always remained zero while `Y` decreased, making it impossible to follow progress.
+
+These messages will now show the actual number of completed actions against a fixed total, for example `350/1200 completed` followed by `900/1200 completed`.
