@@ -318,6 +318,12 @@ Schedules are now saved without starting until the matching connector version ha
 > [!IMPORTANT]
 > At present, scripted connectors are only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
+#### EPM: SLElement could crash when restarting an element [ID 47162]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+SLElement could crash when you restarted an EPM element whose protocol contained a topology configuration.
+
 #### SLXml could crash shortly after startup [ID 47163]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->

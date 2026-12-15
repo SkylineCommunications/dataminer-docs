@@ -5,7 +5,7 @@ description: "Release notes for the DataMiner Cloud Gateway DxM, covering new fe
 
 # Cloud Gateway change log
 
-#### 9 December 2026 - Enhancement - CloudGateway 4.4.0 - Configurable proxy IPv4 address [ID 47359]
+#### 14 December 2026 - Enhancement - CloudGateway 4.4.0 - Configurable proxy IPv4 address [ID 47359]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 
