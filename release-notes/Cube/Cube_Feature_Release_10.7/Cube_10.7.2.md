@@ -45,6 +45,7 @@ This makes it easier to identify issues such as:
 - An Agent that is not running or is still starting up.
 - A mismatch in the *ServiceSwarming* soft-launch option between the Agent and the cluster.
 - A DataMiner version mismatch.
+- DataMiner is currently upgrading.
 
 #### More efficient property change subscriptions [ID 47053]
 

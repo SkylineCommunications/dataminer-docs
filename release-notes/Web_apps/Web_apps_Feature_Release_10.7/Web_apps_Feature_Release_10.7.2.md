@@ -204,6 +204,17 @@ The header bar in the Dashboards app, Monitoring app, and low-code apps has been
 - Background and font colors are now based on the app's theme color, so header bar components blend in better and foreground elements have more contrast.
 - The connection status icon is now positioned closer to the lower-right corner of the user icon.
 
+#### DataMiner apps: User and app scopes for stored settings [ID 47378]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Custom DataMiner apps now store settings for the signed-in user and current app by default. Apps can also choose to share settings across apps, users, or both.
+
+All storage scopes are limited to the same browser profile and DataMiner site.
+
+> [!NOTE]
+> Existing app-only settings are not migrated.
+
 ### Fixes
 
 #### Web API: Error logged when reading settings for apps saved in an older format [ID 47193]
