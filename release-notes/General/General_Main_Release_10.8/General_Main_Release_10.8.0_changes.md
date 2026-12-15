@@ -69,6 +69,16 @@ When you add a DataMiner Agent to a cluster, DataMiner will now perform the foll
 
 If any of these checks fail, the Agent will not be added, and SLNet will log the reason. The existing compatibility checks also remain in effect.
 
+#### Storage as a Service: More efficient write operations [ID 47088]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+DataMiner now groups operations into batches earlier in the write process when using Storage as a Service (STaaS). This reduces the overhead of sending individual requests to cloud storage.
+
+For data types written directly to storage, delete operations can now be batched together with write operations instead of being sent separately and pausing writes. Operations affecting the same ID retain their order.
+
+For data types sent through the event hub, queued operations can now be offloaded to files if the database becomes unhealthy, preventing these operations from being lost when DataMiner restarts.
+
 #### Service & Resource Management: Excluding entire bookings from eligible resource calculations [ID 47217]
 
 <!-- MR 10.8.0 - FR 10.7.2 -->
@@ -80,6 +90,17 @@ Ignored booking usages will be omitted from concurrency, capacity, range-capacit
 The existing `ReservationIdToIgnore` property remains dedicated to excluding the usage of one specific service node and now also works with regular `ReservationInstance` objects.
 
 You cannot combine complete-reservation and node-specific exclusions in the same context. If both properties are filled in, the context will be rejected and an error of type `ConflictingReservationExclusions` will be added to the response.
+
+#### Edge Nodes: Available nodes filtered by protocol compatibility and state [ID 47334] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+When you send a `GetAvailableEdgeNodesRequestMessage` with a protocol name and version, it will now return only active Edge Nodes capable of running every Python script declared by that protocol version.
+
+Suspended nodes will be excluded. Requests without a protocol will continue to return all active nodes.
+
+> [!IMPORTANT]
+> At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
 ### Fixes
 
@@ -112,3 +133,19 @@ Service startup has also been corrected in all configuration plans:
 - DataMiner services will start automatically, with Orchestrator started first. FirstStartupChoice will not start StorageModule.
 - Running services that depend on registration will be restarted.
 - The startup type of SLDataMiner and SLWatchDog will be set to *Automatic (Delayed Start)*.
+
+#### Alarm focus: Active alarms could disappear from incidents after swarming [ID 47395]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+When an element was moved to another DataMiner Agent through swarming, its active alarms could incorrectly be removed from their incidents (alarm groups), causing those incidents to shrink or disappear.
+
+Active alarms will now remain in their incidents when the element is swarmed.
+
+#### CoreGateway: Outdated SLNetTypes.dll remained loaded after an upgrade [ID 47446]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+After a DataMiner upgrade, the *DataMiner CoreGateway* service could continue using the previous version of *SLNetTypes.dll* because the loaded assembly remained in memory.
+
+DataMiner upgrades will now restart the service to ensure that it loads the updated DLL.

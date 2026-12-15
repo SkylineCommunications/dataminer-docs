@@ -204,6 +204,17 @@ The header bar in the Dashboards app, Monitoring app, and low-code apps has been
 - Background and font colors are now based on the app's theme color, so header bar components blend in better and foreground elements have more contrast.
 - The connection status icon is now positioned closer to the lower-right corner of the user icon.
 
+#### DataMiner apps: User and app scopes for stored settings [ID 47378]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Custom DataMiner apps now store settings for the signed-in user and current app by default. Apps can also choose to share settings across apps, users, or both.
+
+All storage scopes are limited to the same browser profile and DataMiner site.
+
+> [!NOTE]
+> Existing app-only settings are not migrated.
+
 ### Fixes
 
 #### Web API: Error logged when reading settings for apps saved in an older format [ID 47193]
@@ -361,6 +372,14 @@ The overview will now reflect the updated details without requiring you to remov
 After you signed in to DataMiner, custom web apps hosted under `/public` (such as PTP Monitor) could repeatedly redirect you to the sign-in page instead of opening.
 
 These apps will now open correctly after sign-in, without repeated redirects.
+
+#### DataMiner apps: Browser Back reopened the authorization screen [ID 47389]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When you opened a DataMiner app (e.g., the Monitoring app, the Assistant app, a low-code app, etc.) from a dashboard and granted access, clicking the browser's *Back* button could reopen the authorization screen instead of returning to the dashboard.
+
+The *Back* button will now return directly to the dashboard.
 
 #### Web DcM: Dashboard PDF exports could time out [ID 47396]
 
