@@ -46,7 +46,7 @@ To view, add, edit, delete, or publish low-code applications, you need to have t
 
      - If no apps exist yet, click *Create your first app*.
 
-     - Otherwise, select the tab where you want the app to appear. From DataMiner 10.6.0 [CU10]/10.7.1 onwards<!--RN 45878-->, click *Add* in the upper-right corner. In earlier versions, click *Create app*.
+     - Otherwise, select the tab where you want the app to appear and click *Add* in the upper-right corner. Prior to DataMiner 10.6.0 [CU10]/10.7.1, click *Create app*.
 
        To add the app without assigning it to a specific section, open the *All apps* tab or the *Other apps* tab before creating the app.
 
