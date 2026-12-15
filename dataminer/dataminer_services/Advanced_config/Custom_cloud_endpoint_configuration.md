@@ -1,6 +1,6 @@
 ---
 uid: Custom_cloud_endpoint_configuration
-description: "Configure the dataminer.services endpoint in DataMiner CloudGateway to set its port or disable it for your DataMiner System."
+description: "Configure the dataminer.services endpoint in DataMiner CloudGateway to set its IP address and port or disable it for your DataMiner System."
 keywords: cloud endpoint
 reviewer: Cloud Ecosystem
 ---
@@ -21,10 +21,15 @@ You can **adjust or completely disable** this endpoint for each DataMiner CloudG
    {
      "CloudEndpointOptions": {
        "Enabled": <true/false>, 
+       "IpAddress": "<IPv4 address>",
        "Port": <integer>
      }
    }
    ```
+
+   - `Enabled`: Set this to `false` to disable the endpoint.
+   - `IpAddress`: Optional. The IPv4 address that DataMiner CloudGateway advertises to other DxMs. If you leave this empty or omit it, DataMiner CloudGateway advertises the addresses of all available network interfaces. If you specify a value that is not a valid IPv4 address, the endpoint cannot be determined and an error is thrown.
+   - `Port`: The TCP port on which the endpoint is hosted. The default port is 5100.
   
 1. Restart DataMiner CloudGateway on each server for the changes to take effect.
 
