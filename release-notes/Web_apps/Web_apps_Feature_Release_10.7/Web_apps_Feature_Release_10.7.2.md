@@ -373,6 +373,14 @@ After you signed in to DataMiner, custom web apps hosted under `/public` (such a
 
 These apps will now open correctly after sign-in, without repeated redirects.
 
+#### DataMiner apps: Browser Back reopened the authorization screen [ID 47389]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When you opened a DataMiner app (e.g., the Monitoring app, the Assistant app, a low-code app, etc.) from a dashboard and granted access, clicking the browser's *Back* button could reopen the authorization screen instead of returning to the dashboard.
+
+The *Back* button will now return directly to the dashboard.
+
 #### Web DcM: Dashboard PDF exports could time out [ID 47396]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
