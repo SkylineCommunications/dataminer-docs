@@ -19,7 +19,7 @@ This Feature Release of the DataMiner web applications contains the same new fea
 
 #### DataMiner apps: Web apps built outside DataMiner can now be integrated into DataMiner [ID 45878]
 
-<!-- MR 10.5.0 [CU22] / 10.6.0 [CU10] - FR 10.7.1 -->
+<!-- MR 10.6.0 [CU10] - FR 10.7.1 -->
 
 Web applications built outside DataMiner (for example, using AI-assisted coding and frontend frameworks) can now fully be integrated into the DataMiner ecosystem. Build them, upload them, and then manage them alongside apps created in the low-code editor.
 
