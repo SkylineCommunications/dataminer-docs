@@ -44,7 +44,7 @@ Before you upgrade to this DataMiner version:
 
 #### User-Defined APIs: Triggering APIs in user context [ID 47268]
 
-<!-- MR 10.8.0 - FR 10.7.2 -->
+<!-- MR 10.7.0 - FR 10.7.2 -->
 
 User-defined APIs can now be triggered in the context of an authenticated DataMiner user, in addition to the existing API-token context.
 
