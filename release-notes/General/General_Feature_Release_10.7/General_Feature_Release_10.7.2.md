@@ -310,6 +310,14 @@ Schedules are now saved without starting until the matching connector version ha
 > [!IMPORTANT]
 > At present, scripted connectors are only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
+#### SLXml could crash shortly after startup [ID 47163]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+In some cases, SLXml could crash shortly after it had been started, for example while DataMiner was being restarted or upgraded, or when SLXml was started again while DataMiner was being stopped.
+
+From now on, requests that reach SLXml while it is still starting will wait until SLXml has fully started.
+
 #### SNMP: Infinite loops during table polling [ID 47187]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
