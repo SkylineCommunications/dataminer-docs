@@ -1366,6 +1366,14 @@ From CloudGateway 4.4.0 onwards, you can use *appsettings.custom.json* to config
 
 If no address is configured, CloudGateway will continue to discover addresses automatically from active local network interfaces.
 
+#### Orchestrator: Startup exceptions now logged in Windows Event Log [ID 47370]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From Orchestrator 1.16.1 onwards, exceptions that occur during startup will be recorded as errors in the *Application* log of the Windows Event Log.
+
+Each entry will include the exception message and stack trace, making it easier to diagnose startup failures, for example when *appsettings.runtime.json* is corrupt.
+
 ### Fixes
 
 #### SLAnalytics would not receive 'swarming complete' notifications for swarmed DVE child elements [ID 43984]
