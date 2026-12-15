@@ -54,7 +54,7 @@ It is also extensible, so that you can tailor it to your own environment and wor
 
 DataMiner Intelligence also includes capabilities that do not require a chat interface:
 
-- [Natural language to GQI](xref:Intelligence_NL2GQI): Describe the data you need in natural language to generate the corresponding GQI query in dashboards and low-code apps.
+- [Natural language to GQI](xref:Intelligence_NL2GQI) (experimental): Describe the data you need in natural language to generate the corresponding GQI query in dashboards and low-code apps.
 - [Document Intelligence](xref:docintel): Extract structured information from unstructured documents, such as PDF files, based on instructions you provide, for example as part of an automated workflow.
 
 ## Developing DataMiner Intelligence
