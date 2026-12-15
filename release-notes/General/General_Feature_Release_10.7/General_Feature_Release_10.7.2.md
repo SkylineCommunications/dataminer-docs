@@ -440,3 +440,11 @@ Upgrade initialization errors will now be displayed in a pop-up window, or logge
 When a DataMiner System was unregistered from dataminer.services and then registered again while SupportAssistant remained running, file offloads could stop because a timer was not fully reset.
 
 SupportAssistant has been upgraded to version 1.10.1, which updates a dependency to ensure that the timer is fully reset and file offloads continue after re-registration.
+
+#### Alarm focus: Active alarms could disappear from incidents after swarming [ID 47395]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+When an element was moved to another DataMiner Agent through swarming, its active alarms could incorrectly be removed from their incidents (alarm groups), causing those incidents to shrink or disappear.
+
+Active alarms will now remain in their incidents when the element is swarmed.
