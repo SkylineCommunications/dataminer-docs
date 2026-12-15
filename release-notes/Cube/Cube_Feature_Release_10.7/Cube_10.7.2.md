@@ -188,6 +188,14 @@ In DataMiner Cube, when you configured an email action for a correlation rule an
 
 The dashboard list will now be loaded and refreshed each time you open the Correlation module.
 
+#### Settings: Group settings windows did not match the Cube theme [ID 47342]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+In DataMiner Cube, the windows opened when you configured group settings or assigned settings from another group did not match the Cube theme.
+
+These windows will now match the Cube theme.
+
 #### System Center: Timeout when starting prerequisite checks or upgrades on slower systems [ID 47361]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
