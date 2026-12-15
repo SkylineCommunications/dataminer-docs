@@ -72,7 +72,7 @@ To view, add, edit, delete, or publish low-code applications, you need to have t
 
 1. To customize who can access or edit the application, see [Configuring app security](xref:LowCodeApps_security_config).
 
-1. When your app is ready, click the ![Publish](~/dataminer/images/AppPublishIcon.png) icon in the header bar to save your changes and publish it.
+1. When your app is ready, click the *Publish app* icon in the upper-right corner of the header bar to save your changes and publish it.
 
 > [!IMPORTANT]
 > Once an app has been published, it is not possible to revert it to a draft.
