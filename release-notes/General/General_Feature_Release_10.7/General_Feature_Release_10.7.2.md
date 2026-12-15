@@ -273,6 +273,17 @@ If a checked service is stopped, DataMiner will log a notice and attempt to star
 
 These checks apply to both SLNet-based and Orchestrator-based upgrades.
 
+#### Edge Nodes: Available nodes filtered by protocol compatibility and state [ID 47334] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+When you send a `GetAvailableEdgeNodesRequestMessage` with a protocol name and version, it will now return only active Edge Nodes capable of running every Python script declared by that protocol version.
+
+Suspended nodes will be excluded. Requests without a protocol will continue to return all active nodes.
+
+> [!IMPORTANT]
+> At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
 #### CloudGateway: Configurable proxy IPv4 address [ID 47359]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
