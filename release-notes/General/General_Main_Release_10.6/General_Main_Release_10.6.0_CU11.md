@@ -148,6 +148,14 @@ User-context requests are not subject to token rate limiting. The general API Ga
 
 The *VerifyNatsCluster* upgrade prerequisite check will now report more specific error messages instead of the generic "One or more errors occurred" message. This makes it easier to identify issues such as BrokerGateway not running on a local or remote DataMiner Agent.
 
+#### CloudGateway: Configurable proxy IPv4 address [ID 47359]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From CloudGateway 4.4.0 onwards, you can use *appsettings.custom.json* to configure the IPv4 address advertised to other DataMiner Extension Modules (DxMs) as the proxy endpoint. This supports servers behind network address translation (NAT), where the automatically detected local address may not be reachable by other DxMs.
+
+If no address is configured, CloudGateway will continue to discover addresses automatically from active local network interfaces.
+
 ### Fixes
 
 #### BrokerGateway: Applying a manual configuration could time out [ID 46939]
