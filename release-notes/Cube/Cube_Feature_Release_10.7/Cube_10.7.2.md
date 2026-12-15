@@ -46,6 +46,12 @@ This makes it easier to identify issues such as:
 - A mismatch in the *ServiceSwarming* soft-launch option between the Agent and the cluster.
 - A DataMiner version mismatch.
 
+#### More efficient property change subscriptions [ID 47053]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+DataMiner Cube will now avoid creating a subscription for a specific property when an existing subscription already covers all properties of the same object. This reduces redundant property change subscriptions.
+
 #### Service & Resource Management: Reservation definitions no longer retrieved in Cube [ID 47086]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
