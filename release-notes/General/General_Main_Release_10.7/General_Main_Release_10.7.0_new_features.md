@@ -677,8 +677,6 @@ User-defined APIs can now be triggered in the context of an authenticated DataMi
 
 API definitions can specify which DataMiner security groups are allowed to trigger the API in user context. A user must belong to at least one allowed group. An empty or missing list does not grant group-based access.
 
-Requests through the API Gateway must carry an active, authenticated SLNet connection ID and a valid gateway authentication signature. Invalid gateway authentication, invalid or inactive connections, unauthenticated connections, and users outside the allowed groups are rejected with an authorization error, without executing the script.
-
 You can also trigger an API from the SLNetClientTest tool or by sending a `TriggerUserDefinableApiRequestMessage` without a token secret. The API will run in the context of the user sending the request, provided that user has access. An administrator connection can trigger any API.
 
 ##### Automation script execution

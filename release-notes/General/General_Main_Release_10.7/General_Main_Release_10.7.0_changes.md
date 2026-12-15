@@ -1336,8 +1336,6 @@ The permission presets have been updated as follows:
 
 The UserDefinableApiEndpoint DxM has been upgraded to version 4.1.0. This version adds support for triggering user-defined APIs through the API Gateway in the context of an authenticated DataMiner user, without an API token.
 
-Requests must carry an SLNet connection ID and a valid gateway authentication signature. Requests with missing or invalid gateway authentication are rejected with an authorization error.
-
 User-context requests are not subject to token rate limiting. The general API Gateway limit still applies. Existing API-token triggering remains available.
 
 > [!NOTE]
@@ -1359,6 +1357,22 @@ Only modules that were successfully installed or upgraded are checked. Skipped o
 If a checked service is stopped, DataMiner will log a notice and attempt to start it once. If any checked service is stopped or its status cannot be read, all eligible services will be checked again after another 10 seconds. Remaining failures will be logged as errors.
 
 These checks apply to both SLNet-based and Orchestrator-based upgrades.
+
+#### CloudGateway: Configurable proxy IPv4 address [ID 47359]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From CloudGateway 4.4.0 onwards, you can use *appsettings.custom.json* to configure the IPv4 address advertised to other DataMiner Extension Modules (DxMs) as the proxy endpoint. This supports servers behind network address translation (NAT), where the automatically detected local address may not be reachable by other DxMs.
+
+If no address is configured, CloudGateway will continue to discover addresses automatically from active local network interfaces.
+
+#### Orchestrator: Startup exceptions now logged in Windows Event Log [ID 47370]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From Orchestrator 1.16.1 onwards, exceptions that occur during startup will be recorded as errors in the *Application* log of the Windows Event Log.
+
+Each entry will include the exception message and stack trace, making it easier to diagnose startup failures, for example when *appsettings.runtime.json* is corrupt.
 
 ### Fixes
 

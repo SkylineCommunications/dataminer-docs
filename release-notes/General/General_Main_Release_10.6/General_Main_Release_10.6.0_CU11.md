@@ -137,8 +137,6 @@ The permission presets have been updated as follows:
 
 The UserDefinableApiEndpoint DxM has been upgraded to version 4.1.0. This version adds support for triggering user-defined APIs through the API Gateway in the context of an authenticated DataMiner user, without an API token.
 
-Requests must carry an SLNet connection ID and a valid gateway authentication signature. Requests with missing or invalid gateway authentication are rejected with an authorization error.
-
 User-context requests are not subject to token rate limiting. The general API Gateway limit still applies. Existing API-token triggering remains available.
 
 > [!IMPORTANT]
@@ -149,6 +147,22 @@ User-context requests are not subject to token rate limiting. The general API Ga
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
 
 The *VerifyNatsCluster* upgrade prerequisite check will now report more specific error messages instead of the generic "One or more errors occurred" message. This makes it easier to identify issues such as BrokerGateway not running on a local or remote DataMiner Agent.
+
+#### CloudGateway: Configurable proxy IPv4 address [ID 47359]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From CloudGateway 4.4.0 onwards, you can use *appsettings.custom.json* to configure the IPv4 address advertised to other DataMiner Extension Modules (DxMs) as the proxy endpoint. This supports servers behind network address translation (NAT), where the automatically detected local address may not be reachable by other DxMs.
+
+If no address is configured, CloudGateway will continue to discover addresses automatically from active local network interfaces.
+
+#### Orchestrator: Startup exceptions now logged in Windows Event Log [ID 47370]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From Orchestrator 1.16.1 onwards, exceptions that occur during startup will be recorded as errors in the *Application* log of the Windows Event Log.
+
+Each entry will include the exception message and stack trace, making it easier to diagnose startup failures, for example when *appsettings.runtime.json* is corrupt.
 
 ### Fixes
 
@@ -178,6 +192,20 @@ Schedules are now saved without starting until the matching connector version ha
 
 > [!IMPORTANT]
 > At present, scripted connectors are only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
+#### EPM: SLElement could crash when restarting an element [ID 47162]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+SLElement could crash when you restarted an EPM element whose protocol contained a topology configuration.
+
+#### SLXml could crash shortly after startup [ID 47163]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+In some cases, SLXml could crash shortly after it had been started, for example while DataMiner was being restarted or upgraded, or when SLXml was started again while DataMiner was being stopped.
+
+From now on, requests that reach SLXml while it is still starting will wait until SLXml has fully started.
 
 #### SNMP: Infinite loops during table polling [ID 47187]
 
@@ -237,3 +265,11 @@ The minimum supported version reported in logging has also been updated from 1.0
 When a DataMiner System was unregistered from dataminer.services and then registered again while SupportAssistant remained running, file offloads could stop because a timer was not fully reset.
 
 SupportAssistant has been upgraded to version 1.10.1, which updates a dependency to ensure that the timer is fully reset and file offloads continue after re-registration.
+
+#### SLDataMiner: Incorrect counters in progress log messages [ID 47431]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+During long-running batches of actions, such as starting elements during DataMiner startup or a Failover switch, or loading protocols, elements, or services, *SLDataMiner.txt* logged progress every 30 seconds as `Waiting for completion of <stage> : X/Y completed`. However, `X` always remained zero while `Y` decreased, making it impossible to follow progress.
+
+These messages will now show the actual number of completed actions against a fixed total, for example `350/1200 completed` followed by `900/1200 completed`.

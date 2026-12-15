@@ -5,6 +5,14 @@ description: "Release notes for the DataMiner Cloud Gateway DxM, covering new fe
 
 # Cloud Gateway change log
 
+#### 14 December 2026 - Enhancement - CloudGateway 4.4.0 - Configurable proxy IPv4 address [ID 47359]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From CloudGateway 4.4.0 onwards, you can use *appsettings.custom.json* to configure the IPv4 address advertised to other DataMiner Extension Modules (DxMs) as the proxy endpoint. This supports servers behind network address translation (NAT), where the automatically detected local address may not be reachable by other DxMs.
+
+If no address is configured, CloudGateway will continue to discover addresses automatically from active local network interfaces.
+
 #### 9 December 2026 - Enhancement - CloudGateway 4.3.0 - Recovery when an Assistant node goes offline [ID 47358]
 
 For the DataMiner Assistant for Microsoft 365 integration, CloudGateway now handles Assistant nodes going offline. If a node becomes unreachable, the current request makes one attempt to reconnect to an online Assistant node. If this succeeds, your chat continues as before. Otherwise, an error message indicates that no Assistant was available.
