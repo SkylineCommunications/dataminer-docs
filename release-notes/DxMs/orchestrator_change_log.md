@@ -5,7 +5,7 @@ description: "Release notes for the DataMiner Orchestrator DcM, including versio
 
 # Orchestrator change log
 
-#### 8 December 2026 - Enhancement - Orchestrator 1.16.1 - Startup exceptions now logged in Windows Event Log [ID 47370]
+#### 14 December 2026 - Enhancement - Orchestrator 1.16.1 - Startup exceptions now logged in Windows Event Log [ID 47370]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 
