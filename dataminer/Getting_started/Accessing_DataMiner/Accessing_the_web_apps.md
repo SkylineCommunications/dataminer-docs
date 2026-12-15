@@ -102,7 +102,7 @@ The header bar contains the following items, from left to right:
 
   - *Help*: Available up to DataMiner 10.4.0 [CU19]/10.5.0 [CU7]/10.5.10. Opens the DataMiner documentation.
 
-  - *(User) Settings*: Available from DataMiner 10.4.0 [CU21]/10.5.0 [CU9]/10.5.12 onwards<!--RN 43803-->. Provides access to [user-specific configuration options](#user-settings).
+  - *(User) Settings*: Available from DataMiner 10.4.0 [CU21]/10.5.0 [CU9]/10.5.12 onwards<!--RN 43803-->. Provides access to [user settings](#user-settings) and, from DataMiner web 10.6.0 [CU10]/10.7.1 onwards<!--RN 47084-->, [system settings](#system-settings).
 
   - *Sign out*: Logs you out and returns you to the logon screen.
 
@@ -116,7 +116,7 @@ This overview allows you to easily switch between apps. Additionally, from DataM
 
 ### User settings
 
-The *(User) Settings* option in the user menu provides access to the following options:
+The *(User) Settings* option in the user menu provides access to the options below. From DataMiner web 10.6.0 [CU10]/10.7.1 onwards<!--RN 47084-->, these are available on the *User* tab:
 
 - *Theme*: Select one of the available themes:
 
@@ -148,6 +148,18 @@ The *(User) Settings* option in the user menu provides access to the following o
   > - The user must not be logged in with external or delegated authentication.
 
 Prior to DataMiner 10.4.0 [CU21]/10.5.0 [CU9]/10.5.12<!--RN 43966-->, the user settings are accessible via the cogwheel button in the upper-right corner of the page instead.
+
+### System settings
+
+From DataMiner web 10.6.0 [CU10]/10.7.1 onwards<!--RN 47084-->, the *System* tab in *Settings* provides access to the following system-wide option:
+
+- *DataMiner Intelligence*: Enables or disables **access to AI-powered capabilities** across the DataMiner System. To enable it, your DataMiner System must run DataMiner 10.7.0/10.7.1 or later and be [connected to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud).
+
+  To change this setting, you need both the [*General* > *DataMiner Intelligence* > *Access*](xref:DataMiner_user_permissions#general--dataminer-intelligence--access) and [*Modules* > *System configuration* > *Tools* > *Admin tools*](xref:DataMiner_user_permissions#modules--system-configuration--tools--admin-tools) permissions. Otherwise, the setting is read-only.
+
+  Changes take effect immediately. Disabling the setting removes the [Assistant app](xref:Intelligence_Assistant_app) from the app menu and apps overview.
+
+- *Specialized agents*: Only available in the Assistant app. Enables or disables access to specialized agents in the Assistant. See [Specialized agents](xref:Intelligence_Specialized_Agents).
 
 ### Hiding the header bar
 

@@ -21,7 +21,7 @@ The result will be a GQI query that you can use to fetch the requested data.
 ## Requirements
 
 - Your DataMiner System must run DataMiner 10.7.0/10.7.1 or later.
-- The system-wide *DataMiner Intelligence* web apps setting must be enabled.
+- The system-wide [*DataMiner Intelligence* web apps setting](xref:Accessing_the_web_apps#system-settings) must be enabled.
 - You must have the [General > DataMiner Intelligence > Access](xref:DataMiner_user_permissions#general--dataminer-intelligence--access) user permission.
 - The feature must be [enabled in the app settings](#enabling-this-feature).
 
