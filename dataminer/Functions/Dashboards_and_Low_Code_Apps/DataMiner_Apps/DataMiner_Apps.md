@@ -17,8 +17,8 @@ DataMiner apps provide access to functionality and data tailored to your needs. 
 To add a DataMiner app to your system, you can:
 
 - [Deploy it from the Catalog](xref:Deploying_a_catalog_item).
-- Create it [using the DataMiner App agent](xref:AIAgent_App_Agent) and [upload it](xref:Uploading_and_publishing_an_app#uploading-an-app) (supported from DataMiner 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 onwards<!-- RN 45878 -->).
-- [Build your own app](xref:Develop_DataMiner_Apps#building-and-packaging-the-app) outside of DataMiner and [upload it](xref:Uploading_and_publishing_an_app#uploading-an-app) (supported from DataMiner 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 onwards<!-- RN 45878 -->).
+- Create it [using the DataMiner App agent](xref:AIAgent_App_Agent) and [upload it](xref:Uploading_and_publishing_an_app#uploading-an-app) (supported from DataMiner 10.6.0 [CU10]/10.7.1 onwards<!-- RN 45878 -->).
+- [Build your own app](xref:Develop_DataMiner_Apps#building-and-packaging-the-app) outside of DataMiner and [upload it](xref:Uploading_and_publishing_an_app#uploading-an-app) (supported from DataMiner 10.6.0 [CU10]/10.7.1 onwards<!-- RN 45878 -->).
 - Create it [using the low-code editor](xref:Creating_custom_apps).
 
 ## Opening an app
