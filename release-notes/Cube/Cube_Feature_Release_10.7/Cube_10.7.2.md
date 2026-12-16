@@ -94,6 +94,14 @@ Schedules for new elements remain enabled by default. Existing elements without 
 > [!IMPORTANT]
 > At present, scripted connectors are only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
+#### Audio previews and audible alerts no longer require Windows Media Player [ID 47354]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Audio previews and audible alerts in DataMiner Cube now use a shared playback library instead of Windows Media Player. Windows Media Player no longer needs to be installed for these features.
+
+The `.wpl`, `.wmd`, `.wmz`, and `.wms` file types are no longer supported.
+
 ### Fixes
 
 #### System Center: Indexing engine backup location would incorrectly be mandatory for external databases [ID 47026]

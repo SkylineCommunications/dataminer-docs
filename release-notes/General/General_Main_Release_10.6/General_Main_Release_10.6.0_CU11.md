@@ -148,6 +148,14 @@ User-context requests are not subject to token rate limiting. The general API Ga
 
 The *VerifyNatsCluster* upgrade prerequisite check will now report more specific error messages instead of the generic "One or more errors occurred" message. This makes it easier to identify issues such as BrokerGateway not running on a local or remote DataMiner Agent.
 
+#### DMS Alerter: Audio playback no longer requires Windows Media Player [ID 47354]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Audio playback in DataMiner Alerter now uses a shared playback library instead of Windows Media Player. Windows Media Player no longer needs to be installed for this feature.
+
+The `.wpl`, `.wmd`, `.wmz`, and `.wms` file types are no longer supported.
+
 #### CloudGateway: Configurable proxy IPv4 address [ID 47359]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
