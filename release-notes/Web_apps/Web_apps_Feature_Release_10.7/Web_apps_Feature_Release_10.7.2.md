@@ -21,7 +21,19 @@ This Feature Release of the DataMiner web applications contains the same new fea
 
 ## New features
 
-*No new features have been added yet.*
+#### DataMiner Assistant: One-shot background chat jobs [ID 47353]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+DataMiner Assistant now supports one-shot background chat jobs. A caller, such as an automation script, can hand off a chat turn to DataMiner Assistant and continue without waiting for the result. The response confirms whether the job was accepted, not whether it has completed. The Assistant runs an accepted job in a server-owned session with history enabled, so the response is added to the conversation history when the job finishes.
+
+To start a job, send a `POST` request to `/assistant/api/v1/chat/jobs` with an `agentId` and `message`. You can optionally specify a `modelName`, `reasoningLevel`, and `executionTimeout`. If the job is accepted, the endpoint returns HTTP 202 with the `sessionId` and the status `accepted`.
+
+The execution timeout uses the `TimeSpan` format, defaults to one hour, and must be longer than zero and no longer than 24 hours. Invalid agents, models, options, or timeouts are rejected before acceptance. Requests larger than 64 KiB are rejected with HTTP 413, and requests received while the runner is stopping or not ready are rejected with HTTP 503.
+
+To request cancellation of a running job, send a `POST` request to `/assistant/api/v1/chat/jobs/{sessionId}/cancel`. The endpoint returns HTTP 202 with the status `cancellationRequested` for a job owned by the caller. It returns HTTP 404 for an unknown, unowned, non-job, or completed session. Cancellation is cooperative, so a native Automation script that has already started may continue running.
+
+After a job has been accepted, disconnecting the caller or ending the initiating script will not cancel it.
 
 ## Changes
 
@@ -388,3 +400,11 @@ The *Back* button will now return directly to the dashboard.
 Dashboard PDF exports that took more than 30 seconds to finish could time out.
 
 The Web DcM now allows 60 seconds instead of 30 for exports to complete, giving slower reports more time to finish.
+
+#### DataMiner Assistant: Datetime tool parameter examples were stored as epoch milliseconds [ID 47412]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Datetime examples configured for data tool input parameters were stored as epoch milliseconds instead of ISO 8601 UTC values.
+
+These examples will now be stored as ISO 8601 dates in UTC. When you open a tool containing an existing epoch example, DataMiner Assistant will automatically convert it.

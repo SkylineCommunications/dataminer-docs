@@ -94,6 +94,14 @@ Schedules for new elements remain enabled by default. Existing elements without 
 > [!IMPORTANT]
 > At present, scripted connectors are only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
+#### Audio previews and audible alerts no longer require Windows Media Player [ID 47354]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Audio previews and audible alerts in DataMiner Cube now use a shared playback library instead of Windows Media Player. Windows Media Player no longer needs to be installed for these features.
+
+The `.wpl`, `.wmd`, `.wmz`, and `.wms` file types are no longer supported.
+
 ### Fixes
 
 #### System Center: Indexing engine backup location would incorrectly be mandatory for external databases [ID 47026]
@@ -187,6 +195,22 @@ Cube will now preserve this marker and correctly display the gap.
 In DataMiner Cube, when you configured an email action for a correlation rule and selected *Include report or dashboard*, the dashboard dropdown list could be empty.
 
 The dashboard list will now be loaded and refreshed each time you open the Correlation module.
+
+#### Settings: Group settings windows did not match the Cube theme [ID 47342]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+In DataMiner Cube, the windows opened when you configured group settings or assigned settings from another group did not match the Cube theme.
+
+These windows will now match the Cube theme.
+
+#### Alarm Console: Audible alert configuration window did not match the Cube theme [ID 47344]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+In DataMiner Cube, the audible alert configuration window for an Alarm Console tab did not match the Cube theme. Also, the *Play* button did not clearly indicate when it was disabled.
+
+The window will now match the Cube theme, and the *Play* button will have a clear disabled state.
 
 #### System Center: Timeout when starting prerequisite checks or upgrades on slower systems [ID 47361]
 

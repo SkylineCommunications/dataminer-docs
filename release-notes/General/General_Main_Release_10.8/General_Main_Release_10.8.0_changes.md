@@ -91,6 +91,16 @@ The existing `ReservationIdToIgnore` property remains dedicated to excluding the
 
 You cannot combine complete-reservation and node-specific exclusions in the same context. If both properties are filled in, the context will be rejected and an error of type `ConflictingReservationExclusions` will be added to the response.
 
+#### Automation: Script Runner timeout now follows Engine.Timeout [ID 47280]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+Automation scripts running on a dedicated Script Runner are no longer limited by a hardcoded 12-hour timeout. SLManagedAutomation now tracks the effective `Engine.Timeout` reported by the Script Runner when the engine is created, when `Engine.Timeout` is changed, and when `Engine.KeepAlive` is called.
+
+SLManagedAutomation will wait until the script timeout, measured from the most recent keep-alive, has expired, plus one minute. This allows the Script Runner to time out the script first. If the host wait expires, the execution will fail with the usual `ScriptTimeoutException` (`SL_TIMEOUT`), but the Script Runner process will remain available for reuse.
+
+This allows long-running scripts, such as database migrations, to run for more than 12 hours when configured accordingly.
+
 #### Edge Nodes: Available nodes filtered by protocol compatibility and state [ID 47334] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
 
 <!-- MR 10.8.0 - FR 10.7.2 -->
@@ -101,6 +111,32 @@ Suspended nodes will be excluded. Requests without a protocol will continue to r
 
 > [!IMPORTANT]
 > At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
+#### User-Defined APIs: Excluding Agents from load-balanced API handling [ID 47405]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+You can now exclude a DataMiner Agent from the load-balanced execution of user-defined API requests in API-token context. This can be useful for Agents with different network access, geographic or latency constraints, or where you want to avoid additional load. Other Agents that have not been excluded will continue to handle these requests.
+
+The new `UserDefinedApiHandling` soft-launch option controls this behavior. Setting it to `false` in the `SLNet` section of `C:\Skyline DataMiner\SoftLaunchOptions.xml` disables this handling on the Agent. Changes take effect after the Agent is restarted.
+
+```xml
+<SLNet>
+  <UserDefinedApiHandling>false</UserDefinedApiHandling>
+</SLNet>
+```
+
+If the option is omitted or set to `true`, handling remains enabled.
+
+The Agent will still handle requests sent through its local UserDefinableApiEndpoint in authenticated user context, as well as requests sent directly to it using `TriggerUserDefinableApiRequestMessage`.
+
+#### DataMiner Installer: Updated .NET prerequisites [ID 47433]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+The DataMiner installer will now install the latest available .NET 10 Desktop Runtime and ASP.NET Core Hosting Bundle instead of fixed patch versions.
+
+The ASP.NET Core Hosting Bundle 8 prerequisite will no longer be installed.
 
 ### Fixes
 
@@ -133,14 +169,6 @@ Service startup has also been corrected in all configuration plans:
 - DataMiner services will start automatically, with Orchestrator started first. FirstStartupChoice will not start StorageModule.
 - Running services that depend on registration will be restarted.
 - The startup type of SLDataMiner and SLWatchDog will be set to *Automatic (Delayed Start)*.
-
-#### Alarm focus: Active alarms could disappear from incidents after swarming [ID 47395]
-
-<!-- MR 10.8.0 - FR 10.7.2 -->
-
-When an element was moved to another DataMiner Agent through swarming, its active alarms could incorrectly be removed from their incidents (alarm groups), causing those incidents to shrink or disappear.
-
-Active alarms will now remain in their incidents when the element is swarmed.
 
 #### CoreGateway: Outdated SLNetTypes.dll remained loaded after an upgrade [ID 47446]
 

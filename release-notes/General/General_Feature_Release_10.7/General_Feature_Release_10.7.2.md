@@ -256,6 +256,16 @@ User-context requests are not subject to token rate limiting. The general API Ga
 
 The *VerifyNatsCluster* upgrade prerequisite check will now report more specific error messages instead of the generic "One or more errors occurred" message. This makes it easier to identify issues such as BrokerGateway not running on a local or remote DataMiner Agent.
 
+#### Automation: Script Runner timeout now follows Engine.Timeout [ID 47280]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+Automation scripts running on a dedicated Script Runner are no longer limited by a hardcoded 12-hour timeout. SLManagedAutomation now tracks the effective `Engine.Timeout` reported by the Script Runner when the engine is created, when `Engine.Timeout` is changed, and when `Engine.KeepAlive` is called.
+
+SLManagedAutomation will wait until the script timeout, measured from the most recent keep-alive, has expired, plus one minute. This allows the Script Runner to time out the script first. If the host wait expires, the execution will fail with the usual `ScriptTimeoutException` (`SL_TIMEOUT`), but the Script Runner process will remain available for reuse.
+
+This allows long-running scripts, such as database migrations, to run for more than 12 hours when configured accordingly.
+
 #### DataMiner upgrade: Service startup checks after module installation [ID 47281]
 
 <!-- MR 10.7.0 - FR 10.7.2 -->
@@ -284,6 +294,14 @@ Suspended nodes will be excluded. Requests without a protocol will continue to r
 > [!IMPORTANT]
 > At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
+#### DMS Alerter: Audio playback no longer requires Windows Media Player [ID 47354]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Audio playback in DataMiner Alerter now uses a shared playback library instead of Windows Media Player. Windows Media Player no longer needs to be installed for this feature.
+
+The `.wpl`, `.wmd`, `.wmz`, and `.wms` file types are no longer supported.
+
 #### CloudGateway: Configurable proxy IPv4 address [ID 47359]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
@@ -299,6 +317,40 @@ If no address is configured, CloudGateway will continue to discover addresses au
 From Orchestrator 1.16.1 onwards, exceptions that occur during startup will be recorded as errors in the *Application* log of the Windows Event Log.
 
 Each entry will include the exception message and stack trace, making it easier to diagnose startup failures, for example when *appsettings.runtime.json* is corrupt.
+
+#### User-Defined APIs: Excluding Agents from load-balanced API handling [ID 47405]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+You can now exclude a DataMiner Agent from the load-balanced execution of user-defined API requests in API-token context. This can be useful for Agents with different network access, geographic or latency constraints, or where you want to avoid additional load. Other Agents that have not been excluded will continue to handle these requests.
+
+The new `UserDefinedApiHandling` soft-launch option controls this behavior. Setting it to `false` in the `SLNet` section of `C:\Skyline DataMiner\SoftLaunchOptions.xml` disables this handling on the Agent. Changes take effect after the Agent is restarted.
+
+```xml
+<SLNet>
+  <UserDefinedApiHandling>false</UserDefinedApiHandling>
+</SLNet>
+```
+
+If the option is omitted or set to `true`, handling remains enabled.
+
+The Agent will still handle requests sent through its local UserDefinableApiEndpoint in authenticated user context, as well as requests sent directly to it using `TriggerUserDefinableApiRequestMessage`.
+
+#### CloudGateway: Images in Microsoft Teams and Microsoft 365 Copilot chats [ID 47410]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From CloudGateway 4.5.0 onwards, the DataMiner Assistant for Microsoft 365 supports images in chat conversations in Microsoft Teams and Microsoft 365 Copilot.
+
+A warning is shown when using an older version of CloudGateway.
+
+#### DataMiner Installer: Updated .NET prerequisites [ID 47433]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+The DataMiner installer will now install the latest available .NET 10 Desktop Runtime and ASP.NET Core Hosting Bundle instead of fixed patch versions.
+
+The ASP.NET Core Hosting Bundle 8 prerequisite will no longer be installed.
 
 ### Fixes
 
@@ -454,7 +506,7 @@ SupportAssistant has been upgraded to version 1.10.1, which updates a dependency
 
 #### Alarm focus: Active alarms could disappear from incidents after swarming [ID 47395]
 
-<!-- MR 10.8.0 - FR 10.7.2 -->
+<!-- MR 10.7.0 - FR 10.7.2 -->
 
 When an element was moved to another DataMiner Agent through swarming, its active alarms could incorrectly be removed from their incidents (alarm groups), causing those incidents to shrink or disappear.
 
