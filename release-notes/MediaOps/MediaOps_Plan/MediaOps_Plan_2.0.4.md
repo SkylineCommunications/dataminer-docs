@@ -35,3 +35,9 @@ This issue has been fixed, restoring the behavior from MediaOps Plan 1.6.x:
 A node's configuration is now complete as stored: parameters removed from the pool are not added back, and an emptied node shows nothing.
 
 Note that existing workflow nodes with stored configuration that were created or edited in MediaOps Plan 2.0.x will continue to override the pool until you reset them. A stored but empty configuration will appear empty in the dialog instead of showing the pool values.
+
+### Upcoming job validation skipped jobs ending after the configured window [ID 47457]
+
+When the `Scheduling_Validate Upcoming` script ran, it only validated jobs that both started and ended within the configured time window (for example, 120 minutes). Jobs that started within the window but ended afterward were skipped, which means that unavailable resources were not reported before those jobs started.
+
+This issue has been fixed. The script now validates every job that starts between the current time and the end of the window, regardless of when the job ends. Jobs that have already started or that start after the window remain excluded.

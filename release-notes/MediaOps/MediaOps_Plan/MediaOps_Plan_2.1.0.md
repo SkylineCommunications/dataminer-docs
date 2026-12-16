@@ -114,3 +114,9 @@ You can now use partial reads on the MediaOps Plan DevPack repositories to retri
 - Property setting collections
 
 Where supported, you can also filter and sort the results, limit the number of results, and use either the default page size or a custom page size. Partial reads return the same values in the same order as regular reads. Fields that you did not select are not available on the returned objects.
+
+### Jobs now report reservation start failures [ID 47465]
+
+Up to now, when the element of a booked resource was not active, the reservation's start actions did not run. The job remained in the *Confirmed* state, and the system only raised a generic alarm indicating that no start-failure event was configured.
+
+Now the scheduling actions assign error code `J107` to the job and flag the failing resource nodes. The job state remains unchanged. A failure on one reservation does not prevent other reservations from being handled. Failures that are not linked to a reservation, or that belong to reservations that are not MediaOps jobs, are only logged.
