@@ -196,6 +196,14 @@ In DataMiner Cube, the windows opened when you configured group settings or assi
 
 These windows will now match the Cube theme.
 
+#### Alarm Console: Audible alert configuration window did not match the Cube theme [ID 47344]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+In DataMiner Cube, the audible alert configuration window for an Alarm Console tab did not match the Cube theme. Also, the *Play* button did not clearly indicate when it was disabled.
+
+The window will now match the Cube theme, and the *Play* button will have a clear disabled state.
+
 #### System Center: Timeout when starting prerequisite checks or upgrades on slower systems [ID 47361]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
