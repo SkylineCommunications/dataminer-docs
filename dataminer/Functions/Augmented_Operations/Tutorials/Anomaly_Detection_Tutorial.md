@@ -1,5 +1,6 @@
 ---
 uid: Anomaly_Tutorial
+description: "Follow this anomaly detection tutorial to learn how to identify anomalies in trend data and configure alarms with custom thresholds."
 ---
 
 # Detecting anomalies with DataMiner

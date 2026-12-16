@@ -1,5 +1,6 @@
 ---
 uid: trend_patterns_backup_failures
+description: "Follow this tutorial to learn how to build a DataMiner dashboard that uses trend patterns and GQI queries to detect missing daily server backups."
 ---
 
 # Using trend patterns to detect backup failures
