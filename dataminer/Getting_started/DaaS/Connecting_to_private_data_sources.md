@@ -1,15 +1,15 @@
 ---
 uid: Connecting_to_private_data_sources
-description: Learn how to let a DaaS system access private data sources using DataMiner Edge, a site-to-site VPN connection, or Azure virtual network (VNet) peering.
+description: "Learn how to let a DaaS system access private data sources using DataMiner Edge, a site-to-site VPN connection, or Azure virtual network (VNet) peering."
 ---
 
 # Connecting to private data sources with DaaS
 
 If you are using a DaaS system, by default you will only be able to connect to data sources that can be accessed from dataminer.services over the internet. To make sure DaaS can also access private data sources, you can choose one of the following options:
 
-| Option | Use when |
+| Option | When to use |
 |--|--|
-| [DataMiner Edge](#about-dataminer-edge) | Your data sources are on premises or in a remote location. This is the recommended option, unless Edge does not support your use case. |
+| [DataMiner Edge](#about-dataminer-edge) | Your data sources are on premises or in a remote location. This is the **recommended** option, unless Edge does not support your use case. |
 | [Site-to-site VPN](#site-to-site-vpn) | Edge does not support your use case, and you want to connect your on-premises network or a network hosted by another cloud provider to DaaS. |
 | [Azure VNet peering](#azure-vnet-peering) | Edge does not support your use case, and you have your own Azure virtual network (VNet) that contains your data sources or that is connected to them. |
 
@@ -103,9 +103,9 @@ You can request a different SKU during the setup. It is also possible to scale u
 
 | | Active-Standby (default) | Active-Active |
 |--|--|--|
-| Gateway instances | Two instances, but only one processes traffic. | Two instances, both processing traffic. |
-| Public IP addresses to connect to | One | Two (your VPN device must establish a tunnel to each) |
-| Failure behavior | Azure automatically fails over to the standby instance. This may cause a brief reconnection. | The other instance continues to process traffic without failover. |
+| **Gateway instances** | Two instances, but only one processes traffic. | Two instances, both processing traffic. |
+| **Public IP addresses to connect to** | One | Two (your VPN device must establish a tunnel to each) |
+| **Failure behavior** | Azure automatically fails over to the standby instance. This may cause a brief reconnection. | The other instance continues to process traffic without failover. |
 
 Use Active-Active mode if you require higher availability.
 
@@ -129,7 +129,7 @@ This is useful in the following cases:
       B -- Your own VPN or ExpressRoute --> C[Your site with data sources]
   ```
 
-  This requires additional configuration, see the note below.
+  This requires additional configuration, as mentioned in the note under [Prerequisites](#prerequisites) below.
 
 Compared to a dedicated site-to-site VPN connection between DaaS and your network, VNet peering offers lower latency and higher throughput on the Azure side, and does not require a VPN gateway in the DaaS VNet.
 
