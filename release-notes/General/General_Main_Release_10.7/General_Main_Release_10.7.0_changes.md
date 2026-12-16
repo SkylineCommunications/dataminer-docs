@@ -1382,6 +1382,14 @@ From Orchestrator 1.16.1 onwards, exceptions that occur during startup will be r
 
 Each entry will include the exception message and stack trace, making it easier to diagnose startup failures, for example when *appsettings.runtime.json* is corrupt.
 
+#### CloudGateway: Images in Microsoft Teams and Microsoft 365 Copilot chats [ID 47410]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From CloudGateway 4.5.0 onwards, the DataMiner Assistant for Microsoft 365 supports images in chat conversations in Microsoft Teams and Microsoft 365 Copilot.
+
+A warning is shown when using an older version of CloudGateway.
+
 ### Fixes
 
 #### SLAnalytics would not receive 'swarming complete' notifications for swarmed DVE child elements [ID 43984]

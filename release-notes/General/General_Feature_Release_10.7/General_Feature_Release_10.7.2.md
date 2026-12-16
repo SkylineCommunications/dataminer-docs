@@ -326,6 +326,14 @@ If the option is omitted or set to `true`, handling remains enabled.
 
 The Agent will still handle requests sent through its local UserDefinableApiEndpoint in authenticated user context, as well as requests sent directly to it using `TriggerUserDefinableApiRequestMessage`.
 
+#### CloudGateway: Images in Microsoft Teams and Microsoft 365 Copilot chats [ID 47410]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From CloudGateway 4.5.0 onwards, the DataMiner Assistant for Microsoft 365 supports images in chat conversations in Microsoft Teams and Microsoft 365 Copilot.
+
+A warning is shown when using an older version of CloudGateway.
+
 ### Fixes
 
 #### BrokerGateway: Applying a manual configuration could time out [ID 46939]
