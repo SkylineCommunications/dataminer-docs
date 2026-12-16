@@ -1,6 +1,6 @@
 ---
 uid: Script_Runners
-description: "Learn how automation scripts can be grouped per solution and executed in a separate script runner process, and which default hint paths are used."
+description: "Learn how to run automation scripts in isolated script runners using SolutionId, check system and timeout limits, and review default assembly hint paths."
 ---
 
 # Script runners
