@@ -79,7 +79,7 @@ For a self-managed DMA with STaaS:
 - Use the [DataMiner installer](xref:Installing_DM_using_the_DM_installer) and [STaaS setup instructions](xref:Setting_up_StaaS).
 - You will need to configure [DataMiner backups](xref:Backing_up_a_DataMiner_Agent_in_DataMiner_Cube) yourself; however, storage does not need to be included in these. STaaS provides daily storage backups that are retained for 30 days.
 
-For a self-managed DMA with local WSL databases
+For a self-managed DMA with local WSL databases:
 
 - Use the [pre-installed DataMiner Virtual Hard Disk](xref:Using_a_pre_installed_DataMiner_Virtual_Hard_Disk) and follow its platform-specific restrictions.
 - You will need to configure [DataMiner backups](xref:Backing_up_a_DataMiner_Agent_in_DataMiner_Cube) and arrange database backups yourself.
