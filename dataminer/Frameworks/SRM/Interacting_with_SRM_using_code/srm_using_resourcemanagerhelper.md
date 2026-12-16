@@ -328,7 +328,7 @@ context.ReservationIdToIgnore = new ReservationInstanceID(Guid.Parse("..."));
 context.NodeIdToIgnore = 2; // The NodeId is a property on the 'ServiceResourceUsageDefinition' and indicates which node of the ServiceDefinition this resource was assigned to.
 ```
 
-From DataMiner 10.7.2/10.8.0 onwards, you can use *CompleteReservationIdsToIgnore* to ignore the resource usage of one or more complete bookings.
+From DataMiner 10.7.2/10.8.0 onwards<!-- RN 47217 -->, you can use *CompleteReservationIdsToIgnore* to ignore the resource usage of one or more complete bookings.
 
 ```csharp
 context.CompleteReservationIdsToIgnore.Add(new ReservationInstanceID(Guid.Parse("...")));
