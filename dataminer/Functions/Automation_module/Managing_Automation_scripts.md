@@ -1,5 +1,6 @@
 ---
 uid: Managing_Automation_scripts
+description: "Learn how to manage automation scripts and folders in the Automation module by adding, moving, renaming, deleting, and importing or exporting XML files."
 ---
 
 # Managing automation scripts

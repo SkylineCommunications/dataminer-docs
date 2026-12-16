@@ -1,5 +1,6 @@
 ---
 uid: Special_parameters_available_in_DMS_Automation_scripts
+description: "Look up special parameters 65000 to 65006 available in automation scripts to access user details, redundancy switch states, and correlation alarm data."
 ---
 
 # Special parameters available in automation scripts
