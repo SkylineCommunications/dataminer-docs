@@ -1,5 +1,6 @@
 ---
 uid: Adding_related_parameters_to_a_trend_graph
+description: "Learn how, in Cube, you can use the light bulb in the upper-right corner of a trend graph to add related parameters and get more insight into your data."
 ---
 
 # Adding related parameters to a trend graph

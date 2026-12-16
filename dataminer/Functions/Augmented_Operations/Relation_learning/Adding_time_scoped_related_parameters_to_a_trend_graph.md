@@ -1,5 +1,6 @@
 ---
 uid: Adding_time_scoped_related_parameters_to_a_trend_graph
+description: "Learn how, in Cube, you can add time-scoped related parameters to a trend graph and explore parameter behavior within a selected time range."
 ---
 
 # Adding time-scoped related parameters to a trend graph
