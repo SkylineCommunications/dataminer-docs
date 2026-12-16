@@ -17,17 +17,20 @@ A hybrid DataMiner cluster combines nodes using a DataMiner as a Service (DaaS) 
 
 ## When choose a hybrid cluster?
 
-A hybrid cluster is not required to monitor both cloud and on-premises equipment. A DaaS system can reach private equipment through a site-to-site VPN or [DataMiner Edge](xref:DataMiner_Edge), without a self-managed node in the cluster. See [Connecting to private data sources](xref:Connecting_to_private_data_sources) and [Reaching your data sources](xref:Overview_Architecture_and_components#reaching-your-data-sources).
-
-A hybrid cluster is useful when you specifically need full DataMiner nodes in both environments. One of the following situations can be enough:
+A hybrid cluster is useful when you specifically need full DataMiner nodes in both environments. This could be one of the following situations:
 
 - You are migrating between self-managed infrastructure and DaaS, and you want to keep one operational system during the migration.
-- You need a self-managed DataMiner node for functionality or integrations that DataMiner Edge does not provide, alongside DaaS nodes.
+- You need a self-managed DataMiner node for functionality or integrations that [DataMiner Edge](xref:DataMiner_Edge) does not provide, alongside DaaS nodes.
 - You want to temporarily add cloud capacity to a self-managed cluster, for example for an event or a seasonal peak (see [temporary capacity](#temporary-capacity)).
 
 ![Diagram of a hybrid cluster. Self-managed DMAs in a self-managed infrastructure connect to local equipment, and connect to a cloud environment through a site-to-site VPN and through HTTPS to STaaS. The same cloud environment hosts DaaS DMAs and STaaS as mandatory storage, with low-latency access](~/dataminer/images/Hybrid_Cluster.png)
 
-All nodes must run the same DataMiner version. For details on other requirements, refer to [Key considerations](xref:Creating_hybrid_cluster#key-considerations).
+> [!TIP]
+> For details on requirements for hybrid setups, refer to [Key considerations](xref:Creating_hybrid_cluster#key-considerations).
+
+### When a hybrid cluster is not needed
+
+To monitor both cloud and on-premises equipment, there is no need to set up a hybrid cluster. A DaaS system can reach private equipment through a site-to-site VPN or [DataMiner Edge](xref:DataMiner_Edge), without a self-managed node in the cluster (see [Connecting to private data sources](xref:Connecting_to_private_data_sources) and [Reaching your data sources](xref:Overview_Architecture_and_components#reaching-your-data-sources)).
 
 ### Temporary capacity
 
