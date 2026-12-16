@@ -14,7 +14,7 @@ For this setup, both a Cassandra cluster and an OpenSearch indexing cluster are 
 
 First install a [Cassandra Cluster](xref:Cassandra_database) (i.e., a Cassandra cluster used for all DMAs in a DMS, as opposed to [a Cassandra cluster per DMA](xref:Configuring_storage_per_DMA)), as this is a prerequisite for installing an indexing database afterwards.
 
-Then [install OpenSearch on dedicated Linux machines](xref:Installing_OpenSearch_database). OpenSearch is supported from DataMiner 10.3.0/10.3.3 onwards. Elasticsearch is documented for existing systems only; its support ends in DataMiner 10.7.x. See [Software support lifecycles](xref:Software_support_life_cycles).
+Then [install OpenSearch on dedicated Linux machines](xref:Installing_OpenSearch_database). OpenSearch is supported from DataMiner 10.3.0/10.3.3 onwards. Elasticsearch is no longer supported as of DataMiner 10.7.x and is documented for existing systems only. See [Software support lifecycles](xref:Software_support_life_cycles).
 
 ![dedicated clustered storage](~/dataminer/images/Dedicated_clustered_storage.svg)
 
