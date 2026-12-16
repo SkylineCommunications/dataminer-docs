@@ -162,6 +162,11 @@
     </footer>
 
     <script type="text/javascript">
+      const copyrightYear = document.getElementById('copyright-year');
+      if (copyrightYear) {
+        copyrightYear.textContent = new Date().getFullYear();
+      }
+
       const params = new URLSearchParams(window.location.search);
       const embedFlag = params?.get('embed') ?? '';
       if (embedFlag === 'true') {

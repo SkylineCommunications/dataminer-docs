@@ -23,6 +23,15 @@ In each case, the [prerequisites](#prerequisites) below apply.
 
 - When you add a node to a cluster, make sure that it is a **new DataMiner Agent** that has not yet been put into use. If you do want to add a previously used DataMiner Agent as a node in a , make sure it has been **fully cleaned** via the [Factory Reset Tool](xref:Factory_reset_tool).
 
+- From DataMiner 10.7.2/10.8.0 onwards<!-- RN 47019 -->, DataMiner performs the following compatibility checks when you add a node to a cluster:
+
+  - The node you add must be standalone, i.e., not already part of another cluster.
+  - The node you add must not be part of a Failover pair.
+  - All Agents already in the cluster must run the same DataMiner version.
+  - The node you add must run that same DataMiner version.
+
+  If any of these checks fails, the node will not be added and SLNet will log the reason.
+
 - If you intend to add **more than one** node:
 
   - Add the nodes **one at a time** and wait until each node is synchronized with the cluster (indicated by an information event with parameter description "Synchronization finished") before adding another node.

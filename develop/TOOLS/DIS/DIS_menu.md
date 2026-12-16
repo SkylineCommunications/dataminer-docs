@@ -1,5 +1,6 @@
 ---
 uid: DIS_menu
+description: "Use the DIS menu in Visual Studio to connect to a DataMiner Agent, open connector resources, and access DIS tools and settings."
 ---
 
 # DIS menu
@@ -9,10 +10,10 @@ After you have installed the DIS extension, the Microsoft Visual Studio menu bar
 The following sections provide more information on the DIS menu:
 
 - [DMA](#dma)
+- [Administration](#administration)
 - [Administration \> Open Driver Help](#administration--open-driver-help)
 - [Protocol \> Generate QAction helper code](#protocol--generate-qaction-helper-code)
 - [Protocol \> Convert to Solution](#protocol--convert-to-solution)
-- [CI/CD](#cicd)
 - [Plugins \> Generate driver help](xref:DisPlugins#generate-driver-help)
 - [Plugins \> Add After Startup](xref:DisPlugins#add-after-startup)
 - [Plugins \> Add matrix](xref:DisPlugins#add-matrix)
@@ -81,7 +82,15 @@ In the *DMA* submenu, you can find the following commands:
 > - When, in the DIS menu, you select *DMA > Import Automation Script* while an automation script solution is open, a pop-up window will appear, asking you whether you want the script to be imported into the open automation script solution.
 > - When, in the DIS menu, you select *DMA > Import Protocol* while an automation script solution is open, a pop-up window will appear, saying that it is impossible to import a protocol while an automation script solution is open.
 
-## Administration \> Open Driver Help
+## Administration
+
+From DIS 3.1.28 onwards, use the *Administration* submenu to open resources for the connector you are editing:
+
+- Open the connector notes.
+- Open the connector in the Catalog or Skyline Admin. DIS uses the ID in the repository's `catalog.yml` file to link to the matching pages.
+- Open the GitHub repository. This link appears when the local Git configuration points to a GitHub repository.
+
+### Administration \> Open Driver Help
 
 If a connector help page is available on [DataMiner Connector Documentation](https://docs.dataminer.services/connector/index.html), selecting *Open Driver Help* will open that page in the default web browser.
 
@@ -94,25 +103,6 @@ C# helper classes are automatically added or updated each time you switch from a
 ## Protocol \> Convert to Solution
 
 If you want to convert the standalone protocol XML file you opened in the XML editor to a protocol solution, select *Protocol \> Convert to Solution...*
-
-## CI/CD
-
-In the *CI/CD* submenu, you can find the following commands:
-
-- **Open Jenkins (Version)**
-
-  Selecting this command will open a new browser window showing the Jenkins page for the version range of the protocol you are editing.
-
-- **Open Jenkins (Protocol)**
-
-  Selecting this command will open a new browser window showing the Jenkins page for the protocol you are editing.
-
-- **Open SonarQube Dashboard**
-
-  Selecting this command will open a new browser window showing the SonarQube dashboard.
-
-> [!NOTE]
-> These commands are only available to Skyline employees.
 
 ## Send Feedback
 

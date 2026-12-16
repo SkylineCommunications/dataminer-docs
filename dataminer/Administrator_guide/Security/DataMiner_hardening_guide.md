@@ -40,13 +40,16 @@ After you have run a BPA test, it will provide an overview of the detected issue
 
 ### Secure Cube-server communication
 
-From DataMiner 10.5.10/10.6.0 onwards<!-- RN 43260 -->, Cube uses gRPC by default to communicate with DataMiner, which means no further action is needed to secure this communication.
+By default, the latest Cube versions use gRPC over HTTPS to communicate with DataMiner, which means no further action is needed to secure this communication.
 
-However, prior to this or when manually configured to do so, Cube uses .NET Remoting to communicate with DataMiner. This communication is encrypted using the Rijndael algorithm using a 256-bit key, which is negotiated over a 1024-bit RSA encrypted communication channel. However, .NET Remoting is a legacy technology and is widely considered insecure. Therefore, starting from DataMiner 10.3.2/10.3.0, we recommend that you manually enable gRPC for the client-server connection.
+In older versions, .NET Remoting may still be used. This communication is encrypted using the Rijndael algorithm using a 256-bit key, which is negotiated over a 2048-bit RSA encrypted communication channel. However, .NET Remoting is a legacy technology and is widely considered insecure, so we highly recommend that you ensure gRPC is used instead.
 
-From DataMiner 10.5.0 [CU12]/10.6.0/10.6.3 onwards<!--RN 44547-->, when Cube connects to a DMA that is [connected to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud) (i.e., a DMA of which the hostname ends with `.dataminer.services`), gRPC is always used, even if Cube has been manually configured to use .NET Remoting.
+The following behavior applies across the different DataMiner versions:
 
-To manually enable gRPC for the client-server connection, edit the *ConnectionSettings.txt* file on each DataMiner Agent. For detailed information, refer to [ConnectionSettings.txt](xref:ConnectionSettings_txt).
+- Starting from DataMiner 10.7.0/10.7.1<!-- RN 47004 -->, only gRPC can be used.
+- Starting from DataMiner 10.5.0 [CU12]/10.6.0/10.6.3<!--RN 44547-->, when Cube connects to a DMA that is [connected to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud) (i.e., a DMA of which the hostname ends with `.dataminer.services`), gRPC is always used, even if a different connection type has been specified in the Cube settings.
+- Starting from DataMiner 10.5.10/10.6.0, Cube uses gRPC over HTTPS by default to communicate with DataMiner, but a different connection type may still be specified in the Cube settings.
+- For older DataMiner versions, starting from DataMiner 10.3.2/10.3.0, we recommend that you manually enable gRPC for the client-server connection. To do so, edit the *ConnectionSettings.txt* file on each DataMiner Agent. For detailed information, refer to [ConnectionSettings.txt](xref:ConnectionSettings_txt).
 
 > [!IMPORTANT]
 > To use gRPC, your DMAs must use HTTPS connections. If this is not the case yet, make sure to [set up HTTPS](xref:Setting_up_HTTPS_on_a_DMA) first.
@@ -58,11 +61,15 @@ To manually enable gRPC for the client-server connection, edit the *ConnectionSe
 
 #### gRPC
 
-From DataMiner 10.5.10/10.6.0 onwards<!-- RN 43506 -->, gRPC is used by default for communication between DataMiner Agents, which means no further action is needed to secure this communication.
+By default, gRPC is used for communication between DataMiner Agents running recent DataMiner versions, which means no further action is needed to secure this communication.
 
-In earlier DataMiner versions or when manually configured, .NET Remoting is used instead. However, from DataMiner 10.3.2/10.3.0 onwards, we recommend enabling gRPC for the inter-DMA communication.
+In earlier versions, .NET Remoting may still be used. However, .NET Remoting is a legacy technology and is widely considered insecure, so we highly recommend that you ensure gRPC is used instead.
 
-To enable gRPC for the communication between DataMiner Agents in a cluster, add [redirects in DMS.xml](xref:DMS_xml#redirects-subtag) or, from **10.3.6/10.3.0 [CU3] onwards**, disable .NET Remoting completely in [MaintenanceSettings.xml](xref:Configuration_of_DataMiner_processes#disabling-net-remoting).
+The following behavior applies across the different DataMiner versions:
+
+- Starting from DataMiner 10.7.0/10.7.1<!-- RN 47004 -->, only gRPC can be used.
+- Starting from DataMiner 10.5.10/10.6.0<!-- RN 43506 -->, gRPC is used by default for communication between DataMiner Agents.
+- Starting from DataMiner 10.3.2/10.3.0, gRPC can be enabled manually for inter-DMA communication but .NET Remoting is still used by default. We highly recommend enabling gRPC by adding [redirects in DMS.xml](xref:DMS_xml#redirects-subtag) or, from **10.3.6/10.3.0 [CU3] onwards**, disabling .NET Remoting completely in [MaintenanceSettings.xml](xref:Configuration_of_DataMiner_processes#disabling-net-remoting).
 
 > [!NOTE]
 > Prior to DataMiner 10.5.10/10.6.0, the gRPC connection feature is still a beta feature, which means you may still encounter issues and the connection might still be less stable than with .NET Remoting.

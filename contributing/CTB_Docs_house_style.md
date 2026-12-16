@@ -37,7 +37,7 @@ This page describes general rules for DataMiner documentation, including spellin
 
 - When referring to a DataMiner Agent (also known as a DataMiner node), always capitalize "Agent". This differentiates DataMiner Agents from other types of agents, which are not capitalized.
 
-- When referring to a DataMiner System (i.e., one or more DataMiner Agents working together as a cohesive unit), always capitalize "System". Do not capitalize generic, unrelated uses of the word "system", such as "system tray" or "system requirements".
+- When referring to a DataMiner System (i.e., one or more DataMiner Agents working together as a cohesive unit), always capitalize "DataMiner System". Do not capitalize "system" when it is used on its own or when "system" has a different meaning.
 
 - When referring to a specific instance of an automation script, correlation rule, dashboard, low-code app, or user-defined API, do not use capitalization except where required by sentence context, for example, at the beginning of a sentence. Use the capitalized forms "Automation", "Correlation", "Dashboards", "Low-Code Apps", and "User-Defined APIs" when referring to the respective DataMiner module names, not to specific instances created with those modules.
 
@@ -55,6 +55,12 @@ This page describes general rules for DataMiner documentation, including spellin
 
 - When referring to a UI option that ends with an ellipsis (`...`), omit the ellipsis.
 
+- Image captions should not end in a period. For example:
+
+  ```md
+  ![Alt text of the image](~/dataminer/images/MyImage.png)<br>*Image caption describing the image*
+  ```
+
 ## Procedure formatting
 
 - Write procedures as numbered lists.
@@ -70,3 +76,7 @@ This page describes general rules for DataMiner documentation, including spellin
 - Put the result of a step in an indented paragraph below that step, and use future tense (e.g., "A new window will open" instead of "A new window opens").
 
 - If a step contains an image, indent it correctly so that list numbering does not restart.
+
+## DataMiner version notation
+
+- When mentioning DataMiner versions, mention both Main Release version(s) and Feature Release version when applicable, starting with the lowest number (e.g. "DataMiner 10.7.0/10.7.1", "DataMiner 10.7.2/10.8.0", "DataMiner 10.5.0 [CU20]/10.6.0 [CU8]/10.6.11", etc.). Possible exceptions to this are when there is no corresponding Main or Feature Release version, when writing in a release notes document, or when mentioning the DataMiner version in an image caption.

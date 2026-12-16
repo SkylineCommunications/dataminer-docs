@@ -10,7 +10,120 @@ description: "New features in DataMiner General Main Release 10.7.0, including c
 
 ## Highlights
 
-*No highlights have been selected yet.*
+#### New upgrades flow [ID 46556] [ID 46961] [ID 47017] [ID 47251]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+A new, improved upgrade flow is now available. With this new flow, DataMiner Agents will remain **online as long as possible** during an upgrade, and rolling updates are possible.
+
+##### Enabling the new upgrades flow
+
+At present, the new upgrades flow is not yet enabled by default. To try it out, enable the *New upgrades* option when you run an upgrade using System Center or DataMiner Taskbar Utility.
+
+##### Upgrade phases
+
+The new upgrades flow splits DataMiner upgrades into different phases:
+
+- **Prerequisites**: DataMiner checks whether the Agents are ready for the upgrade.
+- **Orchestrator update**: The components that coordinate the upgrade are updated.
+- **Online update**: The parts of DataMiner that can be updated without stopping the Agent are updated.
+- **Offline update**: The parts of DataMiner that require the Agent to stop or restart are updated.
+
+The DataMiner Agents are only offline during the last phase of the upgrade, so this is the most important phase to take into account when planning your maintenance window.
+
+For a detailed overview of the upgrade phases, see [Upgrade phases](xref:Upgrade_phases).
+
+##### Partial upgrades
+
+If you upgrade via System Center using the new upgrades flow, you can choose to only upgrade specific Agents instead of the entire DataMiner System.
+
+If you do so, make sure no additional upgrade operation is started until this first upgrade has been fully completed. Partial upgrades are also only supported in specific cases. See [Partial and rolling update support](#partial-and-rolling-update-support).
+
+##### Parallel or rolling updates
+
+If you upgrade via System Center using the new upgrades flow, you can choose between the following update types to determine how the offline phase is run:
+
+- **Parallel**: All selected Agents go offline and are updated at the same time. This is the default behavior.
+
+- **Rolling**: The Agents are updated one at a time. The other Agents keep running while an Agent is being updated, and the next Agent only starts when the previous one has finished. DataMiner determines the order, and you cannot change it. Rolling updates are only possible for certain version transitions. See [Partial and rolling update support](#partial-and-rolling-update-support).
+
+  You can also [use a rolling update script](#using-a-rolling-update-script), for example to move elements away from an Agent before it goes offline and back afterwards.
+
+> [!NOTE]
+> A rolling update does not guarantee uninterrupted service. Availability depends on your system, the package, and whether you [use a rolling update script](#using-a-rolling-update-script) to move elements away from each Agent before it goes offline.
+
+##### Partial and rolling update support
+
+You can upgrade individual Agents only (a **partial** update) or take Agents offline one at a time (a **rolling** update) for certain version changes:
+
+- **Within the same release series**, both are possible. For example, you can go from one Cumulative Update (CU) to another in the same Main Release, or from one Feature Release to a newer one in the same Feature Release series.
+
+- **To a new Main Release, another release series, or a lower version**, partial and rolling updates are **not possible**. In that case, upgrade all Agents in the cluster at the same time.
+
+For more details, refer to [Partial and rolling update support](xref:New_upgrades_in_System_Center#partial-and-rolling-update-support).
+
+##### Using a rolling update script
+
+During a rolling update, you can have DataMiner run an automation script before and after each Agent goes offline. For example, you can use this script to swarm the elements away from an Agent before it is updated, and to swarm them back afterwards. This helps limit the impact of the upgrade on your monitoring.
+
+The script must be available in the DataMiner System, and it will only be run for full DataMiner upgrades that use rolling updates. DataMiner will run the script before each Agent goes offline, and after the last Agent has finished its update and has reconnected. The Agents are updated one at a time, in an order determined by DataMiner.
+
+By default, DataMiner will look for a script named `Upgrades - Inter-batch script` to use it as the rolling update script, but you can customize this script name. It must be a script with an entry point named `OnBatchedUpgradeStep` that accepts a `BatchedUpgradeStepInput` object. This object tells your script which Agents have already been updated, which Agent is next, and which Agents still have to be updated.
+
+For more details, refer to [Using a rolling update script](xref:Using_a_rolling_update_script).
+
+##### Limitations
+
+- The new upgrades flow is not available for DataMiner Systems that contain a [DataMiner Probe (DMP)](xref:Adding_a_DataMiner_Probe).
+- The new upgrades flow is only available via **System Center** and **DataMiner Taskbar Utility**, not in the Update Center in Cube. In System Center, it is not available if you use a [remote access URL](xref:Accessing_DMS_remotely_with_Cube).
+- Rolling and partial updates are only possible if you upgrade via **System Center**.
+
+#### Introducing DataMiner Intelligence [ID 46765] [ID 46817] [ID 47196]
+
+<!-- MR 10.7.0 - FR 10.7.1 -->
+
+DataMiner Intelligence brings conversational AI into DataMiner, helping teams explore operational data, find trusted insights and guidance, and carry out guided actions. It combines AI agents with DataMiner context and selectable capabilities to support different tasks and workflows.
+
+##### Meet the Assistant in your workflow
+
+- **In DataMiner**: Open the Assistant app from the DataMiner landing page to start a conversation or return to an earlier session. Choose a native or specialized agent, select an available AI model and reasoning level, or dictate a question with speech-to-text. Suggested prompts help you get started with native agents, and the chat shows the tools being used as it works. See [Assistant app](xref:Intelligence_Assistant_app) and [Agents](xref:Intelligence_Agents).
+
+- **In Microsoft Teams or Microsoft Copilot**: Chat with agents available on your DataMiner System without opening the DataMiner web interface. Sign in with your linked DataMiner account, select the organization and system you want to use, and ask questions about DataMiner or request live system information. You can change agents in natural language, configure the model, and follow links in responses to the relevant monitoring page. See [DataMiner Assistant for Microsoft 365](xref:Intelligence_Assistant_M365).
+
+- **In dashboards and low-code apps**: Add an Assistant chat component so you can ask questions without leaving your workflow. Depending on the configuration, select an agent and model, choose a response style, or use voice input. An app event can also start a conversation with a fixed prompt or a dynamic value, such as text entered in another component or a URL parameter. See [Assistant chat component](xref:DashboardAssistantChat).
+
+##### Explore system information and guidance
+
+The built-in [DataMiner Insights agent](xref:Intelligence_InsightsAgent) helps you understand and investigate operational data. It can summarize information and surface comparisons, trends, and patterns across alarms, elements, parameters, services, views, service-level agreements, connectivity, and anomalies. The available data depends on the configured sources, system setup, and your user permissions. DataMiner Insights is read-only and does not change the DataMiner System.
+
+The built-in [DataMiner Docs agent](xref:Intelligence_DocumentationAgent) searches the official DataMiner documentation to answer product questions and help you find feature, configuration, and troubleshooting guidance.
+
+##### Tailor agents for your workflows
+
+You can create [specialized agents](xref:Intelligence_Specialized_Agents) for an operational domain or workflow, with tailored instructions and a chosen set of capabilities. Reusable [skills](xref:Intelligence_Skills) provide domain knowledge and step-by-step procedures. [Data tools](xref:Intelligence_DataTools) give agents access to selected information sources; custom tools can expose supported Object Manager data or registered GQI data sources.
+
+When a workflow needs to do more than retrieve information, [script tools](xref:Intelligence_ScriptTools) let a specialized agent run selected DataMiner automation scripts, for example to start maintenance or apply a configuration. A tool can be configured to request user confirmation before it runs. DataMiner permissions continue to govern access and actions.
+
+##### Availability
+
+DataMiner Intelligence is available when the following requirements are met:
+
+- Your DataMiner System is [connected to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud).
+
+- The *DataMiner Intelligence* system setting is enabled via the web apps user menu. To use specialized agents, the *Specialized agents* setting must also be enabled in the system settings of the Assistant app. (See [Web apps: System-wide DataMiner Intelligence setting [ID 47084]](xref:Web_apps_Feature_Release_10.7.1#web-apps-system-wide-dataminer-intelligence-setting-id-47084).)
+
+> [!TIP]
+> For more details, see [Getting started with DataMiner Intelligence](xref:Intelligence_Getting_Started) and the [FAQ](xref:Intelligence_FAQ).
+
+#### User permissions
+
+The following new user permissions control access to DataMiner Intelligence features:
+
+- *General > DataMiner Intelligence > Access*: Grants access to DataMiner Intelligence features.
+- *General > DataMiner Intelligence > Assistant app*: Grants access to the Assistant app, if the *Access* permission mentioned above is also granted.
+
+> [!NOTE]
+> The first time a system is upgraded to DataMiner 10.7.0/10.7.1 or later, DataMiner will automatically grant these new permissions to all existing groups with the *Admin Tools* permission.
 
 ## New features
 
@@ -546,15 +659,6 @@ If you do not set this property, `Default` is used, preserving the existing tabl
 > [!NOTE]
 > Support for the `Grid` layout in the DataMiner web apps will be introduced separately.
 
-#### Security: New 'Intelligence Usage' user permission [ID 46765]
-
-<!-- MR 10.7.0 - FR 10.7.1 -->
-
-A new *Intelligence Usage* user permission has now been added. This permission will grant users access to all features related to DataMiner Intelligence.
-
-> [!NOTE]
-> The first time a system is upgraded to DataMiner version 10.7.0/10.7.1 or above, DataMiner will automatically grant this new permission to all existing groups with the *Admin Tools* permission.
-
 ### New BPA test: DataMiner Agent Versions [ID 46808]
 
 <!-- MR 10.7.0 - FR 10.6.12 -->
@@ -563,13 +667,28 @@ A new BPA test, *DataMiner Agent Versions*, now runs daily to check whether all 
 
 The test fails if it detects different versions. If the information required for the check is missing or incomplete, the result is inconclusive. In both cases, the output includes details.
 
-#### Security: New 'Intelligence App' user permission [ID 46817]
+#### User-Defined APIs: Triggering APIs in user context [ID 47268]
 
-<!-- MR 10.7.0 - FR 10.7.1 -->
+<!-- MR 10.7.0 - FR 10.7.2 -->
 
-A new *Intelligence App* user permission has now been added. This permission will grant users access to the Intelligence app.
+User-defined APIs can now be triggered in the context of an authenticated DataMiner user, in addition to the existing API-token context.
 
-> [!NOTE]
->
-> - This permission is independent of the *Intelligence Usage* permission, which grants users access to all features related to DataMiner Intelligence.
-> - The first time a system is upgraded to DataMiner version 10.7.0/10.7.1 or above, DataMiner will automatically grant this new permission to all existing groups with the *Admin Tools* permission.
+##### Configuration and authorization
+
+API definitions can specify which DataMiner security groups are allowed to trigger the API in user context. A user must belong to at least one allowed group. An empty or missing list does not grant group-based access.
+
+You can also trigger an API from the SLNetClientTest tool or by sending a `TriggerUserDefinableApiRequestMessage` without a token secret. The API will run in the context of the user sending the request, provided that user has access. An administrator connection can trigger any API.
+
+##### Automation script execution
+
+The linked automation script runs using the user's connection, so the user's DataMiner permissions apply. This supports both scripts with an `OnApiTrigger` entry point and script actions without an entry point.
+
+For scripts with an `OnApiTrigger` entry point, the token ID in the trigger context is empty. If a script returns HTTP 401 in user context, the response is treated as invalid Automation output instead of being returned to the API caller.
+
+##### Rate limiting and compatibility
+
+User-context requests do not require an API token and are not subject to token rate limiting. The general API Gateway limit still applies.
+
+User-context triggers are handled only by the local DataMiner Agent, rather than being load-balanced across the cluster.
+
+Existing API-token triggering, token authorization, and token rate limiting remain unchanged. When no user-context connection is supplied, the existing token-based flow is used.

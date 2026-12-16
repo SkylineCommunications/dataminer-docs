@@ -1,5 +1,6 @@
 ---
 uid: DisComparerToolWindow
+description: "Compare two protocol files in the DIS Comparer, select a previous connector release, and review changes and validation results in Visual Studio."
 ---
 
 # DIS Comparer

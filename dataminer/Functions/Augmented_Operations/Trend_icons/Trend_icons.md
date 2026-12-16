@@ -1,5 +1,6 @@
 ---
 uid: Trend_icons
+description: "Learn how to interpret DataMiner trend icons to understand numeric parameter behavior and configure the feature in System Center."
 ---
 
 # Trend icons

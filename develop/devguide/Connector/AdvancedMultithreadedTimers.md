@@ -7,7 +7,12 @@ description: "Use multithreaded timers to process table rows periodically with a
 
 A multithreaded timer can be used to iterate over a table and process the rows of that table in a multithreaded fashion, making sure that each row in the table is processed in a specified interval.
 
-DataMiner currently allows the use of multithreaded timers to perform multithreaded SNMP, serial (including SSH) or HTTP requests. Optionally, a ping can be executed before the actual request is performed. Alternatively, a multithreaded timer can also be used to just execute logic defined in a QAction using multithreading.
+Multithreaded timers can poll rows in parallel using SNMP or HTTP. This lets a request for one row start while another row is still waiting for a response. A timer can optionally ping the device before sending a request. It can also run QAction logic in parallel.
+
+> [!IMPORTANT]
+> Do not poll TCP or SSH via a multithreaded timer. The `qactionBefore` QActions can run in parallel, but requests run one at a time, even when they target different devices. A slow or unresponsive device can delay polling for other rows, and adding worker threads does not remove this bottleneck. <!-- DCP 309682 -->
+>
+> To poll serial TCP or SSH devices in parallel, perform the network requests directly in a QAction instead.
 
 > [!NOTE]
 > Thread synchronization is needed in the QAction when the same items are set or calls to other processes are executed.
@@ -161,7 +166,10 @@ The QAction that constructs the request object then has an entry point method th
 ```csharp
 public class QAction
 {
-  public static object[] Run(SLProtocolExt protocol){ ... }
+    public static object[] Run(SLProtocolExt protocol)
+    {
+        // ...
+    }
 }
 ```
 

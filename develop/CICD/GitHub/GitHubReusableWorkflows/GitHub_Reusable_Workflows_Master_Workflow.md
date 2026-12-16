@@ -89,7 +89,7 @@ jobs:
 | `runs-on` | No | string | `ubuntu-latest` | The runner environment for the CI job. See [GitHub runner images](https://github.com/actions/runner-images/). |
 | `debug` | No | boolean | `false` | Enables debug output for the DataMiner SDK. |
 | `override-catalog-identifiers` | No | string | | One or more lines mapping a manifest path to a Catalog identifier. See [Catalog identifier override](#catalog-identifier-override). |
-| `nuget-push-source` | No | string | | The NuGet push destination URL. Defaults to the GitHub Packages registry of the repository owner. To push to nuget.org, use `https://api.nuget.org/v3/index.json`. |
+| `nuget-push-source` | No | string | | The NuGet push destination URL. Defaults to the GitHub Packages registry of the repository owner. To push to nuget.org, use `https://api.nuget.org/v3/index.json`. For Azure Artifacts, see [Push NuGet packages](#push-nuget-packages). |
 | `oidc-client-id` | No | string | | Azure OIDC client ID. Only needed for organizations other than SkylineCommunications. |
 | `oidc-tenant-id` | No | string | | Azure OIDC tenant ID. Only needed for organizations other than SkylineCommunications. |
 | `oidc-subscription-id` | No | string | | Azure OIDC subscription ID. Only needed for organizations other than SkylineCommunications. |
@@ -113,7 +113,7 @@ PackageB.Install/CatalogInformation/manifest.yml=22222222-2222-2222-2222-2222222
 | `DATAMINER_TOKEN` | No | The API key generated in the [dataminer.services Admin app](https://admin.dataminer.services/). Required when publishing to the Catalog on a release tag. |
 | `AZURE_TOKEN` | No | An Azure token. Only needed in specific scenarios outside the *SkylineCommunications* organization. |
 | `OVERRIDE_CATALOG_DOWNLOAD_TOKEN` | No | Overrides the `DATAMINER_TOKEN` specifically for downloading Catalog items during the build. |
-| `NUGET_API_KEY` | No | The API key for pushing NuGet packages to the configured `nuget-push-source`. If not provided and OIDC is available, the workflow uses the OIDC token. |
+| `NUGET_API_KEY` | For Azure Artifacts | For Azure Artifacts, pass an Azure DevOps personal access token (PAT) that can publish to the feed. For other destinations, this secret is the push API key. If you omit it, the workflow uses the configured Key Vault key when OIDC is enabled or `GITHUB_TOKEN` otherwise. |
 
 ## Jobs
 
@@ -157,6 +157,29 @@ This job only runs during a release cycle (tag). It pushes the signed NuGet pack
 - **Default**: The [GitHub Packages registry](https://github.com/features/packages) of the repository owner.
 - **Custom**: The URL specified in the `nuget-push-source` input (e.g., `https://api.nuget.org/v3/index.json` for nuget.org).
 
+To publish to an Azure Artifacts feed:
+
+1. Set `nuget-push-source` to the `https://pkgs.dev.azure.com/` URL shown under *Connect to feed* > *dotnet*.
+
+   For a project-scoped feed, the URL includes the project name. For an organization-scoped feed, it does not.
+
+1. Create a PAT in the organization that hosts the feed. Select the *Packaging (Read & write)* scope.
+
+   The token owner must have the *Feed Publisher (Contributor)* role or higher on the feed.
+
+1. Pass the PAT to the workflow as `NUGET_API_KEY`.
+
+   For example, if you store it in a repository secret named `AZURE_ARTIFACTS_PUBLISH_PAT`, use this mapping:
+
+   ```yml
+   with:
+     nuget-push-source: https://pkgs.dev.azure.com/example/project/_packaging/feed/nuget/v3/index.json
+   secrets:
+     NUGET_API_KEY: ${{ secrets.AZURE_ARTIFACTS_PUBLISH_PAT }}
+   ```
+
+The workflow uses the PAT to authenticate to the feed before uploading. You do not need to add a NuGet configuration file to your repository. For Azure Artifacts, there is no fallback to a Key Vault key or `GITHUB_TOKEN`.
+
 ### Upload to Catalog
 
 This job only runs during a release cycle (tag) and when DataMiner packages (`.dmapp`/`.dmtest`) were produced by the CI job. It includes the following actions:
@@ -167,6 +190,14 @@ This job only runs during a release cycle (tag) and when DataMiner packages (`.d
 1. Publishing the packages to the [DataMiner Catalog](https://catalog.dataminer.services/).
 
 For repositories in the *SkylineCommunications* or *SkylineCommunicationsCore* organization with OIDC enabled, the job then notifies DataMiner Dependabot about each published Catalog item. It reads the IDs from `manifest.yml` inside the restored `*.CatalogInformation.zip` package artifacts, including any `override-catalog-identifiers` mappings already applied during packaging. The workflow retrieves the webhook signing secret from the Skyline-managed Azure Key Vault, so you do not need to configure additional repository secrets. Repeated deliveries from the same workflow run are deduplicated. Notification failures appear as warnings in the workflow summary and do not fail a successful publication. Repositories outside these organizations do not send these notifications.
+
+## Preserving already-signed assemblies
+
+When OIDC-enabled Windows packaging builds WiX installers or DataMiner packages, it checks DLL and EXE build outputs before signing. Files with a valid embedded Authenticode signature from any signer trusted by Windows, including third-party publishers, are preserved unchanged. You do not need to configure an additional input.
+
+Unsigned outputs are still signed once per unique file content, with the signed bytes copied back over identical duplicates. Catalog-only signatures do not qualify for skipping. Invalid signatures and verification errors stop the step instead of silently bypassing signing. The signing action reports preserved files through its `files-skipped` output and logs.
+
+This reduces redundant Azure Key Vault requests but does not coordinate rate limits across workflow runs. MSI signing, NuGet package signing (including recursive signing inside packages), and DataMiner package signing are unchanged.
 
 ## CI job details
 
@@ -184,6 +215,8 @@ Before proceeding with the build, the workflow validates several things:
 - Whether `DATAMINER_TOKEN` is available when a release tag triggers the workflow and DataMiner packages need to be published.
 
 ### Build
+
+Project discovery, CI builds and unit tests, and Windows and Ubuntu packaging install the SDK requested by `sdk.version` in the checkout's root `global.json` without changing that pin. If no version is specified, each job installs and pins stable .NET 10 with roll-forward disabled. This does not change project target frameworks.
 
 The job compiles the Visual Studio solution after restoring all NuGet packages. The version is determined as follows:
 

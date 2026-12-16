@@ -1,5 +1,6 @@
 ---
 uid: Proactive_Cap_Detection_Tutorial
+description: "Follow this tutorial to learn how to use DataMiner proactive cap detection, identify potential threshold breaches, and configure proactive alarms."
 ---
 
 # Staying ahead of issues with proactive cap detection

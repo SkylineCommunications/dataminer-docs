@@ -23,7 +23,7 @@ From **within an application**:
 
 Once you are in edit mode, you can [customize the app](xref:LowCodeApps_Layout#customizing-the-icon-and-color-of-an-app), or edit the [pages](xref:LowCodeApps_page_config), [panels](xref:LowCodeApps_panel_config), [header bar](xref:LowCodeApps_header_config), [events](xref:LowCodeApps_event_config), or [security](xref:LowCodeApps_security_config) as needed.
 
-When the app is ready, click the ![Publish](~/dataminer/images/AppPublishIcon.png) icon in the header bar to save your changes and publish it.
+When the app is ready, click the *Publish app* icon in the upper-right corner of the header bar to save your changes and publish it.
 
 If any users have the app open when an update is published, they will see the updated version as soon as they refresh the webpage. Until then, they will be able to keep using the previous version. Only in case changes have been made to server-side objects such as automation scripts or GQI data sources that an app makes use of, will this cause a problem for an older version of the app that remains open, as the app will no longer be able to use the server object it expects.
 

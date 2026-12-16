@@ -1,5 +1,6 @@
 ---
 uid: Pattern_Matching_Trend_Tutorial
+description: "Follow this tutorial to learn how to create trend patterns in DataMiner Cube, apply them across elements and table rows, and view pattern events."
 ---
 
 # Working with trend patterns in DataMiner Cube
