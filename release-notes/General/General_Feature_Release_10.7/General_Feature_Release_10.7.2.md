@@ -256,6 +256,16 @@ User-context requests are not subject to token rate limiting. The general API Ga
 
 The *VerifyNatsCluster* upgrade prerequisite check will now report more specific error messages instead of the generic "One or more errors occurred" message. This makes it easier to identify issues such as BrokerGateway not running on a local or remote DataMiner Agent.
 
+#### Automation: Script Runner timeout now follows Engine.Timeout [ID 47280]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+Automation scripts running on a dedicated Script Runner are no longer limited by a hardcoded 12-hour timeout. SLManagedAutomation now tracks the effective `Engine.Timeout` reported by the Script Runner when the engine is created, when `Engine.Timeout` is changed, and when `Engine.KeepAlive` is called.
+
+SLManagedAutomation will wait until the script timeout, measured from the most recent keep-alive, has expired, plus one minute. This allows the Script Runner to time out the script first. If the host wait expires, the execution will fail with the usual `ScriptTimeoutException` (`SL_TIMEOUT`), but the Script Runner process will remain available for reuse.
+
+This allows long-running scripts, such as database migrations, to run for more than 12 hours when configured accordingly.
+
 #### DataMiner upgrade: Service startup checks after module installation [ID 47281]
 
 <!-- MR 10.7.0 - FR 10.7.2 -->
