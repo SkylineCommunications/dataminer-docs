@@ -14,7 +14,7 @@ This topology can for example be used in case your workload fits one node, you a
 
 A small production system can use this topology if its availability requirements permit it.
 
-The data sources can be public APIs, private equipment, or a combination. A DaaS DMS can reach private sources through a [site-to-site VPN](xref:Connecting_to_private_data_sources#site-to-site-vpn) or [DataMiner Edge](xref:DataMiner_Edge). A self-managed DMS can use direct local access, routed network access, or DataMiner Edge to reach remote sites.
+The data sources can be public APIs, private equipment, or a combination. A DaaS DMS can reach private sources through  [DataMiner Edge](xref:DataMiner_Edge), a [site-to-site VPN](xref:Connecting_to_private_data_sources#site-to-site-vpn), or [Azure VNet peering](xref:Connecting_to_private_data_sources#azure-vnet-peering). A self-managed DMS can use direct local access, routed network access, or DataMiner Edge to reach remote sites.
 
 ## Common use cases
 
@@ -30,20 +30,20 @@ The one-box footprint is a deployment choice, not a sizing guarantee. Size the w
 
 Three variations are possible:
 
-- [**A single DaaS node**](#daas-node): Skyline operates the compute infrastructure and storage. STaaS is the only storage option for DaaS. You configure the system and provide a supported path to your data sources.
-- [**A Self-managed DMA with STaaS**](#self-managed-one-box-dms-with-staas): You operate one Windows compute machine and Skyline operates storage. This is suitable if you already have a server platform or need to run the DMS locally. Outbound HTTPS to STaaS is required.
-- [**Self-managed DMA with local WSL databases**](#self-managed-one-box-dms-with-local-wsl-databases): Cassandra and OpenSearch run locally on Linux through Windows Subsystem for Linux. This reduces the number of machines, not the combined resource requirements or maintenance responsibilities. The local-storage setup is intended for small test, development, and staging environments, not normal production use.
+- [**A single DaaS node**](#daas-node): Skyline operates the compute infrastructure and storage. You configure the system and provide a supported path to your data sources.
+- [**A self-managed DMA with STaaS**](#self-managed-one-box-dms-with-staas): You operate one Windows compute machine and Skyline operates storage. This is suitable if you already have a server platform or need to run the DMS locally. Outbound HTTPS to STaaS is required.
+- [**A self-managed DMA with local WSL databases**](#self-managed-one-box-dms-with-local-wsl-databases): Cassandra and OpenSearch run locally on Linux through Windows Subsystem for Linux. This reduces the number of machines, not the combined resource requirements or maintenance responsibilities. This local-storage setup is intended for small test, development, and staging environments, not normal production use.
 
 > [!TIP]
 > For detailed requirements and architecture information, refer to [DataMiner Compute Requirements](xref:DataMiner_Compute_Requirements) and [Single DMA storage setups](xref:Dedicated_clustered_storage#single-dma-setups), respectively.
 
 ### DaaS node
 
-The DMS consists of only one DaaS node. A DaaS system always uses STaaS, which is hosted in the same dataminer.services cloud environment for low-latency storage access. Private equipment can be reached through [Edge](xref:DataMiner_Edge) or a site-to-site VPN; equipment does not need to be publicly accessible.
+The DMS consists of only one DaaS node. A DaaS system always uses STaaS, which is hosted in the same dataminer.services cloud environment for low-latency storage access. Private equipment can be reached through [DataMiner Edge](xref:DataMiner_Edge), a [site-to-site VPN](xref:Connecting_to_private_data_sources#site-to-site-vpn), or [Azure VNet peering](xref:Connecting_to_private_data_sources#azure-vnet-peering); equipment does not need to be publicly accessible.
 
 ![Diagram of a cloud environment hosting one DaaS DMA and STaaS system data storage with low-latency access. A private site network containing an Edge Gateway connects to the cloud through an Edge tunnel, and the Edge Gateway connects to private equipment over a local network. The cloud also connects to public APIs and cloud services using HTTPS and API calls](~/dataminer/images/One-box_system_DaaS_node.png)
 
-The example above uses an Edge Gateway for visual clarity. A site-to-site VPN is another option for DaaS. An Edge Node can instead run compatible integrations locally (for details, refer to the [distributed topology](xref:Architecture_distributed_sites#architecture-variants)).
+The example above uses the Edge Gateway option. Another alternative is to have an Edge Node run compatible integrations locally (for details, refer to the [distributed topology](xref:Architecture_distributed_sites#architecture-variants)).
 
 ### Self-managed one-box DMS with STaaS
 
@@ -51,7 +51,7 @@ The DMA is in your own network and uses STaaS in the cloud. This example uses an
 
 ![Diagram of your site network with one Windows machine running a DMS that contains a single DMA. The DMA connects to STaaS managed cloud storage over HTTPS, directly or via a proxy, to public APIs and cloud services using HTTPS and API calls, and to equipment in the same network over a local network or local interface. An Edge tunnel links the DMA to an Edge Gateway in a remote site network, which connects to remote equipment over a local network](~/dataminer/images/Self-managed_one-box_DMS_with_STaaS.png)
 
-STaaS keeps the local footprint to one DMA, without local database servers.
+STaaS keeps the local footprint limited to one DMA, without local database servers.
 
 ### Self-managed one-box DMS with local WSL databases
 
