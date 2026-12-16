@@ -1,5 +1,6 @@
 ---
 uid: How_can_I_execute_an_Automation_Script_on_an_element_in_timeout
+description: "Learn how to execute an automation script on an element in timeout via the DataMiner Cube General option or a skipElementChecks=true comment."
 ---
 
 # How can I execute an automation script on an element in timeout?

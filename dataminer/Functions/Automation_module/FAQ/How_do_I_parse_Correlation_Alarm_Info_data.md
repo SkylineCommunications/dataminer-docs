@@ -1,5 +1,6 @@
 ---
 uid: How_do_I_parse_Correlation_Alarm_Info_data
+description: "Learn how to parse Correlation Alarm Info data in C# using GetScriptParam(65006) to extract pipe-separated alarm fields, properties, and AlarmTreeID."
 ---
 
 # How do I parse Correlation Alarm Info data?

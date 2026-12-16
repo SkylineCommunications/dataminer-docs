@@ -1,5 +1,6 @@
 ---
 uid: How_do_I_retrieve_the_current_value_of_a_script_parameter
+description: "Learn how to retrieve the current value of a script parameter in C# using engine.GetScriptParam by parameter name or ID, with code examples."
 ---
 
 # How do I retrieve the current value of a script parameter?
