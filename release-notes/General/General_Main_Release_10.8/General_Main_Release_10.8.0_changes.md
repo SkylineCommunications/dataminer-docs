@@ -120,6 +120,14 @@ If the option is omitted or set to `true`, handling remains enabled.
 
 The Agent will still handle requests sent through its local UserDefinableApiEndpoint in authenticated user context, as well as requests sent directly to it using `TriggerUserDefinableApiRequestMessage`.
 
+#### DataMiner Installer: Updated .NET prerequisites [ID 47433]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+The DataMiner installer will now install the latest available .NET 10 Desktop Runtime and ASP.NET Core Hosting Bundle instead of fixed patch versions.
+
+The ASP.NET Core Hosting Bundle 8 prerequisite will no longer be installed.
+
 ### Fixes
 
 #### SLNet: CCA initialization alarm could remain active after a successful retry [ID 47046]

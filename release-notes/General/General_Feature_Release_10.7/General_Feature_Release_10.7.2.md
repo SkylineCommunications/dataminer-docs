@@ -334,6 +334,14 @@ From CloudGateway 4.5.0 onwards, the DataMiner Assistant for Microsoft 365 suppo
 
 A warning is shown when using an older version of CloudGateway.
 
+#### DataMiner Installer: Updated .NET prerequisites [ID 47433]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+The DataMiner installer will now install the latest available .NET 10 Desktop Runtime and ASP.NET Core Hosting Bundle instead of fixed patch versions.
+
+The ASP.NET Core Hosting Bundle 8 prerequisite will no longer be installed.
+
 ### Fixes
 
 #### BrokerGateway: Applying a manual configuration could time out [ID 46939]
