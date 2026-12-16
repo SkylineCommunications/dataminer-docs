@@ -1,5 +1,6 @@
 ---
 uid: Compiling_a_CSharp_code_block_as_a_library
+description: "Learn how to compile a C# code block as a library in DataMiner Automation, import it via Script references, and reuse it in Visual Studio solutions."
 ---
 
 # Compiling a C# code block as a library

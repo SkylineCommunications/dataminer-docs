@@ -1,5 +1,6 @@
 ---
 uid: Debugging_CSharp_scripts
+description: "Learn how to debug C# automation scripts by enabling Compile in DEBUG mode to generate .pdb files, use #if DEBUG, and attach to SLAutomation."
 ---
 
 # Debugging CSharp scripts

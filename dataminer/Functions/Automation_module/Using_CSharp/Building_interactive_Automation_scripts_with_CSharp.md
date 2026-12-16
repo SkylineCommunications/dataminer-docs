@@ -3,7 +3,7 @@ uid: Building_interactive_Automation_scripts_with_CSharp
 description: "Learn how to build interactive automation scripts with C#, including dialog boxes for displaying or requesting information and grid layouts for web apps."
 ---
 
-# Building interactive automation scripts with C#
+# Building interactive automation scripts with CSharp
 
 In an automation script, you can define custom-made dialog boxes in C# code blocks. When the script is run, those dialog boxes can then either ask the user to provide input or display some status information or error message.
 
