@@ -400,3 +400,11 @@ The *Back* button will now return directly to the dashboard.
 Dashboard PDF exports that took more than 30 seconds to finish could time out.
 
 The Web DcM now allows 60 seconds instead of 30 for exports to complete, giving slower reports more time to finish.
+
+#### DataMiner Assistant: Datetime tool parameter examples were stored as epoch milliseconds [ID 47412]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Datetime examples configured for data tool input parameters were stored as epoch milliseconds instead of ISO 8601 UTC values.
+
+These examples will now be stored as ISO 8601 dates in UTC. When you open a tool containing an existing epoch example, DataMiner Assistant will automatically convert it.
