@@ -1,5 +1,6 @@
 ---
 uid: Trend_prediction
+description: "Learn how to use DataMiner trend prediction to forecast parameter values, select prediction types, and spot potential alarm threshold breaches."
 ---
 
 # Trend prediction
