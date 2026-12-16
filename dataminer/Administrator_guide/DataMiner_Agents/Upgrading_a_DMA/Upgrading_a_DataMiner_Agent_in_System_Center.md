@@ -15,7 +15,11 @@ There are two ways to upgrade DataMiner Agents in System Center:
 
 - The [new upgrades flow](xref:New_upgrades_in_System_Center) is available alongside the classic upgrade flow from DataMiner 10.7.0/10.7.1 onwards<!--RN 46980 + 74250-->. It is not available if you connect via a [remote access URL](xref:Accessing_DMS_remotely_with_Cube) or if your system contains a [DataMiner Probe](xref:Adding_a_DataMiner_Probe).
 
-For information on what happens during an upgrade, see [Upgrade phases](xref:Upgrade_phases). If an upgrade fails or does not progress, see [Troubleshooting – New upgrades](xref:Troubleshooting_New_upgrades).
+> [!TIP]
+>
+> - To find out which flow to choose, see [When to choose the new upgrades flow](xref:Upgrading_a_DataMiner_Agent#when-to-choose-the-new-upgrades-flow).
+> - For details about the phases of the new flow, see [Upgrade phases](xref:Upgrade_phases)
+> - For troubleshooting information for the new flow, refer to [Troubleshooting – New upgrades](xref:Troubleshooting_New_upgrades).
 
 ## Monitoring the upgrade
 

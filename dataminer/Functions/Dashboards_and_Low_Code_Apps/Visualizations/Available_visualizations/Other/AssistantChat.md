@@ -13,7 +13,7 @@ The assistant chat component lets you use **DataMiner Assistant to chat with [Da
 ![Assistant chat component displayed in a DataMiner low-code app](~/dataminer/images/AssistantChat.png)<br>*Assistant chat component in DataMiner Web 10.7.1.*
 
 > [!NOTE]
-> To use the assistant chat component, you need to have the necessary user permissions and your system must meet the requirements for DataMiner Intelligence. See [Getting started with DataMiner Intelligence](xref:Intelligence_Getting_Started#requirements).
+> To use the assistant chat component, the system-wide [*DataMiner Intelligence* setting](xref:Accessing_the_web_apps#system-settings) must be enabled. You also need the necessary user permissions, and your system must meet the other requirements for DataMiner Intelligence. See [Getting started with DataMiner Intelligence](xref:Intelligence_Getting_Started#requirements).
 
 ## Interacting with the assistant chat component
 

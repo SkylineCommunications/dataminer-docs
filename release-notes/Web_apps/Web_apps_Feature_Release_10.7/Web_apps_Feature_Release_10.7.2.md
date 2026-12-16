@@ -195,6 +195,26 @@ Before closing an established channel, the wrapper now sends `{ network: { type:
 
 In the Assistant sidebar, the *Recents* label has been renamed to *Recent*.
 
+#### Web apps: Improved header bar styling [ID 47360]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+The header bar in the Dashboards app, Monitoring app, and low-code apps has been refined:
+
+- Background and font colors are now based on the app's theme color, so header bar components blend in better and foreground elements have more contrast.
+- The connection status icon is now positioned closer to the lower-right corner of the user icon.
+
+#### DataMiner apps: User and app scopes for stored settings [ID 47378]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Custom DataMiner apps now store settings for the signed-in user and current app by default. Apps can also choose to share settings across apps, users, or both.
+
+All storage scopes are limited to the same browser profile and DataMiner site.
+
+> [!NOTE]
+> Existing app-only settings are not migrated.
+
 ### Fixes
 
 #### Web API: Error logged when reading settings for apps saved in an older format [ID 47193]
@@ -231,6 +251,16 @@ From now on, when the published and draft versions point to the same folder, tha
 During a DataMiner upgrade, the web backup tool could incorrectly log "Version folder not found" warnings for uploaded DataMiner apps.
 
 The web backup tool will now skip uploaded DataMiner apps instead of logging these unnecessary warnings. Low-code apps will still be backed up as before.
+
+#### DataMiner Assistant: Incorrect back navigation after canceling a discard confirmation [ID 47233]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+In the DataMiner Assistant editors for agents, tools, and skills, canceling the discard confirmation after clicking the browser's back button could incorrectly change the browser history. The next click of the back button could then navigate to the wrong page.
+
+Repeated clicks of the back button could also open multiple discard confirmations and move back several pages.
+
+Canceling the confirmation will now leave the browser history unchanged. Repeated clicks will show only one confirmation, and discarding the changes will navigate back only one page.
 
 #### Low-Code Apps: Unwanted border below the header bar [ID 47238]
 
@@ -302,6 +332,23 @@ When you switched agents in the Assistant chat, the previous agent's example que
 
 The selected agent's name and example questions will now appear immediately, even on a slow connection. Sending messages and clicking example questions will be disabled until the models and reasoning levels have finished loading.
 
+#### DataMiner Assistant: Incorrect column type validation for DOM and ad hoc tools [ID 47328]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+DOM data-source tools could incorrectly reject the native `long`, `ResourceId`, `reservationInstanceId`, and `serviceDefinitionId` column types. Schema 2.0 now accepts these types when creating, updating, loading, importing, or synchronizing definitions with the live DOM schema, while preserving existing column metadata.
+
+Schema 2.0 now validates DOM and ad hoc data-source definitions against their respective supported GQI column types:
+
+- The unsupported column type names `int32`, `int64`, `number`, `date`, and `dropdown` are rejected rather than converted.
+- Ad hoc columns also reject DOM-only types.
+
+Schemas 1.0, 1.1, and 1.2 retain their original shared list of allowed column types. Files without a schema version still default to schema 1.0. DOM definitions using the newly supported types must explicitly declare `schema-version: '2.0'`.
+
+When loading or importing legacy definitions, Assistant first validates them against their declared schema, then validates them against schema 2.0 after migration. Type aliases are not converted, and source files are not rewritten. Definitions using column types unsupported by schema 2.0 must be corrected to match the live source.
+
+Argument behavior is unchanged, and custom DOM input parameters remain unsupported.
+
 #### DataMiner Assistant: Loading error when creating a data tool [ID 47338]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
@@ -325,3 +372,19 @@ The overview will now reflect the updated details without requiring you to remov
 After you signed in to DataMiner, custom web apps hosted under `/public` (such as PTP Monitor) could repeatedly redirect you to the sign-in page instead of opening.
 
 These apps will now open correctly after sign-in, without repeated redirects.
+
+#### DataMiner apps: Browser Back reopened the authorization screen [ID 47389]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+When you opened a DataMiner app (e.g., the Monitoring app, the Assistant app, a low-code app, etc.) from a dashboard and granted access, clicking the browser's *Back* button could reopen the authorization screen instead of returning to the dashboard.
+
+The *Back* button will now return directly to the dashboard.
+
+#### Web DcM: Dashboard PDF exports could time out [ID 47396]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Dashboard PDF exports that took more than 30 seconds to finish could time out.
+
+The Web DcM now allows 60 seconds instead of 30 for exports to complete, giving slower reports more time to finish.

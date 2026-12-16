@@ -5,6 +5,9 @@ description: "Use the natural language to GQI capability in DataMiner Intelligen
 
 # Natural language to GQI
 
+> [!IMPORTANT]
+> Natural language to GQI is an experimental feature. It is not yet fully released, and its behavior may change in future versions.
+
 Natural language to GQI is a [DataMiner Intelligence](xref:DataMiner_Intelligence) capability that uses a large language model (LLM) to turn plain-language requests into ready-to-execute GQI queries. The [DataMiner Assistant module](xref:DataMinerCoreModules#assistant) powers this capability.
 
 You can use this feature when [configuring queries in dashboards or low-code apps](xref:Generating_a_GQI_query_with_natural_language).
@@ -21,7 +24,7 @@ The result will be a GQI query that you can use to fetch the requested data.
 ## Requirements
 
 - Your DataMiner System must run DataMiner 10.7.0/10.7.1 or later.
-- The system-wide *DataMiner Intelligence* web apps setting must be enabled.
+- The system-wide [*DataMiner Intelligence* web apps setting](xref:Accessing_the_web_apps#system-settings) must be enabled.
 - You must have the [General > DataMiner Intelligence > Access](xref:DataMiner_user_permissions#general--dataminer-intelligence--access) user permission.
 - The feature must be [enabled in the app settings](#enabling-this-feature).
 

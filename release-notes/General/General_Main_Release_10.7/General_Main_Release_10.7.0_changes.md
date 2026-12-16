@@ -12,6 +12,7 @@ description: "Changes in DataMiner General Main Release 10.7.0, including breaki
 
 The following changes may have an impact on your system, so please make sure to check these before you upgrade:
 
+- [Security fix - Orchestrator 1.16.0](#security-fix)
 - [SNMP trap binding values will now only display plain ASCII characters [ID 44527]](#snmp-trap-binding-values-will-now-only-display-plain-ascii-characters-id-44527)
 - [Service template definitions will no longer be stored alongside services [ID 45370]](#service-template-definitions-will-no-longer-be-stored-alongside-services-id-45370)
 - [Scheduler: Swarmed tasks could execute actions configured for another task [ID 46728]](#scheduler-swarmed-tasks-could-execute-actions-configured-for-another-task-id-46728)
@@ -963,6 +964,18 @@ Error messages returned when saving an automation script now provide more detail
 
 For example, when you import a script in DataMiner Cube and a dummy references an unavailable protocol or protocol version, the error message will now identify the dummy, protocol, and version instead of showing a generic error.
 
+#### DxMs upgraded: Improved rollback when an upgrade fails or is canceled [ID 46715]
+
+<!-- MR 10.5.0 [CU21] / 10.6.0 [CU9] / 10.7.0 [CU0] - FR 10.6.12 -->
+
+For the following DataMiner Extension Modules (DxMs), uninstalling the previous version is now part of the upgrade transaction:
+
+- ArtifactDeployer
+- CloudGateway
+- Orchestrator
+
+If an upgrade fails or is canceled after the previous version has been uninstalled, that version will now be restored.
+
 #### Automation: Progress notifications for non-interactive scripts [ID 46778]
 
 <!-- MR 10.7.0 - FR 10.7.1 -->
@@ -1192,6 +1205,18 @@ To temporarily continue using Elasticsearch, add the following case-sensitive op
 
 Consider migrating to OpenSearch or Storage as a Service (STaaS) instead.
 
+#### CloudGateway 4.3.0 [ID 47065] [ID 47290] [ID 47358]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+CloudGateway 4.3.0 includes a number of enhancements with regard to the DataMiner Assistant for Microsoft 365:
+
+- The DataMiner Assistant for Microsoft 365 integration has now been improved with server version checks, clearer error messages, and enhanced chat recovery. It warns you to upgrade if your DataMiner server runs a version earlier than the required 10.7.1.
+
+- When a conversation is no longer in local memory, including after a CloudGateway restart, CloudGateway now attempts to restore the context from chat history.
+
+- If an Assistant node becomes unreachable, the current request now makes one attempt to reconnect to an online node so your chat can continue. If reconnection fails, an error message indicates that no Assistant was available.
+
 #### EPM: Manage element-specific aliases using SLNet requests [ID 47096]
 
 <!-- MR 10.7.0 - FR 10.7.1 [CU0] -->
@@ -1267,11 +1292,23 @@ During a DataMiner upgrade, the following folders used by DIS Inject will now be
 - `Scripts\DISInject`, which contains injected automation script assemblies.
 - `ProtocolScripts\DISInject`, which contains injected protocol QActions.
 
-#### Orchestrator 1.16.0 [ID 47205] [ID 47207] [ID 47243]
+#### Orchestrator 1.16.0 [ID 47205] [ID 47207] [ID 47243] [ID 47385]
 
 <!-- MR 10.6.0 [CU10]/10.7.0 - FR 10.7.1 -->
 
-The Orchestrator module included in this DataMiner version has been upgraded to version 1.16.0. This version includes several improvements to support the [new upgrades flow](xref:General_Main_Release_10.7.0_new_features#new-upgrades-flow-id-46961-id-47017-id-47251), and it prevents an issue where the DataMiner Orchestrator service could fail to start because a service deletion workaround intended for Windows Server 2016 was also executed on other Windows Server versions.
+The Orchestrator module included in this DataMiner version has been upgraded to version 1.16.0. This version includes the following fixes and enhancements.
+
+##### Security fix
+
+Before installing a DataMiner Extension Module (DxM) on Windows, Orchestrator now verifies the installer’s Authenticode signature. It blocks unsigned or tampered installers and installers signed with untrusted or revoked certificates. If the cloud signing policy is unavailable, Orchestrator uses the last known policy. If it has not retrieved a policy since starting, it blocks installation until it can.
+
+##### Fix: Service could fail to start after an upgrade
+
+After an upgrade, the DataMiner Orchestrator service could fail to start because a service deletion workaround intended for Windows Server 2016 was also executed on other Windows Server versions. The installer now runs this workaround only on Windows Server 2016.
+
+##### Improvements to support the new upgrades flow
+
+Several improvements have been implemented to support the [new upgrades flow](xref:General_Feature_Release_10.7.1#new-upgrades-flow-id-46556-id-46961-id-47017-id-47251).
 
 #### Edge Nodes: New user permissions [ID 47227] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
 
@@ -1293,6 +1330,17 @@ The permission presets have been updated as follows:
 > [!IMPORTANT]
 > At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
+#### UserDefinableApiEndpoint DxM: User-context API triggering [ID 47270]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+The UserDefinableApiEndpoint DxM has been upgraded to version 4.1.0. This version adds support for triggering user-defined APIs through the API Gateway in the context of an authenticated DataMiner user, without an API token.
+
+User-context requests are not subject to token rate limiting. The general API Gateway limit still applies. Existing API-token triggering remains available.
+
+> [!NOTE]
+> For more details related to user-context triggering, see [User-Defined APIs: Triggering APIs in user context [ID 47268]](xref:General_Main_Release_10.7.0_new_features#user-defined-apis-triggering-apis-in-user-context-id-47268).
+
 #### DataMiner upgrade: Service startup checks after module installation [ID 47281]
 
 <!-- MR 10.7.0 - FR 10.7.2 -->
@@ -1309,6 +1357,22 @@ Only modules that were successfully installed or upgraded are checked. Skipped o
 If a checked service is stopped, DataMiner will log a notice and attempt to start it once. If any checked service is stopped or its status cannot be read, all eligible services will be checked again after another 10 seconds. Remaining failures will be logged as errors.
 
 These checks apply to both SLNet-based and Orchestrator-based upgrades.
+
+#### CloudGateway: Configurable proxy IPv4 address [ID 47359]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From CloudGateway 4.4.0 onwards, you can use *appsettings.custom.json* to configure the IPv4 address advertised to other DataMiner Extension Modules (DxMs) as the proxy endpoint. This supports servers behind network address translation (NAT), where the automatically detected local address may not be reachable by other DxMs.
+
+If no address is configured, CloudGateway will continue to discover addresses automatically from active local network interfaces.
+
+#### Orchestrator: Startup exceptions now logged in Windows Event Log [ID 47370]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From Orchestrator 1.16.1 onwards, exceptions that occur during startup will be recorded as errors in the *Application* log of the Windows Event Log.
+
+Each entry will include the exception message and stack trace, making it easier to diagnose startup failures, for example when *appsettings.runtime.json* is corrupt.
 
 ### Fixes
 
@@ -1540,6 +1604,12 @@ When services or elements were updated in a DataMiner cluster, offline Agents in
 
 Both online and offline Agents will now keep their XML-based services in memory at all times. The service cache in the StorageModule backend will only be reinitialized during a Failover switch or in exceptional circumstances.
 
+#### CloudGateway DxM not configured as a service after a downgrade [ID 46880]
+
+<!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
+
+After downgrading the CloudGateway DxM, the application could be installed without being configured as a service.
+
 #### DataMiner upgrade: SLNet garbage collection settings could be overwritten [ID 46905]
 
 <!-- MR 10.7.0 - FR 10.7.1 -->
@@ -1594,6 +1664,17 @@ If you move a scripted connector to another Edge Node while the original Edge No
 > [!IMPORTANT]
 > At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
+#### Edge Nodes: First scheduled execution of newly deployed scripted connectors could fail [ID 47161] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When a schedule was created on an Edge Node before the corresponding scripted connector had been deployed, the first scheduled execution could fail with an error indicating that the scripted connector could not be found.
+
+Schedules are now saved without starting until the matching connector version has been initialized. Enabled schedules then start immediately. Disabled schedules and schedules for other connector versions remain inactive.
+
+> [!IMPORTANT]
+> At present, scripted connectors are only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
 #### SLScripting: Outdated SLNetTypes.dll could cause authentication errors [ID 47212]
 
 <!-- MR 10.7.0 - FR 10.7.1 [CU0] -->
@@ -1631,3 +1712,11 @@ Starting an Orchestrator-based upgrade in the DataMiner Taskbar Utility could ca
 Upgrade target selection will now be synchronized when switching upgrade modes, so Orchestrator-based upgrades target only the local Agent or the full cluster.
 
 Upgrade initialization errors will now be displayed in a pop-up window, or logged during non-interactive execution, instead of causing the utility to close unexpectedly.
+
+#### SupportAssistant: File offloads could stop after re-registering a system [ID 47382]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When a DataMiner System was unregistered from dataminer.services and then registered again while SupportAssistant remained running, file offloads could stop because a timer was not fully reset.
+
+SupportAssistant has been upgraded to version 1.10.1, which updates a dependency to ensure that the timer is fully reset and file offloads continue after re-registration.

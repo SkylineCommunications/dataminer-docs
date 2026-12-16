@@ -46,7 +46,7 @@ To view, add, edit, delete, or publish low-code applications, you need to have t
 
      - If no apps exist yet, click *Create your first app*.
 
-     - Otherwise, select the tab where you want the app to appear and click *Add* in the upper-right corner. Prior to DataMiner 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1, click *Create app*.
+     - Otherwise, select the tab where you want the app to appear and click *Add* in the upper-right corner. Prior to DataMiner 10.6.0 [CU10]/10.7.1, click *Create app*.
 
        To add the app without assigning it to a specific section, open the *All apps* tab or the *Other apps* tab before creating the app.
 
@@ -72,7 +72,7 @@ To view, add, edit, delete, or publish low-code applications, you need to have t
 
 1. To customize who can access or edit the application, see [Configuring app security](xref:LowCodeApps_security_config).
 
-1. When your app is ready, click the ![Publish](~/dataminer/images/AppPublishIcon.png) icon in the header bar to save your changes and publish it.
+1. When your app is ready, click the *Publish app* icon in the upper-right corner of the header bar to save your changes and publish it.
 
 > [!IMPORTANT]
 > Once an app has been published, it is not possible to revert it to a draft.

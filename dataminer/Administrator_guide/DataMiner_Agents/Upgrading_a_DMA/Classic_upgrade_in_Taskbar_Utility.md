@@ -25,7 +25,7 @@ description: "Use the classic upgrade flow in DataMiner Taskbar Utility to selec
    >
    > This also means that, aside from the Failover options mentioned below, rolling updates are not supported in the classic upgrade flow. Upgrading a local Agent in the DMS while other non-upgraded Agents remain running is not supported and can potentially cause severe data corruption. To perform a rolling update, use [New upgrades in System Center](xref:New_upgrades_in_System_Center#running-the-upgrade).
 
-1. If you do not want to use the [default upgrade options](xref:Configuring_the_default_upgrade_options) settings, expand the *Upgrade options* section and select the necessary upgrade options.
+1. To override the [default classic upgrade options](xref:Configuring_the_default_upgrade_options), expand *Upgrade options* and select the options you need.
 
    - *Automatic Start Services*: Select this option if you want the DataMiner Agent software to start up automatically after the upgrade. If you do not select this option, the DataMiner Agent software will have to be started manually.
 

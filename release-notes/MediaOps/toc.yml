@@ -19,7 +19,9 @@ items:
     items:
     - name: MediaOps Plan 2.1.0 - Preview
       topicUid: MediaOps_Plan_2.1.0
-    - name: MediaOps Plan 2.0.3 - Preview
+    - name: MediaOps Plan 2.0.4 - Preview
+      topicUid: MediaOps_Plan_2.0.4
+    - name: MediaOps Plan 2.0.3
       topicUid: MediaOps_Plan_2.0.3
     - name: MediaOps Plan 2.0.2
       topicUid: MediaOps_Plan_2.0.2

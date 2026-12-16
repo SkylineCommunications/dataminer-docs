@@ -7290,10 +7290,14 @@ items:
         topicUid: EBU_Live_IP_Software_Toolkit_LIST
       - name: Fiddler
         topicUid: Fiddler
+      - name: GitHub Copilot App
+        topicUid: GitHubCopilot
+      - name: GitHub Copilot CLI
+        topicUid: GitHubCopilotCLI
+      - name: GitHub Desktop
+        topicUid: GitHubDesktop
       - name: ManageEngine MIB Browser
         topicUid: ManageEngine_MIB_Browser
-      - name: MySQL Workbench
-        topicUid: MySQL_Workbench
       - name: Nodetool
         topicUid: TOONodetool
         items:
@@ -7314,41 +7318,6 @@ items:
             topicUid: Using_SourceTree
       - name: TCPView
         topicUid: TCPView
-      - name: TortoiseSVN
-        topicUid: TOOTortoiseSVN
-        items:
-          - name: Installation
-            topicUid: Installation1
-          - name: Configuration
-            topicUid: TurtoiseSVNConfiguration
-          - name: Usage
-            topicUid: Usage1
-            items:
-              - name: Shell extension
-                topicUid: Shell_extension
-              - name: Repository
-                topicUid: Repository
-              - name: Working copy
-                topicUid: Working_copy
-              - name: Pulling content
-                topicUid: Pulling_content
-              - name: Locking files
-                topicUid: Locking_files
-              - name: Adding new content
-                topicUid: Adding_new_content
-              - name: Pushing changes
-                topicUid: Pushing_changes
-              - name: Reverting changes
-                topicUid: Reverting_changes
-              - name: Removing files
-                topicUid: Removing_files
-          - name: Troubleshooting
-            topicUid: TortoiseSVNTroubleshooting
-            items:
-              - name: Locking failed while acquiring a lock
-                topicUid: Locking_failed_while_acquiring_a_lock
-              - name: Merging conflicts
-                topicUid: Merging_conflicts
       - name: Visual Studio
         items:
           - name: Installation procedure

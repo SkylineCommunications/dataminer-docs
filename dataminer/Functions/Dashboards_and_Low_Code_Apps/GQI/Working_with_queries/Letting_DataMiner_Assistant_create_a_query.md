@@ -6,6 +6,9 @@ description: "Generate a GQI query from a natural-language request in a dashboar
 
 # Generating a GQI query with natural language
 
+> [!IMPORTANT]
+> Natural language to GQI is an experimental feature. It is not yet fully released, and its behavior may change in future versions.
+
 Use the DataMiner Intelligence [natural language to GQI capability](xref:Intelligence_NL2GQI) to generate a GQI query from a plain-language request.
 
 1. Click the *+* button to add a query.

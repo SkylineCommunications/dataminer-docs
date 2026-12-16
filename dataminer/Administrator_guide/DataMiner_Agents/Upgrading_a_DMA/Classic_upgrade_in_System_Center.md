@@ -38,7 +38,7 @@ description: "Use the default classic upgrade flow in DataMiner Cube to select a
    > [!NOTE]
    > If you start an upgrade of one or more individual Agents, make sure no additional upgrade operation is started until this first upgrade has been fully completed.
 
-1. If you do not want to use the default upgrade options settings, expand the *Advanced upgrade options* section and select the necessary upgrade options. For more information on these, options, see [default upgrade options](xref:Configuring_the_default_upgrade_options).
+1. To override the [default classic upgrade options](xref:Configuring_the_default_upgrade_options), expand *Advanced upgrade options* and select the options you need.
 
 1. If you do not want to use the default policy for Agents in a Failover setup, open the section *Advanced Failover options* and select the Failover policy, which determines in what order the DMAs are upgraded. The following options are available:
 

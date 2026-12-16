@@ -11,7 +11,7 @@ The DataMiner Assistant app is the built-in chat interface for [DataMiner Intell
 
 You can access the Assistant app from the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page).
 
-If you cannot see the app there, make sure DataMiner Intelligence has been fully set up. See [Getting started with DataMiner Intelligence](xref:Intelligence_Getting_Started).
+If you cannot see the app there, make sure the system-wide [*DataMiner Intelligence* setting](xref:Accessing_the_web_apps#system-settings) is enabled and DataMiner Intelligence has been fully set up. See [Getting started with DataMiner Intelligence](xref:Intelligence_Getting_Started).
 
 ![Assistant app icon on the DataMiner landing page](~/dataminer/images/AssistantDxM_AssistantIcon.png)<br>*DataMiner Assistant app icon on the DataMiner landing page in DataMiner Web 10.7.1*
 
