@@ -22,7 +22,7 @@ In case you get an error while triggering an API, defining an API, or installing
 > You can also find these log files (except the *UserDefinableApiEndpointInstaller* log file) on the [*Logging* > *DataMiner* page](xref:DataMiner_logging) in the DataMiner Cube System Center.
 
 > [!NOTE]
-> For token-based triggers, when there are more than two Agents in a DMS, triggers arriving on an endpoint may be handled by a different DataMiner Agent than the one that received the HTTP request. Keep this in mind when checking the logs. The JSON error responses returned by the endpoint should include a *faultingNode* field that indicates the ID of the DataMiner Agent that handled the request. User-context triggers, in contrast, are handled locally by the Agent that receives the request and are not load balanced across the DataMiner System.
+> For token-based triggers, when there are more than two Agents in a DMS, triggers arriving on an endpoint may be handled by a different DataMiner Agent than the one that received the HTTP request. Keep this in mind when checking the logs. The JSON error responses returned by the endpoint should include a *faultingNode* field that indicates the ID of the DataMiner Agent that handled the request. User-context triggers, in contrast, are handled locally by the Agent that receives the request and are not load-balanced across the DataMiner System.
 
 ## Information events
 
