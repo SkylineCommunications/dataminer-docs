@@ -134,14 +134,6 @@ Service startup has also been corrected in all configuration plans:
 - Running services that depend on registration will be restarted.
 - The startup type of SLDataMiner and SLWatchDog will be set to *Automatic (Delayed Start)*.
 
-#### Alarm focus: Active alarms could disappear from incidents after swarming [ID 47395]
-
-<!-- MR 10.8.0 - FR 10.7.2 -->
-
-When an element was moved to another DataMiner Agent through swarming, its active alarms could incorrectly be removed from their incidents (alarm groups), causing those incidents to shrink or disappear.
-
-Active alarms will now remain in their incidents when the element is swarmed.
-
 #### CoreGateway: Outdated SLNetTypes.dll remained loaded after an upgrade [ID 47446]
 
 <!-- MR 10.8.0 - FR 10.7.2 -->
