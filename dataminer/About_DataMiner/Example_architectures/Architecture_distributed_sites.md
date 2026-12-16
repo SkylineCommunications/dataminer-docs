@@ -47,7 +47,7 @@ In this example, the DMS runs on DaaS, co-hosted with STaaS in the same cloud en
 
 ![Diagram of a cloud environment hosting DaaS DMAs and STaaS system data storage with low-latency access. Site B runs integrations locally: an Edge Node exchanges integration management and data with the cloud and connects to local equipment over a local network or interface. Site C runs integrations centrally: an Edge Gateway connects to the cloud through an Edge tunnel and to local equipment over a local network](~/dataminer/images/DaaS_with_remote_collection_through_Edge.png)
 
-STaaS requires outbound HTTPS from each self-managed DMA, directly or via a supported proxy. Edge Nodes can connect to the DMS directly or through dataminer.services. A DaaS system can also reach remote equipment through a [site-to-site VPN](xref:Connecting_to_private_data_sources#about-the-site-to-site-vpn-connection).
+STaaS requires outbound HTTPS from each self-managed DMA, directly or via a supported proxy. Edge Nodes can connect to the DMS directly or through dataminer.services. A DaaS system can also reach remote equipment through a [site-to-site VPN](xref:Connecting_to_private_data_sources#site-to-site-vpn).
 
 ## Choosing a variant
 
@@ -61,7 +61,7 @@ A site can host a full DataMiner node when it needs local DataMiner functionalit
 
 ### When use central polling over the WAN?
 
-For smaller sites, you can poll equipment from central DataMiner nodes instead of deploying a local node. The equipment is polled directly over a routed network or through a [DataMiner Edge Gateway](xref:About_Edge_Gateways). A DaaS system can also use a [site-to-site VPN](xref:Connecting_to_private_data_sources#about-the-site-to-site-vpn-connection).
+For smaller sites, you can poll equipment from central DataMiner nodes instead of deploying a local node. The equipment is polled directly over a routed network or through a [DataMiner Edge Gateway](xref:About_Edge_Gateways). A DaaS system can also use a [site-to-site VPN](xref:Connecting_to_private_data_sources#site-to-site-vpn).
 
 - Fewer servers to maintain.
 - Monitoring of a site stops when the connection to the site is lost. However, the loss of connectivity itself is detected and reported centrally.

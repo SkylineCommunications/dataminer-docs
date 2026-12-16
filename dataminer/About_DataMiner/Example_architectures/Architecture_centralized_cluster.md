@@ -12,7 +12,7 @@ A centralized cluster is the most common starting point for a multi-node DMS. It
 
 This topology is useful when you want one centrally operated system, need more capacity than one DMA, or need node redundancy. Not all of these reasons have to apply. For example, a broadcaster may use a small redundant cluster for critical monitoring, while an EPM deployment may use many nodes to divide polling and aggregation workloads.
 
-Centralized compute also fits private equipment at several sites if the connectivity and integration requirements can be met through [DataMiner Edge](xref:DataMiner_Edge) or, for a DaaS cluster, a [site-to-site VPN](xref:Connecting_to_private_data_sources#about-the-site-to-site-vpn-connection). Where local integration execution is needed, consider Edge Nodes or a [distributed multi-site system](xref:Architecture_distributed_sites).
+Centralized compute also fits private equipment at several sites if the connectivity and integration requirements can be met through [DataMiner Edge](xref:DataMiner_Edge) or, for a DaaS cluster, a [site-to-site VPN](xref:Connecting_to_private_data_sources#site-to-site-vpn). Where local integration execution is needed, consider Edge Nodes or a [distributed multi-site system](xref:Architecture_distributed_sites).
 
 ## Common use cases
 
