@@ -1,5 +1,6 @@
 ---
 uid: Automation_scripts_triggered_from_redundancy_groups
+description: "In automation scripts triggered from redundancy groups, request the parameters 65007 to 65011 using the Engine.GetScriptParam method."
 ---
 
 # Automation scripts triggered from redundancy groups
