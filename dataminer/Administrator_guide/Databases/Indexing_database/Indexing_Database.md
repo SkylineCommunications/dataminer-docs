@@ -8,7 +8,9 @@ description: "Discover why you will need an indexing database if you set up Data
 > [!IMPORTANT]
 > Using a self-managed storage setup with indexing database is supported but not recommended. Instead, we recommend using [Storage as a Service (STaaS)](xref:STaaS).
 
-If you choose self-managed storage instead of the recommended [Storage as a Service (STaaS)](xref:STaaS) setup, use an OpenSearch indexing database on dedicated Linux machines. Elasticsearch is documented here only for existing deployments; its support ends in DataMiner 10.7.x. See [Software support lifecycles](xref:Software_support_life_cycles).
+If you choose self-managed storage instead of the recommended [Storage as a Service (STaaS)](xref:STaaS) setup, use an OpenSearch indexing database on dedicated Linux machines.
+
+Elasticsearch is no longer supported as of DataMiner 10.7.x and is documented for existing systems only. See [Software support lifecycles](xref:Software_support_life_cycles).
 
 An indexing database is required for many DataMiner features, including:
 
