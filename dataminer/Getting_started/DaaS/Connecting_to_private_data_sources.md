@@ -17,7 +17,7 @@ If you are using a DaaS system, by default you will only be able to connect to d
 
 DataMiner Edge extends DataMiner to remote and on-premises environments. You can use either of the following modes to connect a DaaS system to private data sources:
 
-- [Edge Gateway mode](xref:About_Edge_Gateways) uses secure communication tunnels to connect integrations running centrally in DaaS to selected remote data sources. Edge Gateways are available on DaaS systems by default. They require the installation of a zrok agent on premises.
+- [Edge Gateway mode](xref:About_Edge_Gateways) uses secure communication tunnels to connect integrations running centrally in DaaS to selected remote data sources. Edge Gateways are available on DaaS systems by default. They require an on-premises agent to establish the tunnels.
 
 - [Edge Node mode](xref:About_Edge_Nodes) runs Python-based connector integrations locally, close to the data sources, and synchronizes the collected data with DataMiner. Edge Nodes are available in preview from **DataMiner 10.6.10/10.7.0** onwards.
 
