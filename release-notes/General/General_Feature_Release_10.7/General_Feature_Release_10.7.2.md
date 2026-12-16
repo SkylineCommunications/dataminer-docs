@@ -308,6 +308,24 @@ From Orchestrator 1.16.1 onwards, exceptions that occur during startup will be r
 
 Each entry will include the exception message and stack trace, making it easier to diagnose startup failures, for example when *appsettings.runtime.json* is corrupt.
 
+#### User-Defined APIs: Excluding Agents from load-balanced API handling [ID 47405]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+You can now exclude a DataMiner Agent from the load-balanced execution of user-defined API requests in API-token context. This can be useful for Agents with different network access, geographic or latency constraints, or where you want to avoid additional load. Other Agents that have not been excluded will continue to handle these requests.
+
+The new `UserDefinedApiHandling` soft-launch option controls this behavior. Setting it to `false` in the `SLNet` section of `C:\Skyline DataMiner\SoftLaunchOptions.xml` disables this handling on the Agent. Changes take effect after the Agent is restarted.
+
+```xml
+<SLNet>
+  <UserDefinedApiHandling>false</UserDefinedApiHandling>
+</SLNet>
+```
+
+If the option is omitted or set to `true`, handling remains enabled.
+
+The Agent will still handle requests sent through its local UserDefinableApiEndpoint in authenticated user context, as well as requests sent directly to it using `TriggerUserDefinableApiRequestMessage`.
+
 ### Fixes
 
 #### BrokerGateway: Applying a manual configuration could time out [ID 46939]
