@@ -1,6 +1,6 @@
 ---
 uid: Using_isolation_frameworks
-description: Learn how to isolate SLProtocol dependencies in connector unit tests using the Unit Testing Framework or Moq.
+description: "Learn how to isolate SLProtocol dependencies in connector unit tests using the Unit Testing Framework or Moq."
 ---
 
 # Using isolation frameworks
