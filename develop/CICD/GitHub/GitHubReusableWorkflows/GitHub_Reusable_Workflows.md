@@ -82,4 +82,4 @@ jobs:
 ```
 
 > [!NOTE]
-> Static code analysis through SonarCloud is optional. Skyline-managed repositories can load credentials through OIDC and Azure Key Vault. For repositories outside these organizations, provide a *SONAR_TOKEN* secret or your own OIDC configuration. For more information, see [GitHub secrets and tokens](xref:GitHub_Secrets).
+> Static code analysis through SonarCloud is optional. It is always skipped for Skyline-managed repositories, even when a SonarCloud project name is provided. For repositories outside these organizations, provide a *SONAR_TOKEN* secret or your own OIDC configuration. For more information, see [GitHub secrets and tokens](xref:GitHub_Secrets).
