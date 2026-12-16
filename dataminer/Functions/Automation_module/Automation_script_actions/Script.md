@@ -1,5 +1,6 @@
 ---
 uid: Script
+description: "Use the Script action to run another automation script as a subscript, link its dummies, parameters, and memory files, and set execution options."
 ---
 
 # Script

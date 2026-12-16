@@ -1,5 +1,6 @@
 ---
 uid: Email
+description: "Use the Email action in automation scripts to send plain text notifications or include dashboards, legacy reports, and [dummyX] or [user] placeholders."
 ---
 
 # Email

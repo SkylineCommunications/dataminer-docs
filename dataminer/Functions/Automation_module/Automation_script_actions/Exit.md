@@ -1,5 +1,6 @@
 ---
 uid: Exit
+description: "Use the Exit action to terminate an automation script immediately with a Success or Failure status and log a custom message in Automation logging."
 ---
 
 # Exit

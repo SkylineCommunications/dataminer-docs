@@ -1,5 +1,6 @@
 ---
 uid: User_interaction
+description: "Use the User interaction action in automation scripts to build a response dialog box with text, variable contents, text boxes, dropdown boxes, and buttons."
 ---
 
 # User interaction

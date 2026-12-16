@@ -1,5 +1,6 @@
 ---
 uid: Assign_dummy
+description: "Use the Assign dummy action in an automation script to map a dummy to a specific element by name or dmaID/elementID using a value or script variable."
 ---
 
 # Assign dummy

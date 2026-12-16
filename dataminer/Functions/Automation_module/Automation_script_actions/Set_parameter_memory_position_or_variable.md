@@ -1,5 +1,6 @@
 ---
 uid: Set_parameter_memory_position_or_variable
+description: "Use the Set parameter, memory position or variable action in automation scripts to assign fixed values or variables with optional offsets."
 ---
 
 # Set parameter, memory position or variable
