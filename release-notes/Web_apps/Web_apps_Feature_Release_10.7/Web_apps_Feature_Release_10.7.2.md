@@ -408,3 +408,11 @@ The Web DcM now allows 60 seconds instead of 30 for exports to complete, giving 
 Datetime examples configured for data tool input parameters were stored as epoch milliseconds instead of ISO 8601 UTC values.
 
 These examples will now be stored as ISO 8601 dates in UTC.
+
+#### DataMiner Assistant: Chat errors when WebSockets were disabled [ID 47456]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When WebSockets were unavailable and DataMiner Assistant used polling instead, Assistant chats could fail because polling forwarded null notification responses that were not sent over WebSocket connections.
+
+Polling will now omit these responses, aligning its behavior with WebSocket connections.
