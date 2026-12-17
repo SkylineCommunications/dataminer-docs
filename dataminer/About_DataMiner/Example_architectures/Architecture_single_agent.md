@@ -35,7 +35,7 @@ Three variations are possible:
 
 - [**A single DaaS node**](#daas-node): Skyline operates the compute infrastructure and storage. You configure the system and provide a supported path to your data sources.
 - [**A self-managed DMA with STaaS**](#self-managed-one-box-dms-with-staas): You operate one Windows compute machine and Skyline operates storage. This is suitable if you already have a server platform or need to run the DMS locally. Outbound HTTPS to STaaS is required.
-- [**A self-managed DMA with local WSL databases**](#self-managed-one-box-dms-with-local-wsl-databases): Cassandra and OpenSearch run locally on Linux through Windows Subsystem for Linux. This reduces the number of machines, not the combined resource requirements or maintenance responsibilities. This local-storage setup is intended for small test, development, and staging environments, not normal production use.
+- [**A self-managed DMA with local WSL databases**](#self-managed-one-box-dms-with-local-wsl-databases): Cassandra and OpenSearch run locally on Linux through Windows Subsystem for Linux. This reduces the number of machines, not the maintenance responsibilities: the machine needs the combined resources of DataMiner and both databases (see [Single-server deployments](xref:DataMiner_Compute_Requirements#single-server-deployments)). This local-storage setup is intended for small test, development, and staging environments, not normal production use.
 
 > [!TIP]
 > For detailed requirements and architecture information, refer to [DataMiner Compute Requirements](xref:DataMiner_Compute_Requirements) and [Single DMA storage setups](xref:Dedicated_clustered_storage#single-dma-setups), respectively.
