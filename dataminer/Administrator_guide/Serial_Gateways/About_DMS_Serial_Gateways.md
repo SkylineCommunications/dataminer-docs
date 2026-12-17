@@ -5,6 +5,8 @@ description: "Learn how a DMS Serial Gateway improves serial polling performance
 
 # About DMS Serial Gateways
 
+A DMS Serial Gateway is an industry-standard serial server, which allows you to connect multiple RS-232 ports to your DMS via the acquisition LAN of a DMA.
+
 A DMS Serial Gateway offers many advantages. Cabling is much more structured, elements can easily be swapped between DMAs, but most importantly, overall system performance is greatly enhanced.
 
 On a multi-drop serial bus (e.g., RS-485), a DMA is daisy-chained across multiple devices and can only talk to a single device at a time. In other words, the DMA has to go through polling cycles in order to retrieve all the data from all elements connected to the serial bus.

@@ -1,9 +1,9 @@
 ---
-uid: DataMinerModules
+uid: DataMiner_Modules
 description: DataMiner modules include extension modules (DxMs) and core modules (DcMs), with separate deployment paths and lifecycle behavior.
 ---
 
-# DataMiner modules
+# About DataMiner modules
 
 DataMiner modules are services that extend or support the DataMiner platform.
 

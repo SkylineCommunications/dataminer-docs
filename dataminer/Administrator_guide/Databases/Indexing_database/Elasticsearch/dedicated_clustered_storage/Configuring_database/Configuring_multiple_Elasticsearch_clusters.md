@@ -22,9 +22,6 @@ Configuring multiple Elasticsearch clusters becomes crucial when on-premises set
 > - A setup with multiple Elasticsearch clusters is only recommended for high latency scenarios. For low or medium latency, we strongly advise using the [standard Elasticsearch setup](xref:Configuring_Elasticsearch_Database).
 > - Contact Skyline if you are unsure about the setup that best fits your circumstances.
 
-> [!TIP]
-> For more information, see [Failover setups (with geo-redundancy)](xref:Dedicated_clustered_storage#failover-setups-with-geo-redundancy).
-
 To configure this setup:
 
 ## [From DataMiner 10.4.0/10.4.2 onwards](#tab/tabid-1)
