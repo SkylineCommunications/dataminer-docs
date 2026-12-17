@@ -1,5 +1,6 @@
 ---
 uid: Creating_a_connectivity_chain
+description: "Create a connectivity chain in the Connectivity Editor by adding and linking elements or services, selecting parameters, and configuring RCA options."
 ---
 
 # Creating a connectivity chain

@@ -1,5 +1,6 @@
 ---
 uid: Managing_connectivity_chains
+description: "Manage connectivity chains in the DataMiner Connectivity Editor by editing, deleting, or duplicating chains and applying internal chains to other elements."
 ---
 
 # Managing connectivity chains
