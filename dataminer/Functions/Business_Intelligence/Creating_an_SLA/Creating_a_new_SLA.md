@@ -1,5 +1,6 @@
 ---
 uid: Creating_a_new_SLA
+description: "Create a new SLA element from the DataMiner Surveyor by selecting the monitored service, DMA, SLA protocol, alarm and trend templates, and target view."
 ---
 
 # Creating a new SLA

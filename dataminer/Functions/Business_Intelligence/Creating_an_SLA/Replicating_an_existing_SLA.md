@@ -1,5 +1,6 @@
 ---
 uid: Replicating_an_existing_SLA
+description: "Replicate an existing SLA from another DMS by enabling Replicate, connecting to the remote DMA via IP or hostname, and selecting it with Retrieve SLAs."
 ---
 
 # Replicating an existing SLA
