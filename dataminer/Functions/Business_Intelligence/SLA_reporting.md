@@ -1,5 +1,6 @@
 ---
 uid: SLA_reporting
+description: "Access SLA reporting in the legacy Reports & Dashboards module across 10 tabs and direct URLs to review alarms, service history, and parameter trends."
 ---
 
 # SLA reporting
