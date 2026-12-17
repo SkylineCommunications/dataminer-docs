@@ -50,7 +50,7 @@ Compute redundancy is a separate requirement. Use Swarming with [Node Recovery](
 
 Do not stretch an OpenSearch cluster across high-latency links. Its nodes need stable, low-latency connectivity. Use [allocation awareness](xref:Configuring_multiple_datacenter_OpenSearch_cluster) for a supported multi-zone setup. For Cassandra, configure replication and consistency for the chosen data centers.
 
-Surviving the loss of a site requires a design covering compute, storage, and connectivity together, not just copies of the databases. See [Geo-redundant system](xref:Architecture_geo_redundant) for the complete example and its network requirements. For deployments across distant regions, consider [Independent and federated DataMiner Systems](xref:Architecture_multiple_systems) instead of stretching one storage cluster.
+Surviving the loss of a site requires a design covering compute, storage, and connectivity together, not just copies of the databases. See [Geo-redundant system](xref:Architecture_geo_redundant) for a complete example and its network requirements. For deployments across distant regions, consider [Independent and federated DataMiner Systems](xref:Architecture_multiple_systems) instead of stretching one storage cluster.
 
 ## Backups and migration
 
@@ -60,14 +60,12 @@ For existing storage per DMA, see [Migrating the general database to a DMS Cassa
 
 ## Legacy deployments
 
-Elasticsearch and the cloud-provider database setups described below are not recommended for new deployments. Check [Software support lifecycles](xref:Software_support_life_cycles) before maintaining or upgrading an existing system.
+The setups below should not be used for new deployments. Check [Software support lifecycles](xref:Software_support_life_cycles) before maintaining or upgrading an existing system.
 
-### Failover setups (without geo-redundancy)
+| Architecture | Storage considerations |
+| --- | --- |
+| Failover setups (without geo-redundancy) | [Failover](xref:failover) has reached End of Engineering and is being replaced by Swarming. Existing Failover pairs still depend on the availability of their shared storage. The [database redundancy requirements](#database-capacity-and-redundancy) apply independently of the compute redundancy mechanism. |
+| Failover setups (with geo-redundancy) | The [storage network requirements](#storage-across-sites) also apply to existing geo-redundant Failover deployments. Adding a Failover pair at another site does not remove the need to protect storage and its network connections. |
 
-[Failover](xref:failover) has reached End of Engineering and is being replaced by Swarming. Existing Failover pairs still depend on the availability of their shared storage. The [database redundancy requirements](#database-capacity-and-redundancy) apply independently of the compute redundancy mechanism.
-
-### Failover setups (with geo-redundancy)
-
-The [storage network requirements](#storage-across-sites) also apply to existing geo-redundant Failover deployments. Adding a Failover pair at another site does not remove the need to protect storage and its network connections.
-
-Setups with Amazon Keyspaces, Azure Managed Instance for Apache Cassandra, and Amazon OpenSearch Service are deprecated as of DataMiner 10.3.0 [CU9]/10.3.12. For cloud storage, migrate to STaaS instead.
+> [!NOTE]
+> Setups with Amazon Keyspaces, Azure Managed Instance for Apache Cassandra, and Amazon OpenSearch Service are deprecated as of DataMiner 10.3.0 [CU9]/10.3.12. For cloud storage, migrate to STaaS instead. Setups with Elasticsearch are no longer supported as of DataMiner 10.7.x.
