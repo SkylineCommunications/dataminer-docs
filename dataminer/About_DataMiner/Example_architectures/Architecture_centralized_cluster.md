@@ -6,13 +6,13 @@ keywords: architecture, centralized cluster, redundancy, Swarming, Edge
 
 # Centralized cluster
 
-A centralized cluster is the most common starting point for a multi-node DMS. It hosts compute in a central location or cloud region, with shared system data storage and one operational view. Integrations reach data sources directly, across a routed network, or through [DataMiner Edge](xref:DataMiner_Edge). A DaaS cluster can also use a site-to-site VPN. The equipment does not need to be located alongside the cluster.
+A centralized cluster is the most common starting point for a multi-node DMS. It hosts compute in a central location or cloud region, with shared system data storage and one operational view. Integrations reach data sources directly, across a routed network, or through [DataMiner Edge](xref:DataMiner_Edge). A DaaS cluster can also use a [site-to-site VPN](xref:Connecting_to_private_data_sources#site-to-site-vpn) or [Azure VNet peering](xref:Connecting_to_private_data_sources#azure-vnet-peering). The equipment does not need to be located alongside the cluster.
 
 ## When this topology fits
 
 This topology is useful when you want one centrally operated system, need more capacity than one DMA, or need node redundancy. Not all of these reasons have to apply. For example, a broadcaster may use a small redundant cluster for critical monitoring, while an EPM deployment may use many nodes to divide polling and aggregation workloads.
 
-Centralized compute also fits private equipment at several sites if the connectivity and integration requirements can be met through [DataMiner Edge](xref:DataMiner_Edge) or, for a DaaS cluster, a [site-to-site VPN](xref:Connecting_to_private_data_sources#site-to-site-vpn). Where local integration execution is needed, consider Edge Nodes or a [distributed multi-site system](xref:Architecture_distributed_sites).
+Centralized compute also fits private equipment at several sites if the connectivity and integration requirements can be met through [DataMiner Edge](xref:DataMiner_Edge) or, for a DaaS cluster, a [site-to-site VPN](xref:Connecting_to_private_data_sources#site-to-site-vpn) or [Azure VNet peering](xref:Connecting_to_private_data_sources#azure-vnet-peering). Where local integration execution is needed, consider [Edge Nodes](xref:About_Edge_Nodes) or a [distributed multi-site system](xref:Architecture_distributed_sites).
 
 ## Common use cases
 
@@ -32,7 +32,8 @@ With DaaS, the DMAs and STaaS are co-hosted in the same dataminer.services cloud
 
 ![Diagram of a cloud environment hosting the DaaS DMAs DMA 1, DMA 2, and DMA 3, and STaaS as shared system data storage with low-latency access. The cloud connects through a site-to-site VPN to private equipment in a private network, and connects to public APIs and cloud services using HTTPS and API calls](~/dataminer/images/DaaS_with_site-to-site_VPN_connectivity.png)
 
-Alternatively, [DataMiner Edge](xref:DataMiner_Edge) can be used. An Edge Gateway lets centrally running integrations reach remote equipment, and an Edge Node runs compatible integrations at the site.
+> [!TIP]
+> For details on the site-to-site VPN and on alternative ways to connect to private data sources, refer to [Connecting to private data sources with DaaS](xref:Connecting_to_private_data_sources).
 
 ### Self-managed storage with Edge connectivity
 
@@ -50,7 +51,7 @@ Use [Swarming](xref:Swarming) to move supported workloads across active nodes, w
 
 Provide storage redundancy as well as compute redundancy. Place redundant nodes in separate failure domains, rather than on the same physical host or storage array. A cluster at one location does not by itself withstand loss of that location; apply a [geo-redundant design](xref:Architecture_geo_redundant) if that is required.
 
-Central polling depends on the connection to each remote site. Edge Nodes can place integrations locally, but do not replace an independent full DMS where a site must operate in isolation. Include WAN interruptions in recovery testing.
+Central polling depends on the connection to each remote site. [Edge Nodes](xref:About_Edge_Nodes) can place integrations locally, but do not replace an independent full DMS where a site must operate in isolation. Include WAN interruptions in recovery testing.
 
 ## Sizing and operations
 
