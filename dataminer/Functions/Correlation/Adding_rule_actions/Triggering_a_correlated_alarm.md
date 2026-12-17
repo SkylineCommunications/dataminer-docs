@@ -1,13 +1,13 @@
 ---
 uid: Triggering_a_correlated_alarm
-description: "Trigger a correlated alarm from a DataMiner correlation rule using the New Alarm action by configuring element, parameter, value, severity, and Autoclear."
+description: "Learn how to configure a DataMiner correlation rule to trigger a correlated alarm, including its target parameter, alarm value, severity, and options."
 ---
 
 # Triggering a correlated alarm
 
 To make a correlation rule trigger a new, correlated alarm:
 
-1. In the *Actions* section of the details pane, click *Add Action* and select *New Alarm*.
+1. In the *Actions* section of the details pane, click *Add action* and select *New alarm*.
 
 1. Click the first underlined field and select an element from the list.
 
@@ -16,7 +16,7 @@ To make a correlation rule trigger a new, correlated alarm:
    If you select a dynamic table parameter, then to the right of the parameter, click *\<empty>* and select the row index.
 
    > [!NOTE]
-   > You can also leave the element and parameter empty in the *New Alarm* action. This will generate a correlated alarm on the same element and parameter as the base alarm.
+   > You can also leave the element and parameter empty in the *New alarm* action. This will generate a correlated alarm on the same element and parameter as the base alarm.
 
 1. Click the underlined field to the right of “with alarm value”, and specify a parameter value.
 
