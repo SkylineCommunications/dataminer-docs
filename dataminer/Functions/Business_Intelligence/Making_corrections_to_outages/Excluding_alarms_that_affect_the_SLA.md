@@ -1,5 +1,6 @@
 ---
 uid: Excluding_alarms_that_affect_the_SLA
+description: "Exclude alarms that affect the SLA calculation from Active Service Alarms or via a custom Alarm Console property configured in PropertyConfiguration.xml."
 ---
 
 # Excluding alarms that affect the SLA
