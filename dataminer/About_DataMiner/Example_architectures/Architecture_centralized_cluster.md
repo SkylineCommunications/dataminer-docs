@@ -22,6 +22,9 @@ Centralized compute also fits private equipment at several sites if the connecti
 - **Cable and telecom aggregation**: Multiple nodes divide polling, EPM aggregation, and user-facing workloads while remaining one system.
 - **Shared orchestration**: Booking, resource management, and automation operate across private and cloud resources without requiring a separate system for each location.
 
+> [!TIP]
+> See also: [Typical starting points per industry](xref:Overview_Architecture_and_components#typical-starting-points-per-industry).
+
 ## Deployment examples
 
 Each example shows one DMS consisting of three DMAs. Three DMAs illustrate a cluster, not a fixed minimum for every deployment.

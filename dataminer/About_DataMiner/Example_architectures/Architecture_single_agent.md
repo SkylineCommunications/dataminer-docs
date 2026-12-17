@@ -26,6 +26,9 @@ The data sources can be public APIs, private equipment, or a combination. A DaaS
 
 The one-box footprint is a deployment choice, not a sizing guarantee. Size the whole workload and revisit redundancy if the system becomes operationally critical.
 
+> [!TIP]
+> See also: [Typical starting points per industry](xref:Overview_Architecture_and_components#typical-starting-points-per-industry).
+
 ## Deployment variations
 
 Three variations are possible:

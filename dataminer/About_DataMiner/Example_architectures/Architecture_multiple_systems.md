@@ -14,9 +14,9 @@ A central DMS collecting alarms or status from other management systems is also 
 
 Unlike extending one cluster, this arrangement requires separate configuration, backups, and upgrades, so plan how to prevent configuration drift and which information should cross the boundaries.
 
-## When to use this architecture
+## When this topology fits
 
-Any of the following can justify independent systems; they are alternatives, not requirements that must all apply:
+Consider using independent systems if one or more of the following apply:
 
 - **Distance**: Sites or users are spread over different continents. One cluster with storage in one region would lead to high latency for some of them, and a single self-managed OpenSearch cluster cannot be stretched over long distances.
 - **Organization**: Different business units or teams have their own operations, change processes, and upgrade schedules.

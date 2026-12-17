@@ -10,7 +10,7 @@ In this architecture, one DataMiner System manages equipment at several location
 
 This arrangement keeps site data in one operational system and lets you add locations gradually. Its suitability depends on the links and the amount of processing needed at each site, not on a fixed minimum number of locations.
 
-## When to use this architecture
+## When this topology fits
 
 Any of the following cases can make this topology a good fit:
 
@@ -33,7 +33,7 @@ Any of the following cases can make this topology a good fit:
 
 ## Architecture variants
 
-The examples below show two approaches: distributing DMAs across sites and using Edge components for remote data collection. A deployment can combine both approaches.
+The examples below show two approaches: distributing DMAs across sites and using [Edge components](xref:DataMiner_Edge) for remote data collection. A deployment can combine both approaches.
 
 ### Self-managed DMAs at multiple sites
 
@@ -43,17 +43,17 @@ These self-managed DMAs belong to one DMS and use STaaS in the cloud. The unlabe
 
 ### DaaS with remote collection through Edge
 
-In this example, the DMS runs on DaaS, co-hosted with STaaS in the same cloud environment. The Edge Node runs compatible integrations locally, while the Gateway provides a tunnel for centrally running integrations. A self-managed DMS can use Edge in the same way. Note that the Edge components are not DMAs and do not access system data storage directly.
+In this example, the DMS runs on DaaS, co-hosted with STaaS in the same cloud environment. The [Edge Node](xref:About_Edge_Nodes) runs compatible integrations locally, while the [Edge Gateway](xref:About_Edge_Gateways) provides a tunnel for centrally running integrations. A self-managed DMS can use Edge in the same way. Note that the Edge components are not DMAs and do not access system data storage directly.
+
+STaaS requires outbound HTTPS from each self-managed DMA, directly or via a supported proxy. Edge Nodes can connect to the DMS directly or through dataminer.services. A DaaS system can also reach remote equipment through a [site-to-site VPN](xref:Connecting_to_private_data_sources#site-to-site-vpn) or [Azure VNet peering](xref:Connecting_to_private_data_sources#azure-vnet-peering).
 
 ![Diagram of a cloud environment hosting DaaS DMAs and STaaS system data storage with low-latency access. Site B runs integrations locally: an Edge Node exchanges integration management and data with the cloud and connects to local equipment over a local network or interface. Site C runs integrations centrally: an Edge Gateway connects to the cloud through an Edge tunnel and to local equipment over a local network](~/dataminer/images/DaaS_with_remote_collection_through_Edge.png)
-
-STaaS requires outbound HTTPS from each self-managed DMA, directly or via a supported proxy. Edge Nodes can connect to the DMS directly or through dataminer.services. A DaaS system can also reach remote equipment through a [site-to-site VPN](xref:Connecting_to_private_data_sources#site-to-site-vpn).
 
 ## Choosing a variant
 
 ### When use on-site DataMiner nodes?
 
-A site can host a full DataMiner node when it needs local DataMiner functionality or workloads that are not covered by Edge. All nodes are part of one DMS and share the same storage. A full DMA is not required merely because the site is remote.
+A site can host a full DataMiner node when it needs local DataMiner functionality or workloads that are not covered by DataMiner Edge. All nodes are part of one DMS and share the same storage. A full DMA is not required merely because the site is remote.
 
 - Polling traffic stays within the site, which reduces WAN traffic and allows local interfaces such as serial connections.
 - With [Storage as a Service](xref:STaaS), each site needs outbound internet access. With self-managed storage, each node needs a reliable, low-latency connection to the central database clusters.
@@ -61,7 +61,7 @@ A site can host a full DataMiner node when it needs local DataMiner functionalit
 
 ### When use central polling over the WAN?
 
-For smaller sites, you can poll equipment from central DataMiner nodes instead of deploying a local node. The equipment is polled directly over a routed network or through a [DataMiner Edge Gateway](xref:About_Edge_Gateways). A DaaS system can also use a [site-to-site VPN](xref:Connecting_to_private_data_sources#site-to-site-vpn).
+For smaller sites, you can poll equipment from central DataMiner nodes instead of deploying a local node. The equipment is polled directly over a routed network or through a [DataMiner Edge Gateway](xref:About_Edge_Gateways). Several alternatives are possible for DaaS systems (see [Connecting to private data sources with DaaS](xref:Connecting_to_private_data_sources)).
 
 - Fewer servers to maintain.
 - Monitoring of a site stops when the connection to the site is lost. However, the loss of connectivity itself is detected and reported centrally.
@@ -75,8 +75,8 @@ An [Edge Node](xref:About_Edge_Nodes) runs compatible Python-based integrations 
 
 ## Redundancy
 
-- **Central functions**: Apply the [centralized cluster](xref:Architecture_centralized_cluster) redundancy guidance, and add a [geo-redundant design](xref:Architecture_geo_redundant) if the operation must withstand loss of the central hosting site.
-- **Sites**: Decide per site whether local redundancy is required. A DMS can have multiple compute nodes at critical sites and use Swarming for supported workloads, provided the recovery nodes can reach the equipment. Less critical sites may need only one compute node or an Edge component.
+- **Central functions**: Apply the [centralized cluster redundancy guidance](xref:Architecture_centralized_cluster#redundancy-and-maintenance), and add a [geo-redundant design](xref:Architecture_geo_redundant) if the operation must withstand loss of the central hosting site.
+- **Sites**: Decide per site whether local redundancy is required. A DMS can have multiple compute nodes at critical sites and use [Swarming](xref:Swarming) for supported workloads, provided the recovery nodes can reach the equipment. Less critical sites may need only one compute node or an Edge component.
 - **WAN**: Do not cluster DataMiner nodes that depend on each other over unreliable WAN links. Design each site so that a WAN failure only affects the visibility of that site, not the rest of the system.
 
 ### What happens when a site loses its connection?
@@ -85,23 +85,11 @@ Losing the connection to the central DataMiner nodes is different from losing ac
 
 If a site must remain fully operational in isolation, consider a separate DMS with a storage and connectivity design that supports that requirement. Test whether polling, alarm handling, control, and historical data storage continue during the expected outage, and verify how the site recovers after reconnection. Do not assume that deploying a local node guarantees continued operation.
 
-#### Full on-site DMA
-
-A local DMA may still be able to communicate with the equipment, but it also depends on storage and other cluster functions. Local equipment access alone therefore does not guarantee continued operation. Test which functions remain available when the DMA loses communication with other nodes, with storage, or with both.
-
-Updates from an unreachable site cannot be relied on until connectivity returns.
-
-#### Central polling, directly or through an Edge Gateway
-
-If the connection used for polling is lost, the central DataMiner nodes can no longer collect new data from the equipment.
-
-Live monitoring through that connection is unavailable until connectivity is restored.
-
-#### Edge Node with compatible integrations
-
-Collected data is buffered on disk and synchronized after reconnection. This is allows data collection to continue but does not make central alarm handling or control available while the connection is down.
-
-New data reaches the DMS after connectivity returns.
+| Architecture | Impact of connection loss |
+| --- | --- |
+| Full on-site DMA | A local DMA may still be able to communicate with the equipment, but it also depends on storage and other cluster functions. Local equipment access alone therefore does not guarantee continued operation. Test which functions remain available when the DMA loses communication with other nodes, with storage, or with both. Updates from an unreachable site cannot be relied on until connectivity returns. |
+| Central polling, directly or through an Edge Gateway | If the connection used for polling is lost, the central DataMiner nodes can no longer collect new data from the equipment. Live monitoring through that connection is unavailable until connectivity is restored. |
+| Edge Node with compatible integrations | Collected data is buffered on disk and synchronized after reconnection. This allows data collection to continue but does not make central alarm handling or control available while the connection is down. New data reaches the DMS after connectivity returns. |
 
 ## Maintenance and backups
 
