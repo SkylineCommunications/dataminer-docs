@@ -3,7 +3,7 @@ uid: NodeRecovery_About
 description: "Explore DataMiner Node Recovery, which offers a way to monitor and act upon node outages in the DataMiner System."
 ---
 
-# Node Recovery
+# About Node Recovery
 
 DataMiner Node Recovery offers a way to monitor and act upon node outages in the DataMiner System. It will [detect outages](xref:NodeRecovery_Detection), which it will signal by means of updated [node states](xref:NodeRecovery_States). This can in turn [trigger scripts](xref:NodeRecovery_Triggers) that deal with the outages.
 

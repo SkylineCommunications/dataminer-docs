@@ -3,7 +3,7 @@ uid: DataminerAgents
 description: "Learn how to configure, back up, upgrade, and manage a DataMiner Agent so you can keep your DMA running smoothly."
 ---
 
-# DataMiner Agents
+# About DataMiner Agents
 
 A DataMiner Agent (DMA) or node is a physical or virtual compute instance running the DataMiner software. You typically [install a DMA](xref:Installing_a_DataMiner_Agent) using the DataMiner installer.
 
