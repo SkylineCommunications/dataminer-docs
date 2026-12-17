@@ -1,5 +1,6 @@
 ---
 uid: Testing_a_Correlation_rule
+description: "Test a correlation rule in DataMiner Cube with the Test rule button, specify a historical alarm time range, and review correlated and base alarms."
 ---
 
 # Testing a correlation rule

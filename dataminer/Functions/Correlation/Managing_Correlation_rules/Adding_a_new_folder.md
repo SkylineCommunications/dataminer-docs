@@ -1,5 +1,6 @@
 ---
 uid: Adding_a_new_folder
+description: "Add a new folder in the DataMiner Correlation module using the New Folder button or context menu, and add a rule to prevent automatic deletion."
 ---
 
 # Adding a new folder

@@ -1,5 +1,6 @@
 ---
 uid: Script_condition_functions
+description: "Use DataMiner Correlation script condition functions, including field, property, parameter, count, min, max, avg, and round, in rules or placeholders."
 ---
 
 # Script condition functions

@@ -1,5 +1,6 @@
 ---
 uid: Triggering_a_parameter_set
+description: "Learn how to configure a DataMiner correlation rule to trigger a parameter set on an element, with options for placeholders and execution timing."
 ---
 
 # Triggering a parameter set
@@ -14,8 +15,7 @@ To make a correlation rule trigger a parameter set:
 
 1. Click the underlined field to the right of “with value” and enter the value to which the parameter should be set.
 
-   > [!NOTE]
-   > For a matrix parameter, when you click this field, you can select an input and output and indicate whether these should be connected.
+   For a matrix parameter, when you click this field, you can select an input and output and indicate whether these should be connected.
 
 1. If necessary, select one or more of the following options:
 

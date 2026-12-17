@@ -1,5 +1,6 @@
 ---
 uid: Correlation_rule_syntax
+description: "Learn correlation rule syntax to build script conditions in the DataMiner Cube Correlation module, including condition format, functions, and examples."
 ---
 
 # Correlation rule syntax

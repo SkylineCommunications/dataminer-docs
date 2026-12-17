@@ -1,5 +1,6 @@
 ---
 uid: Grouping_alarms_in_Correlation_rules
+description: "Configure alarm grouping in DataMiner correlation rules to group matching alarms by element, service, parameter, view, property value, or connectivity."
 ---
 
 # Grouping alarms in correlation rules

@@ -1,5 +1,6 @@
 ---
 uid: Working_with_the_Connectivity_Editor
+description: "Use the DataMiner Connectivity Editor to build and manage topology chains of elements, virtual functions, services, or parameters for Root Cause Analysis."
 ---
 
 # Working with the Connectivity Editor

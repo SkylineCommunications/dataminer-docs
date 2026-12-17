@@ -1,5 +1,6 @@
 ---
 uid: Combining_filter_conditions
+description: "Learn how DataMiner evaluates combined filter conditions in correlation rules across multiple alarms instead of requiring a single alarm to match all."
 ---
 
 # Combining filter conditions

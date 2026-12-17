@@ -1,5 +1,6 @@
 ---
 uid: Renaming_a_folder
+description: "Rename a folder in the DataMiner Correlation module via the right-click menu, F2 key, or More... button, avoiding leading or trailing periods."
 ---
 
 # Renaming a folder

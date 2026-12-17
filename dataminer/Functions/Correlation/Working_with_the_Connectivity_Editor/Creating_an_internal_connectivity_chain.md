@@ -1,5 +1,6 @@
 ---
 uid: Creating_an_internal_connectivity_chain
+description: "Create an internal connectivity chain in DataMiner by adding and linking element parameters, combining parameters, and configuring RCA options."
 ---
 
 # Creating an internal connectivity chain
