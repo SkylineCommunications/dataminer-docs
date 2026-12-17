@@ -1,6 +1,6 @@
 ---
 uid: CICD_Quality_Gate_Github
-description: "Learn which checks can block a GitHub release for Skyline repositories and how the reusable workflows handle SonarCloud analysis."
+description: "Learn how the GitHub CI/CD quality gate validates Skyline repositories through compilation, automated unit tests, and static code analysis."
 keywords: CICD, GitHub, Quality Gate, Quality
 ---
 
