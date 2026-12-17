@@ -1,5 +1,6 @@
 ---
 uid: Creating_a_ticket
+description: "Add the deprecated Create ticket soft-launch action in DataMiner correlation rules to select a domain and override fields with static or alarm values."
 ---
 
 # Creating a ticket

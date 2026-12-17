@@ -1,5 +1,6 @@
 ---
 uid: Running_an_Automation_script_from_a_Correlation_rule
+description: "Run an automation script from a DataMiner correlation rule by selecting the script, target DMA, dummy elements, and clear, update, or placeholder options."
 ---
 
 # Running an automation script from a correlation rule

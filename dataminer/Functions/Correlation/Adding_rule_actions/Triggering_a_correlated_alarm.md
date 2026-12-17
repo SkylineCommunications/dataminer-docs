@@ -1,5 +1,6 @@
 ---
 uid: Triggering_a_correlated_alarm
+description: "Trigger a correlated alarm from a DataMiner correlation rule using the New Alarm action by configuring element, parameter, value, severity, and Autoclear."
 ---
 
 # Triggering a correlated alarm

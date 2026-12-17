@@ -1,5 +1,6 @@
 ---
 uid: Grouping_Alarms
+description: "Configure the Group alarms action in a DataMiner correlation rule to combine base alarms into a group alarm and see how it appears in the Alarm Console."
 ---
 
 # Grouping alarms

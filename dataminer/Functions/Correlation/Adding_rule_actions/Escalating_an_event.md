@@ -1,5 +1,6 @@
 ---
 uid: Escalating_an_event
+description: "Add an Escalate event action to a DataMiner correlation rule to raise base alarms by one severity level up to Critical, with optional Autoclear."
 ---
 
 # Escalating an event

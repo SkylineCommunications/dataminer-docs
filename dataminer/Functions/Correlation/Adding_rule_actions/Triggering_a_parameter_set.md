@@ -1,5 +1,6 @@
 ---
 uid: Triggering_a_parameter_set
+description: "Trigger a parameter set in a DataMiner correlation rule using Set parameter to set element or matrix values, with placeholder, clear, and update options."
 ---
 
 # Triggering a parameter set
