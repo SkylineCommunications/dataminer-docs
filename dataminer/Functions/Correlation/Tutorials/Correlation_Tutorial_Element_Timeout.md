@@ -1,5 +1,6 @@
 ---
 uid: Correlation_Tutorial_Element_Timeout
+description: "Follow this tutorial to respond to element timeouts with DataMiner Correlation by creating a 5-minute persistent rule to run a script."
 ---
 
 # Responding to element timeouts using Correlation
