@@ -7,6 +7,29 @@ uid: DataAPI_change_log
 > [!IMPORTANT]
 > At present, the Data API feature is only available in preview, if the soft-launch option *DataAPI* is enabled. For more information, see [Getting started with the Data Sources module](xref:Data_Sources_Setup).
 
+### 17 December 2026 - Enhancement - DataAPI 1.5.3 - Connector uploads are now logged and previous connector versions are saved [ID 47254]
+
+Data API now logs an entry in *SLDataApi.txt* whenever it creates or updates a connector in DataMiner, including the connector name and checksum.
+
+When an existing connector is updated, Data API also saves a snapshot of the previous *protocol.xml* file in `C:\ProgramData\Skyline Communications\DataMiner DataAPI\ProtocolSnapshots\<connector name>`, named `<UTC timestamp>_<checksum>.xml`. Data API keeps the 10 most recent snapshots per connector, and these snapshots are included in DataMiner Log Collector packages.
+
+### 17 December 2026 - Fix - DataAPI 1.5.3 - Parameters of an auto-generated connector could get mixed up [ID 47151]
+
+In multi-DataAPI deployments, an auto-generated connector could be rebuilt from scratch (e.g., after another DataAPI node became the leader). Existing parameter IDs could then be assigned to different parameters, causing elements using that connector to show mixed or corrupted data, trending, and alarms.
+
+Now, Data API retrieves a connector from DataMiner whenever it is missing from its cache instead of rebuilding it, and ensures that only one DataAPI node remains the leader. If DataMiner rejects an update because it would rename or remove existing parameters (supported from DataMiner 10.6.0 [CU11] / 10.7.2 onwards), Data API retrieves the current connector from DataMiner, reapplies the request, and retries once.
+
+In addition:
+
+- When Data API only needs a single connector, it now requests only that connector from DataMiner instead of retrieving all auto-generated connectors. If the DataMiner Agent does not support this, Data API works as before.
+- By default, the Data API log file now includes more detail about request processing, connector caching, and communication between DataAPI nodes.
+
+### 16 November 2026 - Fix - DataAPI 1.5.2 - Slow-consumer errors could occur when receiving large chunked replies [ID 47097]
+
+When Data API received large chunked replies from DataMiner, NATS slow-consumer errors could occur.
+
+The MessageBroker dependency has been updated to version 4.1.7 to include flow control for large chunked replies. For replies sent by DataMiner, this fix also requires DataMiner 10.6.0 [CU10] / 10.7.1 or higher.
+
 ### 3 November 2026 - Enhancement - DataAPI 1.5.1 - Large amounts of connector data can now be exchanged with DataMiner [ID 46777]
 
 Previously, communication between Data API and DataMiner could fail when a message was too big to send in one go. This could happen with a single very large connector, but also when Data API retrieved all its connectors from DataMiner and their combined size was too big.
