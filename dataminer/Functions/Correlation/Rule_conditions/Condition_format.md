@@ -1,5 +1,6 @@
 ---
 uid: Condition_format
+description: "Learn the script condition format for DataMiner correlation rules, covering numeric and string operators, value syntax, and evaluation rules."
 ---
 
 # Script condition format
