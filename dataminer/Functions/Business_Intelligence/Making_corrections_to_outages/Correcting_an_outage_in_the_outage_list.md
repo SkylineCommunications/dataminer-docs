@@ -1,6 +1,6 @@
 ---
 uid: Correcting_an_outage_in_the_outage_list
-description: "Correct an outage in the outage list of a DataMiner SLA element by adjusting a partial or full time span in Correction and adding a Motivation."
+description: "Learn how to correct an outage in the outage list of a DataMiner SLA element by adjusting part or all of its duration and adding a motivation."
 ---
 
 # Correcting an outage in the outage list

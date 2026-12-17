@@ -1,6 +1,6 @@
 ---
 uid: Replicating_an_existing_SLA
-description: "Replicate an existing SLA from another DMS by enabling Replicate, connecting to the remote DMA via IP or hostname, and selecting it with Retrieve SLAs."
+description: "Learn how to replicate an existing SLA from another DataMiner System by connecting to the remote DMA and selecting the SLA you want to replicate."
 ---
 
 # Replicating an existing SLA

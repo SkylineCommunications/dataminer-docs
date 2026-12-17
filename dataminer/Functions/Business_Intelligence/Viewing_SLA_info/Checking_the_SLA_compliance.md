@@ -1,6 +1,6 @@
 ---
 uid: Checking_the_SLA_compliance
-description: "Check SLA compliance under Compliance Info on Main View to monitor compliance status, predicted compliance, and remaining violation time and counts."
+description: "Learn how to check SLA compliance in DataMiner to view the current compliance status, predicted compliance, and remaining violation limits."
 ---
 
 # Checking the SLA compliance
