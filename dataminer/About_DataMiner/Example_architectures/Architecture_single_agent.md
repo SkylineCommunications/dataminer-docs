@@ -1,6 +1,6 @@
 ---
 uid: Architecture_single_agent
-description: "Explore the smallest DataMiner System footprint: one DaaS or self-managed Agent with STaaS, or local WSL databases for limited testing."
+description: "Explore the smallest DataMiner System footprint: one DaaS or self-managed Agent with STaaS, or local WSL databases for a small workload."
 keywords: architecture, single agent, small footprint, DaaS, STaaS, WSL
 ---
 
@@ -22,7 +22,7 @@ The data sources can be public APIs, private equipment, or a combination. A DaaS
 - **Proofs of concept**: Quickly connect representative devices or APIs and evaluate a solution without deploying a compute cluster.
 - **Development labs**: Build and test connectors, scripts, and packages in an isolated DMS.
 - **Training and demonstrations**: Run a complete system with simulated or selected real data on one compute machine.
-- **Limited non-production environments without STaaS**: Run local Linux databases on WSL alongside DataMiner, within the documented test and staging restrictions.
+- **Small self-managed systems without STaaS**: Run local Linux databases on WSL alongside DataMiner when the workload fits the published single-server requirements and the required availability can tolerate one compute and storage failure domain.
 
 The one-box footprint is a deployment choice, not a sizing guarantee. Size the whole workload and revisit redundancy if the system becomes operationally critical.
 
@@ -35,7 +35,7 @@ Three variations are possible:
 
 - [**A single DaaS node**](#daas-node): Skyline operates the compute infrastructure and storage. You configure the system and provide a supported path to your data sources.
 - [**A self-managed DMA with STaaS**](#self-managed-one-box-dms-with-staas): You operate one Windows compute machine and Skyline operates storage. This is suitable if you already have a server platform or need to run the DMS locally. Outbound HTTPS to STaaS is required.
-- [**A self-managed DMA with local WSL databases**](#self-managed-one-box-dms-with-local-wsl-databases): Cassandra and OpenSearch run locally on Linux through Windows Subsystem for Linux. This reduces the number of machines, not the combined resource requirements or maintenance responsibilities. This local-storage setup is intended for small test, development, and staging environments, not normal production use.
+- [**A self-managed DMA with local WSL databases**](#self-managed-one-box-dms-with-local-wsl-databases): Cassandra and OpenSearch run locally on Linux through Windows Subsystem for Linux. This reduces the number of machines, not the maintenance responsibilities: the machine needs the combined resources of DataMiner and both databases (see [Single-server deployments](xref:DataMiner_Compute_Requirements#single-server-deployments)). This can be used for a small-scale production system when the workload fits the published requirements and its availability needs permit a single compute and storage failure domain.
 
 > [!TIP]
 > For detailed requirements and architecture information, refer to [DataMiner Compute Requirements](xref:DataMiner_Compute_Requirements) and [Single DMA storage setups](xref:Dedicated_clustered_storage#single-dma-setups), respectively.
@@ -58,7 +58,7 @@ STaaS keeps the local footprint limited to one DMA, without local database serve
 
 ### Self-managed one-box DMS with local WSL databases
 
-For **limited non-production** use, both the DMA and Linux databases can run on one Windows machine. Unlike the previous [variation with STaaS](#self-managed-one-box-dms-with-staas), in this case the storage shares the machine's resources and failure domain with the DMA. This should not be used for production systems.
+For a **small-scale production system**, both the DMA and Linux databases can run on one Windows machine if the workload fits the [published single-server requirements](xref:DataMiner_Compute_Requirements#single-server-deployments) and the system's availability needs permit a single compute and storage failure domain. Unlike the previous [variation with STaaS](#self-managed-one-box-dms-with-staas), the databases share the machine's resources and failure domain with the DMA. If the workload exceeds the small-scale requirements or needs high availability, choose a different topology.
 
 ![Diagram of your site network with one Windows machine running a DMS. Inside the machine, a DMA has local database access to Cassandra and OpenSearch running on Linux on WSL. Outside the machine, the DMA connects to local equipment over a local network or interface](~/dataminer/images/Self-managed_one-box_DMS_with_local_WSL_databases.png)
 
