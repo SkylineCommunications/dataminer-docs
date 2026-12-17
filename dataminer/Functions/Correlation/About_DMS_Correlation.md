@@ -1,5 +1,6 @@
 ---
 uid: About_DMS_Correlation
+description: "Learn how DataMiner Correlation analyzes alarms and parameters with triggers and actions, uses the DataMiner Cube engine, and handles rules across DMAs."
 ---
 
 # About DataMiner Correlation
