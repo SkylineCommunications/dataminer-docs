@@ -545,3 +545,11 @@ These messages will now show the actual number of completed actions against a fi
 After a DataMiner upgrade, the *DataMiner CoreGateway* service could continue using the previous version of *SLNetTypes.dll* because the loaded assembly remained in memory.
 
 DataMiner upgrades will now restart the service to ensure that it loads the updated DLL.
+
+#### STaaS: Agents could get stuck in file offload when configuring Failover [ID 47468]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+On a system using Storage as a Service (STaaS), when a DataMiner Agent was added to a Failover pair, both Agents in the pair could get stuck in file offload. Resolving the issue required restarting the Agents.
+
+From now on, configuring a Failover pair on a system using STaaS will no longer cause the Agents to get stuck in file offload.
