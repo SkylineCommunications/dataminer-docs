@@ -1,5 +1,6 @@
 ---
 uid: Filtering_and_grouping_base_alarms_for_Correlation_rules
+description: "Filter and group base alarms for DataMiner Cube correlation rules by adding alarm filters, limiting base alarms, and configuring alarm grouping."
 ---
 
 # Filtering and grouping base alarms for correlation rules

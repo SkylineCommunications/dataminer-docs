@@ -1,5 +1,6 @@
 ---
 uid: General_configuration_of_Correlation_rules
+description: "Configure general correlation rule settings in DataMiner Cube, from enabling and naming rules to correlating across DMAs and triggering on single events."
 ---
 
 # General configuration of correlation rules
