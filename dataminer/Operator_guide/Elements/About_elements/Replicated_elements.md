@@ -10,7 +10,7 @@ A replicated, “foreign” element is visualized just like a locally managed el
 
 Unlike a locally managed element, however, a replicated element is not polled. It simply inherits all parameter statuses from its “real” counterpart in the other DataMiner System.
 
-If the target DMA uses gRPC, all information about the remote element is retrieved using gRPC (default port: 443).<!-- RN 36262 --> If .NET Remoting is used instead, all information about the remote element is retrieved by means of the .NET Remoting protocol (default port: 8004). In order to optimize communication, only parameter changes are sent to the replicated element.
+The information about the remote element is retrieved using inter-DMA communication. For the required ports, refer to [Overview of IP ports used in a DMS](xref:Configuring_the_IP_network_ports). Recent DataMiner versions will use gRPC, while older version may use .NET Remoting (see [Secure server-server communication](xref:DataMiner_hardening_guide#secure-server-server-communication)). In order to optimize communication, only parameter changes are sent to the replicated element.
 
 > [!NOTE]
 >
