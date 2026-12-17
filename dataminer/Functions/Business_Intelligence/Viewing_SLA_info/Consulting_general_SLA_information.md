@@ -1,5 +1,6 @@
 ---
 uid: Consulting_general_SLA_information
+description: "Consult general SLA information under General Info on Main View to check service alarm state, outage impact, admin and live states, and window times."
 ---
 
 # Consulting general SLA information

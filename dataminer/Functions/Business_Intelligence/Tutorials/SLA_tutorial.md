@@ -1,5 +1,6 @@
 ---
 uid: SLA_tutorial
+description: "Follow this DataMiner SLA tutorial to deploy a Catalog package, configure an SLA and alarm template, and monitor power service compliance."
 ---
 
 # Using an SLA to monitor a power service

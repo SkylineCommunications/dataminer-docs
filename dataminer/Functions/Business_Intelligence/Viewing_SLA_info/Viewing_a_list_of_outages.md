@@ -1,5 +1,6 @@
 ---
 uid: Viewing_a_list_of_outages
+description: "View a list of outages on the SLA Outage list page to inspect timestamps, outage impact, durations, violations, corrections, and motivations."
 ---
 
 # Viewing a list of outages
