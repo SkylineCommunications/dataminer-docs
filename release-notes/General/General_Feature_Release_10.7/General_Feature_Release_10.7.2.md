@@ -258,7 +258,7 @@ The *VerifyNatsCluster* upgrade prerequisite check will now report more specific
 
 #### Automation: Script Runner timeout now follows Engine.Timeout [ID 47280]
 
-<!-- MR 10.8.0 - FR 10.7.2 -->
+<!-- MR 10.7.0 - FR 10.7.2 -->
 
 Automation scripts running on a dedicated Script Runner are no longer limited by a hardcoded 12-hour timeout. SLManagedAutomation now tracks the effective `Engine.Timeout` reported by the Script Runner when the engine is created, when `Engine.Timeout` is changed, and when `Engine.KeepAlive` is called.
 
