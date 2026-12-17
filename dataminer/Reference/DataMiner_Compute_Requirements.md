@@ -17,7 +17,7 @@ Minimum requirements are displayed in gray, default requirements in light blue, 
 > For all information on client requirements, see [DataMiner Client Requirements](xref:DataMiner_Client_Requirements).
 
 > [!NOTE]
-> Running DataMiner, Cassandra, and OpenSearch on a single server is not recommended and is only intended for limited non-production environments, such as test, development, and staging (see [One-box system](xref:Architecture_single_agent)). For such systems with up to 100 elements, lower requirements apply: see [Single-server deployments](#single-server-deployments). For larger systems on a single server, the hardware requirements mentioned below need to be added up. For example, for RAM, you would need a minimum of 96 GB (32 GB for DataMiner, 32 GB for Cassandra, and 32 GB for OpenSearch).
+> A small-scale system with up to 100 average elements can run DataMiner, Cassandra, and OpenSearch on one server, including in production when the workload fits the applicable requirements and its availability needs permit a single compute and storage failure domain (see [One-box system](xref:Architecture_single_agent)). See the reduced [Single-server deployments](#single-server-deployments) profiles. Above 100 elements, do not run all three components on one server. For any profile, Cassandra and OpenSearch can run in one Linux environment or in separate Linux environments; if they share an environment, allocate the cumulative resources for both databases.
 
 ## DataMiner requirements
 
@@ -139,29 +139,30 @@ See "Network" under [DataMiner requirements](#dataminer-requirements).
 
 ## Single-server deployments
 
-The requirements on this page are meant for DataMiner Agents and database nodes that run on dedicated servers, with Cassandra and OpenSearch as multi-node clusters. Simply adding them up (for example 16 vCPUs and 32 GB RAM for *each* database) greatly oversizes a small system. If DataMiner, Cassandra, and OpenSearch run together on one physical server in a non-production environment, you can use the reduced profiles below instead.
+The requirements on this page are meant for DataMiner Agents and database nodes that run on dedicated servers, with Cassandra and OpenSearch as multi-node clusters. Simply adding up their full-size requirements (for example 16 vCPUs and 32 GB RAM for *each* database) greatly oversizes a small system. If DataMiner, Cassandra, and OpenSearch run together on one physical server, use one of the reduced profiles below for workloads up to 100 average elements.
 
 > [!IMPORTANT]
-> Use these profiles only for limited non-production environments, such as test, development, staging, labs, proofs of concept, demos, and training. A single server is a single point of failure, Cassandra and OpenSearch run as single nodes, and you need to arrange the database backups yourself. For a small production system with one DMA, use a [DaaS node](xref:Architecture_single_agent#daas-node) or a [self-managed DMA with STaaS](xref:Architecture_single_agent#self-managed-one-box-dms-with-staas), or host Cassandra and OpenSearch on dedicated machines (see [Single DMA setups](xref:Dedicated_clustered_storage#single-dma-setups)).
+> The Micro, Small, and Compact profiles can be used for small-scale production when their workload assumptions fit and the required availability permits a single server. A single server is a single point of failure, Cassandra and OpenSearch run as single nodes, and you need to arrange database backups yourself. Above 100 elements or when high availability is required, use a different topology, such as a [centralized cluster](xref:Architecture_centralized_cluster), instead of running all three components on one server.
 
 The profiles apply under these conditions:
 
 - The data sources are located on the same LAN as the server.
-- The connectors are of average complexity (no EPM/CPE environments, no heavy aggregation, and no high-rate streaming).
-- Polling, trending, and data retention are moderate. If any of these is above average, use the next larger profile.
+- The connectors are of average complexity (no EPM/CPE environments, no heavy aggregation, and no high-rate streaming). For heavier workloads, use a topology with separate compute and database servers.
+- Polling, trending, and data retention are moderate. If any of these is above average, choose a topology sized for that load rather than extending a single-server profile.
+
+The vCPU and RAM totals below include DataMiner and both databases. The component allocations in parentheses can be provisioned separately or summed when the databases share a Linux environment.
 
 | Profile | Elements | Layout | vCPUs | RAM | Disk (SSD) |
 |--|--|--|--|--|--|
 | Micro | Up to 15 | DataMiner on Windows; Cassandra and OpenSearch together in one Linux environment (WSL) | 8 | 16 GB | Approximately 450 GB |
-| Small | 16 to 49 | DataMiner on a Windows VM; Cassandra and OpenSearch each on a Linux VM | 14 (6 + 4 + 4) | 32 GB (16 + 8 + 8) | Approximately 480 GB |
-| Compact | 50 to 100 | Same as Small | 24 (8 + 8 + 8) | 64 GB (32 + 16 + 16) | Approximately 500 GB |
-| Standard | 101 to 250 | DataMiner on a Windows VM; Cassandra and OpenSearch on one Linux VM | Add up the requirements on this page (for example 8 + 16 + 16 = 40) | Add up the requirements on this page (for example 32 + 32 + 32 = 96 GB) | At least 1 TB, depending on retention |
+| Small | 16 to 49 | DataMiner on a Windows VM; databases in one Linux VM or separate Linux VMs | 14 (6 + 4 + 4) | 32 GB (16 + 8 + 8) | Approximately 480 GB |
+| Compact | 50 to 100 | DataMiner on a Windows VM; databases in one Linux VM or separate Linux VMs | 24 (8 + 8 + 8) | 64 GB (32 + 16 + 16) | Approximately 500 GB |
 
-Above 250 elements, do not run everything on a single server. If the system moves to production or outgrows its profile, migrate the databases to [STaaS](xref:STaaS) or [dedicated clustered storage](xref:Dedicated_clustered_storage), and [decommission WSL](xref:Decommissioning_WSL) if you used it.
+Above 100 elements, do not run DataMiner, Cassandra, and OpenSearch together on a single server. Choose a suitable architecture, for example [DataMiner with STaaS](xref:STaaS) or [dedicated clustered storage](xref:Dedicated_clustered_storage). If you used WSL, [decommission it](xref:Decommissioning_WSL) as part of the migration.
 
 Keep the following in mind:
 
-- **RAM and vCPUs for the databases**: Below 50 elements, Cassandra and OpenSearch can run on 8 GB RAM and 4 vCPUs each. DataMiner itself keeps its minimum of 16 GB RAM, except in the Micro profile, where 16 GB is shared with the databases and only suitable for monitoring and control.
+- **Database placement and resources**: For any profile, Cassandra and OpenSearch can run in the same Linux environment or in separate Linux environments. When they share an environment, allocate the sum of their individual CPU and RAM requirements. Below 50 elements, the Small profile allocates 4 vCPUs and 8 GB RAM to each database; together they need 8 vCPUs and 16 GB RAM. DataMiner itself keeps its minimum of 16 GB RAM, except in the Micro profile, where 16 GB is shared with the databases and only suitable for monitoring and control.
 
 - **WSL**: Running the databases in WSL, for example with the [pre-installed DataMiner Virtual Hard Disk](xref:Using_a_pre_installed_DataMiner_Virtual_Hard_Disk), has the smallest footprint, but if the server has sufficient resources, use separate virtual machines. If you use WSL, limit its memory and processors in the *.wslconfig* file so that it cannot starve DataMiner.
 
@@ -206,7 +207,7 @@ While the amount of required RAM depends on the amount of hot data, the followin
 - As a rule, 32 GB RAM is enough, with maximum 8 GB assigned to the JVM.
 
 > [!NOTE]
-> For small non-production systems that run on a single server, lower values apply. See [Single-server deployments](#single-server-deployments).
+> For small systems that run on a single server, the reduced profiles apply. See [Single-server deployments](#single-server-deployments).
 
 #### Disk
 
@@ -258,7 +259,7 @@ For all supported DataMiner versions, we support all OpenSearch versions current
 At least 32 GB RAM is required; 64 GB is recommended. Going for 128 GB would be excessive, as heap sizing and swapping could become a problem.
 
 > [!NOTE]
-> For small non-production systems that run on a single server, lower values apply. See [Single-server deployments](#single-server-deployments).
+> For small systems that run on a single server, the reduced profiles apply. See [Single-server deployments](#single-server-deployments).
 
 #### Disk
 
