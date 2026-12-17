@@ -25,13 +25,13 @@ This Feature Release of the DataMiner web applications contains the same new fea
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 
-DataMiner Assistant now supports one-shot background chat jobs. A caller, such as an automation script, can hand off a chat turn to DataMiner Assistant and continue without waiting for the result. The response confirms whether the job was accepted, not whether it has completed. The Assistant runs an accepted job in a server-owned session with history enabled, so the response is added to the conversation history when the job finishes.
+DataMiner Assistant now supports one-shot background chat jobs. A caller, such as an automation script, can hand off a chat turn to DataMiner Assistant and continue without waiting for the result. The response confirms whether the job was accepted, not whether it has completed. The Assistant runs an accepted job in a user session with history enabled, so the response is added to the conversation history when the job finishes.
 
-To start a job, send a `POST` request to `/assistant/api/v1/chat/jobs` with an `agentId` and `message`. You can optionally specify a `modelName`, `reasoningLevel`, and `executionTimeout`. If the job is accepted, the endpoint returns HTTP 202 with the `sessionId` and the status `accepted`.
+When starting a job, you can optionally specify a `modelName`, `reasoningLevel`, and `executionTimeout`. If the job is accepted, the endpoint returns HTTP 202 with the `sessionId` and the status `accepted`.
 
-The execution timeout uses the `TimeSpan` format, defaults to one hour, and must be longer than zero and no longer than 24 hours. Invalid agents, models, options, or timeouts are rejected before acceptance. Requests larger than 64 KiB are rejected with HTTP 413, and requests received while the runner is stopping or not ready are rejected with HTTP 503.
+The execution timeout defaults to one hour, and must be longer than zero and no longer than 24 hours. Invalid agents, models, options, or timeouts are rejected before acceptance. Requests larger than 64 KiB are rejected with HTTP 413, and requests received while the runner is stopping or not ready are rejected with HTTP 503.
 
-To request cancellation of a running job, send a `POST` request to `/assistant/api/v1/chat/jobs/{sessionId}/cancel`. The endpoint returns HTTP 202 with the status `cancellationRequested` for a job owned by the caller. It returns HTTP 404 for an unknown, unowned, non-job, or completed session. Cancellation is cooperative, so a native Automation script that has already started may continue running.
+It is also possible to request the cancellation of a running job. The endpoint returns HTTP 202 with the status `cancellationRequested` for a job owned by the caller. It returns HTTP 404 for an unknown, unowned, non-job, or completed session. Cancellation is cooperative, so a native Automation script that has already started may continue running.
 
 After a job has been accepted, disconnecting the caller or ending the initiating script will not cancel it.
 
@@ -407,4 +407,12 @@ The Web DcM now allows 60 seconds instead of 30 for exports to complete, giving 
 
 Datetime examples configured for data tool input parameters were stored as epoch milliseconds instead of ISO 8601 UTC values.
 
-These examples will now be stored as ISO 8601 dates in UTC. When you open a tool containing an existing epoch example, DataMiner Assistant will automatically convert it.
+These examples will now be stored as ISO 8601 dates in UTC.
+
+#### DataMiner Assistant: Chat errors when WebSockets were disabled [ID 47456]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When WebSockets were unavailable and DataMiner Assistant used polling instead, Assistant chats could fail because polling forwarded null notification responses that were not sent over WebSocket connections.
+
+Polling will now omit these responses, aligning its behavior with WebSocket connections.

@@ -205,6 +205,14 @@ Version 1.5.3 includes a fix for auto-generated connectors with mixed-up paramet
 
 For details, please refer to the [Data API change log](xref:DataAPI_change_log).
 
+#### SLDMS now runs as a 64-bit process on Windows [ID 47165]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+On Windows, SLDMS now runs as a 64-bit process. The executable has been moved from `C:\Skyline DataMiner\Files\SLDMS.exe` to `C:\Skyline DataMiner\Files\x64\SLDMS.exe`.
+
+Supported 32-bit clients remain compatible. Both 32-bit and 64-bit COM proxies are retained, and COM identifiers, method signatures, and fixed-width payloads remain unchanged.
+
 #### MessageBroker: OpenSSL updated to version 3.5.4 [ID 47169]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
@@ -268,7 +276,7 @@ The *VerifyNatsCluster* upgrade prerequisite check will now report more specific
 
 #### Automation: Script Runner timeout now follows Engine.Timeout [ID 47280]
 
-<!-- MR 10.8.0 - FR 10.7.2 -->
+<!-- MR 10.7.0 - FR 10.7.2 -->
 
 Automation scripts running on a dedicated Script Runner are no longer limited by a hardcoded 12-hour timeout. SLManagedAutomation now tracks the effective `Engine.Timeout` reported by the Script Runner when the engine is created, when `Engine.Timeout` is changed, and when `Engine.KeepAlive` is called.
 
@@ -537,3 +545,11 @@ These messages will now show the actual number of completed actions against a fi
 After a DataMiner upgrade, the *DataMiner CoreGateway* service could continue using the previous version of *SLNetTypes.dll* because the loaded assembly remained in memory.
 
 DataMiner upgrades will now restart the service to ensure that it loads the updated DLL.
+
+#### STaaS: Agents could get stuck in file offload when configuring Failover [ID 47468]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+On a system using Storage as a Service (STaaS), when a DataMiner Agent was added to a Failover pair, both Agents in the pair could get stuck in file offload. Resolving the issue required restarting the Agents.
+
+From now on, configuring a Failover pair on a system using STaaS will no longer cause the Agents to get stuck in file offload.

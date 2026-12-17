@@ -299,3 +299,11 @@ SupportAssistant has been upgraded to version 1.10.1, which updates a dependency
 During long-running batches of actions, such as starting elements during DataMiner startup or a Failover switch, or loading protocols, elements, or services, *SLDataMiner.txt* logged progress every 30 seconds as `Waiting for completion of <stage> : X/Y completed`. However, `X` always remained zero while `Y` decreased, making it impossible to follow progress.
 
 These messages will now show the actual number of completed actions against a fixed total, for example `350/1200 completed` followed by `900/1200 completed`.
+
+#### STaaS: Agents could get stuck in file offload when configuring Failover [ID 47468]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+On a system using Storage as a Service (STaaS), when a DataMiner Agent was added to a Failover pair, both Agents in the pair could get stuck in file offload. Resolving the issue required restarting the Agents.
+
+From now on, configuring a Failover pair on a system using STaaS will no longer cause the Agents to get stuck in file offload.
