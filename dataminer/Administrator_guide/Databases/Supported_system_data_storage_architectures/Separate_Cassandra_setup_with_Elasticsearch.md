@@ -31,7 +31,7 @@ For OpenSearch, use at least three cluster-manager-eligible nodes on Linux, with
 
 For Cassandra, size the Linux nodes using the [DataMiner Compute Requirements](xref:DataMiner_Compute_Requirements#cassandra-requirements), and account for replication and the workload of each DMA.
 
-The following diagrams illustrate existing deployments, not recommendations for new systems. Database nodes shown sharing a host with DataMiner are legacy configurations. [Failover](xref:failover) has reached End of Engineering; new systems should use shared storage and [Swarming](xref:Swarming) with [Node Recovery](xref:NodeRecovery_About).
+The diagrams below show examples of existing deployments, not recommendations for new systems. Any database nodes shown sharing a host with DataMiner represent legacy configurations. [Failover](xref:About_DMA_Failover) has reached End of Engineering, so new systems should use shared storage and [Swarming](xref:Swarming) with [Node Recovery](xref:NodeRecovery_About) instead.
 
 ![A DataMiner, Cassandra, and OpenSearch node, each running on dedicated machines](~/dataminer/images/DataMiner-Cassandra-and-OpenSearch-node.png)<br>
 *A DataMiner, Cassandra, and OpenSearch node, each running on dedicated machines*

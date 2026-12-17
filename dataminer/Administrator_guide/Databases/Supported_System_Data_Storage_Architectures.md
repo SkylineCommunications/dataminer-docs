@@ -5,9 +5,9 @@ description: "Compare DataMiner storage architectures, including the recommended
 
 # Storage options overview
 
-For self-managed DataMiner nodes, you can choose your system data storage independently of where the nodes run. DaaS and hybrid clusters always use STaaS. For an overview of what is stored, see [About storage](xref:About_storage). For compute hosting options, see [DataMiner deployment models](xref:Overview_hosting).
+For self-managed DataMiner clusters, you can choose your system data storage independently of where the nodes run. DaaS and hybrid clusters always use STaaS. For an overview of the DataMiner deployment options, see [DataMiner deployment models](xref:Overview_hosting).
 
-Other data storage solutions can be added optionally, for example to offload data from the DataMiner System and to make it available for third-party systems.
+Other data storage solutions can be added optionally, for example to [offload data from the DataMiner System](xref:Offload_database) and to make it available for third-party systems.
 
 | Architecture | Operation and maintenance | Status |
 |--|--|--|

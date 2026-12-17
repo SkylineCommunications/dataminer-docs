@@ -64,7 +64,7 @@ The setups below should not be used for new deployments. Check [Software support
 
 | Architecture | Storage considerations |
 | --- | --- |
-| Failover setups (without geo-redundancy) | [Failover](xref:failover) has reached End of Engineering and is being replaced by Swarming. Existing Failover pairs still depend on the availability of their shared storage. The [database redundancy requirements](#database-capacity-and-redundancy) apply independently of the compute redundancy mechanism. |
+| Failover setups (without geo-redundancy) | [Failover](xref:About_DMA_Failover) has reached End of Engineering and is being replaced by Swarming. Existing Failover pairs still depend on the availability of their shared storage. The [database redundancy requirements](#database-capacity-and-redundancy) apply independently of the compute redundancy mechanism. |
 | Failover setups (with geo-redundancy) | The [storage network requirements](#storage-across-sites) also apply to existing geo-redundant Failover deployments. Adding a Failover pair at another site does not remove the need to protect storage and its network connections. |
 
 > [!NOTE]

@@ -1,9 +1,10 @@
 items:
   - name: DataMiner Agents
-    topicUid: DataminerAgents
     items:
       - name: Configuring a DataMiner Agent
         items:
+          - name: About DataMiner Agents
+            topicUid: DataminerAgents
           - name: Changing the DataMiner ID of a DMA
             topicUid: Changing_the_DMA_ID
           - name: Changing the name of a DMA
@@ -228,7 +229,6 @@ items:
           - name: Verify NATS Migration Prerequisites
             topicUid: BPA_NATS_Migration_Prerequisites
   - name: Failover (End of Engineering)
-    topicUid: failover
     items:
       - name: About DMA Failover
         topicUid: About_DMA_Failover
@@ -274,15 +274,17 @@ items:
           - name: What if one of the Agents cannot be started or restarted?
             topicUid: Failover_FAQ_cannot_start
   - name: DataMiner modules
-    topicUid: DataMinerModules
     items:
+      - name: About DataMiner modules
+        topicUid: DataMiner_Modules
       - name: DataMiner Extension Modules (DxMs)
         topicUid: DataMinerExtensionModules
       - name: DataMiner Core Modules (DcMs)
         topicUid: DataMinerCoreModules
   - name: Node Recovery
-    topicUid: NodeRecovery_About
     items:
+      - name: About Node Recovery
+        topicUid: NodeRecovery_About
       - name: Installing Node Recovery
         topicUid: NodeRecovery_Installing
       - name: Outage detection
@@ -300,8 +302,9 @@ items:
       - name: Frequently asked questions
         topicUid: NodeRecovery_FAQ
   - name: Storage
-    topicUid: About_storage
     items:
+      - name: About storage
+        topicUid: About_storage
       - name: Storage options overview
         topicUid: Supported_system_data_storage_architectures
       - name: Storage as a Service (STaaS)
@@ -693,7 +696,6 @@ items:
       - name: TCP-IP socket message reference
         topicUid: TCP-IP_socket_message_reference
   - name: Serial gateways
-    topicUid: SerialGateways
     items:
       - name: About DMS Serial Gateways
         topicUid: About_DMS_Serial_Gateways
@@ -702,8 +704,9 @@ items:
       - name: Using a DMS Serial Gateway
         topicUid: Using_a_DMS_Serial_Gateway
   - name: Swarming
-    topicUid: Swarming
     items:
+      - name: About Swarming
+        topicUid: Swarming
       - name: Enabling the Swarming feature
         topicUid: EnableSwarming
       - name: Swarming elements

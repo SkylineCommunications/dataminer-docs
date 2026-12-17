@@ -5,6 +5,8 @@ description: "Learn about DataMiner storage options and why Storage as a Service
 
 # About storage
 
+## What DataMiner stores
+
 Each DataMiner System requires its own system data storage. This serves as a repository for configuration data, historical parameter information, and alarm data.
 
 ## Choosing system data storage
@@ -15,7 +17,7 @@ The **recommended** system data storage architecture is [**Storage as a Service 
 
 Though this is **not recommended**, you can also host and manage the DataMiner storage yourself. In that case, use [**dedicated clustered storage**](xref:Dedicated_clustered_storage), consisting of a Cassandra cluster and an OpenSearch cluster on dedicated Linux machines. You are responsible for capacity, database maintenance, redundancy, and backups.
 
-Older systems can still use **storage per DMA** with Cassandra or (prior to DataMiner 10.6) MySQL. These architectures are obsolete and do not support all DataMiner features, including Swarming. Plan to [migrate existing data to STaaS](xref:Migrating_existing_data_to_STaaS), and check the prerequisites for your current storage architecture. Note that direct migration from MySQL to STaaS is not supported (see [STaaS migration limitations](xref:STaaS_features#limitations)).
+Older systems can still use **storage per DMA** with Cassandra or (prior to DataMiner 10.6) MySQL. These architectures are obsolete and do not support all DataMiner features, including [Swarming](xref:Swarming). We recommend planning a [migration of existing data to STaaS](xref:Migrating_existing_data_to_STaaS), and checking the prerequisites for your current storage architecture. Note that direct migration from MySQL to STaaS is not supported (see [STaaS migration limitations](xref:STaaS_features#limitations)).
 
 ## Storage availability and offloading
 
@@ -26,7 +28,7 @@ You can also configure [data offloads to a separate database or to files](xref:O
 > [!TIP]
 > See also:
 >
-> - [DataMiner System architecture and components](xref:Overview_Architecture_and_components)
+> - [Choosing an architecture](xref:Overview_Architecture_and_components#choosing-an-architecture)
 > - [DataMiner deployment models](xref:Overview_hosting)
 > - [Securing the DataMiner databases](xref:Cassandra_authentication)
 > - [Third-party software support lifecycle](xref:Software_support_life_cycles#third-party-software-support-lifecycle)
