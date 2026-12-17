@@ -34,7 +34,6 @@ At present, the following types of Catalog items are supported:
 | Type | Description |
 |--|--|
 | Connector | Contains a [DataMiner XML connector](xref:Protocols1), integrating a specific third-party product with DataMiner for monitoring and control of that third-party product. Deploying the component will make it available on the target DataMiner System, where it can be used to create new elements. Connectors provided by Skyline are subject to updates. If you want to benefit from these updates, you should therefore not alter these connectors. |
-| Scripted Connector | Contains a [DataMiner scripted connector](xref:Scripted_Connectors), enabling DataMiner to extract data from a third-party product for monitoring purposes. Deployment of the component will make it available on the target DataMiner System, where it can be used to create new elements. Scripted connectors provided by Skyline are subject to updates. If you want to benefit from these updates, you should therefore not alter these scripted connectors. |
 | Ad Hoc Data Source | Contains a [DataMiner ad hoc data source integration](xref:GQI_Ad_hoc_data_sources), which allows you to make data from third-party products and various data sources available for ad hoc display in DataMiner low-code apps and dashboards. Data from an ad hoc data source is not continuously extracted from the third-party product, so it cannot be used for fault management, performance management, and various other background functions in DataMiner. Deploying the component will make it available on the target DataMiner System. Ad hoc data sources provided by Skyline are subject to updates. If you want to benefit from these updates, you should therefore not alter these ad hoc data sources. |
 | Data Transformer | Contains a data transformer, which allows you to transform data queried from DataMiner through a [GQI data query](xref:About_GQI) prior to serving it to users in low-code apps or dashboards. Deployment of the component will make it available on the target DataMiner System, where it can be used as is, as part of your GQI data queries, or where you can further adjust it to meet your specific needs. |
 | Automation | Contains a general-purpose [automation script](xref:automation) to execute automation routines, triggered either on demand by users, based on a time schedule, or based on specific events that occur. Deploying the component will make it available on the target DataMiner System, where it can be used as is, or where you can further adjust it to meet your own specific needs. |
@@ -48,6 +47,8 @@ At present, the following types of Catalog items are supported:
 | Learning & Sample | Educational resources and examples to explore or demonstrate DataMiner features. |
 | DevTool | Tools for advanced customization, debugging, and optimization of your DataMiner environment. |
 | System Health | Components to monitor performance, detect issues, and maintain system reliability. |
+| Test Package | A self-contained test bundle that runs automated tests against DataMiner configurations on Skyline's internal [QAOps testing platform](xref:QAOps). |
+| Intelligence | Agents, skills, and/or tools for use with [DataMiner Intelligence](xref:DataMiner_Intelligence). |
 
 ### Public and private Catalog items
 
