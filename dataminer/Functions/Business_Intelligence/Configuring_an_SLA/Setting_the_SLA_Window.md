@@ -1,5 +1,6 @@
 ---
 uid: Setting_the_SLA_Window
+description: "Set the SLA window in DataMiner Cube by choosing a fixed or sliding window, selecting the unit and duration, and optionally configuring Base Timestamp."
 ---
 
 # Setting the SLA Window

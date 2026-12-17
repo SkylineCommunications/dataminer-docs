@@ -1,5 +1,6 @@
 ---
 uid: Turning_SLA_tracking_on_and_off
+description: "Turn SLA tracking on and off using Admin State on SLA Configuration, or disable outages on Advanced Configuration (security level 3 required)."
 ---
 
 # Turning SLA tracking on and off

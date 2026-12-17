@@ -1,5 +1,6 @@
 ---
 uid: Resetting_the_SLA_counters
+description: "Reset the SLA counters in DataMiner Cube on the SLA Configuration page under Extra settings. Requires security level 4 or higher."
 ---
 
 # Resetting the SLA counters

@@ -1,5 +1,6 @@
 ---
 uid: Making_an_SLA_generate_tickets
+description: "Make an SLA generate tickets automatically using the Generate Ticket parameter with DataMiner Automation and Correlation rules when outages occur."
 ---
 
 # Making an SLA generate tickets

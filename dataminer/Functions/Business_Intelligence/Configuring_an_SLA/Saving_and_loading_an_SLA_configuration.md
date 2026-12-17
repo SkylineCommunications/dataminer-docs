@@ -1,5 +1,6 @@
 ---
 uid: Saving_and_loading_an_SLA_configuration
+description: "Save, load, and delete an SLA configuration in DataMiner Cube using Save/Load Config across SLA, Compliance, and Violation Configuration pages."
 ---
 
 # Saving and loading an SLA configuration
