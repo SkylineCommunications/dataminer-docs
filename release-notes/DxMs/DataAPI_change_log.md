@@ -15,9 +15,9 @@ When an existing connector is updated, Data API also saves a snapshot of the pre
 
 ### 17 December 2026 - Fix - DataAPI 1.5.3 - Parameters of an auto-generated connector could get mixed up [ID 47151]
 
-In multi-DataAPI deployments, an auto-generated connector could be rebuilt from scratch (e.g., after another DataAPI node became the leader). Existing parameter IDs could then be assigned to different parameters, causing elements using that connector to show mixed or corrupted data, trending, and alarms.
+In deployments with multiple Data API instances, an auto-generated connector could be rebuilt from scratch (e.g., after another Data API node became the leader). Existing parameter IDs could then be assigned to different parameters, causing elements using that connector to show mixed or corrupted data, trending, and alarms.
 
-Now, Data API retrieves a connector from DataMiner whenever it is missing from its cache instead of rebuilding it, and ensures that only one DataAPI node remains the leader. If DataMiner rejects an update because it would rename or remove existing parameters (supported from DataMiner 10.6.0 [CU11] / 10.7.2 onwards), Data API retrieves the current connector from DataMiner, reapplies the request, and retries once.
+Now, whenever Data API does not have a connector in its cache, it will retrieve the connector from DataMiner instead of rebuilding it, and only one Data API node remains the leader. If DataMiner rejects an update because it would rename or remove existing parameters (supported from DataMiner 10.6.0 [CU11]/10.7.2 onwards), Data API retrieves the current connector from DataMiner, reapplies the request, and retries once.
 
 In addition:
 
@@ -28,7 +28,7 @@ In addition:
 
 When Data API received large chunked replies from DataMiner, NATS slow-consumer errors could occur.
 
-The MessageBroker dependency has been updated to version 4.1.7 to include flow control for large chunked replies. For replies sent by DataMiner, this fix also requires DataMiner 10.6.0 [CU10] / 10.7.1 or higher.
+The MessageBroker dependency has been updated to version 4.1.7 to include flow control for large chunked replies. For replies sent by DataMiner, this fix also requires DataMiner 10.6.0 [CU10]/10.7.1 or higher.
 
 ### 3 November 2026 - Enhancement - DataAPI 1.5.1 - Large amounts of connector data can now be exchanged with DataMiner [ID 46777]
 
