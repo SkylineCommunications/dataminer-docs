@@ -1,6 +1,6 @@
 ---
 uid: Email
-description: "Use the Email action in automation scripts to send plain text notifications or include dashboards, legacy reports, and [dummyX] or [user] placeholders."
+description: "Use the Email action in DataMiner automation scripts to send email notifications, with options for plain text, dashboards or reports, and placeholders."
 ---
 
 # Email

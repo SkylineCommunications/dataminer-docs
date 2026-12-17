@@ -1,11 +1,11 @@
 ---
 uid: Set_parameter_memory_position_or_variable
-description: "Use the Set parameter, memory position or variable action in automation scripts to assign fixed values or variables with optional offsets."
+description: "Use the Set parameter, memory position, or variable action in automation scripts to assign fixed values or variables with optional offsets."
 ---
 
-# Set parameter, memory position or variable
+# Set parameter, memory position, or variable
 
-For this script action, you must first indicate what is to be set: parameter, memory position or variable. The further configuration options depend on this first choice.
+For this script action, you must first indicate what is to be set: parameter, memory position, or variable. The further configuration options depend on this first choice.
 
 ## For a parameter set
 
