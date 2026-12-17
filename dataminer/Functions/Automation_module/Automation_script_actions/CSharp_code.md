@@ -1,5 +1,6 @@
 ---
 uid: CSharp_code
+description: "Use the C# code action to include a C# code block in a DataMiner automation script and access detailed guidance on using C# in scripts."
 ---
 
 # C# code

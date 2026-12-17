@@ -1,5 +1,6 @@
 ---
 uid: Log
+description: "Use the Log action in an automation script to write a fixed message or variable value to SLAutomation.txt and inspect it in DataMiner Cube logging."
 ---
 
 # Log

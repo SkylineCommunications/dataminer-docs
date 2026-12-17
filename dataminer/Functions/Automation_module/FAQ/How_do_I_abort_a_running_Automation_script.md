@@ -1,5 +1,6 @@
 ---
 uid: How_do_I_abort_a_running_Automation_script
+description: "Learn how to abort a running automation script by closing the dialog, pressing ESC in web apps or ALT+F4 in DataMiner Cube, or using SLNetClientTest."
 ---
 
 # How do I abort a running automation script?

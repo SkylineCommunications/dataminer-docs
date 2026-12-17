@@ -1,5 +1,6 @@
 ---
 uid: Script_execution_options
+description: "Explore script execution options and defaults in DataMiner Automation, including element locking, SET checks, waiting behavior, and information events."
 ---
 
 # Script execution options

@@ -1,5 +1,6 @@
 ---
 uid: How_do_I_connect_to_a_CMDB_from_an_Automation_script
+description: "Learn how to connect to a CMDB from an automation script in C# using SLDatabase.dll, SLConnectionManager, and the database name from DB.xml."
 ---
 
 # How do I connect to a CMDB from an automation script?

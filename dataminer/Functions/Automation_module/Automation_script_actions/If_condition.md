@@ -1,5 +1,6 @@
 ---
 uid: If_condition
+description: "Use an If condition in automation scripts to run Then or Else actions based on parameter or variable comparisons, and/or logic, and wait timeouts."
 ---
 
 # If condition
@@ -31,5 +32,6 @@ To add a condition:
 1. Optionally, select the option *Wait for positive result for at most* and enter a time span, in order to make the script wait during the specified period before evaluating the If condition.
 
 > [!NOTE]
+>
 > - The *Then* and *Else* sections can in turn also contain If conditions.
 > - Add a Sleep action in the *Then* and *Else* sections to specify a period of time during which the automation script has to pause in order to check if the condition is true or false.

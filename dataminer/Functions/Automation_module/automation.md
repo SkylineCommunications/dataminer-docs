@@ -1,5 +1,6 @@
 ---
 uid: automation
+description: "Use DataMiner Automation to create and schedule scripts for backups, system configuration, report generation, and email or SMS notifications."
 ---
 
 # About DataMiner Automation

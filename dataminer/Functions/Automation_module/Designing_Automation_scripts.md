@@ -1,5 +1,6 @@
 ---
 uid: Designing_Automation_scripts
+description: "Start designing automation scripts in the Automation module by configuring general settings, script variables, and actions, then save your changes."
 ---
 
 # Designing automation scripts

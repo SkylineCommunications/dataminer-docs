@@ -1,5 +1,6 @@
 ---
 uid: SMS
+description: "Use the SMS action in an automation script to send a text message notification to a phone number or DMS user, or trigger it in C# with SendSms."
 ---
 
 # SMS

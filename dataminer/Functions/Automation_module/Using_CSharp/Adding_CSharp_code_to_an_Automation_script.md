@@ -1,6 +1,6 @@
 ---
 uid: Adding_CSharp_code_to_an_Automation_script
-description: "Learn how to add inline C# code to an automation script in DataMiner Cube and configure references, entry points, timeouts, and IntelliSense."
+description: "Learn how to add inline C# code to an automation script in DataMiner Cube, configure references, entry points, and timeouts, and use IntelliSense."
 ---
 
 # Adding C# code to an automation script
