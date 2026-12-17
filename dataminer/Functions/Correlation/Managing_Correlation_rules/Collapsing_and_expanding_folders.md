@@ -1,5 +1,6 @@
 ---
 uid: Collapsing_and_expanding_folders
+description: "Collapse or expand folders in the DataMiner Correlation module tree view using the folder triangle or the Collapse all and Expand all options."
 ---
 
 # Collapsing and expanding folders
