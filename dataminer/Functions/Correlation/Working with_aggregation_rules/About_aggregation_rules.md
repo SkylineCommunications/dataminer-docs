@@ -1,5 +1,6 @@
 ---
 uid: About_aggregation_rules
+description: "Learn how DataMiner aggregation rules calculate statistics from real-time parameters or alarm states for trending and Reports & Dashboards."
 ---
 
 # About aggregation rules
