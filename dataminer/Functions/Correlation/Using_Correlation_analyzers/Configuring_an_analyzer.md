@@ -1,5 +1,6 @@
 ---
 uid: Configuring_an_analyzer
+description: "Configure a correlation analyzer in DataMiner by setting its name, DMA, and real-time analyzing, and filtering alarms by view, element, or criteria."
 ---
 
 # Configuring an analyzer
