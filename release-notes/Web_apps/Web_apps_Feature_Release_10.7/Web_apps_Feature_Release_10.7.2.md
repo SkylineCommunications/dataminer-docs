@@ -407,4 +407,4 @@ The Web DcM now allows 60 seconds instead of 30 for exports to complete, giving 
 
 Datetime examples configured for data tool input parameters were stored as epoch milliseconds instead of ISO 8601 UTC values.
 
-These examples will now be stored as ISO 8601 dates in UTC. When you open a tool containing an existing epoch example, DataMiner Assistant will automatically convert it.
+These examples will now be stored as ISO 8601 dates in UTC.
