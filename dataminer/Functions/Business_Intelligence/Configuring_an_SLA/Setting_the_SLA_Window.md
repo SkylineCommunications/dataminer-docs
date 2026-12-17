@@ -1,5 +1,6 @@
 ---
 uid: Setting_the_SLA_Window
+description: "Learn how to set a fixed or sliding SLA window in DataMiner Cube, choose its unit and duration, and optionally define a custom start time."
 ---
 
 # Setting the SLA Window

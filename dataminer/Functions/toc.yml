@@ -242,7 +242,7 @@ items:
             topicUid: Correcting_an_outage_in_the_outage_list
           - name: Excluding alarms that affect the SLA
             topicUid: Excluding_alarms_that_affect_the_SLA
-      - name: SLA reporting
+      - name: SLA reporting (legacy)
         topicUid: SLA_reporting
       - name: Tutorials
         items:

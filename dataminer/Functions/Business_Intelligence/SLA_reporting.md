@@ -1,8 +1,9 @@
 ---
 uid: SLA_reporting
+description: "Access SLA reporting in the legacy Reports & Dashboards module across 10 tabs and direct URLs to review alarms, service history, and parameter trends."
 ---
 
-# SLA reporting
+# SLA reporting (legacy)
 
 To access reporting information on an SLA, go to the legacy *Reports & Dashboards* module, then choose *Business* in the left column. For more information on how to access the module, see [Viewing the built-in reports in the Reporter app](xref:Viewing_the_built-in_reports_in_the_Reporter_app#viewing-the-built-in-reports-in-the-reporter-app).
 

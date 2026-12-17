@@ -1,5 +1,6 @@
 ---
 uid: Turning_SLA_tracking_on_and_off
+description: "Learn how to turn SLA tracking on or off completely in DataMiner, or disable outage registration while still viewing active service alarms."
 ---
 
 # Turning SLA tracking on and off

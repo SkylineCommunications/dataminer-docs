@@ -1,5 +1,6 @@
 ---
 uid: Saving_and_loading_an_SLA_configuration
+description: "Learn how to save, load, and remove SLA element configuration files in DataMiner Cube so you can easily reuse your SLA settings."
 ---
 
 # Saving and loading an SLA configuration
