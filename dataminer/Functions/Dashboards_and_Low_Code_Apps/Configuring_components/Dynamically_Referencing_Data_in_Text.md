@@ -1,5 +1,6 @@
 ---
 uid: Dynamically_Referencing_Data_in_Text
+description: "Learn how to dynamically reference component, URL, and flow data in DataMiner dashboard and app text fields using supported syntax."
 ---
 
 # Dynamically referencing data in text

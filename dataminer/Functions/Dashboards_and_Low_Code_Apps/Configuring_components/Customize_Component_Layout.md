@@ -1,5 +1,6 @@
 ---
 uid: Customize_Component_Layout
+description: "Learn how to customize a DataMiner dashboard or app component layout, including its title, colors, spacing, border, and shadow."
 ---
 
 # Customizing the component layout

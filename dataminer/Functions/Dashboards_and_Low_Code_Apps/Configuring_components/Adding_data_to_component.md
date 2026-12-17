@@ -1,5 +1,6 @@
 ---
 uid: Adding_data_to_component
+description: "Learn how to add compatible data and filters to a DataMiner dashboard or app component and review the data currently in use."
 ---
 
 # Adding data to a component
