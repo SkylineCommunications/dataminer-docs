@@ -79,6 +79,14 @@ For data types written directly to storage, delete operations can now be batched
 
 For data types sent through the event hub, queued operations can now be offloaded to files if the database becomes unhealthy, preventing these operations from being lost when DataMiner restarts.
 
+#### SLDMS now runs as a 64-bit process on Windows [ID 47165]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+On Windows, SLDMS now runs as a 64-bit process. The executable has been moved from `C:\Skyline DataMiner\Files\SLDMS.exe` to `C:\Skyline DataMiner\Files\x64\SLDMS.exe`.
+
+Supported 32-bit clients remain compatible. Both 32-bit and 64-bit COM proxies are retained, and COM identifiers, method signatures, and fixed-width payloads remain unchanged.
+
 #### Service & Resource Management: Excluding entire bookings from eligible resource calculations [ID 47217]
 
 <!-- MR 10.8.0 - FR 10.7.2 -->

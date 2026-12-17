@@ -195,6 +195,14 @@ During a DataMiner upgrade, the following folders used by DIS Inject will now be
 - `Scripts\DISInject`, which contains injected automation script assemblies.
 - `ProtocolScripts\DISInject`, which contains injected protocol QActions.
 
+#### SLDMS now runs as a 64-bit process on Windows [ID 47165]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+On Windows, SLDMS now runs as a 64-bit process. The executable has been moved from `C:\Skyline DataMiner\Files\SLDMS.exe` to `C:\Skyline DataMiner\Files\x64\SLDMS.exe`.
+
+Supported 32-bit clients remain compatible. Both 32-bit and 64-bit COM proxies are retained, and COM identifiers, method signatures, and fixed-width payloads remain unchanged.
+
 #### MessageBroker: OpenSSL updated to version 3.5.4 [ID 47169]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
