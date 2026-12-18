@@ -17,7 +17,7 @@ Depending on whether the node is part of a Failover pair or not, a different pro
 Complete this procedure before removing the Agent from the DataMiner System. It applies when BrokerGateway-managed NATS automatic configuration is disabled.
 
 > [!CAUTION]
-> ApplyManualConfig applies the full architecture you submit. If you omit other Agents, they can be removed from their current NATS cluster. Review the complete architecture before applying it.
+> ApplyManualConfig applies the full architecture you submit. If you omit other Agents, they will be removed from their current NATS cluster. Review the complete architecture before applying it.
 
 1. On an Agent that will remain in the DataMiner System, back up `C:\Program Files\Skyline Communications\DataMiner BrokerGateway\appsettings.custom.json`.
 
