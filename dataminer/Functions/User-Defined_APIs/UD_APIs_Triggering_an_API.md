@@ -65,6 +65,18 @@ From DataMiner 10.7.0/10.7.2 onwards<!-- RN 47268 -->, you can trigger a user-de
 
 User-context API triggers are handled locally by the DataMiner Agent that receives the request; they are not load-balanced across the DataMiner System. This trigger does not use an API token, so the `TokenId` property of `ApiTriggerContext` is empty when the script uses an `OnApiTrigger` entry point. Both user and token context triggers are supported for the same API. When an API script is triggered in a user context, it is not allowed to return the 401 (unauthenticated) HTTP response code.
 
+### Request headers
+
+From DataMiner 10.7.0/10.7.2 onwards, HTTP request headers are available to an automation script that uses the `OnApiTrigger` entry point. The script can read them from `ApiTriggerInput.RequestHeaders`. For script-side details, see [Request headers](xref:UD_APIs_Define_New_API#request-headers).
+
+The *UserDefinableApiEndpoint* DxM does not forward the following headers to the script:
+
+- **Authentication and cookies:** `Authorization` and `Cookie`.
+- **Host and connection:** `Host` and `Connection`.
+- **API Gateway identity:** Various headers related to the API Gateway (or legacy IIS) proxying and validation of the requests.
+
+Note that headers are case insensitive. If two headers are provided with the same key but varying casing, the values will be automatically joined with a comma separator to the first key in the collection.
+
 ### Content-Type
 
 In case the API needs input from the user using the HTTP body, you need to specify a Content-Type header.

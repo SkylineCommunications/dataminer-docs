@@ -40,7 +40,7 @@ Below you can find a list of all the *UserDefinableApiEndpoint* DxM versions and
 | 3.2.0       | .NET 6                | 10.4.0+                            | 10.4.0/10.4.3                                              |
 | 3.2.3       | .NET 8<!--RN 40303--> | 10.4.0+                            | 10.4.9 (Feature Release only)                              |
 | 3.2.4       | .NET 8                | 10.4.0+                            | 10.4.10 (Feature Release only)                             |
-| 3.3.0       | .NET 8                | 10.4.0+                            | 10.4.0 [CU10]/10.4.12/10.5.0<!--RN 40797--><!--RN 41466--> |
+| 3.3.0       | .NET 8                | 10.4.0+                            | 10.4.0 [CU10]/10.4.12/10.5.0<!--RN 40797 & RN 41466-->     |
 | 3.3.1       | .NET 8                | 10.4.0+                            | 10.5.0 [CU12]/10.5.6                                       |
 | 3.5.0       | .NET 8                | 10.4.0+                            | 10.5.12/10.6.0                                             |
 | 3.6.0       | .NET 8                | 10.4.0+                            | 10.6.1 (Feature Release only)                              |
@@ -48,8 +48,8 @@ Below you can find a list of all the *UserDefinableApiEndpoint* DxM versions and
 | 3.8.0       | .NET 8                | 10.4.0+                            | 10.6.8 (Feature Release only)                              |
 | 3.11.0      | .NET 10               | 10.4.0+                            | 10.6.10 (Feature Release only)                             |
 | 3.12.1      | .NET 10               | 10.4.0+                            | 10.5.0 [CU20]/10.6.0 [CU8]/10.6.11                         |
-| 4.0.0       | .NET 10               | 10.5.0+ (with API Gateway 0.11)    | 10.6.0 [CU10]/10.7.0/10.7.1                                |
-| 4.1.0       | .NET 10               | 10.5.0+                            | 10.6.0 [CU11]/10.7.0/10.7.2<!-- RN 47270 -->               |
+| 4.0.0       | .NET 10               | 10.5.0+ (with API Gateway 0.11)    | 10.6.0 [CU10]/10.7.1                                |
+| 4.2.0       | .NET 10               | 10.5.0+                            | 10.6.0 [CU11]/10.7.0/10.7.2<!--RN 47270 & RN 47332-->      |
 
 > [!NOTE]
 >
