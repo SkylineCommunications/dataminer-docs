@@ -13,8 +13,8 @@ Usage of DataMiner Intelligence is metered using the following metrics:
 
 | Metric | Service | What it measures |
 |--------|---------|------------------|
-| Model Consumption Units (MCU) | Model Consumption | The work done by the language models. MCU combines input, cached input, and output across all models into one comparable unit. More capable models consume MCU faster. |
-| Billable tool calls | Intelligence Fabric | The data and action tools that agents call to read data from or act on DataMiner, such as querying data or running an Automation script. Supporting calls, such as loading a skill or reading documentation, and failed calls are not counted. |
+| Model Consumption Units (MCU) | Model Consumption | The work done by the language models. One unit across all models; more capable models consume more MCU. |
+| Tool calls | Intelligence Fabric | The data and action tools that agents call to read data from or act on DataMiner, such as querying data or running an Automation script. Supporting calls, such as loading a skill or reading documentation, are not counted. |
 
 [Document Intelligence](xref:docintel) is not metered per page. It is offered as a fixed monthly package based on the number of pages processed.
 
@@ -24,6 +24,4 @@ For volume estimates, see [Sizing guide: DataMiner Intelligence](xref:Pricing_si
 
 ## Usage-based commercial model
 
-There is no per-user fee. Both services follow the same rules as the other usage-based services: graduated pay-per-use, or a subscription of 1 to 36 months with volume discounts for 12 months or more. See [Subscription term and discounts](xref:Pricing_billing_and_metering#subscription-term-and-discounts).
-
-Every organization gets 1 MCU and 2,000 billable tool calls per month as part of the Community Edition. Usage above the Community Edition allowance and any subscription is charged at the pay-per-use rate. Usage is not throttled.
+Model Consumption and Intelligence Fabric follow the same rules as the other usage-based services. See [Subscription term and discounts](xref:Pricing_billing_and_metering#subscription-term-and-discounts). The [Community Edition](xref:Pricing_Commercial_Models#dataminer-community-edition) includes a monthly allowance for both.
