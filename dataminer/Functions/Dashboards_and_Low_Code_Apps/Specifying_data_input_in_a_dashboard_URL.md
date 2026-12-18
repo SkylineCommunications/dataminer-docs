@@ -1,5 +1,6 @@
 ---
 uid: Specifying_data_input_in_a_URL
+description: "Learn how to specify data input in a DataMiner dashboard or app URL using JSON or legacy syntax, supported objects, and URL encoding."
 ---
 
 # Specifying data input in a dashboard or app URL

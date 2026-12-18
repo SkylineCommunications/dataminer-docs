@@ -1,5 +1,6 @@
 ---
 uid: Editing_a_dashboard
+description: "Edit a DataMiner dashboard by changing component visualizations and data, duplicating, moving, resizing, or removing components, and updating the layout."
 ---
 
 # Editing a dashboard

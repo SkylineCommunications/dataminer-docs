@@ -1,5 +1,6 @@
 ---
 uid: Customizing_the_Dashboards_app
+description: "Customize the DataMiner Dashboards app by configuring the maximum JSON length for serialized and deserialized WebSocket messages."
 ---
 
 # Customizing the Dashboards app

@@ -1,6 +1,6 @@
 ---
 uid: Dashboards_and_Low_Code_Apps
-description: Use DataMiner dashboards and apps to explore information about your monitored system and interact with data from a web browser.
+description: "Use DataMiner dashboards and apps to explore information about your monitored system and interact with data from a web browser."
 ---
 
 # Dashboards and Apps

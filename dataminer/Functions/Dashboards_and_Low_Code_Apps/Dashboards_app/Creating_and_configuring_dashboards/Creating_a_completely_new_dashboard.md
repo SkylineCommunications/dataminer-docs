@@ -1,5 +1,6 @@
 ---
 uid: Creating_a_completely_new_dashboard
+description: "Create a new DataMiner dashboard by choosing its name, folder, and security settings, then configure its layout, settings, and components."
 ---
 
 # Creating a completely new dashboard

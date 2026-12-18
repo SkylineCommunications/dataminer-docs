@@ -1,5 +1,6 @@
 ---
 uid: Tutorial_Dashboards_Controls_Query
+description: "Create a dynamic GQI query in a DataMiner dashboard by linking a text input control to a filter and updating table results from user input."
 ---
 
 # Using controls to create a dynamic GQI query

@@ -1,5 +1,6 @@
 ---
 uid: Delete_Component
+description: "Learn how to delete a component from a DataMiner dashboard or app using the recycle bin, header action, or Delete key."
 ---
 
 # Deleting a component

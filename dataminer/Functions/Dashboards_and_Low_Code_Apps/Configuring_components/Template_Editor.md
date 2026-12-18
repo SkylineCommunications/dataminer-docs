@@ -1,5 +1,6 @@
 ---
 uid: Template_Editor
+description: "Learn how to use the DataMiner Template Editor to design layered component templates, configure styles and conditions, and reuse templates."
 keywords: table templates
 ---
 

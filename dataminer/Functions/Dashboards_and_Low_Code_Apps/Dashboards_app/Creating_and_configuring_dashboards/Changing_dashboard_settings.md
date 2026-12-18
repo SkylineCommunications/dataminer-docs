@@ -1,5 +1,6 @@
 ---
 uid: Changing_dashboard_settings
+description: "Change DataMiner dashboard settings to configure component layout, dynamic units, lazy loading, access permissions, and update intervals."
 ---
 
 # Changing dashboard settings

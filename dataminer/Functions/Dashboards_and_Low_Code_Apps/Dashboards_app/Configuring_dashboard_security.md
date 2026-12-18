@@ -1,5 +1,6 @@
 ---
 uid: Configuring_dashboard_security
+description: "Configure dashboard security in DataMiner to control who can view or edit individual dashboards, folders, and all dashboard content."
 ---
 
 # Configuring security for a dashboard
