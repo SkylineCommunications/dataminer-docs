@@ -1,5 +1,6 @@
 ---
 uid: View_Data
+description: "Use view data in DataMiner dashboards and apps, find views with the filter box, and add all views to a compatible visualization."
 ---
 
 # View data

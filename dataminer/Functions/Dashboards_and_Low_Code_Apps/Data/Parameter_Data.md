@@ -1,5 +1,6 @@
 ---
 uid: Parameter_Data
+description: "Use parameter data in DataMiner dashboards and apps to display metrics from elements, enhanced services, views, and protocols."
 ---
 
 # Parameter data

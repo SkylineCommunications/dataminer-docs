@@ -1,5 +1,6 @@
 ---
 uid: Variables
+description: "Create variables in DataMiner dashboards and apps, set their types and default values, and reuse them in components, queries, and flows."
 ---
 
 # Variables

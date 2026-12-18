@@ -1,5 +1,6 @@
 ---
 uid: Object_Manager_Definition_Data
+description: "Use object manager definition data in DataMiner dashboards and apps to filter DOM instances by their definition."
 ---
 
 # Object manager definition data

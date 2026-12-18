@@ -1,5 +1,6 @@
 ---
 uid: Configuring_a_flow
+description: "Configure a flow in DataMiner dashboards and low-code apps by adding data sources and connecting operators to produce a single output."
 ---
 
 # Configuring a flow

@@ -1,5 +1,6 @@
 ---
 uid: Resource_Data
+description: "Use resource data in DataMiner dashboards and apps, find specific resources, or add all resources to a compatible visualization."
 ---
 
 # Resource data

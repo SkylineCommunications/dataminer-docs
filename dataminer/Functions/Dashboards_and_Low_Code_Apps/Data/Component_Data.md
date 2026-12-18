@@ -1,6 +1,7 @@
 ---
 uid: Component_Data
 keywords: feeds
+description: "Use component data to link components in DataMiner dashboards and apps and dynamically update content based on user selections."
 ---
 
 # Component data

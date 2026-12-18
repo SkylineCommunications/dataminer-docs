@@ -1,5 +1,6 @@
 ---
 uid: Dashboards_and_Low_Code_Apps_FAQ
+description: "Find answers to common questions about DataMiner dashboards and apps, covering WebSocket errors, GQI caching, SSO, and offline maps."
 ---
 
 # Frequently asked questions about Dashboards and Low-Code Apps

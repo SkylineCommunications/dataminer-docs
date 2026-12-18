@@ -1,5 +1,6 @@
 ---
 uid: Query_Data
+description: "Use query data in DataMiner dashboards and apps to access system data by creating custom Generic Query Interface (GQI) queries."
 ---
 
 # Query data

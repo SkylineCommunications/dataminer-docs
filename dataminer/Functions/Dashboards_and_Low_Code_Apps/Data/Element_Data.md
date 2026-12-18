@@ -1,5 +1,6 @@
 ---
 uid: Element_Data
+description: "Use element data in DataMiner dashboards and apps, filter elements by view or protocol, and add them to compatible visualizations."
 ---
 
 # Element data

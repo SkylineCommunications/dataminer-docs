@@ -1,5 +1,6 @@
 ---
 uid: Flow_operators
+description: "Use flow operators in DataMiner dashboards and low-code apps to debounce values, forward the latest input, or combine up to 10 inputs."
 ---
 
 # Flow operators

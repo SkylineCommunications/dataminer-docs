@@ -1,5 +1,6 @@
 ---
 uid: Object_Manager_Instance_Data
+description: "Use object manager instance data in DataMiner dashboards and apps to display DOM instances and filter them by definition."
 ---
 
 # Object manager instance data
