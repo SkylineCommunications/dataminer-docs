@@ -1777,6 +1777,18 @@ Upgrade target selection will now be synchronized when switching upgrade modes, 
 
 Upgrade initialization errors will now be displayed in a pop-up window, or logged during non-interactive execution, instead of causing the utility to close unexpectedly.
 
+#### SLClusterTool: Removing a DataMiner Agent failed when progress.txt already existed [ID 47323]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Previously, removing a DataMiner Agent from a cluster using SLClusterTool with `--remove true` would fail if *progress.txt* already existed from an earlier cluster join. The tool would display the following error:
+
+```text
+The cluster tool has already run and progress.txt contains '...'. Running the tool again is not allowed
+```
+
+The check for an existing *progress.txt* file will now only apply when adding an Agent to a cluster. Removing an Agent will no longer be blocked by this file, and the file will be left unchanged.
+
 #### SupportAssistant: File offloads could stop after re-registering a system [ID 47382]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
