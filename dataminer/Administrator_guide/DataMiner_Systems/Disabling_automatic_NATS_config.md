@@ -5,6 +5,9 @@ description: "Learn how you can configure NATS manually, especially in scenarios
 
 # Disabling automatic NATS configuration
 
+> [!IMPORTANT]
+> When automatic NATS configuration is disabled, and you want to add or remove nodes in the DataMiner cluster, you will need to follow the procedures [Adding a DMA with disabled automatic NATS configuration](xref:Adding_a_DMA_with_disabled_automatic_NATS_config) or [Removing a node from a DataMiner cluster](xref:Removing_a_DataMiner_Agent_from_a_DataMiner_System), respectively.
+
 ## BrokerGateway-managed NATS
 
 > [!IMPORTANT]
