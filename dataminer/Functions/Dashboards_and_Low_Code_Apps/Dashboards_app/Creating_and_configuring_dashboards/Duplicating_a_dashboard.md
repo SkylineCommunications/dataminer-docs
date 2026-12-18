@@ -1,5 +1,6 @@
 ---
 uid: Duplicating_a_dashboard
+description: "Duplicate a DataMiner dashboard, assign a new name and folder location, and configure whether other users can view and edit the copied dashboard."
 ---
 
 # Duplicating a dashboard

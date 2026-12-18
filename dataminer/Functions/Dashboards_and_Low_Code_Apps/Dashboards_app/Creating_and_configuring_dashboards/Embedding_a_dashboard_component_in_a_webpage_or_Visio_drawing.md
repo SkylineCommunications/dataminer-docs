@@ -1,5 +1,6 @@
 ---
 uid: Embedding_a_dashboard_component_in_a_webpage_or_Visio_drawing
+description: "Embed a DataMiner dashboard component in a webpage or Visio drawing by copying its embed URL and using the serialized component link."
 ---
 
 # Embedding a dashboard component in a webpage or Visio drawing

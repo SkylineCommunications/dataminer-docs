@@ -1,5 +1,6 @@
 ---
 uid: Configuring_the_dashboard_layout
+description: "Configure a DataMiner dashboard layout by creating, customizing, and applying themes with component colors, typography, spacing, borders, and shadows."
 ---
 
 # Configuring the dashboard layout

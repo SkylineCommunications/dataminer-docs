@@ -1,5 +1,6 @@
 ---
 uid: Creating_a_dashboard_based_on_an_example
+description: "Create a DataMiner dashboard from an imported example, choose its name, location, and security settings, and customize its content and layout."
 ---
 
 # Creating a dashboard based on an example
