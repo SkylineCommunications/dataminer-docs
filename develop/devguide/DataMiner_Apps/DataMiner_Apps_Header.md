@@ -18,7 +18,8 @@ type Menu = { identifier?: string; children: MenuItem[] };
 type LabeledButton = { label: string; icon?: string; title?: string };
 type IconOnlyButton = { label?: never; icon: string; title: string };
 
-type HeaderButton = { type?: "button" } & ButtonState &
+type ButtonType = "cta" | "subtle" | "danger";
+type HeaderButton = { type?: "button"; buttonType?: ButtonType } & ButtonState &
     (LabeledButton | IconOnlyButton) & (Action | Menu);
 type MenuItem = { type?: "button" } & LabeledButton & (
     | (Action & ButtonState)
@@ -59,6 +60,18 @@ window.parent.postMessage({
 
 When someone selects an enabled action that is not loading, DataMiner sends `{ header: { identifier: string } }` as a window message. Opening the menu itself does not send an action message.
 
+## Choosing a button appearance
+
+From DataMiner web apps 10.6.0 [CU11] (Main Release) and 10.7.2 (Feature Release), `buttonType` sets the appearance of a top-level button in either `header.set` or `header.update`. It does not apply to items inside a menu.
+
+| Value | When to use it |
+| --- | --- |
+| `cta` | Highlight a primary action, such as saving changes. |
+| `subtle` | Show a secondary action without drawing extra attention to it. |
+| `danger` | Draw attention to a destructive action, such as deleting an item. |
+
+If you omit `buttonType` in `header.set`, the button uses `subtle`. If you omit it in `header.update`, the button keeps its current appearance.
+
 ## Updating an existing control
 
 ```typescript
@@ -69,6 +82,7 @@ type HeaderUpdateMessage = {
             label?: string | null;
             title?: string | null;
             icon?: string | null;
+            buttonType?: ButtonType;
             isLoading?: boolean;
             isDisabled?: boolean;
         }>;
@@ -84,6 +98,13 @@ window.parent.postMessage({
     header: { update: [{ identifier: "refresh", isLoading: true }] }
 }, "*");
 // Set isLoading back to false when the refresh finishes, even if it fails.
+```
+
+```javascript
+// Highlight the Refresh button from the configuration above as the primary action.
+window.parent.postMessage({
+    header: { update: [{ identifier: "refresh", buttonType: "cta" }] }
+}, "*");
 ```
 
 ## Error messages
