@@ -403,3 +403,9 @@ Enables the Cube UI for [User-Defined APIs](xref:UD_APIs).
 
 - **Minimum version**: 10.3.5
 - **Release version**: 10.3.6/10.4.0 ([RN 36273](xref:General_Feature_Release_10.3.6#user-defined-apis-id-34910-id-35134-id-35169-id-35417-id-35743-id-35810-id-35880-id-35885-id-36118-id-36250-id-36273-id-36366))
+
+### UserDefinedApiHandling
+
+User-Defined API triggers sent using an API token can be handled by a different Agent from the one that received the request. Set this option to *false* on an Agent to exclude it from handling these triggers. Use it to avoid executing API scripts on Agents with unsuitable network access, to account for location-related latency, or to limit extra load on selected Agents. Other Agents where handling remains enabled will continue to process the triggers. For more information, see [Load balancing of API triggers](xref:UD_APIs_Triggering_an_API#load-balancing-of-api-triggers).
+
+- **Minimum version**: 10.7.0/10.7.2<!-- RN 47405 -->
