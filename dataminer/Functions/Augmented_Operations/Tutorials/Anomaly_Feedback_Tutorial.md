@@ -1,5 +1,6 @@
 ---
 uid: Anomaly_Feedback_Tutorial
+description: "Follow this tutorial to learn how to improve DataMiner anomaly detection with user feedback and apply suggested alarm template improvements."
 ---
 
 # Improving anomaly detection using feedback

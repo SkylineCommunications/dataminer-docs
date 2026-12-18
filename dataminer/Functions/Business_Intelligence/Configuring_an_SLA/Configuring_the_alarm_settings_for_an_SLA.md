@@ -1,5 +1,6 @@
 ---
 uid: Configuring_the_alarm_settings_for_an_SLA
+description: "Configure SLA alarm settings in DataMiner Cube, including violation level, delay time, minimum outage threshold, violation filters, and advanced options."
 keywords: violation configuration, violation, violation settings
 ---
 

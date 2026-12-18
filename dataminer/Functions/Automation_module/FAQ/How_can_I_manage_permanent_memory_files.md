@@ -1,5 +1,6 @@
 ---
 uid: How_can_I_manage_permanent_memory_files
+description: "Learn how to manage permanent memory files in the DataMiner Cube Automation module by adding, deleting, and editing entries with position and value."
 ---
 
 # How can I manage permanent memory files?

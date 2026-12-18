@@ -1,5 +1,6 @@
 ---
 uid: Consulting_general_SLA_information
+description: "Learn how to consult general SLA information in DataMiner, including the service alarm state, outage impact, active status, and SLA window times."
 ---
 
 # Consulting general SLA information

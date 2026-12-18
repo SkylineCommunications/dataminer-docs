@@ -1,5 +1,6 @@
 ---
 uid: Creating_a_new_SLA
+description: "Learn how to create a new SLA element from the DataMiner Surveyor to monitor a service's SLA parameters and add the SLA element to a view."
 ---
 
 # Creating a new SLA

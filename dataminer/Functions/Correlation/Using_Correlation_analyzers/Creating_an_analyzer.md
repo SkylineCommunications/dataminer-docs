@@ -1,5 +1,6 @@
 ---
 uid: Creating_an_analyzer
+description: "Create a correlation analyzer in DataMiner from the Analyzers tab in the Correlation module or via Actions > Analyze on a Surveyor element or view."
 ---
 
 # Creating an analyzer

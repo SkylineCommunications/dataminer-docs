@@ -1,5 +1,6 @@
 ---
 uid: Excluding_alarms_that_affect_the_SLA
+description: "Learn how to exclude alarms from an SLA calculation in DataMiner, either directly from the SLA element or via a custom property in the Alarm Console."
 ---
 
 # Excluding alarms that affect the SLA

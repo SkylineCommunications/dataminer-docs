@@ -1,5 +1,6 @@
 ---
 uid: Relation_learning
+description: "Use relation learning in DataMiner Cube to add related parameters to trend graphs and uncover hidden connections in your system data."
 ---
 
 # Relation learning

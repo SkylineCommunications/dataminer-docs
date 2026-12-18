@@ -45,6 +45,8 @@ Please note the following:
 
 - For the **Web apps**:
 
+  - From DataMiner 10.6.0 [CU10]/10.7.1 onwards<!-- RN 46589 -->, an upgrade action automatically adds a `Set-Cookie` header to `WebPages/web.config` when SAML is enabled. This configures web authentication to use redirects instead of an embedded iframe, supporting identity providers that do not allow their sign-in pages in an iframe. The upgrade action leaves the configuration unchanged if SAML is disabled or the required cookie header is already configured. Existing custom headers, including `Set-Cookie` headers for other cookies, are preserved. Earlier upgrades do not perform this action.
+
   - From DataMiner web 10.5.0 [CU10]/10.6.1 onwards<!-- RN 44152 -->, when external authentication is enabled, but you want to sign in with a local user, add the `skipAutoLogin=true` argument to the URL of the app. You will then be able to choose between signing in using an identity provider or a local account. Once you are signed in using external authentication, you can still authenticate with a local user using the *Sign in with another user* option in the user menu.
 
   - Prior to DataMiner web 10.5.0 [CU10]/10.6.1, when external authentication is enabled, it is not possible to log in with local accounts. As a workaround, since you do not need to configure external authentication on every DMA of the cluster, you can log in to the web apps using external authentication on one DMA and log in using a local account on another DMA.

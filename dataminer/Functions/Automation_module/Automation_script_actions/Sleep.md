@@ -1,5 +1,6 @@
 ---
 uid: Sleep
+description: "Use the Sleep action to pause a DataMiner automation script for a specified number of milliseconds before continuing, or call Sleep from C# code."
 ---
 
 # Sleep

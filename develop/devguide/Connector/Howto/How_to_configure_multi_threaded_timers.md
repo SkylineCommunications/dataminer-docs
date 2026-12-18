@@ -7,7 +7,7 @@ description: "Discover how you should configure multithreaded timers, from basic
 
 A multithreaded timer, as the name suggests, is a timer that performs action in a multithreaded manner. By using such timers, you can ensure that every row in a table is polled (or executed) in a certain time slot.
 
-Currently, multithreaded timers support the following communication protocols: SNMP, HTTP and Serial. In addition, a multithreaded timer can also be used to execute some QAction logic.
+Currently, multithreaded timers support the following communication protocols: SNMP and HTTP. In addition, a multithreaded timer can also be used to execute some QAction logic.
 
 A multithreaded timer has some similarities with a normal timer, as both will define a Time interval and Content to be executed. The Time interval defines how often the timer will go off, and every time this happens the Group defined in the Content tag will be executed.
 

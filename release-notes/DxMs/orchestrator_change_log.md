@@ -1,8 +1,37 @@
 ---
 uid: orchestrator_change_log
+description: "Release notes for the DataMiner Orchestrator DcM, including version history, enhancements, and fixes for deployment and upgrade workflows."
 ---
 
 # Orchestrator change log
+
+#### 14 December 2026 - Enhancement - Orchestrator 1.16.1 - Startup exceptions now logged in Windows Event Log [ID 47370]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From Orchestrator 1.16.1 onwards, exceptions that occur during startup will be recorded as errors in the *Application* log of the Windows Event Log.
+
+Each entry will include the exception message and stack trace, making it easier to diagnose startup failures, for example when *appsettings.runtime.json* is corrupt.
+
+#### 7 December 2026 - Security fix - Orchestrator 1.16.0 - Insufficient validation of Windows DxM installer signatures [ID 47385]
+
+Previously, when installing a DataMiner Extension Module (DxM) on Windows, Orchestrator did not verify the installer's Authenticode signature. Now it will block unsigned or tampered installers and installers signed with untrusted or revoked certificates. If the cloud signing policy is unavailable, Orchestrator uses the last known policy. If it has not retrieved a policy since starting, it blocks installation until it can.
+
+#### 7 December 2026 - Enhancement - Orchestrator 1.16.0 - Improvements to support the new upgrades flow [ID 47205] [ID 47207]
+
+Several improvements have been implemented to support the [new upgrades flow](xref:General_Feature_Release_10.7.1#new-upgrades-flow-id-46556-id-46961-id-47017-id-47251) introduced in DataMiner 10.7.0/10.7.1.
+
+#### 26 November 2026 - Fix - Orchestrator 1.15.4 - Service could fail to start after an upgrade [ID 47243]
+
+After an upgrade, the DataMiner Orchestrator service could fail to start because a service deletion workaround intended for Windows Server 2016 was also executed on other Windows Server versions.
+
+The installer now runs this workaround only on Windows Server 2016.
+
+#### 22 October 2026 - Enhancement - Orchestrator 1.14.0 - Improved rollback when an upgrade fails or is canceled [ID 46715]
+
+<!-- MR 10.5.0 [CU21] / 10.6.0 [CU9] / 10.7.0 [CU0] - FR 10.6.12 -->
+
+Uninstalling the previous version is now part of the upgrade transaction. If an upgrade fails or is canceled after the previous version has been uninstalled, that version will now be restored.
 
 #### 22 May 2026 - Enhancement - Orchestrator 1.10.0 - Upgrade to .NET 10
 

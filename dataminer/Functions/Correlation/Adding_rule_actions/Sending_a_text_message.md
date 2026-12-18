@@ -1,5 +1,6 @@
 ---
 uid: Sending_a_text_message
+description: "Add a Send text message action to a DataMiner correlation rule to notify phone numbers or DMS users and groups, with optional clear or update triggers."
 ---
 
 # Sending a text message

@@ -1,5 +1,6 @@
 ---
 uid: Email
+description: "Use the Email action in DataMiner automation scripts to send email notifications, with options for plain text, dashboards or reports, and placeholders."
 ---
 
 # Email

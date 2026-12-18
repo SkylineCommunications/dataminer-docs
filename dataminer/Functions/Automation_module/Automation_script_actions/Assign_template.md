@@ -1,5 +1,6 @@
 ---
 uid: Assign_template
+description: "Use the Assign template action in an automation script to apply an alarm or trend template to a dummy element via an existing template or script variable."
 ---
 
 # Assign template

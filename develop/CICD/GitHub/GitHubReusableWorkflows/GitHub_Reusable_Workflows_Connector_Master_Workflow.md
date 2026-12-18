@@ -42,7 +42,7 @@ Only when the actions above and the "Artifact Creation" job have been successful
 
 - Either the repository’s name or a GitHub topic must be used to infer the catalog item type.
 
-- Static code analysis through SonarCloud is optional but recommended. If you want to enable it, you will need to have a SonarCloud organization setup, linked to your GitHub organization as described in the [SonarCloud help files](https://docs.sonarsource.com/sonarcloud/getting-started/github/), and provide the `sonarCloudProjectName` argument. If you do not provide it, the analysis step is skipped and the quality gate is based on the other checks only.
+- Static code analysis through SonarCloud is optional but recommended. If you want to enable it, you will need to have a SonarCloud organization setup, linked to your GitHub organization as described in the [SonarCloud help files](https://docs.sonarsource.com/sonarcloud/getting-started/github/), and provide the `sonarCloudProjectName` argument. If you do not provide it, the analysis step is skipped and the quality gate is based on the other checks only. For repositories in the *SkylineCommunications* and *SkylineCommunicationsCore* organizations, the analysis step is always skipped, even if you provide this argument.
 
 - Creating a GitHub release or tag will attempt to register your item as a private item in the Catalog. For this, the repository must have access to a DATAMINER_TOKEN. For more information, see [GitHub secrets and tokens](xref:GitHub_Secrets).
 
@@ -84,11 +84,13 @@ jobs:
 
 | Input | Type | Default | Description |
 |--|--|--|--|
-| `sonarCloudProjectName` | string | | The SonarCloud project identifier. If omitted, the SonarCloud analysis is skipped. |
+| `sonarCloudProjectName` | string | | The SonarCloud project identifier. If omitted, the SonarCloud analysis is skipped. Ignored for repositories in the *SkylineCommunications* and *SkylineCommunicationsCore* organizations, where a warning indicates that you can remove the input. |
 | `solution-filter-name` | string | | The name of the solution file (`.sln` or `.slnx`) to build when the repository contains more than one solution. If not provided, the workflow auto-discovers the solution. It fails when no matching solution or multiple solutions are found. Solution filter files (`.slnf`) are not supported. |
 | `debug` | boolean | `false` | Enables debug output for the DataMiner tooling. |
 
 ## Skyline quality gate
+
+The quality gate and artifact creation jobs install the SDK requested by `sdk.version` in the checkout's root `global.json` without changing that pin. If no version is specified, they install and pin stable .NET 10 with roll-forward disabled. This does not change project target frameworks.
 
 ### Validate solution
 
@@ -111,7 +113,7 @@ This step runs the DataMiner Connector Validator, also included with DIS, to ver
 When a `sonarCloudProjectName` is provided, this step performs static code analysis using [SonarCloud](https://www.sonarsource.com/products/sonarcloud/). This will check for common errors and bugs found within C# code, track code coverage of your tests, and ensure clean code guidelines. If no `sonarCloudProjectName` is provided, this step is skipped.
 
 > [!NOTE]
-> For repositories in the *SkylineCommunications* organization, the analysis step uses the *SONAR_TOKEN* organization secret. For repositories outside of the *SkylineCommunications* organization, you will need to create a repository secret with name *SONAR_TOKEN*. For more information, see [GitHub secrets and tokens](xref:GitHub_Secrets).
+> For repositories in the *SkylineCommunications* and *SkylineCommunicationsCore* organizations, this step is always skipped, even when a `sonarCloudProjectName` is provided. In that case, the workflow shows a warning indicating that you can remove the input. For repositories outside these organizations, you will need to create a repository secret with name *SONAR_TOKEN*. For more information, see [GitHub secrets and tokens](xref:GitHub_Secrets).
 
 ### Quality gate
 

@@ -1,5 +1,6 @@
 ---
 uid: Adding_a_new_Correlation_rule
+description: "Add a new correlation rule in DataMiner Cube or duplicate an existing rule, and configure general options, alarm filters, conditions, and actions."
 ---
 
 # Adding a new correlation rule

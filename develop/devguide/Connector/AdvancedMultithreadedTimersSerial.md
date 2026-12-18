@@ -5,6 +5,11 @@ description: "Build multithreaded serial requests with qactionBefore, process re
 
 # Serial
 
+> [!IMPORTANT]
+> Do not poll serial TCP with a multithreaded timer. The `qactionBefore` and `qactionAfter` QActions can run in parallel, but requests run one at a time, even when they target different devices. A slow or unresponsive device can delay polling for other rows, and adding worker threads does not remove this bottleneck. <!-- DCP 309682 -->
+>
+> To poll serial TCP devices in parallel, perform the network requests directly in a QAction instead.
+
 To set up multithreaded serial communication in a QAction, perform the following steps:<!-- RN 9290 -->
 
 1. [Build the request](#step-1-build-the-request)
@@ -51,21 +56,21 @@ public class QAction
         {
             int timeout = 1500; // Timeout in ms.
             
-            string[] commands = new string[2];
-            commands[0] = "MyCommand";
-            commands[1] = "MyCommand2";
+            string[] commands = new string[] { "MyCommand", "MyCommand2" };
             
-            string[] requestSettings = new string[2];
-            requestSettings[0] = timeout.ToString();
-            requestSettings[1] = "1,2";    // Comma-separated list of response IDs.
+            string[] requestSettings = new string[]
+            {
+                timeout.ToString(),
+                "1,2", // Comma-separated list of response IDs.
+            };
             
-            object[] requestInfo = new object[3] { "serial", requestSettings, commands };
+            object[] requestInfo = new object[] { "serial", requestSettings, commands };
             
             return requestInfo;
         }
         catch (Exception e)
         {
-            protocol.Log("An exception occurred: " + e.ToString());
+            protocol.Log($"QA{protocol.QActionID}|Run|An exception occurred: {e}", LogType.Error, LogLevel.NoLogging);
             return null;
         }
     }
@@ -167,24 +172,24 @@ public class QAction
                             }
                             else
                             {
-                                protocol.Log("QA" + protocol.QActionID + "|Response data is null.", LogType.Error, LogLevel.NoLogging);
+                                protocol.Log($"QA{protocol.QActionID}|Run|Response data is null.", LogType.Error, LogLevel.NoLogging);
                             }
                         }
                     }
                 }
                 else
                 {
-                    protocol.Log("Result: " + Convert.ToString(result));
+                    protocol.Log($"QA{protocol.QActionID}|Run|Result: {Convert.ToString(result)}", LogType.Error, LogLevel.NoLogging);
                 }
             }
             else
             {
-                protocol.Log("Result is null.");
+                protocol.Log($"QA{protocol.QActionID}|Run|Result is null.", LogType.Error, LogLevel.NoLogging);
             }
         }
         catch (Exception e)
         {
-            protocol.Log("QA" + protocol.QActionID + "|Run|An exception occurred: " + e.ToString(), LogType.Error, LogLevel.NoLogging);
+            protocol.Log($"QA{protocol.QActionID}|Run|An exception occurred: {e}", LogType.Error, LogLevel.NoLogging);
         }
     }
 }

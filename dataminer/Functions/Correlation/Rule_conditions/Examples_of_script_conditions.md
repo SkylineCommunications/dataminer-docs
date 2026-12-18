@@ -1,5 +1,6 @@
 ---
 uid: Examples_of_script_conditions
+description: "Explore examples of script conditions for DataMiner correlation rules using avg, count, max, property, field, and parameter functions on base alarms."
 ---
 
 # Examples of script conditions

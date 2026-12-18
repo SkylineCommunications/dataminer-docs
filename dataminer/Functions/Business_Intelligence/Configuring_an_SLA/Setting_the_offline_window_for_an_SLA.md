@@ -1,5 +1,6 @@
 ---
 uid: Setting_the_offline_window_for_an_SLA
+description: "Set the offline window for an SLA in DataMiner Cube by scheduling recurring start days and times so alarms during offline periods do not affect the SLA."
 ---
 
 # Setting the offline window for an SLA

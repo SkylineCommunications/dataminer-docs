@@ -226,7 +226,7 @@ Now that you have created a theme, you can apply it to your low-code app.
 
    1. Click the box indicating the currently used theme, and select *Transparent*.
 
-1. Click the ![Publish](~/dataminer/images/AppPublishIcon.png) icon in the header bar.
+1. Click the *Publish app* icon in the upper-right corner of the header bar.
 
    As you can see, the app already looks better. For example, note the clearly distinguishable colors in the pie chart compared to the default theme.
 
@@ -473,7 +473,7 @@ You can improve the appearance of each column by editing the template applied to
 
 1. Click *Save* in the lower-right corner.
 
-1. In the header bar of the low code app, click the ![Publish](~/dataminer/images/AppPublishIcon.png) button to publish the app.
+1. In the header bar of the low code app, click the *Publish app* button to publish the app.
 
    The *Full name* column should now appear like this:
 

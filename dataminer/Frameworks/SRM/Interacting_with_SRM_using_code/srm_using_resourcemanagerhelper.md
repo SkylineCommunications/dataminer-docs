@@ -156,6 +156,7 @@ var pool = new ResourcePool
 {
     Name = "Encoders"
 };
+
 var foundPool = helper.GetResourcePools(pool).FirstOrDefault();
 if (foundPool == null)
 {
@@ -184,6 +185,7 @@ var resourcePager = helper.PrepareResourcePaging(resourceFilter.ToQuery(), prefe
 while (resourcePager.MoveToNextPage())
 {
     var resources = resourcePager.GetCurrentPage();
+
     // Do something with the resources on this page.
 }
 
@@ -193,6 +195,7 @@ var reservationInstancePager = helper.PrepareReservationInstancePaging(reservati
 while (reservationInstancePager.MoveToNextPage())
 {
     var reservationInstances = reservationInstancePager.GetCurrentPage();
+
     // Do something with the ReservationInstances on this page.
 }
 ```
@@ -207,6 +210,7 @@ var resourcePager = helper.PrepareResourcePaging(resourceFilter.OrderBy(Resource
 while (resourcePager.MoveToNextPage())
 {
     var resources = resourcePager.GetCurrentPage();
+
     // Do something with the resources on this page.
 }
 
@@ -216,6 +220,7 @@ var reservationInstancePager = helper.PrepareReservationInstancePaging(reservati
 while (reservationInstancePager.MoveToNextPage())
 {
     var reservationInstances = reservationInstancePager.GetCurrentPage();
+
     // Do something with the ReservationInstances on this page.
 }
 ```
@@ -223,6 +228,8 @@ while (reservationInstancePager.MoveToNextPage())
 ## Getting available resources
 
 The *ResourceManagerHelper* provides a *GetEligibleResources* method to retrieve the resources with certain capacities or capabilities that are available at a certain time. The *EligibleResourceContext* passed to this method contains a number of properties that can be used to fine-tune the filtering.
+
+### Filtering by time range
 
 The most basic filter specifies the time range in which the resources need to be available:
 
@@ -236,6 +243,8 @@ var context = new EligibleResourceContext()
 };
 ```
 
+### Filtering by resource criteria
+
 A filter can be passed to only return resources that match certain criteria.
 
 In this example, a filter is passed to only return resources that are part of a specific pool.
@@ -244,6 +253,8 @@ In this example, a filter is passed to only return resources that are part of a 
 var poolGuid = Guid.Parse("...");
 context.ResourceFilter = ResourceExposers.PoolGUIDs.Contains(poolGuid);
 ```
+
+### Filtering by capacities
 
 A list of capacities can be passed to only return resources that have the specified capacities available in the requested time range.
 
@@ -264,6 +275,8 @@ var requestedCapacityId = new MultiResourceCapacityUsage(rangeCapacityParameterI
 context.RequiredCapacities.Add(requestedCapacityId); 
 ```
 
+### Filtering by capabilities
+
 A list of capabilities can be passed to only return resources that have the specified capabilities.
 
 Multiple capabilities can be added to the list. Only resources that have all capabilities in the list available will be returned.
@@ -276,7 +289,8 @@ var requestedCapability = new ResourceCapabilityUsage()
     CapabilityProfileID = inputInterfaceProfileId,
     RequiredDiscreet = "IP"
 };
-context.RequiredCapabilities.Add(requestedCapability); 
+
+context.RequiredCapabilities.Add(requestedCapability);
 ```
 
 There is also the possibility to match resources that have one or more capabilities from a list of capabilities. In the example below, all resources that have either the *HD* or the *UHD* capability (or both) are requested.
@@ -288,14 +302,18 @@ var requestedCapabilityHD = new ResourceCapabilityUsage()
     CapabilityProfileID = encodingQualityProfileId,
     RequiredDiscreet = "HD"
 };
+
 var requestedCapabilityUHD = new ResourceCapabilityUsage()
 {
     CapabilityProfileID = encodingQualityProfileId,
     RequiredDiscreet = "UHD"
 };
-context.RequiredCapabilitiesOrFiltered.Add(requestedCapabilityHD); 
-context.RequiredCapabilitiesOrFiltered.Add(requestedCapabilityUHD); 
+
+context.RequiredCapabilitiesOrFiltered.Add(requestedCapabilityHD);
+context.RequiredCapabilitiesOrFiltered.Add(requestedCapabilityUHD);
 ```
+
+### Ignoring existing bookings
 
 The *ReservationIdToIgnore* and *NodeIdToIgnore* properties can be used to exclude an already booked resource. This means that the resource assigned to that node might be included in the result set, since it will be treated as if it is not currently assigned to that booking. If the *TimeRange* property was not set on the context, the timing of the ignored booking will also be used to calculate the available resources. This can be useful in scenarios where the available resources for a node you want to swap need to be calculated.
 
@@ -309,6 +327,19 @@ The *ReservationIdToIgnore* and *NodeIdToIgnore* properties can be used to exclu
 context.ReservationIdToIgnore = new ReservationInstanceID(Guid.Parse("..."));
 context.NodeIdToIgnore = 2; // The NodeId is a property on the 'ServiceResourceUsageDefinition' and indicates which node of the ServiceDefinition this resource was assigned to.
 ```
+
+From DataMiner 10.7.2/10.8.0 onwards<!-- RN 47217 -->, you can use *CompleteReservationIdsToIgnore* to ignore the resource usage of one or more complete bookings.
+
+```csharp
+context.CompleteReservationIdsToIgnore.Add(new ReservationInstanceID(Guid.Parse("...")));
+context.CompleteReservationIdsToIgnore.Add(new ReservationInstanceID(Guid.Parse("...")));
+```
+
+In contrast to *ReservationIdToIgnore*, *CompleteReservationIdsToIgnore* does not determine the *TimeRange* of the context. Make sure to set the *TimeRange* explicitly. Reservation IDs that do not exist are ignored.
+
+Do not combine *CompleteReservationIdsToIgnore* and *ReservationIdToIgnore* in the same context. If both are set, the context will be rejected and a *ConflictingReservationExclusions* error will be added to the trace data.
+
+### Configuring performance options
 
 You can skip filling in the *LinkerTableEntries* property of the resources. The default behavior of the call is to fill in these *LinkerTableEntries*. For performance reasons, we recommend setting this flag to *false* if the script logic does not require the *LinkerTableEntries*.
 
@@ -324,6 +355,8 @@ We do not recommend setting these flags to *true* unless the script logic requir
 context.CalculateAllCapacities = true;
 context.CalculateAllCapabilities = true;
 ```
+
+### Retrieving the results
 
 The result of the call will contain all the resources that match the criteria of the context, as well as details about the usage of those resources in the requested time range.
 
@@ -372,6 +405,8 @@ foreach (var resource in resources)
 //          Booked From 2024-09-17T14:25:33.879 UTC to 2024-09-17T17:25:33.879 UTC spans 3h with value 'Example value'
 logString.Clear();
 ```
+
+### Passing multiple contexts in one call
 
 It is possible to pass multiple *EligibleResourceContext* instances in one call, which will result in better performance than when these calls are done separately. The helper will return a list of results, which can be matched by *ContextId*.
 

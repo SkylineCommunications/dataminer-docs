@@ -1,5 +1,6 @@
 ---
 uid: Using_CSharp_code_in_Automation_scripts
+description: "Explore how to add and debug C# code to automation scripts, build interactive scripts, compile libraries, and work with credentials."
 ---
 
 # Using C# code in automation scripts

@@ -3,7 +3,7 @@ uid: Swarming
 description: "Discover how Swarming lets you move DataMiner objects between Agents to eliminate downtime and balance cluster load."
 ---
 
-# Swarming
+# About Swarming
 
 With the Swarming feature, you can easily **swarm DataMiner objects from one DataMiner Agent to another Agent in the same cluster**. When this feature is enabled, the DataMiner objects are no longer linked to a specific DMA, but instead their information is stored in the database. This means that switching them over to a different DMA, or "swarming" them, is suddenly very easy.
 

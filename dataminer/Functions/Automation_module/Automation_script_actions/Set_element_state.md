@@ -1,5 +1,6 @@
 ---
 uid: Set_element_state
+description: "Use the Set element state action in an automation script to start, stop, restart, pause, mask, or unmask an existing or newly created dummy element."
 ---
 
 # Set element state

@@ -1,5 +1,6 @@
 ---
 uid: Managing_Correlation_rules
+description: "Manage correlation rules in the DataMiner Cube Correlation module using the tree view to search, organize folders, and add, test, enable, or delete rules."
 ---
 
 # Managing correlation rules

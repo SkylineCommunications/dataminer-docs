@@ -14,7 +14,7 @@ description: Learn how to extend a DaaS-only DataMiner System into a hybrid clus
 
 - One or more on-premises servers ready to host DataMiner Agents (see [DataMiner Compute Requirements](xref:DataMiner_Compute_Requirements)).
 
-- An established site-to-site VPN connection between DaaS and the on-premises network (see [About the site-to-site VPN connection](xref:Connecting_to_private_data_sources#about-the-site-to-site-vpn-connection)).
+- An established site-to-site VPN connection between DaaS and the on-premises network (see [Site-to-site VPN](xref:Connecting_to_private_data_sources#site-to-site-vpn)).
 
 - Network address ranges that do not overlap. If the on-premises network overlaps with the default DaaS address space (172.23.0.0/16), first contact <daas@dataminer.services> to change the DaaS address space.
 

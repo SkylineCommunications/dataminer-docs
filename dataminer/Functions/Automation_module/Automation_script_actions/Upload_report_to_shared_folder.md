@@ -1,5 +1,6 @@
 ---
 uid: Upload_report_to_shared_folder
+description: "Use the Upload report to shared folder action in automation scripts to save report templates or dashboards in MHT or PDF format to a UNC path."
 ---
 
 # Upload report to shared folder

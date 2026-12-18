@@ -13,7 +13,7 @@ description: Discover everything you need to know as a DataMiner administrator, 
     <a href="/dataminer/Administrator_guide/DataMiner_Systems/About_DataMiner_Systems.html" title="DataMiner clusters" target="_self"><img src="~/dataminer/images/DataMiner_Clusters.svg" style="width:100%"></a>
   </div>
   <div class="column">
-    <a href="/dataminer/Administrator_guide/Failover/failover.html" title="Failover" target="_self"><img src="~/dataminer/images/Failover.svg" style="width:100%"></a>
+    <a href="/dataminer/Administrator_guide/Failover/About_DMA_Failover.html" title="Failover" target="_self"><img src="~/dataminer/images/Failover.svg" style="width:100%"></a>
   </div>  
 </div>
 
@@ -46,7 +46,7 @@ description: Discover everything you need to know as a DataMiner administrator, 
     <a href="/dataminer/Administrator_guide/TCPIP_Sockets/About_TCP-IP_sockets.html" title="TCP-IP sockets" target="_self"><img src="~/dataminer/images/TCP_IP_Sockets.svg" style="width:100%"></a>
   </div>
   <div class="column">
-    <a href="/dataminer/Administrator_guide/Serial_Gateways/SerialGateways.html" title="Serial gateways" target="_self"><img src="~/dataminer/images/Serial_Gateways.svg" style="width:100%"></a>
+    <a href="/dataminer/Administrator_guide/Serial_Gateways/About_DMS_Serial_Gateways.html" title="Serial gateways" target="_self"><img src="~/dataminer/images/Serial_Gateways.svg" style="width:100%"></a>
   </div>
   <div class="column">
     <a href="/dataminer/Administrator_guide/Swarming/Swarming.html" title="Swarming" target="_self"><img src="~/dataminer/images/Swarming.svg" style="width:100%"></a>

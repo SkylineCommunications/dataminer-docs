@@ -57,7 +57,7 @@ For an **existing element**, or when an element requires a **different image**, 
 
   - The file exists at the exact path specified, with matching casing.
   - The path does not duplicate the `/Documents/Generic Rack Layout Manager/` prefix. The property value should be the full path from the web root, not a path relative to the *Images* folder.
-  - The RLM web component (`C:\Skyline DataMiner\Webpages\RLM\`) is present on the DMA currently serving the rack view. This is required in addition to the *Documents* folder itself.
+  - The RLM web component (`C:\Skyline DataMiner\Webpages\Public\RLM\`) is present on the DMA currently serving the rack view. This is required in addition to the *Documents* folder itself.
 
 ## Setting a plan or picture for locations, buildings, floors, and rooms
 

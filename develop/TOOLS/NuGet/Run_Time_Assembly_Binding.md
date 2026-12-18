@@ -40,6 +40,8 @@ For automation scripts (which get executed by the SLAutomation process), the fol
 
 1. The directory of an assembly mentioned in the [Param type="ref"](xref:DMSScript.Script.Exe.Param-type) tags of the automation scripts.
 
+Scripts that run in a separate script runner use a different search order. See [Default assembly hint paths](xref:Script_Runners#default-assembly-hint-paths).
+
 As mentioned under [Compilation-time assembly binding](xref:Compilation_Time_Assembly_Binding), the manifest of a compiled assembly denotes the name and version of any assemblies it has a direct dependency on. At runtime, when the .NET runtime is about to execute code from such a referenced assembly, the runtime will try to find and load that assembly.
 
 ## Multiple versions of the same assembly

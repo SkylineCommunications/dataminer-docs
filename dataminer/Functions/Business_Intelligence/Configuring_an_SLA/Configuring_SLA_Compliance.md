@@ -1,5 +1,6 @@
 ---
 uid: Configuring_SLA_Compliance
+description: "Configure SLA Compliance in DataMiner Cube to set violation count limits plus relative or absolute total and single violation breach thresholds."
 ---
 
 # Configuring SLA Compliance

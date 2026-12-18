@@ -176,7 +176,7 @@ See [Glossary (A to L)](xref:glossary_a_to_l).
 | SDR | Standard Dynamic Range. Refers to images and video using a conventional gamma curve, as opposed to High Dynamic Range (HDR) imaging. |
 | SDV | Switched Digital Video. Also referred to as Switched Broadcast (SWB). Method for distributing digital video via cable, where digitally encrypted channels are switched out when they are not being watched and switched in when they are needed. |
 | Second-party DataMiner Connector | DataMiner connector developed by the owner of a DataMiner System. |
-| Serial Gateway | Serial server that allows you to connect multiple RS-232 ports to a DMS via the acquisition LAN of a DMA. See [Serial gateways](xref:SerialGateways). |
+| Serial Gateway | Serial server that allows you to connect multiple RS-232 ports to a DMS via the acquisition LAN of a DMA. See [Serial gateways](xref:About_DMS_Serial_Gateways). |
 | Service | Group of elements or partial elements, combined from the perspective of a particular business aspect. See [Services and service templates](xref:About_services). |
 | Service definition | In the context of [DataMiner SRM](xref:About_SRM), a definition of multiple virtual functions connected together through their interfaces. See [Service definition](xref:srm_definitions#service-definition). |
 | Service definition template | Type of service definition that is typically used to define the different types of services that need to be instantiated in the [Service & Resource Management](xref:About_SRM) module, as opposed to a service definition that is only intended for one use. See [Service definition](xref:srm_definitions#service-definition). |

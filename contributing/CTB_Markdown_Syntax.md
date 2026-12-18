@@ -32,6 +32,8 @@ My text.
 My additional text.
 ```
 
+For readability in source files, write each prose paragraph as one continuous line, without line breaks.
+
 > [!NOTE]
 > Every page should also end in an empty line.
 
@@ -240,6 +242,9 @@ To add a cross-reference to a specific header of a different page in the documen
 ```md
 See [System components](xref:BasicConcepts#system-components).
 ```
+
+> [!TIP]
+> Do not use code formatting with backticks (\`) within a link, because the text will appear as code instead of a clickable link, which could confuse readers.
 
 ## Images
 

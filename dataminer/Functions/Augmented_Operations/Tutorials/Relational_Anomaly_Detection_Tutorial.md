@@ -1,5 +1,6 @@
 ---
 uid: Relational_Anomaly_Detection_Tutorial
+description: "Follow this tutorial to learn how to configure DataMiner relational anomaly detection, monitor DAB transmitters, and create shared model groups."
 ---
 
 # Working with relational anomaly detection

@@ -1,10 +1,11 @@
 ---
 uid: Grouping_Alarms
+description: "Learn how to group matching alarms in a DataMiner correlation rule and how the resulting group alarms appear in the Alarm Console."
 ---
 
 # Grouping alarms
 
-This action is available from DataMiner 10.5.0 [CU16]/10.6.0 [CU4]/10.6.7 onwards<!--RN 44973-->.
+This action is available from DataMiner 10.6.7/10.7.0 onwards<!--RN 44395 + RN 44973-->.
 
 Use this action in a correlation rule to generate a group alarm that combines all base alarms matching the rule.
 

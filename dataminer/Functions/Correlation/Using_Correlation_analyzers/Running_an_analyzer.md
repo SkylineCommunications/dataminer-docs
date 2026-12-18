@@ -1,5 +1,6 @@
 ---
 uid: Running_an_analyzer
+description: "Run a correlation analyzer in DataMiner on real-time or history alarms, monitor its status, and review the proposed rule via Add to Correlation."
 ---
 
 # Running an analyzer

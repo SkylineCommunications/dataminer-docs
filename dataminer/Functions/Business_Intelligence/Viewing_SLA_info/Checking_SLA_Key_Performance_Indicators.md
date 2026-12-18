@@ -1,5 +1,6 @@
 ---
 uid: Checking_SLA_Key_Performance_Indicators
+description: "Check SLA Key Performance Indicators on the SLA Main View page to track availability, predicted availability, violations, outage times, and alarms."
 ---
 
 # Checking SLA Key Performance Indicators

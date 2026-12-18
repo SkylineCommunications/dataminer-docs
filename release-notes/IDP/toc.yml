@@ -1,4 +1,6 @@
 items:
+  - name: IDP 1.6.4
+    topicUid: IDP_1.6.4
   - name: IDP 1.6.3
     topicUid: IDP_1.6.3
   - name: IDP 1.6.2

@@ -1,5 +1,6 @@
 ---
 uid: Setting_the_time_to_keep_outages
+description: "Set the time to keep outages in SLA history in months under Extra settings on the SLA Configuration page of an SLA element in DataMiner Cube."
 ---
 
 # Setting the time to keep outages

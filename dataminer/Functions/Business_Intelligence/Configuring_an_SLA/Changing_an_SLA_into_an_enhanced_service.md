@@ -1,5 +1,6 @@
 ---
 uid: Changing_an_SLA_into_an_enhanced_service
+description: "Change an SLA into an enhanced service by enabling parameter 2060 to track active service alarms and alarm weights without generating outages."
 ---
 
 # Changing an SLA into an enhanced service

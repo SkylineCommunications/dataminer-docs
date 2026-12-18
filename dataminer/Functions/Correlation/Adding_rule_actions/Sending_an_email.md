@@ -1,5 +1,6 @@
 ---
 uid: Sending_an_email
+description: "Configure a Send email action in a DataMiner correlation rule with recipients, placeholders, attached reports or dashboards, and notification templates."
 ---
 
 # Sending an email

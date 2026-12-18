@@ -1,5 +1,6 @@
 ---
 uid: Incident_Tracking_Configuration_Tutorial
+description: "Follow this tutorial to learn how to fine-tune DataMiner alarm grouping rules and group alarms using custom alarm and element properties."
 ---
 
 # Fine-tuning alarm grouping in your system

@@ -1,5 +1,6 @@
 ---
 uid: Alarm_level_IDs_for_use_in_Automation_scripts
+description: "Look up alarm level IDs from 1 to 54 and use them to refer to alarm levels and statuses in your DataMiner automation scripts."
 ---
 
 # Alarm level IDs for use in automation scripts
