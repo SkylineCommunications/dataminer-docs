@@ -1,5 +1,6 @@
 ---
 uid: Find_interactive_client
+description: "Use the Find interactive client action in automation scripts to prompt a user to attach or ignore with a custom message and configurable timeout."
 ---
 
 # Find interactive client

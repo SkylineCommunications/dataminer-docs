@@ -33,6 +33,26 @@ This Feature Release of the DataMiner Cube client application contains the same 
 
 A number of security enhancements have been made.
 
+#### System Center: Clearer reasons when adding a DataMiner Agent to a cluster fails [ID 47034]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When you try to add a DataMiner Agent to a cluster in *System Center*, DataMiner Cube will now display a more specific reason if the operation fails.
+
+This makes it easier to identify issues such as:
+
+- Connection problems.
+- An Agent that is not running or is still starting up.
+- A mismatch in the *ServiceSwarming* soft-launch option between the Agent and the cluster.
+- A DataMiner version mismatch.
+- DataMiner is currently upgrading.
+
+#### More efficient property change subscriptions [ID 47053]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+DataMiner Cube will now avoid creating a subscription for a specific property when an existing subscription already covers all properties of the same object. This reduces redundant property change subscriptions.
+
 #### Service & Resource Management: Reservation definitions no longer retrieved in Cube [ID 47086]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
@@ -74,6 +94,14 @@ Schedules for new elements remain enabled by default. Existing elements without 
 > [!IMPORTANT]
 > At present, scripted connectors are only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
+#### Audio previews and audible alerts no longer require Windows Media Player [ID 47354]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+Audio previews and audible alerts in DataMiner Cube now use a shared playback library instead of Windows Media Player. Windows Media Player no longer needs to be installed for these features.
+
+The `.wpl`, `.wmd`, `.wmz`, and `.wms` file types are no longer supported.
+
 ### Fixes
 
 #### System Center: Indexing engine backup location would incorrectly be mandatory for external databases [ID 47026]
@@ -90,7 +118,15 @@ From now on, this field can be left empty.
 
 When, in DataMiner Cube, you clicked the *Monitor* button or the upgrade banner while an Orchestrator-based upgrade was in progress, up to now, the tabs would display IP addresses or node IDs instead of DataMiner Agent names.
 
-From now on, the tabs will display Agent names when available. This requires Orchestrator DxM 1.15.2 or higher. With older Orchestrator versions, the existing tab labels will still be used.
+From now on, the tabs will display Agent names when available. This requires DataMiner Orchestrator 1.15.2 or higher. With older Orchestrator versions, the existing tab labels will still be used.
+
+#### Trending: Unexpected diagonal lines in detailed trend graphs [ID 47130]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+When you viewed a month of trend data with *Show most detailed data* enabled, the average-value curve could show unexpected diagonal lines near the transition between five-minute and hourly records. A missing corner could cause two values to be connected diagonally instead of forming a horizontal line followed by a vertical change.
+
+Cube will now restore missing corners when combining historical averages for detailed trending. Existing corners, gaps, live-data boundaries, and the previous point's minimum, maximum, and exception information will be preserved.
 
 #### EPM: Information pane below topology diagrams did not match the Cube theme [ID 47171]
 
@@ -108,7 +144,7 @@ Up to now, when you clicked *Upgrade* in *System Center > Agents* when an Orches
 
 From now on, while an Orchestrator-based upgrade is in progress, the *Upgrade* button will be replaced by an *Updating* button that will open the progress of the ongoing upgrade. After the upgrade finishes, the normal *Upgrade* button will be restored.
 
-This requires a DataMiner Agent running DataMiner 10.5.0 [CU20]/10.6.0 [CU8]/10.6.11 or higher and Orchestrator DxM 1.13.0 or higher. On older servers, the *Upgrade* button will retain its existing behavior.
+This requires a DataMiner Agent running DataMiner 10.5.0 [CU20]/10.6.0 [CU8]/10.6.11 or higher and DataMiner Orchestrator 1.13.0 or higher. On older servers, the *Upgrade* button will retain its existing behavior.
 
 #### EPM: Histogram windows did not match the Cube theme [ID 47179]
 
@@ -151,3 +187,35 @@ In some cases, a trend graph could incorrectly connect the values before and aft
 This could occur when the start of the gap had the same timestamp as the preceding value. Cube could then incorrectly discard the marker indicating where the line should stop.
 
 Cube will now preserve this marker and correctly display the gap.
+
+#### Correlation: Empty dashboard list in email actions [ID 47304]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+In DataMiner Cube, when you configured an email action for a correlation rule and selected *Include report or dashboard*, the dashboard dropdown list could be empty.
+
+The dashboard list will now be loaded and refreshed each time you open the Correlation module.
+
+#### Settings: Group settings windows did not match the Cube theme [ID 47342]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+In DataMiner Cube, the windows opened when you configured group settings or assigned settings from another group did not match the Cube theme.
+
+These windows will now match the Cube theme.
+
+#### Alarm Console: Audible alert configuration window did not match the Cube theme [ID 47344]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+In DataMiner Cube, the audible alert configuration window for an Alarm Console tab did not match the Cube theme. Also, the *Play* button did not clearly indicate when it was disabled.
+
+The window will now match the Cube theme, and the *Play* button will have a clear disabled state.
+
+#### System Center: Timeout when starting prerequisite checks or upgrades on slower systems [ID 47361]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+On slower systems, starting prerequisite checks or an upgrade using the new upgrade flow in DataMiner Cube could time out because extracting the full upgrade package took longer than 15 seconds.
+
+The timeout for starting prerequisite or upgrade execution has now been increased from 15 to 60 seconds.

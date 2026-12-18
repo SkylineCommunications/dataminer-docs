@@ -1,5 +1,6 @@
 ---
 uid: Comment
+description: "Use the Comment action in automation scripts to add notes or enable options like debug=true, skipElementChecks=true, and skipInformationEvents=true."
 ---
 
 # Comment

@@ -1,5 +1,6 @@
 ---
 uid: Time_Scoped_Relation_Learning_Tutorial
+description: "Follow this tutorial to learn how to use time-scoped relation learning in DataMiner and identify the root causes of memory issues in trend data."
 ---
 
 # Gaining insights using time-scoped relation learning

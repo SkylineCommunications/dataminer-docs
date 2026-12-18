@@ -11,7 +11,7 @@ description: "Learn how to set up DataMiner Failover on Amazon Web Services. How
 > [!TIP]
 > For a less complicated setup, we recommend using Swarming with [Node Recovery](xref:NodeRecovery_About) instead of setting up Failover.
 
-When you set up a [DataMiner Failover](xref:failover) configuration, you need to assign virtual IP addresses to the corporate and acquisition networks of the active DMA. Switching from the active to the passive DMA requires that those virtual IP addresses are reassigned. This is done seamlessly by DataMiner.
+When you set up a [DataMiner Failover](xref:About_DMA_Failover) configuration, you need to assign virtual IP addresses to the corporate and acquisition networks of the active DMA. Switching from the active to the passive DMA requires that those virtual IP addresses are reassigned. This is done seamlessly by DataMiner.
 
 If you use Amazon Web Services (AWS) for your system database, you need to assign secondary private IPv4 addresses to the network interfaces of your EC2 instances. You also need to transfer those addresses between your instances whenever a switch in DataMiner occurs.
 

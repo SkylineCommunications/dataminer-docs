@@ -1,5 +1,6 @@
 ---
 uid: Upload_report_to_FTP
+description: "Use the Upload report to FTP action in automation scripts to send report templates or dashboards in MHT or PDF format to a configured FTP server."
 ---
 
 # Upload report to FTP

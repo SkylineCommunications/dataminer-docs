@@ -130,6 +130,8 @@ You can follow the steps below or watch this short video, which shows you how to
 
    - **Run details**: Select a compatible [DataMiner Edge Node](xref:DataMiner_Edge) as the target, and configure the interval for each script.
 
+     From DataMiner 10.6.0 [CU10]/10.7.0/10.7.1 onwards<!--RN 47043-->, if your system consists of a single DataMiner Agent with one local Edge Node, that node is selected automatically and no selector is shown. If multiple Edge Nodes are available, the local one is labeled "(DMA)".
+
    - **Settings**: Configure the connector-defined values for the element, such as a location, system environment, IP address, IP port<!--RN 46390-->, authentication credentials, and more.
 
      Authentication settings can use the following credential types from the Credentials Library:

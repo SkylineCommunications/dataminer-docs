@@ -1,5 +1,6 @@
 ---
 uid: Script_actions
+description: "Learn how to configure script actions in DataMiner Automation by adding, inserting, reordering, duplicating, and deleting actions in your scripts."
 ---
 
 # Script actions

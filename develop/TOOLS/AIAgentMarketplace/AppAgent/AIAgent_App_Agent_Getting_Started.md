@@ -7,7 +7,7 @@ description: "Get started with the DataMiner App agent: check the prerequisites,
 
 ## Prerequisites
 
-- A DataMiner System running DataMiner 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 or higher.
+- A DataMiner System running DataMiner 10.6.0 [CU10]/10.7.1 or higher.
 
   Optionally, to use AI-assisted data discovery or [integrate the DataMiner Assistant into your app](xref:AIAgent_App_Agent_Example_Assistant), make sure [DataMiner Intelligence](xref:Intelligence_Getting_Started) is enabled in the DataMiner System.
 

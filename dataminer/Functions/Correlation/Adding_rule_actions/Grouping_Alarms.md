@@ -1,5 +1,6 @@
 ---
 uid: Grouping_Alarms
+description: "Learn how to group matching alarms in a DataMiner correlation rule and how the resulting group alarms appear in the Alarm Console."
 ---
 
 # Grouping alarms

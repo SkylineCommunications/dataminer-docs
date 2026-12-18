@@ -5,7 +5,7 @@ description: "Learn how to upload an app to your DataMiner System from the landi
 
 # Uploading and publishing an app
 
-From DataMiner 10.5.0 [CU22]/10.6.0 [CU10]/10.7.1 onwards<!-- RN 45878 -->, you can upload an app to your DataMiner System from the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page). Apps are always uploaded as a draft. Once you have checked the app, you can publish it.
+From DataMiner 10.6.0 [CU10]/10.7.1 onwards<!-- RN 45878 -->, you can upload an app to your DataMiner System from the [DataMiner landing page](xref:Accessing_the_web_apps#dataminer-landing-page). Apps are always uploaded as a draft. Once you have checked the app, you can publish it.
 
 This **does not apply for low-code apps**, which do not need to be uploaded.
 

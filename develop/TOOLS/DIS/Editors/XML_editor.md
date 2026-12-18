@@ -1,5 +1,6 @@
 ---
 uid: XML_editor
+description: "Use the DIS XML editor in Visual Studio to edit protocol and automation script files, insert XML snippets, and open related code."
 ---
 
 # XML editor

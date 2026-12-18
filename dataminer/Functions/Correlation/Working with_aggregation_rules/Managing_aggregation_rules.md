@@ -1,5 +1,6 @@
 ---
 uid: Managing_aggregation_rules
+description: "Manage aggregation rules and folders in DataMiner Cube Edit mode, configuring calculation types, conditions, grouping, monitoring, and trending."
 ---
 
 # Managing aggregation rules

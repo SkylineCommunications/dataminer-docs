@@ -5,6 +5,36 @@ description: "Release notes for the DataMiner Cloud Gateway DxM, covering new fe
 
 # Cloud Gateway change log
 
+#### 15 December 2026 - Enhancement - CloudGateway 4.5.0 - Images in Microsoft Teams and Microsoft 365 Copilot chats [ID 47410]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From CloudGateway 4.5.0 onwards, the DataMiner Assistant for Microsoft 365 supports images in chat conversations in Microsoft Teams and Microsoft 365 Copilot.
+
+A warning is shown when using an older version of CloudGateway.
+
+#### 14 December 2026 - Enhancement - CloudGateway 4.4.0 - Configurable proxy IPv4 address [ID 47359]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+From CloudGateway 4.4.0 onwards, you can use *appsettings.custom.json* to configure the IPv4 address advertised to other DataMiner Extension Modules (DxMs) as the proxy endpoint. This supports servers behind network address translation (NAT), where the automatically detected local address may not be reachable by other DxMs.
+
+If no address is configured, CloudGateway will continue to discover addresses automatically from active local network interfaces.
+
+#### 9 December 2026 - Enhancement - CloudGateway 4.3.0 - Recovery when an Assistant node goes offline [ID 47358]
+
+For the DataMiner Assistant for Microsoft 365 integration, CloudGateway now handles Assistant nodes going offline. If a node becomes unreachable, the current request makes one attempt to reconnect to an online Assistant node. If this succeeds, your chat continues as before. Otherwise, an error message indicates that no Assistant was available.
+
+#### 9 December 2026 - Enhancement - CloudGateway 4.3.0 - Restoring DataMiner Assistant for Microsoft 365 chats from history [ID 47290]
+
+When you continue a DataMiner Assistant for Microsoft 365 chat that is no longer stored in CloudGateway's local memory, CloudGateway now attempts to restore the conversation from its history. This helps preserve the conversation context after a CloudGateway restart, including automatic restarts.
+
+#### 9 December 2026 - Enhancement - CloudGateway 4.3.0 - DataMiner server version check for DataMiner Assistant for Microsoft 365 [ID 47065]
+
+DataMiner Assistant for Microsoft 365 now checks the DataMiner server version as part of its compatibility checks. The integration requires DataMiner 10.7.1 or higher. If your server runs an earlier version, a warning prompts you to upgrade.
+
+Error handling in CloudGateway has also been improved to provide clearer error messages in Assistant responses.
+
 #### 1 December 2026 - Fix - CloudGateway 4.2.0 - DataMiner Assistant for Microsoft 365 security improvements
 
 The endpoints used for the Assistant integration now take into account what user is calling them to apply improved security rules.
@@ -15,6 +45,12 @@ Previously, the CloudGateway service could start silently with default values wh
 
 Now, configuration errors are logged and the service will not start if its configuration is invalid or cannot be loaded.
 
+#### 5 November 2026 - Fix - CloudGateway 4.1.0 - CloudGateway not configured as a service after a downgrade [ID 46880]
+
+<!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
+
+After downgrading CloudGateway, the application could be installed without being configured as a service.
+
 #### 5 November 2026 - Enhancement - CloudGateway 4.1.0 - Improved memory usage
 
 An underlying dependency was updated to improve CloudGateway memory usage.
@@ -23,13 +59,15 @@ An underlying dependency was updated to improve CloudGateway memory usage.
 
 CloudGateway now supports connecting to multiple dataminer.services regions, paving the way for improved cloud connection redundancy once this capability becomes available on dataminer.services.
 
-#### 5 November 2026 - Fix - CloudGateway 4.1.0 - CloudGateway service not configured after a downgrade [ID 46880]
-
-After downgrading CloudGateway, the application could be installed without being configured as a service. This issue has now been resolved.
-
-#### 28 October 2026 - Fix - CloudGateway 4.0.3 - DataMiner Assistant for Microsoft 365 endpoint fixes
+#### 28 October 2026 - Fix - CloudGateway 4.0.3 - DataMiner Assistant for Microsoft 365 endpoint fixes [ID 46854]
 
 Several issues with the communication between the CloudGateway and Assistant modules have been fixed. Errors during Assistant startup are no longer cached, and all sessions are now properly disposed of and recreated on reset.
+
+#### 8 October 2026 - Enhancement - CloudGateway 4.0.1 - Improved rollback when an upgrade fails or is canceled [ID 46715]
+
+<!-- MR 10.5.0 [CU21] / 10.6.0 [CU9] / 10.7.0 [CU0] - FR 10.6.12 -->
+
+Uninstalling the previous version is now part of the upgrade transaction. If an upgrade fails or is canceled after the previous version has been uninstalled, that version will now be restored.
 
 #### 5 October 2026 - Fix - CloudGateway 4.0.0 - DataMiner Assistant for Microsoft 365 unable to communicate with CloudGateway
 

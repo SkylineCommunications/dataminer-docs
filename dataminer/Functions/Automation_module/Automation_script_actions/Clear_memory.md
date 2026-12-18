@@ -1,5 +1,6 @@
 ---
 uid: Clear_memory
+description: "Use the Clear memory action in an automation script to remove all content from a script memory file by selecting the target file."
 ---
 
 # Clear memory

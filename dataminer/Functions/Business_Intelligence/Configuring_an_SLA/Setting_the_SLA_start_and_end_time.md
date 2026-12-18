@@ -1,5 +1,6 @@
 ---
 uid: Setting_the_SLA_start_and_end_time
+description: "Learn how to set the SLA start and end time in DataMiner Cube to define when an SLA is valid, or reset both fields to their default values."
 ---
 
 # Setting the SLA start and end time

@@ -1,5 +1,6 @@
 ---
 uid: Frequently_asked_questions_about_DMS_Automation
+description: "Find answers to frequently asked questions about DataMiner Automation, including aborting scripts, script parameters, CMDB connections, and memory files."
 ---
 
 # Frequently asked questions about DataMiner Automation

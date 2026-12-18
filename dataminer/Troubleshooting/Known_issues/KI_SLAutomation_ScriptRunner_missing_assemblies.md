@@ -21,4 +21,4 @@ Install DataMiner 10.6.11/10.7.0.<!-- RN 46443 -->
 
 ## Description
 
-When an Automation script is configured to run in a separate SLAutomation.ScriptRunner process based on its `SolutionId`, a referenced library is unavailable if it is only included in the `C:\Skyline DataMiner\Files` folder. As a result, the script cannot use the dependency correctly.
+When an automation script is configured to run in a separate SLAutomation.ScriptRunner process based on its `SolutionId`, a referenced library is unavailable if it is only included in the `C:\Skyline DataMiner\Files` folder. As a result, the script cannot use the dependency correctly.

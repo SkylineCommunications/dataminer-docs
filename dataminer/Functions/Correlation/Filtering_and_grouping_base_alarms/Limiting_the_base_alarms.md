@@ -1,5 +1,6 @@
 ---
 uid: Limiting_the_base_alarms
+description: "Learn how to limit the base alarms of a DataMiner correlation rule by applying alarm filters and optionally setting a time span around the trigger."
 ---
 
 # Limiting the base alarms

@@ -1,5 +1,6 @@
 ---
 uid: Viewing_aggregation_information
+description: "View aggregation information on a DataMiner Cube view card to browse or search rules, refresh data, switch TREE or TABLE views, and inspect trending."
 ---
 
 # Viewing aggregation information

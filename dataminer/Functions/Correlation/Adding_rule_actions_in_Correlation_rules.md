@@ -1,5 +1,6 @@
 ---
 uid: Adding_rule_actions_in_Correlation_rules
+description: "Add, reorder, and delete rule actions in DataMiner Cube correlation rules to acknowledge alarms, send notifications, run scripts, or set parameters."
 ---
 
 # Adding rule actions in correlation rules

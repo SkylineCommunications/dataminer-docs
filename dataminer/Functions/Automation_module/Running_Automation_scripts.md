@@ -1,5 +1,6 @@
 ---
 uid: Running_Automation_scripts
+description: "Learn how to run automation scripts manually, with DataMiner Scheduler or Correlation, or via User-Defined APIs, and check the required user permissions."
 ---
 
 # Running automation scripts

@@ -1,5 +1,6 @@
 ---
 uid: Adding_alarm_filters_to_Correlation_rules
+description: "Add and combine alarm filters in DataMiner correlation rules using alarm properties or saved filters and logical operators to limit evaluated alarms."
 ---
 
 # Adding alarm filters to correlation rules

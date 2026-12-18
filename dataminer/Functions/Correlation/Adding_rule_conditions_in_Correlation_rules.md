@@ -1,5 +1,6 @@
 ---
 uid: Adding_rule_conditions_in_Correlation_rules
+description: "Add script and filter rule conditions in DataMiner correlation rules and configure immediate, persistent, event-collection, or sliding window triggers."
 ---
 
 # Adding rule conditions in correlation rules

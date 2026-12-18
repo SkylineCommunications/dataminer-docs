@@ -108,6 +108,8 @@ items:
     topicUid: Software_support_life_cycles
   - name: Feature overview
     topicUid: Feature_overview
+  - name: Preview and experimental features
+    topicUid: Preview_and_experimental_features
   - name: Soft-launch options
     topicUid: SoftLaunchOptions
     items:

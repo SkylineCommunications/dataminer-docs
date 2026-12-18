@@ -1,5 +1,6 @@
 ---
 uid: Best_Practices_For_Correlation
+description: "Follow DataMiner Correlation best practices to prevent delays and runtime errors by avoiding lengthy rules, script waits, and long-open correlated alarms."
 ---
 
 # Best practices for Correlation

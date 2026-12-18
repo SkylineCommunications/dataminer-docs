@@ -96,10 +96,27 @@ The full solution installer now checks that SDM DevPack 1.1.0 is present and rep
 
 This check applies only to the full solution installer. The scripts-only package does not run prerequisite checks.
 
-## Fixes
+### Plan API: Partial reads to retrieve only the fields you need [ID 47318]
 
-### Unavailable job resources reported without an error message [ID 47125]
+You can now use partial reads on the MediaOps Plan DevPack repositories to retrieve only the fields you need, instead of complete objects. This allows significant performance improvements. To do so, use the new `ReadPartial` and `ReadPartialPaged` methods, which are available for the following objects:
 
-When an update caused a resource's reservations to be moved to quarantine, the affected job resource could be reported as unavailable without an error message explaining the issue.
+- Jobs
+- Recurring jobs
+- Workflows
+- Relationships
+- Resources
+- Resource pools
+- Resource properties
+- Properties
+- Capabilities
+- Capacities
+- Configurations
+- Property setting collections
 
-The error now identifies the unavailable resource: "Resource '{name}' is not available during the requested time range." If the resource name cannot be found, the message uses the resource's identifier instead.
+Where supported, you can also filter and sort the results, limit the number of results, and use either the default page size or a custom page size. Partial reads return the same values in the same order as regular reads. Fields that you did not select are not available on the returned objects.
+
+### Jobs now report reservation start failures [ID 47465]
+
+Up to now, when the element of a booked resource was not active, the reservation's start actions did not run. The job remained in the *Confirmed* state, and the system only raised a generic alarm indicating that no start-failure event was configured.
+
+Now the scheduling actions assign error code `J107` to the job and flag the failing resource nodes. The job state remains unchanged. A failure on one reservation does not prevent other reservations from being handled. Failures that are not linked to a reservation, or that belong to reservations that are not MediaOps jobs, are only logged.

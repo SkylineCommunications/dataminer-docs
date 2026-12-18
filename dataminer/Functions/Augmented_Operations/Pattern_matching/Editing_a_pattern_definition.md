@@ -1,5 +1,6 @@
 ---
 uid: Editing_a_pattern_definition
+description: "Learn how to edit a pattern definition for DataMiner pattern matching to rename patterns, or adjust alarms and boundaries in older versions."
 ---
 
 # Editing a pattern definition

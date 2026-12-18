@@ -1,5 +1,6 @@
 ---
 uid: Script_variables
+description: "Create and configure script variables in DataMiner Automation, including dummies, input parameters, volatile or persistent memory files, and credentials."
 ---
 
 # Script variables

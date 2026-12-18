@@ -1,5 +1,6 @@
 ---
 uid: Creating_Anomaly_Overview_Dashboard
+description: "Follow this tutorial to learn how to create a DataMiner anomaly overview dashboard with GQI queries, filters, a trend chart, and a timeline."
 ---
 
 # Creating an anomaly overview dashboard

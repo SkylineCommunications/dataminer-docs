@@ -1,5 +1,6 @@
 ---
 uid: Automation_script_actions_in_DataMiner_Cube
+description: "Explore the available automation script actions in DataMiner Cube and learn how to add those actions to your scripts and configure them."
 ---
 
 # Automation script actions in DataMiner Cube

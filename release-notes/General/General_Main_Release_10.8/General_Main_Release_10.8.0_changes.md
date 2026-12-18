@@ -69,6 +69,24 @@ When you add a DataMiner Agent to a cluster, DataMiner will now perform the foll
 
 If any of these checks fail, the Agent will not be added, and SLNet will log the reason. The existing compatibility checks also remain in effect.
 
+#### Storage as a Service: More efficient write operations [ID 47088]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+DataMiner now groups operations into batches earlier in the write process when using Storage as a Service (STaaS). This reduces the overhead of sending individual requests to cloud storage.
+
+For data types written directly to storage, delete operations can now be batched together with write operations instead of being sent separately and pausing writes. Operations affecting the same ID retain their order.
+
+For data types sent through the event hub, queued operations can now be offloaded to files if the database becomes unhealthy, preventing these operations from being lost when DataMiner restarts.
+
+#### SLDMS now runs as a 64-bit process on Windows [ID 47165]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+On Windows, SLDMS now runs as a 64-bit process. The executable has been moved from `C:\Skyline DataMiner\Files\SLDMS.exe` to `C:\Skyline DataMiner\Files\x64\SLDMS.exe`.
+
+Supported 32-bit clients remain compatible. Both 32-bit and 64-bit COM proxies are retained, and COM identifiers, method signatures, and fixed-width payloads remain unchanged.
+
 #### Service & Resource Management: Excluding entire bookings from eligible resource calculations [ID 47217]
 
 <!-- MR 10.8.0 - FR 10.7.2 -->
@@ -80,6 +98,43 @@ Ignored booking usages will be omitted from concurrency, capacity, range-capacit
 The existing `ReservationIdToIgnore` property remains dedicated to excluding the usage of one specific service node and now also works with regular `ReservationInstance` objects.
 
 You cannot combine complete-reservation and node-specific exclusions in the same context. If both properties are filled in, the context will be rejected and an error of type `ConflictingReservationExclusions` will be added to the response.
+
+#### Edge Nodes: Available nodes filtered by protocol compatibility and state [ID 47334] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+When you send a `GetAvailableEdgeNodesRequestMessage` with a protocol name and version, it will now return only active Edge Nodes capable of running every Python script declared by that protocol version.
+
+Suspended nodes will be excluded. Requests without a protocol will continue to return all active nodes.
+
+> [!IMPORTANT]
+> At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+
+#### User-Defined APIs: Excluding Agents from load-balanced API handling [ID 47405]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+You can now exclude a DataMiner Agent from the load-balanced execution of user-defined API requests in API-token context. This can be useful for Agents with different network access, geographic or latency constraints, or where you want to avoid additional load. Other Agents that have not been excluded will continue to handle these requests.
+
+The new `UserDefinedApiHandling` soft-launch option controls this behavior. Setting it to `false` in the `SLNet` section of `C:\Skyline DataMiner\SoftLaunchOptions.xml` disables this handling on the Agent. Changes take effect after the Agent is restarted.
+
+```xml
+<SLNet>
+  <UserDefinedApiHandling>false</UserDefinedApiHandling>
+</SLNet>
+```
+
+If the option is omitted or set to `true`, handling remains enabled.
+
+The Agent will still handle requests sent through its local UserDefinableApiEndpoint in authenticated user context, as well as requests sent directly to it using `TriggerUserDefinableApiRequestMessage`.
+
+#### DataMiner Installer: Updated .NET prerequisites [ID 47433]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+The DataMiner installer will now install the latest available .NET 10 Desktop Runtime and ASP.NET Core Hosting Bundle instead of fixed patch versions.
+
+The ASP.NET Core Hosting Bundle 8 prerequisite will no longer be installed.
 
 ### Fixes
 
@@ -98,3 +153,25 @@ An initialization alarm will now only be generated if all initialization retries
 When SLAnalytics received a DVE child element before its parent element, it would keep the child element on hold until the parent arrived. If the parent then arrived but had not yet been stored, SLAnalytics could stop working while processing the child elements.
 
 This could happen, for example, during the weekly alarm template cache cleanup.
+
+#### DataMiner configuration: Gateway and service startup issues on prepared images [ID 47229]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+On prepared images, the initial DataMiner configuration tool (FirstStartupChoice) could use stale endpoint information when provisioning BrokerGateway, preventing DataMiner from starting. In addition, DataMiner services were not started automatically in all configuration plans.
+
+FirstStartupChoice will now repair stale entries in *ClusterEndpoints.json* for single-Agent configurations before provisioning BrokerGateway. This also applies during preflight checks for cloud sign-in. If the endpoint changes, the managed NATS configuration will be regenerated and CloudGateway will be restarted afterwards. Manual NATS configurations and endpoint files for clusters with multiple DataMiner Agents will be preserved.
+
+Service startup has also been corrected in all configuration plans:
+
+- DataMiner services will start automatically, with Orchestrator started first. FirstStartupChoice will not start StorageModule.
+- Running services that depend on registration will be restarted.
+- The startup type of SLDataMiner and SLWatchDog will be set to *Automatic (Delayed Start)*.
+
+#### CoreGateway: Outdated SLNetTypes.dll remained loaded after an upgrade [ID 47446]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+After a DataMiner upgrade, the *DataMiner CoreGateway* service could continue using the previous version of *SLNetTypes.dll* because the loaded assembly remained in memory.
+
+DataMiner upgrades will now restart the service to ensure that it loads the updated DLL.

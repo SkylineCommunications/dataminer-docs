@@ -1,5 +1,6 @@
 ---
 uid: Manually_executing_a_script
+description: "Learn how to manually execute an automation script in DataMiner Cube by specifying dummies, parameters, memory files, and options."
 ---
 
 # Manually executing a script

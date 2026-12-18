@@ -192,7 +192,7 @@ uid: glossary_a_to_l
 
 | Term | Description |
 |------|-------------|
-| Failover | DataMiner setup where a DataMiner Agent is teamed up with a dedicated backup DMA. See [Failover](xref:failover). |
+| Failover | DataMiner setup where a DataMiner Agent is teamed up with a dedicated backup DMA. See [Failover](xref:About_DMA_Failover). |
 | FCAPS | ISO Telecommunications Management Network framework for network management. This abbreviation stands for Fault, Configuration, Accounting, Performance and Security. The ISO model defines network management tasks into these five categories. |
 | FDM | Frequency Division Multiplexing. Multiplexing technique that uses different frequencies to combine multiple streams of data for transmission over a communications medium. |
 | FDS | Functional Design Specification. Document describing the functions that a software system or component must perform. |

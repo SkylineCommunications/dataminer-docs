@@ -1,5 +1,6 @@
 ---
 uid: Configuring_an_analyzer
+description: "Learn how to configure a correlation analyzer in DataMiner, including selecting which alarms to analyze and enabling real-time analysis."
 ---
 
 # Configuring an analyzer

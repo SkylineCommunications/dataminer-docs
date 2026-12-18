@@ -18,7 +18,7 @@ The Master Workflow is a unified, centralized CI/CD pipeline for .NET solutions.
 
 ## Prerequisites
 
-- Part of our quality control can involve static code analysis through [SonarCloud](https://www.sonarsource.com/products/sonarcloud/). This step is optional but recommended. To enable it, you will need a **SonarCloud organization** linked to your GitHub organization as described in the [SonarCloud help files](https://docs.sonarsource.com/sonarcloud/getting-started/github/), and you must provide the `sonarcloud-project-name` input. If you do not provide this input, the SonarCloud analysis is skipped and the quality gate is based on unit tests only.
+- Part of our quality control can involve static code analysis through [SonarCloud](https://www.sonarsource.com/products/sonarcloud/). This step is optional but recommended. To enable it, you will need a **SonarCloud organization** linked to your GitHub organization as described in the [SonarCloud help files](https://docs.sonarsource.com/sonarcloud/getting-started/github/), and you must provide the `sonarcloud-project-name` input. If you do not provide this input, the SonarCloud analysis is skipped and the quality gate is based on unit tests only. For repositories in the *SkylineCommunications* and *SkylineCommunicationsCore* organizations, the SonarCloud analysis is always skipped, even if you provide this input.
 
 - Creating a GitHub release or tag will attempt to register your item as a private item in the Catalog. For this, the repository must have access to a *DATAMINER_TOKEN* stored as a GitHub secret. For more information, see [GitHub secrets and tokens](xref:GitHub_Secrets).
 
@@ -83,7 +83,7 @@ jobs:
 
 | Input | Required | Type | Default | Description |
 |---|---|---|---|---|
-| `sonarcloud-project-name` | No | string | | The SonarCloud project identifier. Create a project at <https://sonarcloud.io/projects/create> and use the ID from the project URL. If omitted, the SonarCloud analysis is skipped. |
+| `sonarcloud-project-name` | No | string | | The SonarCloud project identifier. Create a project at <https://sonarcloud.io/projects/create> and use the ID from the project URL. If omitted, the SonarCloud analysis is skipped. Ignored for repositories in the *SkylineCommunications* and *SkylineCommunicationsCore* organizations, where a warning indicates that you can remove the input. |
 | `configuration` | No | string | `Release` | The build configuration (e.g., `Release` or `Debug`). |
 | `solution-filter-name` | No | string | | A filter to find a specific solution file (`.sln` or `.slnx`). If not provided, the workflow auto-discovers the solution. |
 | `runs-on` | No | string | `ubuntu-latest` | The runner environment for the CI job. See [GitHub runner images](https://github.com/actions/runner-images/). |
@@ -109,7 +109,7 @@ PackageB.Install/CatalogInformation/manifest.yml=22222222-2222-2222-2222-2222222
 
 | Secret | Required | Description |
 |---|---|---|
-| `SONAR_TOKEN` | No | The API key for SonarCloud access. For repositories in the *SkylineCommunications* organization, the secret is retrieved via OIDC. For repositories outside of the *SkylineCommunications* organization, create a repository secret. See [GitHub secrets and tokens](xref:GitHub_Secrets). |
+| `SONAR_TOKEN` | No | The API key for SonarCloud access. Not used for repositories in the *SkylineCommunications* and *SkylineCommunicationsCore* organizations, because the SonarCloud analysis is skipped there. For repositories outside these organizations, create a repository secret. See [GitHub secrets and tokens](xref:GitHub_Secrets). |
 | `DATAMINER_TOKEN` | No | The API key generated in the [dataminer.services Admin app](https://admin.dataminer.services/). Required when publishing to the Catalog on a release tag. |
 | `AZURE_TOKEN` | No | An Azure token. Only needed in specific scenarios outside the *SkylineCommunications* organization. |
 | `OVERRIDE_CATALOG_DOWNLOAD_TOKEN` | No | Overrides the `DATAMINER_TOKEN` specifically for downloading Catalog items during the build. |
@@ -211,7 +211,7 @@ For the *SkylineCommunications* organization, the job also configures private Nu
 
 Before proceeding with the build, the workflow validates several things:
 
-- When a `sonarcloud-project-name` is provided, whether it corresponds to an existing SonarCloud project and whether `SONAR_TOKEN` is available.
+- When the SonarCloud analysis runs, whether the `sonarcloud-project-name` corresponds to an existing SonarCloud project and whether `SONAR_TOKEN` is available.
 - Whether `DATAMINER_TOKEN` is available when a release tag triggers the workflow and DataMiner packages need to be published.
 
 ### Build
@@ -246,14 +246,14 @@ Test projects are discovered automatically based on naming conventions. Be aware
 When a `sonarcloud-project-name` is provided, the job performs static code analysis using [SonarCloud](https://www.sonarsource.com/products/sonarcloud/). This checks for common errors and bugs in C# code, tracks code coverage, and enforces clean code guidelines. The results are evaluated against the SonarCloud quality gate.
 
 > [!NOTE]
-> SonarCloud analysis is optional. If no `sonarcloud-project-name` is provided, this step is skipped entirely. It is also skipped for Dependabot pull requests.
+> SonarCloud analysis is optional. If no `sonarcloud-project-name` is provided, this step is skipped entirely. It is also skipped for Dependabot pull requests, pull requests from forks, and repositories in the *SkylineCommunications* and *SkylineCommunicationsCore* organizations. For repositories in these organizations, the workflow shows a warning when `sonarcloud-project-name` is still provided, so that you can remove it.
 
 ### Quality gate
 
 The job combines the results of all previous steps into a single pass/fail result. The workflow fails if:
 
 - Any unit test failed.
-- The SonarCloud quality gate reported a failure. This is only evaluated when a `sonarcloud-project-name` is provided and is skipped for Dependabot PRs.
+- The SonarCloud quality gate reported a failure. This is only evaluated when the SonarCloud analysis runs (see [Static code analysis](#static-code-analysis)).
 
 ### Artifact detection and upload
 

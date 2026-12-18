@@ -1,5 +1,6 @@
 ---
 uid: Using_Correlation_analyzers
+description: "Use correlation analyzers in DataMiner Cube to analyze alarms over time, propose correlation rules, and create, configure, run, or manage them."
 ---
 
 # Using correlation analyzers

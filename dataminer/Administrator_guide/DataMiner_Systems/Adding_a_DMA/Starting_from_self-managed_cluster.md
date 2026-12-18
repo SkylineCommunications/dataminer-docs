@@ -73,7 +73,7 @@ description: "Learn how to expand a self-managed DataMiner cluster into a hybrid
 
    1. Deploy the DaaS nodes.
 
-   1. Establish a VPN connection (see [About the site-to-site VPN connection](xref:Connecting_to_private_data_sources#about-the-site-to-site-vpn-connection)).
+   1. Establish a VPN connection (see [Site-to-site VPN](xref:Connecting_to_private_data_sources#site-to-site-vpn)).
 
    1. Join the DaaS nodes to your self-managed cluster.
 

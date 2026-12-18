@@ -30,6 +30,7 @@ description: "Learn the requirements and steps to enable DataMiner Intelligence 
 
    - To be able to use DataMiner Intelligence: [General > DataMiner Intelligence > Access](xref:DataMiner_user_permissions#general--dataminer-intelligence--access).
    - To be able to open the DataMiner Assistant app from the landing page: [General > DataMiner Intelligence > Assistant app](xref:DataMiner_user_permissions#general--dataminer-intelligence--assistant-app).
+   - To be able to change the system-wide *DataMiner Intelligence* setting: [Modules > System configuration > Tools > Admin tools](xref:DataMiner_user_permissions#modules--system-configuration--tools--admin-tools).
 
    For details on how to assign user permissions, see [Configuring a user group](xref:Configuring_a_user_group).
 
@@ -59,3 +60,4 @@ description: "Learn the requirements and steps to enable DataMiner Intelligence 
 - Extend the agents with your own [skills](xref:Intelligence_Skills) and [tools](xref:Intelligence_Tools).
 - Access the agents from Microsoft Teams or Microsoft Copilot with the [DataMiner Assistant for Microsoft 365](xref:Intelligence_Assistant_M365).
 - Learn how DataMiner Intelligence handles [data privacy and security](xref:Intelligence_Data_Privacy_Security).
+- As a developer, to begin creating file-based agents, skills, or tools, start with [Getting started with Intelligence artifacts](xref:Creating_Intelligence_artifacts).

@@ -1,5 +1,6 @@
 ---
 uid: Get_parameter_or_memory_value
+description: "Use the Get parameter or memory value action to read element parameters, matrix crosspoints, or memory file values into automation script variables."
 ---
 
 # Get parameter or memory value

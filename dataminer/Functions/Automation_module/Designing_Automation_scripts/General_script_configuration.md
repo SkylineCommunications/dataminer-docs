@@ -1,5 +1,6 @@
 ---
 uid: General_script_configuration
+description: "Set up general script configuration in DataMiner Automation, including name, description, interactive navigation, comment logging, and C# null returns."
 ---
 
 # General script configuration

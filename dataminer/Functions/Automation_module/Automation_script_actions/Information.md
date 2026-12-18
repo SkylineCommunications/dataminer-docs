@@ -1,5 +1,6 @@
 ---
 uid: Information
+description: "Use the Information action in an automation script to generate an information event in the Alarm Console with a custom message or via C# code."
 ---
 
 # Information

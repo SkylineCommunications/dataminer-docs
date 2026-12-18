@@ -14,4 +14,4 @@ description: "New features in DataMiner General Main Release 10.8.0, including c
 
 ## New features
 
-*No new features have been added yet.*
+*No new features have been selected yet.*

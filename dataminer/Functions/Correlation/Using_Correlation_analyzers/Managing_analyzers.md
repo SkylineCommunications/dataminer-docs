@@ -1,5 +1,6 @@
 ---
 uid: Managing_analyzers
+description: "Manage correlation analyzers in the DataMiner Analyzers tab to add, delete, duplicate, or drag and drop analyzers and collapse or expand folders."
 ---
 
 # Managing analyzers

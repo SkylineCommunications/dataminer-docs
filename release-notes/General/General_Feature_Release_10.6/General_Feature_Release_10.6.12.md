@@ -217,17 +217,15 @@ Error messages returned when saving an automation script now provide more detail
 
 For example, when you import a script in DataMiner Cube and a dummy references an unavailable protocol or protocol version, the error message will now identify the dummy, protocol, and version instead of showing a generic error.
 
-#### DxM upgrades: Improved rollback when an upgrade fails or is canceled [ID 46715]
+#### DxMs upgraded: Improved rollback when an upgrade fails or is canceled [ID 46715]
 
-<!-- MR 10.5.0 [CU21] / 10.6.0 [CU9] - FR 10.6.12 -->
+<!-- MR 10.5.0 [CU21] / 10.6.0 [CU9] / 10.7.0 [CU0] - FR 10.6.12 -->
 
 For the following DataMiner Extension Modules (DxMs), uninstalling the previous version is now part of the upgrade transaction:
 
 - ArtifactDeployer
 - CloudGateway
-- CoreGateway
 - Orchestrator
-- SupportAssistant
 
 If an upgrade fails or is canceled after the previous version has been uninstalled, that version will now be restored.
 

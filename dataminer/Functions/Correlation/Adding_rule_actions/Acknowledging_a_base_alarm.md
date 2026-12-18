@@ -1,5 +1,6 @@
 ---
 uid: Acknowledging_a_base_alarm
+description: "Add an Acknowledge base alarm action to a DataMiner correlation rule to set the alarm type to Acknowledged, assign ownership, and add an optional comment."
 ---
 
 # Acknowledging a base alarm

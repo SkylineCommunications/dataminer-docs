@@ -20,7 +20,7 @@ This page contains several tabs with information and settings:
   | Not running | The node is currently not running. |
   | Running | The node is running. |
   | Starting | The node is starting up. |
-  | Switching | The node is part of a Failover pair and a Failover switch is currently happening. See [Failover](xref:failover). |
+  | Switching | The node is part of a Failover pair and a Failover switch is currently happening. See [Failover](xref:About_DMA_Failover). |
   | Leaving Cluster | The node is currently leaving the cluster. |
   | Joining Cluster | The node is currently joining the cluster. |
   | Unknown | The node state and connection state are currently not known. |
