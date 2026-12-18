@@ -68,6 +68,16 @@ User-context triggers are handled only by the local DataMiner Agent, rather than
 
 Existing API-token triggering, token authorization, and token rate limiting remain unchanged. When no user-context connection is supplied, the existing token-based flow is used.
 
+#### User-defined APIs: HTTP request headers available to API scripts [ID 47332]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+When you trigger a user-defined API, the automation script can now access HTTP request headers through `ApiTriggerInput.RequestHeaders`.
+
+Header names are case-insensitive. Use `TryGetValue` to retrieve a header value. This method returns `false` if the header is missing or has no values.
+
+The `Authorization` and `Cookie` headers are not passed to the script. Headers such as `Host` and `Connection`, as well as specific headers used by API Gateway and IIS, are also filtered out.
+
 ## Changes
 
 ### Breaking changes
@@ -301,6 +311,24 @@ If a checked service is stopped, DataMiner will log a notice and attempt to star
 
 These checks apply to both SLNet-based and Orchestrator-based upgrades.
 
+#### SLScheduler now runs as a 64-bit Windows service [ID 47331]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+SLScheduler now runs as a 64-bit Windows service.
+
+Existing 32-bit COM clients remain supported, and the schedule format is unchanged.
+
+#### UserDefinableApiEndpoint DxM: HTTP request headers available to API scripts [ID 47333]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+The UserDefinableApiEndpoint DxM has been upgraded to version 4.2.0. This version adds support for making HTTP request headers available to user-defined API automation scripts through `ApiTriggerInput.RequestHeaders`.
+
+Header names are case-insensitive. Use `TryGetValue` to retrieve a header value. This method returns `false` if the header is missing or has no values.
+
+The endpoint does not pass the `Authorization` or `Cookie` headers to the script. It also filters out headers such as `Host` and `Connection`, as well as specific headers used by API Gateway and IIS.
+
 #### Edge Nodes: Available nodes filtered by protocol compatibility and state [ID 47334] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
 
 <!-- MR 10.8.0 - FR 10.7.2 -->
@@ -338,7 +366,7 @@ Each entry will include the exception message and stack trace, making it easier 
 
 #### User-Defined APIs: Excluding Agents from load-balanced API handling [ID 47405]
 
-<!-- MR 10.8.0 - FR 10.7.2 -->
+<!-- MR 10.7.0 - FR 10.7.2 -->
 
 You can now exclude a DataMiner Agent from the load-balanced execution of user-defined API requests in API-token context. This can be useful for Agents with different network access, geographic or latency constraints, or where you want to avoid additional load. Other Agents that have not been excluded will continue to handle these requests.
 
@@ -513,6 +541,18 @@ Starting an Orchestrator-based upgrade in the DataMiner Taskbar Utility could ca
 Upgrade target selection will now be synchronized when switching upgrade modes, so Orchestrator-based upgrades target only the local Agent or the full cluster.
 
 Upgrade initialization errors will now be displayed in a pop-up window, or logged during non-interactive execution, instead of causing the utility to close unexpectedly.
+
+#### SLClusterTool: Removing a DataMiner Agent failed when progress.txt already existed [ID 47323]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Previously, removing a DataMiner Agent from a cluster using SLClusterTool with `--remove true` would fail if *progress.txt* already existed from an earlier cluster join. The tool would display the following error:
+
+```text
+The cluster tool has already run and progress.txt contains '...'. Running the tool again is not allowed
+```
+
+The check for an existing *progress.txt* file will now only apply when adding an Agent to a cluster. Removing an Agent will no longer be blocked by this file, and the file will be left unchanged.
 
 #### SupportAssistant: File offloads could stop after re-registering a system [ID 47382]
 

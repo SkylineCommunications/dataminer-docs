@@ -99,6 +99,14 @@ The existing `ReservationIdToIgnore` property remains dedicated to excluding the
 
 You cannot combine complete-reservation and node-specific exclusions in the same context. If both properties are filled in, the context will be rejected and an error of type `ConflictingReservationExclusions` will be added to the response.
 
+#### SLScheduler now runs as a 64-bit Windows service [ID 47331]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+SLScheduler now runs as a 64-bit Windows service.
+
+Existing 32-bit COM clients remain supported, and the schedule format is unchanged.
+
 #### Edge Nodes: Available nodes filtered by protocol compatibility and state [ID 47334] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
 
 <!-- MR 10.8.0 - FR 10.7.2 -->
@@ -109,24 +117,6 @@ Suspended nodes will be excluded. Requests without a protocol will continue to r
 
 > [!IMPORTANT]
 > At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
-
-#### User-Defined APIs: Excluding Agents from load-balanced API handling [ID 47405]
-
-<!-- MR 10.8.0 - FR 10.7.2 -->
-
-You can now exclude a DataMiner Agent from the load-balanced execution of user-defined API requests in API-token context. This can be useful for Agents with different network access, geographic or latency constraints, or where you want to avoid additional load. Other Agents that have not been excluded will continue to handle these requests.
-
-The new `UserDefinedApiHandling` soft-launch option controls this behavior. Setting it to `false` in the `SLNet` section of `C:\Skyline DataMiner\SoftLaunchOptions.xml` disables this handling on the Agent. Changes take effect after the Agent is restarted.
-
-```xml
-<SLNet>
-  <UserDefinedApiHandling>false</UserDefinedApiHandling>
-</SLNet>
-```
-
-If the option is omitted or set to `true`, handling remains enabled.
-
-The Agent will still handle requests sent through its local UserDefinableApiEndpoint in authenticated user context, as well as requests sent directly to it using `TriggerUserDefinableApiRequestMessage`.
 
 #### DataMiner Installer: Updated .NET prerequisites [ID 47433]
 

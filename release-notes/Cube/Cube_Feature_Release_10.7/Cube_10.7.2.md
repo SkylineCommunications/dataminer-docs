@@ -219,3 +219,11 @@ The window will now match the Cube theme, and the *Play* button will have a clea
 On slower systems, starting prerequisite checks or an upgrade using the new upgrade flow in DataMiner Cube could time out because extracting the full upgrade package took longer than 15 seconds.
 
 The timeout for starting prerequisite or upgrade execution has now been increased from 15 to 60 seconds.
+
+#### Cube could shut down unexpectedly while updating event subscriptions [ID 47364]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+While DataMiner Cube was updating event subscriptions, a race condition could cause a `KeyNotFoundException`, resulting in Cube shutting down unexpectedly.
+
+Cube now synchronizes subscription updates and clearing to prevent this race condition.

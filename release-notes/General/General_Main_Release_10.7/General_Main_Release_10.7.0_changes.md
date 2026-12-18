@@ -1378,6 +1378,16 @@ If a checked service is stopped, DataMiner will log a notice and attempt to star
 
 These checks apply to both SLNet-based and Orchestrator-based upgrades.
 
+#### UserDefinableApiEndpoint DxM: HTTP request headers available to API scripts [ID 47333]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+The UserDefinableApiEndpoint DxM has been upgraded to version 4.2.0. This version adds support for making HTTP request headers available to user-defined API automation scripts through `ApiTriggerInput.RequestHeaders`.
+
+Header names are case-insensitive. Use `TryGetValue` to retrieve a header value. This method returns `false` if the header is missing or has no values.
+
+The endpoint does not pass the `Authorization` or `Cookie` headers to the script. It also filters out headers such as `Host` and `Connection`, as well as specific headers used by API Gateway and IIS.
+
 #### DMS Alerter: Audio playback no longer requires Windows Media Player [ID 47354]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
@@ -1401,6 +1411,24 @@ If no address is configured, CloudGateway will continue to discover addresses au
 From Orchestrator 1.16.1 onwards, exceptions that occur during startup will be recorded as errors in the *Application* log of the Windows Event Log.
 
 Each entry will include the exception message and stack trace, making it easier to diagnose startup failures, for example when *appsettings.runtime.json* is corrupt.
+
+#### User-Defined APIs: Excluding Agents from load-balanced API handling [ID 47405]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+You can now exclude a DataMiner Agent from the load-balanced execution of user-defined API requests in API-token context. This can be useful for Agents with different network access, geographic or latency constraints, or where you want to avoid additional load. Other Agents that have not been excluded will continue to handle these requests.
+
+The new `UserDefinedApiHandling` soft-launch option controls this behavior. Setting it to `false` in the `SLNet` section of `C:\Skyline DataMiner\SoftLaunchOptions.xml` disables this handling on the Agent. Changes take effect after the Agent is restarted.
+
+```xml
+<SLNet>
+  <UserDefinedApiHandling>false</UserDefinedApiHandling>
+</SLNet>
+```
+
+If the option is omitted or set to `true`, handling remains enabled.
+
+The Agent will still handle requests sent through its local UserDefinableApiEndpoint in authenticated user context, as well as requests sent directly to it using `TriggerUserDefinableApiRequestMessage`.
 
 #### CloudGateway: Images in Microsoft Teams and Microsoft 365 Copilot chats [ID 47410]
 
@@ -1748,6 +1776,18 @@ Starting an Orchestrator-based upgrade in the DataMiner Taskbar Utility could ca
 Upgrade target selection will now be synchronized when switching upgrade modes, so Orchestrator-based upgrades target only the local Agent or the full cluster.
 
 Upgrade initialization errors will now be displayed in a pop-up window, or logged during non-interactive execution, instead of causing the utility to close unexpectedly.
+
+#### SLClusterTool: Removing a DataMiner Agent failed when progress.txt already existed [ID 47323]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+Previously, removing a DataMiner Agent from a cluster using SLClusterTool with `--remove true` would fail if *progress.txt* already existed from an earlier cluster join. The tool would display the following error:
+
+```text
+The cluster tool has already run and progress.txt contains '...'. Running the tool again is not allowed
+```
+
+The check for an existing *progress.txt* file will now only apply when adding an Agent to a cluster. Removing an Agent will no longer be blocked by this file, and the file will be left unchanged.
 
 #### SupportAssistant: File offloads could stop after re-registering a system [ID 47382]
 

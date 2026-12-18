@@ -109,6 +109,12 @@ For example, send `{"header":{"update":[{"identifier":"save","buttonType":"cta"}
 
 On mobile screens, header buttons with icons will hide their labels. Text-only buttons will retain their labels.
 
+#### DataMiner apps: Authenticated requests to user-defined APIs [ID 47192]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+Uploaded DataMiner apps can now call user-defined APIs under `/api/custom/` through the app's request interface. Requests use the signed-in user's session for authentication.
+
 #### DataMiner Assistant: User-facing visibility flag for agents [ID 47194]
 
 Agent front matter now supports an optional `userFacing` flag in schema version 1.2. This flag defaults to `true` and is returned in agent list and info responses, allowing clients to hide agents with `userFacing: false` from agent selectors.
