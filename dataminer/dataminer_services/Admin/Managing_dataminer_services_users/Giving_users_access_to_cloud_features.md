@@ -51,3 +51,8 @@ If users have a dataminer.services account (i.e., they are registered on <https:
 1. In the list of users, on the right, click the user icon with an x in the lower-right corner to revoke access for a specific user.
 
 1. Click *Remove* to confirm that the user should be removed from the organization on dataminer.services, so that they will no longer have access to the DMS.
+
+> [!IMPORTANT]
+> Disabling a user's account at your identity provider (e.g., Microsoft Entra ID) does not automatically invalidate their existing dataminer.services sessions. When a user leaves your organization, also revoke their access on dataminer.services as detailed above, as part of your offboarding process. Their remote access to the web apps will then end, though it can take up to a minute before the change is applied.
+>
+> Remote access via DataMiner Cube does not depend on the user's dataminer.services account. To also revoke this access and close any connections that are still open, [delete the user in DataMiner](xref:Deleting_a_user).
