@@ -1,5 +1,6 @@
 ---
 uid: Tutorial_Apps_Node_Edge
+description: "Build a DataMiner node edge graph from GQI queries by configuring router, switch, and PC nodes and visualizing directional network connections."
 ---
 
 # Getting started with node edge graphs

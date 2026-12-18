@@ -1,5 +1,6 @@
 ---
 uid: Creating_a_parameter_table_connected_to_an_element_feed
+description: "Create a custom parameter table in a DataMiner dashboard by linking a GQI query to an element feed that filters protocol table data."
 ---
 
 # Creating a custom parameter table connected to an element feed

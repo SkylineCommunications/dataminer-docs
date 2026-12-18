@@ -1,5 +1,6 @@
 ---
 uid: Tutorial_Dashboards
+description: "Explore DataMiner dashboard tutorials to build interactive dashboards, dynamic GQI queries, custom visualizations, and data-driven monitoring views."
 ---
 
 # Dashboards tutorials

@@ -1,5 +1,6 @@
 ---
 uid: Tutorial_Visualizing_Starlink_Location_History_in_DataMiner
+description: "Visualize Starlink location history in DataMiner by querying trended terminal data and plotting time-filtered locations on a customized map."
 ---
 
 # Visualizing the Starlink location history in DataMiner
