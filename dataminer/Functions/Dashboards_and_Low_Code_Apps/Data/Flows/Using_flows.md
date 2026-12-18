@@ -1,5 +1,6 @@
 ---
 uid: Using_flows
+description: "Use flows in DataMiner dashboards and apps to transform data from components, variables, and other sources by chaining operators."
 ---
 
 # Flows
