@@ -24,7 +24,7 @@ Optionally, a subscription can be **scoped to a specific DataMiner System** to r
 
 ## Metering requirements
 
-Metering and billing require an **active connection to dataminer.services** to ensure accurate usage reporting. In the event of a short-term connection loss (e.g., a few days), usage data is not lost.
+Metering and billing require an [active connection to dataminer.services](xref:Connect_to_dataminer_services), and the [Support Assistant module](xref:DataMinerCoreModules#supportassistant) must be running on the DataMiner System to ensure accurate usage reporting. In the event of a short-term connection loss (e.g., a few days), usage data is not lost.
 
 For offline or air-gapped environments, local usage logging is supported through the following options:
 
@@ -83,7 +83,8 @@ Consumption above the contracted Monthly Utilization Allowance (MUA) is possible
 |  Data Plane   | *Unmanaged Objects*              | Unmanaged Object instances available in the system (see [DataMiner Object Models](xref:DOM)). |
 | Data Sources | *Connector Services*            | Use of Skyline-developed connectors made available through the [Catalog](https://catalog.dataminer.services/). Connectors developed by the user or a third party are not counted. |
 | Automation   | *Automation Actions*            | [**Automation script runs**](xref:Running_Automation_scripts) and **new Unmanaged Object instances** added to the [DataMiner Object Models](xref:DOM). |
-| Intelligence | *Document Intelligence* | Document processing operations executed via the [Document Intelligence tool](xref:docintel) in DataMiner Automation. |
+| Intelligence | *Model Consumption* | Model Consumption Units (MCU) consumed by the language models used by DataMiner Intelligence. |
+| Intelligence | *Intelligence Fabric* | Billable tool calls made by DataMiner Intelligence agents to read data from or act on DataMiner (see [Sizing guide: DataMiner Intelligence](xref:Pricing_sizing_guide_services_DataMiner_Intelligence)). |
 | Collaboration Services | *Dashboard Sharing*   | Sharing dashboards with real-time data and controls with internal or external organization users. |
 | Storage as a Service (STaaS) | *Alarm Updates* | New alarm updates written to the storage service. |
 | Storage as a Service (STaaS) | *Information Events*| New information events written to the storage service.|
@@ -97,7 +98,7 @@ Consumption above the contracted Monthly Utilization Allowance (MUA) is possible
 
 ## Metering Period
 
-Metering works in monthly cycles, starting on the first day of each month. The units above reflect the base credit rates per month; metering is pro-rated per day.
+Metering works in monthly cycles, starting on the first day of each month. The units above reflect the base credit rates per month; metering is pro-rated per day. Model Consumption and Intelligence Fabric are the exception: they are counted as monthly totals.
 
 Example:
 
