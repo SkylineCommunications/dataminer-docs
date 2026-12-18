@@ -1,6 +1,6 @@
 ---
 uid: Uploading_and_publishing_an_app
-description: "Learn how to upload an app to your DataMiner System from the landing page and publish it so that other users can open it."
+description: "Upload an app ZIP file from the DataMiner landing page, check the draft, and publish it for users with the required permissions."
 ---
 
 # Uploading and publishing an app

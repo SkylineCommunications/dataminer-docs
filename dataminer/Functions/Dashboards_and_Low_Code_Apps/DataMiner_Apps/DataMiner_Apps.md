@@ -1,6 +1,6 @@
 ---
 uid: DataMiner_Apps
-description: "Learn how to open DataMiner apps, navigate between them, adjust your settings, and find information on creating and managing apps."
+description: "Learn how to add and open DataMiner apps, switch between apps, use theme settings, and hide the header bar when embedding an app."
 ---
 
 # DataMiner Apps
