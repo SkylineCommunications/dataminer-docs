@@ -311,6 +311,14 @@ If a checked service is stopped, DataMiner will log a notice and attempt to star
 
 These checks apply to both SLNet-based and Orchestrator-based upgrades.
 
+#### SLScheduler now runs as a 64-bit Windows service [ID 47331]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+SLScheduler now runs as a 64-bit Windows service.
+
+Existing 32-bit COM clients remain supported, and the schedule format is unchanged.
+
 #### UserDefinableApiEndpoint DxM: HTTP request headers available to API scripts [ID 47333]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
