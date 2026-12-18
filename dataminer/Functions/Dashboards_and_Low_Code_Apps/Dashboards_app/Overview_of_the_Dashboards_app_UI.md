@@ -1,5 +1,6 @@
 ---
 uid: Overview_of_the_Dashboards_app_UI
+description: "Explore the DataMiner Dashboards app UI and learn to use its header bar, sidebar, details pane, navigation options, and dashboard actions."
 ---
 
 # Overview of the Dashboards app UI

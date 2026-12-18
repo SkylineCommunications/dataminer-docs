@@ -1,5 +1,6 @@
 ---
 uid: newR_D
+description: "Discover the DataMiner Dashboards app and learn how to create, manage, view, share, and report on dashboards using diverse data visualizations."
 ---
 
 # Dashboards app

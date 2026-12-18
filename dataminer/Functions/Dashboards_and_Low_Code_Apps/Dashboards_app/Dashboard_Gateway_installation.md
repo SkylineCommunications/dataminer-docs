@@ -1,5 +1,6 @@
 ---
 uid: Dashboard_Gateway_installation
+description: "Install and configure a DataMiner Dashboard Gateway with IIS, SSL, reverse proxy rules, and upgrade steps for secure web app access."
 ---
 
 # Dashboard Gateway installation
