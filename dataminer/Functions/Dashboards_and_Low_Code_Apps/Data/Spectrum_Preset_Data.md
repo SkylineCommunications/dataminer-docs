@@ -1,5 +1,6 @@
 ---
 uid: Spectrum_Preset_Data
+description: "Use spectrum preset data in DataMiner dashboards and apps to select presets for a protocol and filter the spectrum analyzer component."
 ---
 
 # Spectrum preset data

@@ -1,5 +1,6 @@
 ---
 uid: Booking_Data
+description: "Use booking data in DataMiner dashboards and apps, filter bookings by time range, and add them to compatible visualizations."
 ---
 
 # Booking data

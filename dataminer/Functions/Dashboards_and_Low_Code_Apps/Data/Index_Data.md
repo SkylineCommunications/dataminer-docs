@@ -1,5 +1,6 @@
 ---
 uid: Index_Data
+description: "Use index data in DataMiner dashboards and apps to display data from specific table rows and filter compatible components."
 ---
 
 # Index data

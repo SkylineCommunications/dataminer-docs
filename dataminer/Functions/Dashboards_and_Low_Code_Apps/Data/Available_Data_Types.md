@@ -1,5 +1,6 @@
 ---
 uid: Available_Data_Types
+description: "Explore available data types in DataMiner dashboards and apps, and choose compatible data and visualizations for your components."
 ---
 
 # Available data types

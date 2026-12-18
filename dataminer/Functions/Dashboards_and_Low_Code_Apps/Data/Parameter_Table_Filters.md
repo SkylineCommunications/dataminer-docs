@@ -1,5 +1,6 @@
 ---
 uid: Parameter_Table_Filters
+description: "Create parameter table filters to use custom data subsets in line and area charts or parameter pickers in DataMiner dashboards and apps."
 ---
 
 # Parameter table filters
