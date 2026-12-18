@@ -158,6 +158,16 @@ User-context requests are not subject to token rate limiting. The general API Ga
 
 The *VerifyNatsCluster* upgrade prerequisite check will now report more specific error messages instead of the generic "One or more errors occurred" message. This makes it easier to identify issues such as BrokerGateway not running on a local or remote DataMiner Agent.
 
+#### UserDefinableApiEndpoint DxM: HTTP request headers available to API scripts [ID 47333]
+
+<!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
+
+The UserDefinableApiEndpoint DxM has been upgraded to version 4.2.0. This version adds support for making HTTP request headers available to user-defined API automation scripts through `ApiTriggerInput.RequestHeaders`.
+
+Header names are case-insensitive. Use `TryGetValue` to retrieve a header value. This method returns `false` if the header is missing or has no values.
+
+The endpoint does not pass the `Authorization` or `Cookie` headers to the script. It also filters out headers such as `Host` and `Connection`, as well as specific headers used by API Gateway and IIS.
+
 #### DMS Alerter: Audio playback no longer requires Windows Media Player [ID 47354]
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
