@@ -68,6 +68,16 @@ User-context triggers are handled only by the local DataMiner Agent, rather than
 
 Existing API-token triggering, token authorization, and token rate limiting remain unchanged. When no user-context connection is supplied, the existing token-based flow is used.
 
+#### User-defined APIs: HTTP request headers available to API scripts [ID 47332]
+
+<!-- MR 10.7.0 - FR 10.7.2 -->
+
+When you trigger a user-defined API, the automation script can now access HTTP request headers through `ApiTriggerInput.RequestHeaders`.
+
+Header names are case-insensitive. Use `TryGetValue` to retrieve a header value. This method returns `false` if the header is missing or has no values.
+
+The `Authorization` and `Cookie` headers are not passed to the script. Headers such as `Host` and `Connection`, as well as specific headers used by API Gateway and IIS, are also filtered out.
+
 ## Changes
 
 ### Breaking changes
