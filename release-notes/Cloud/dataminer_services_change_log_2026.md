@@ -9,6 +9,18 @@ The dataminer.services platform gets updated continuously. This change log can h
 > [!NOTE]
 > Many features on dataminer.services are dependent on DxMs. You can find the change logs for these under [DxM release notes](xref:DxM_RNs_index).
 
+### 21 December 2026 - New feature - Authentication - Signed-out page
+
+After you sign out, dataminer.services now displays a dedicated signed-out page.
+
+### 21 December 2026 - Enhancement - Home - Improved onboarding guidance
+
+The onboarding flow now includes more guidance to help you through each step.
+
+### 21 December 2026 - Fix - Admin - User link events now shown on the Audit page
+
+When you linked your dataminer.services account to a DataMiner user on a DataMiner System, no entry appeared on the Audit page in the Admin app. The page now shows a *DMS User* audit entry when you link a user, just as it already did when you unlinked one.
+
 ### 8 October 2026 - Fix - Authentication - Clearer error message when sign-in provider cannot be reached
 
 When your browser could not reach the configured sign-in provider, for example because a firewall, proxy, or browser extension blocked the connection, the sign-in page incorrectly reported that the sign-in attempt had timed out. It now identifies the sign-in provider that could not be reached and advises you to ask your network administrator to allow access to it.
