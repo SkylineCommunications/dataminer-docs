@@ -28,7 +28,7 @@ You can **adjust or completely disable** this endpoint for each DataMiner CloudG
    ```
 
    - `Enabled`: Set this to `false` to disable the endpoint.
-   - `IpAddress`: Optional. The IPv4 address that DataMiner CloudGateway advertises to other DxMs. If you leave this empty or omit it, DataMiner CloudGateway advertises the addresses of all available network interfaces. If you specify a value that is not a valid IPv4 address, the endpoint cannot be determined and an error is thrown.
+   - `IpAddress`: Optional. Available from Cloud Gateway 4.4.0. The IPv4 address that DataMiner CloudGateway advertises to other DxMs. If you leave this empty or omit it, DataMiner CloudGateway advertises the addresses of all available network interfaces. If you specify a value that is not a valid IPv4 address, the endpoint cannot be determined and an error is thrown.
    - `Port`: The TCP port on which the endpoint is hosted. The default port is 5100.
   
 1. Restart DataMiner CloudGateway on each server for the changes to take effect.
