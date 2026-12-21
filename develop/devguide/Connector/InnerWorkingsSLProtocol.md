@@ -32,7 +32,7 @@ Poll groups of a timer are always added to the end of the queue as illustrated i
 ![Main protocol execution thread](~/develop/images/Protocol_Explained_-_Main_Protocol_Execution_Thread.svg)
 
 > [!NOTE]
-> These groups will only be added to the queue in case the queue does not already contain this group, to prevent timers from adding them faster than they can be executed and in this way avoid an endlessly growing queue.
+> A timer waits until its last group has finished before it adds its poll groups to the group execution queue again. Specifying a poll group as the last group in a timer prevents timer poll groups from being added to the queue faster than they can be processed by the main protocol thread (avoiding an endlessly growing queue).
 
 Timers are not the only way to add groups to the group execution queue. Multiple types of actions have been defined for adding groups to the group execution queue. The following table provides an overview of the different actions defined for adding groups to the group execution queue.
 
