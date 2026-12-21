@@ -1804,3 +1804,11 @@ SupportAssistant has been upgraded to version 1.10.1, which updates a dependency
 When an element was moved to another DataMiner Agent through swarming, its active alarms could incorrectly be removed from their incidents (alarm groups), causing those incidents to shrink or disappear.
 
 Active alarms will now remain in their incidents when the element is swarmed.
+
+#### CoreGateway: Outdated SLNetTypes.dll remained loaded after an upgrade [ID 47446]
+
+<!-- MR 10.8.0 - FR 10.7.2 -->
+
+After a DataMiner upgrade, the *DataMiner CoreGateway* service could continue using the previous version of *SLNetTypes.dll* because the loaded assembly remained in memory.
+
+DataMiner upgrades will now restart the service to ensure that it loads the updated DLL.
