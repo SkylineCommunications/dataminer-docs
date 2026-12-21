@@ -3,7 +3,7 @@ uid: Intelligence_Specialized_Agents
 description: "Create and manage specialized DataMiner Intelligence agents for specific workflows using the DataMiner Assistant app."
 ---
 
-# Specialized agents
+# Specialized agents [![Experimental](~/release-notes/images/Experimental.png)](xref:Preview_and_experimental_features)
 
 > [!IMPORTANT]
 > Specialized agents are an experimental feature. Using them requires DataMiner 10.7.0/10.7.1 or later, the system-wide *DataMiner Intelligence* setting to be enabled, and the *General > DataMiner Intelligence > Access* permission. An administrator must also enable the *Specialized agents* setting in *Settings* > *System*.
