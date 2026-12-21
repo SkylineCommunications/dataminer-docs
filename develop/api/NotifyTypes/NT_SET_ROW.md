@@ -65,3 +65,11 @@ object[] result = (object[])protocol.NotifyDataMiner(225 /*NT_SET_ROW*/, rowDeta
 
 - The SLProtocol interface defines a wrapper method "SetRow" for this call. See [SLProtocol.SetRow](xref:Skyline.DataMiner.Scripting.SLProtocol.SetRow(System.Int32,System.Int32,System.Object)) method.
 - On a table with the *AutoAdd* option with a key that does not exist yet, NT_SET_ROW (225) will ignore protocol.Leave and protocol.Clear values. The "use clear and leave" flag must be set to true.<!-- RN 19707 -->
+
+> [!IMPORTANT]
+> When NT_SET_ROW is executed on an element from outside that element (e.g. from an automation script using `IDmsTable.SetRow`, from another element using `protocol.NotifyDataMiner`, or via an SLNet `SetDataMinerInfoMessage`), the QActions triggered by the row update (e.g. a QAction with `row="true"` on the table) are executed immediately as part of the set. They are **not** queued until the QAction currently running on the main protocol thread has finished. As a result, these QActions can run in parallel with other QActions of the element.
+>
+> To avoid this:
+>
+> - Instead of setting the row from outside the element, set a standalone parameter in the connector of which the value contains all information needed to perform the update (e.g. the primary key and the row data, serialized as JSON), and let the QAction triggered by that parameter perform the row update. This way, the update is processed by the connector itself, and the external code is no longer coupled to the table implementation of the connector.
+> - If the row has to be set directly, make sure the QActions that access the same table can handle concurrent execution: only update the rows or cells that changed (e.g. using `SetRow` or `SetParameterIndexByKey`) instead of writing back a full copy of the table using `FillArray`, and avoid read-modify-write sequences (e.g. `GetRow` → modify → `SetRow`) unless you implement your own synchronization.
