@@ -27,7 +27,7 @@ A preview feature is a feature that is ready for use, but that has not yet reach
 
 - **Support**: Preview features are fully supported.
 
-- **Documentation**: In the release notes and in the documentation, preview features are marked with a <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span> label.
+- **Documentation**: In the release notes and in the documentation, preview features are marked with a ![Preview](~/release-notes/images/Preview.png) label.
 
 > [!NOTE]
 > Preview features are subject to frequent changes. Before you upgrade a DataMiner System in which you use a preview feature, always check the release notes for changes to that feature.
@@ -42,7 +42,9 @@ An experimental feature is a feature in an early stage of development. Its funct
 
 - **Support**: No support is offered for experimental features.
 
-- **Documentation**: Experimental features are only documented in specific cases. Their documentation is not updated until the feature becomes a preview feature or is released as a generally available feature.
+- **Documentation**: In the release notes and in the documentation, experimental features are marked with an ![Experimental](~/release-notes/images/Experimental.png) label
+
+  Experimental features are only documented in specific cases. Their documentation is not updated until the feature becomes a preview feature or is released as a generally available feature.
 
 > [!WARNING]
 > Never use experimental features on a production system. They can cause unexpected behavior, and any configuration you make with them may not be compatible with later DataMiner versions.

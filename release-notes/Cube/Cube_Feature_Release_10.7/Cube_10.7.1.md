@@ -103,7 +103,7 @@ From now on, DataMiner Cube will handle elements used in element connections as 
 
 A number of security enhancements have been made.
 
-#### Element wizard: Improved selection of local Edge Nodes [ID 47043] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### Element wizard: Improved selection of local Edge Nodes [ID 47043] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
 
@@ -116,7 +116,7 @@ If no Edge Nodes are available, Cube will display a clear message. If an existin
 Identifying a local Edge Node relies on the server-provided `IsLocal` flag. If the connected DataMiner Agent does not provide this flag, all Edge Nodes will be listed with their own names and the selector will remain visible. On a single-agent system, an Edge Node will no longer be pre-selected for a new element based on the DataMiner Agent name.
 
 > [!IMPORTANT]
-> At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
+> At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi) soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
 ### Fixes
 
@@ -193,7 +193,7 @@ When you viewed a longer period, such as the last month, in a trend graph with *
 
 These curves will now be drawn correctly.
 
-#### System Center: Edge module could become unavailable on supported servers [ID 47058] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### System Center: Edge module could become unavailable on supported servers [ID 47058] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU10] / 10.7.0 [CU0] - FR 10.7.1 -->
 

@@ -105,7 +105,7 @@ CloudGateway 4.3.0 includes a number of enhancements with regard to the DataMine
 
 The OpenSSL libraries used by MessageBroker (`libssl-3` and `libcrypto-3`) have been updated from version 3.5.0 to version 3.5.4.
 
-#### DataAPI 1.5.3 [ID 47151] [ID 47254] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### DataAPI 1.5.3 [ID 47151] [ID 47254] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 
@@ -121,7 +121,7 @@ For details, please refer to the [Data API change log](xref:DataAPI_change_log).
 
 A number of security enhancements have been made.
 
-#### Edge Nodes: New user permissions [ID 47227] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### Edge Nodes: New user permissions [ID 47227] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 - FR 10.7.2 -->
 
@@ -218,7 +218,7 @@ When SLDMS, SLDataMiner, or SLElement stopped the queue for asynchronous notific
 
 From now on, stopping the queue will also stop its processing thread. DataMiner will wait up to 10 seconds for the thread to stop and discard any notifications still in the queue.
 
-#### Edge Nodes: First scheduled execution of newly deployed scripted connectors could fail [ID 47161] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### Edge Nodes: First scheduled execution of newly deployed scripted connectors could fail [ID 47161] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 
