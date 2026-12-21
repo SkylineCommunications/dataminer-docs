@@ -1,5 +1,6 @@
 ---
 uid: Tutorial_Dashboards_Displaying_a_custom_empty_component_message
+description: "Display a custom empty component message in a DataMiner dashboard to explain why a query returned no data for supported visualizations."
 ---
 
 # Displaying a custom empty component message

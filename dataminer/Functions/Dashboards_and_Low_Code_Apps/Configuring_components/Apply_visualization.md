@@ -1,5 +1,6 @@
 ---
 uid: Apply_Visualization
+description: "Learn how to apply or change a visualization for a DataMiner dashboard or app component and preview available options."
 ---
 
 # Applying a visualization

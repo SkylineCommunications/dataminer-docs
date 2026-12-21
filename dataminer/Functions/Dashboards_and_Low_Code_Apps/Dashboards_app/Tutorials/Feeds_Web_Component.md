@@ -1,5 +1,6 @@
 ---
 uid: Tutorial_Dashboards_Feeds_Web_Component
+description: "Leverage feeds in a DataMiner web component to embed webpages or custom HTML and dynamically update URLs and content from selected query data."
 ---
 
 # Leveraging feeds in a web component

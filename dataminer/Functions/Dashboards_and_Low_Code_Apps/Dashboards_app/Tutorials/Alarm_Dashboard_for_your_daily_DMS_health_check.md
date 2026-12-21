@@ -1,5 +1,6 @@
 ---
 uid: Tutorial_Alarm_Dashboard_for_your_daily_DMS_health_check
+description: "Create an alarm dashboard for your daily DMS health check by deploying Catalog packages, filtering by view, and customizing alarm ownership views."
 ---
 
 # Creating an alarm dashboard for a daily DMS health check

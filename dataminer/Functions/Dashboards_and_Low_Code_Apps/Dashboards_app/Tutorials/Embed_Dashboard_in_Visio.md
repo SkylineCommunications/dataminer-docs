@@ -1,5 +1,6 @@
 ---
 uid: Tutorial_Embed_Connector_Dashboard_in_Visio
+description: "Embed a connector dashboard in DataMiner Visual Overview by creating a dynamic element feed, adapting its URL, and configuring a Visio shape."
 ---
 
 # Embedding a connector dashboard in Visual Overview

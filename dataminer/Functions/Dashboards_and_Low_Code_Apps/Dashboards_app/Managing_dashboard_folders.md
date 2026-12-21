@@ -1,5 +1,6 @@
 ---
 uid: Managing_dashboard_folders
+description: "Manage dashboard folders in DataMiner by adding, deleting, renaming, moving dashboards between folders, and configuring folder security."
 ---
 
 # Managing dashboard folders

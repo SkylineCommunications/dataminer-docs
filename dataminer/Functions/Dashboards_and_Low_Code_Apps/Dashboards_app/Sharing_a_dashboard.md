@@ -1,5 +1,6 @@
 ---
 uid: Sharing_a_dashboard
+description: "Share a DataMiner dashboard with users or external recipients through a live URL, cloud share, or static email report based on access needs."
 ---
 
 # Sharing a dashboard

@@ -1,6 +1,6 @@
 ---
 uid: Deleting_a_dashboard
-description: "Find out how to delete a dashboard in the DataMiner Dashboards app and how to remove orphan dashboards directly from the server if necessary."
+description: "Delete a dashboard in the DataMiner Dashboards app, verify the required edit access, and remove orphan dashboards directly from each server."
 ---
 
 # Deleting a dashboard

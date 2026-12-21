@@ -1,5 +1,6 @@
 ---
 uid: Generating_a_report_based_on_a_dashboard_Cube
+description: "Generate and configure dashboard-based reports in DataMiner Cube, selecting PDF, HTML, or CSV output and customizing report layout and content."
 ---
 
 # Generating a report based on a dashboard using DataMiner Cube

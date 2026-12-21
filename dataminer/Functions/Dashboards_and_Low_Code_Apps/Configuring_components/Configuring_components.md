@@ -1,5 +1,6 @@
 ---
 uid: Configuring_components
+description: "Learn how to configure DataMiner dashboard and app components by adding visualizations and data, customizing layouts, and using templates."
 ---
 
 # Configuring components

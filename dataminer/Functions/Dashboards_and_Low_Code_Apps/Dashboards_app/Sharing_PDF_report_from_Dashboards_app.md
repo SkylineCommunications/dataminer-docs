@@ -1,5 +1,6 @@
 ---
 uid: Sharing_report_from_Dashboards_app
+description: "Send a DataMiner dashboard by email as a PDF, HTML, or CSV report and configure recipients, report details, layout, and branding options."
 ---
 
 # Sharing a dashboard via an email report from the Dashboards app
