@@ -1,6 +1,6 @@
 ---
 uid: Creating_an_app
-description: "Learn how to create an app for your DataMiner System with or without AI assistance or using the low-code editor."
+description: "Create DataMiner apps with the low-code editor, use the DataMiner App agent for AI-assisted development, or build your own custom apps."
 ---
 
 # Creating apps

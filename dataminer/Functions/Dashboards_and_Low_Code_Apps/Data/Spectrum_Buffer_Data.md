@@ -1,5 +1,6 @@
 ---
 uid: Spectrum_Buffer_Data
+description: "Use spectrum buffer data in DataMiner dashboards and apps to display buffers from Spectrum Analyzer elements and filter them by element."
 ---
 
 # Spectrum buffer data

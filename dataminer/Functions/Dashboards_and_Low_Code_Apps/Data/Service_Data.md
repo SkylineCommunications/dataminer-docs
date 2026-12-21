@@ -1,5 +1,6 @@
 ---
 uid: Service_Data
+description: "Use service data in DataMiner dashboards and apps, find services with the filter box, and add all services to a compatible visualization."
 ---
 
 # Service data

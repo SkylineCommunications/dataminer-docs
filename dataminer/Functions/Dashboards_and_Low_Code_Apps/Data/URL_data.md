@@ -1,5 +1,6 @@
 ---
 uid: URL_data
+description: "Use URL data in DataMiner dashboards and apps to link components to URL values, including the hostname and port."
 ---
 
 # URL data

@@ -1,5 +1,6 @@
 ---
 uid: Profile_Parameter_Data
+description: "Use profile parameter data as input for components in DataMiner dashboards and apps, and find parameters with the filter box."
 ---
 
 # Profile parameter data

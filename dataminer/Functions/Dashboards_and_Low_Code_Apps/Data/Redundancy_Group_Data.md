@@ -1,5 +1,6 @@
 ---
 uid: Redundancy_Group_Data
+description: "Use redundancy group data as input for components in DataMiner dashboards and apps, and find groups with the filter box."
 ---
 
 # Redundancy group data

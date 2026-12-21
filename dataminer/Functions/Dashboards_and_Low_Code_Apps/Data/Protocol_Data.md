@@ -1,5 +1,6 @@
 ---
 uid: Protocol_Data
+description: "Use protocol data as input for components in DataMiner dashboards and apps, and filter elements by the protocol they use."
 ---
 
 # Protocol data

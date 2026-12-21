@@ -1,5 +1,6 @@
 ---
 uid: Service_Definition_Data
+description: "Use service definition data as input for components in DataMiner dashboards and apps, and find definitions with the filter box."
 ---
 
 # Service definition data
