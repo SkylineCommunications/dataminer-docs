@@ -19,7 +19,7 @@ The onboarding flow now includes more guidance to help you through each step.
 
 ### 17 December 2026 - Fix - Admin - User link events now shown on the Audit page
 
-When you linked a dataminer.services account to a DataMiner user through Relay, the event did not appear on the Audit page in the Admin app. The page now shows a *DMS User* entry for the linked user, as it does when you unlink a user.
+When you linked your dataminer.services account to a DataMiner user on a DataMiner System, no entry appeared on the Audit page in the Admin app. The page now shows a *DMS User* audit entry for the linked user, as it does when you unlink a user.
 
 ### 8 October 2026 - Fix - Authentication - Clearer error message when sign-in provider cannot be reached
 
