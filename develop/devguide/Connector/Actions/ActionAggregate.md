@@ -7,13 +7,13 @@ description: "Configure the aggregate action to group and calculate table data, 
 
 This action can be executed on parameters only.
 
-This action aggregates data from one table into another table.
+This action aggregates data from table columns or standalone parameters. Use the `return` option to store the results in a table.
 
 ## Attributes
 
 ### On@id
 
-Specifies the ID(s) of the table column parameter(s) containing the values to be aggregated.
+Specifies the IDs of the parameters containing the values to be aggregated.
 
 ### Type@options
 
@@ -29,7 +29,6 @@ The following options are available:
 - [equationvalue](#equationvalue)
 - [filter](#filter)
 - [groupby](#groupby)
-- [groupbyTable](#groupbytable)
 - [join](#join)
 - [return](#return)
 - [status](#status)
@@ -39,7 +38,7 @@ The following options are available:
 
 #### allowValues/ignoreValues
 
-Comma-separated list of values that have to be either included in or excluded from the aggregate action.
+Comma-separated list of numeric values to include in or exclude from the aggregate action. String cells are converted to numbers before comparison.
 
 There are two ways to specify a value:
 
@@ -52,14 +51,11 @@ For example, if you specify ignoreValues:2/4,3/5, the row will be ignored if col
 
 > [!NOTE]
 >
-> Suppose that groupby column 8 contains an exception key "-1" for special rows (e.g., parent not found) you do not want to aggregate, and that the aggregate action is groupby:8;count;ignoreValues:8/-1. In the parent table, this will return a row with key "-1" and value 0 (if there is at least one row in the source table that contains "-1").
+> Suppose that groupby column 8 contains the string exception key "-1" for special rows (e.g., parent not found) you do not want to aggregate, and that the aggregate action is `groupby:8;type:count;ignoreValues:8/-1`. In the parent table, this will return a row with key "-1" and value 0 (if there is at least one row in the source table that contains "-1").
 >
 > This is the case for aggregate actions of type count, sum and pct. When type is avg, no row will be created and no value will be returned in the parent table.
 >
-> To avoid the creation of the undesired "-1" key row in the parent table, you have a number of options:
->
-> - Use limitresult (In that case, only the rows of the parent will be taken into account), or
-> - Specify "avoidZeroInResult" in the aggregate action. In that case, the row will not be included. To see the valid zero results in the parent table, you can use the defaultValue option. For more information, see [avoidZeroInResult](#avoidzeroinresult).
+> To omit the undesired "-1" group from the aggregation results, specify [avoidZeroInResult](#avoidzeroinresult). Use `defaultValue` if you want to set a value for existing destination rows that receive no result.
 
 #### avoidZeroInResult
 
@@ -70,7 +66,7 @@ The default behavior of an aggregate action of type "count", "sum", or "pct" is 
 
 By default, in case none of the grouped rows meet the condition for inclusion (specified by the "allowValues" and "ignoreValues" option), the result table will contain a row for this "groupBy" item with value zero as the aggregation result value.
 
-In case this behavior is undesired, specify the "avoidZeroInResult" option.
+Use `avoidZeroInResult` to omit groups with a zero aggregation count. It does not omit a group just because its calculated value is zero (for example, when included values sum to zero).
 
 Note that if this primary key is already present in the result table from a previous aggregation run, the old value will remain unchanged. Use the "defaultValue" attribute to change this old value for existing rows in the result table.
 
@@ -214,7 +210,7 @@ For equation type regex, the parts b, c and d specify the following, depending o
 - Equation value with a regular expression defined in a parameter:
   - b: The ID of the parameter containing the regular expression.
   - c: The ID of the column parameter to which the equation must be applied.
-  - d: The row index. If this argument is not specified, the matching will be done on a row-by-row basis.
+  - d: The row's primary key. If omitted and `c` refers to a column in the source table, matching is done row by row.
 
   Example:
 
@@ -232,7 +228,7 @@ For equation type regex, the parts b, c and d specify the following, depending o
 - Equation value with a regular expression defined in a regex attribute:
   - b: Empty when regular expression is specified in a separate regex attribute.
   - c: The ID of the column parameter to which the equation has to be applied.
-  - d: The row index. If this argument is not specified, the matching will be done on a row-by-row basis.
+  - d: The row's primary key. If omitted and `c` refers to a column in the source table, matching is done row by row.
 
   Example
 
@@ -246,11 +242,11 @@ For equation type regex, the parts b, c and d specify the following, depending o
 
 #### filter
 
-undefined
+Use `filter:<table filter expression>` to add a source-table filter to a foreign-key lookup. This applies when aggregating into a destination column without an explicit `groupby` or `groupbyparam` and the lookup uses SLElement, such as for an indirect relation or a recursive source table. It does not apply to explicit grouping or to a direct, single foreign-key lookup on a non-recursive source table.
 
 #### groupby
 
-The (0-based) ID(s) of the column(s) by which to group the data. If you specify more than one ID, separate the IDs by commas. If there are multiple IDs used in combination with the return option, then these columns will also have to be part of the destination table:
+The zero-based positions of the source columns by which to group the data. Separate multiple positions with commas. When grouping by more than one column, map the individual group values to destination columns before mapping the calculated result.
 
 Specify these destination columns by:
 
@@ -261,24 +257,9 @@ The first possibility is the preferred one as it gives a clearer indication of w
 
 The groupby column of the source table is preferably of type string. When using a parameter of type signed number with a fixed length of 4 bytes and value "-1", then in the result table this key will not be "-1" but 4294967295 (or 2^32 -1). No problems will occur if you use positive numbers or string parameters with value "-1".
 
-#### groupbyTable
-
-The parameter ID of the table containing the values by which to group the data.
-
-```xml
-<Action id="212">
-  <On id="402">parameter</On>
-  <Type options="groupbyTable:200;type:sum;return:212;allowValues:;ignoreValues:">
-    aggregate
-  </Type>
-</Action>
-```
-
 #### join
 
-Use this option to join a number of columns.
-
-Specify the parameter IDs of the columns, separated by commas.
+Use `join:<column PID>` to group by a value from a lookup table. Specify one column parameter ID. The action uses each string group value as a primary key in the table containing that column and groups by the value found in that column.
 
 #### return
 
@@ -290,22 +271,16 @@ It is not mandatory to put all returned result columns into parameters; you coul
 
 Suppose, for example, you have a PID table listing the details of all PIDs across a number of services, and you want to aggregate the bandwidth values of those PIDs per service in a separate Services table.
 
-The following code will take all values from the bandwidth column of the PID table (parameter ID 103), group them by the second column in the PID table (containing for example the service ID), count them together (per service), and store them in the total bandwidth column of the Services table (parameter ID 203).
+The following code takes all values from the bandwidth column of the PID table (parameter ID 103), groups them by the second column (containing the service ID, for example), sums them per service, and stores the result in the total bandwidth column of the Services table (parameter ID 203).
 
 ```xml
 <On id="103">parameter</On>
 <Type options="type:sum;groupby:1;return:203">aggregate</Type>
 ```
 
-The table must at least have three columns:
+When `return` specifies a table ID, results are written by column position: the key, any individual group values for multi-column grouping, the calculated value, and then the weight and any other results provided by the aggregation type.
 
-- one for the groupby key
-
-  > [!NOTE]
-  > In case of a multiple groupby, extra columns are needed. If you have e.g., a groupby=1,2, then you must have three groupby columns: one for the 1, one for the 2, and one for the 1.2.
-
-- one for the aggregated value
-- one for the weight
+When `return` specifies destination column IDs, the table must have a primary key column and the columns you map. The bandwidth example only maps the sum, so it does not need a weight column.
 
 > [!NOTE]
 > All columns of the "return table" must have the type attribute of their ColumnOption tag set to "retrieved".
@@ -342,7 +317,7 @@ The type of aggregate action to be performed on the source data:
 
 - PCT TOTAL
 
-  Total percentage: calculates the percentage relative to the total number of rows in the table.
+  Calculates each group's percentage relative to the total number of rows processed across all groups, rather than the number of rows in that group. The result contains the percentage and the overall row count as its weight.
 
 - AVG
 
@@ -403,7 +378,7 @@ Results in:
 
 | PK (201) | Value (202) |
 |----------|-------------|
-| 1        | 9           |
+| 1        | 9.2727...   |
 
 ### Type@regex
 
@@ -425,7 +400,7 @@ This results in:
 
 | PK (201) | Group1 (202) | Group2 (203) | Value (204) |
 |----------|--------------|--------------|-------------|
-| 11.12 11 | 1            | 2            | 3           |
+| 11.12    | 11           | 12           | 3           |
 
 The Groupby will create a row with a PK and the values of the groupby separated by a dot. But it is also possible to put the values in separate columns.
 
@@ -462,6 +437,6 @@ For example, with a parent table (300), recursive table (200), and a child table
 <Action id="3">
   <Name>Regex aggregate with static equation value</Name>
   <On id="306">parameter</On>
-  <Type options="groupby:2;type:avg;equationvalue:regex,,304,;return:3202" regex="^[a-zA-Z]{2}$">>aggregate</Type>
+  <Type options="groupby:2;type:avg;equationvalue:regex,,304,;return:3202" regex="^[a-zA-Z]{2}$">aggregate</Type>
 </Action>
 ```
