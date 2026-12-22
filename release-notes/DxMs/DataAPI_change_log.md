@@ -7,7 +7,7 @@ uid: DataAPI_change_log
 > [!IMPORTANT]
 > At present, the Data API feature is only available in preview, if the soft-launch option *DataAPI* is enabled. For more information, see [Getting started with the Data Sources module](xref:Data_Sources_Setup).
 
-### 21 December 2026 - Fix - DataAPI 1.5.4 - Data API could consume excessive memory with many large auto-generated connectors [ID 47362]
+### 22 December 2026 - Fix - DataAPI 1.5.4 - Data API could consume excessive memory with many large auto-generated connectors [ID 47362]
 
 When a DataMiner System contained many large auto-generated connectors, Data API could consume several gigabytes of memory because it kept fully parsed copies of those connector definitions in memory indefinitely.
 
