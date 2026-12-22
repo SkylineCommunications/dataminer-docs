@@ -25,11 +25,14 @@ At present, the following IP addresses are used to connect to dataminer.services
 
 - 52.149.106.174
 - 20.50.217.191
+
+In addition, the following reserved addresses should also be accessible, as these may be required in the future:
+
 - 20.31.240.20
-
-In addition, the following backup address should also be accessible, as this may be required in the future:
-
 - 20.103.147.5
+
+> [!NOTE]
+> Since November 2026, the hostnames that previously used 20.31.240.20 (e.g., `api.dataminer.services` and `artifacts.dataminer.services`) use 52.149.106.174. The address 20.31.240.20 remains reserved for dataminer.services.
 
 If you install your DataMiner System with the [DataMiner Installer](xref:Installing_DM_using_the_DM_installer) or by using the [pre-installed DataMiner Virtual Hard Disk](xref:Using_a_pre_installed_DataMiner_Virtual_Hard_Disk) to deploy DataMiner in subscription mode with a Community Edition license, make sure the following IP address is accessible to enable activation, registration, and licensing:
 
@@ -54,6 +57,30 @@ Only outgoing traffic needs to be allowed through for the domain *.dataminer.ser
 > - If your DataMiner System uses [Storage as a Service (STaaS)](xref:Setting_up_StaaS), additional hostnames or IP addresses may need to be whitelisted on top of the dataminer.services endpoints and IP addresses listed above, depending on your DataMiner version. For more information, refer to [Hostnames and IP addresses to whitelist](xref:Setting_up_StaaS#hostnames-and-ip-addresses-to-whitelist).
 > - Technical details of this implementation may be subject to change, as we regularly review our security implementations.
 > - Users can disconnect their system from dataminer.services at any given time. For more information, please refer to [Connecting your DataMiner System to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud).
+
+### Hostnames and IP addresses for a static network configuration
+
+We recommend that your DataMiner Agents resolve `*.dataminer.services` through DNS and that you allow outgoing traffic based on hostnames, for example with a firewall that filters on hostname or by [connecting via a proxy server](xref:Connect_to_cloud_via_proxy). When the IP address of a hostname changes, this kind of setup keeps working without any action from you.
+
+If your DataMiner Agents cannot use DNS and you have to configure static routes or entries in the Windows hosts file, use the following IP addresses:
+
+| Hostname | IP address |
+|--|--|
+| `api.dataminer.services` | 52.149.106.174 |
+| `artifacts.dataminer.services` | 52.149.106.174 |
+| `artifact-events.dataminer.services` | 52.149.106.174 |
+| `connect.dataminer.services` | 52.149.106.174 |
+| `relay.dataminer.services` | 52.149.106.174 |
+| `storage.dataminer.services` | 52.149.106.174 |
+| `tunnel.dataminer.services` | 52.149.106.174 |
+| `<name>.on.dataminer.services` | 52.149.106.174 |
+| `eventhub.dataminer.services` | 20.50.217.191 |
+| `datacollection.dataminer.services` | 20.50.217.191 |
+
+Other hostnames, such as `dataminer.services`, `global.dataminer.services`, `admin.dataminer.services`, and `catalog.dataminer.services`, are served by Azure Front Door. These hostnames do not have a fixed IP address. Do not add them to the Windows hosts file, as they will not work with any of the IP addresses listed above.
+
+> [!CAUTION]
+> A static configuration does not follow changes to the dataminer.services infrastructure. If an IP address changes, features such as deployments from the Catalog and DxM upgrades will stop working until you update your configuration. Changes to these IP addresses are announced in the [dataminer.services change log](xref:dataminer_services_change_log_2026).
 
 ## Live Sharing
 

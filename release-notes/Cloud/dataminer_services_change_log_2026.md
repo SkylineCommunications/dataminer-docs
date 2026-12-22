@@ -9,6 +9,12 @@ The dataminer.services platform gets updated continuously. This change log can h
 > [!NOTE]
 > Many features on dataminer.services are dependent on DxMs. You can find the change logs for these under [DxM release notes](xref:DxM_RNs_index).
 
+### 5 November 2026 - Enhancement - General - API and artifact endpoints moved to 52.149.106.174
+
+The hostnames `api.dataminer.services`, `artifacts.dataminer.services`, `artifact-events.dataminer.services`, and `storage.dataminer.services` now use the IP address 52.149.106.174 instead of 20.31.240.20. The address 20.31.240.20 remains reserved for dataminer.services, but it no longer serves traffic.
+
+If your DataMiner Agents resolve these hostnames through DNS, no action is needed. If you have configured static routes or Windows hosts file entries for these hostnames, update them to use 52.149.106.174. Otherwise, deployments from the Catalog and DxM upgrades will fail. For more information, see [Cloud connectivity and security](xref:Cloud_connectivity_and_security).
+
 ### 8 October 2026 - Fix - Authentication - Clearer error message when sign-in provider cannot be reached
 
 When your browser could not reach the configured sign-in provider, for example because a firewall, proxy, or browser extension blocked the connection, the sign-in page incorrectly reported that the sign-in attempt had timed out. It now identifies the sign-in provider that could not be reached and advises you to ask your network administrator to allow access to it.
