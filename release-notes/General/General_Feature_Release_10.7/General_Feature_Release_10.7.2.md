@@ -580,7 +580,7 @@ These messages will now show the actual number of completed actions against a fi
 
 #### CoreGateway: Outdated SLNetTypes.dll remained loaded after an upgrade [ID 47446]
 
-<!-- MR 10.7.0 - FR 10.7.2 -->
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
 
 After a DataMiner upgrade, the *DataMiner CoreGateway* service could continue using the previous version of *SLNetTypes.dll* because the loaded assembly remained in memory.
 
