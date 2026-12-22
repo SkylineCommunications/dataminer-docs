@@ -310,6 +310,14 @@ During long-running batches of actions, such as starting elements during DataMin
 
 These messages will now show the actual number of completed actions against a fixed total, for example `350/1200 completed` followed by `900/1200 completed`.
 
+#### CoreGateway: Outdated SLNetTypes.dll remained loaded after an upgrade [ID 47446]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+After a DataMiner upgrade, the *DataMiner CoreGateway* service could continue using the previous version of *SLNetTypes.dll* because the loaded assembly remained in memory.
+
+DataMiner upgrades will now restart the service to ensure that it loads the updated DLL.
+
 #### STaaS: Agents could get stuck in file offload when configuring Failover [ID 47468]
 
 <!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
