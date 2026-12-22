@@ -105,13 +105,13 @@ CloudGateway 4.3.0 includes a number of enhancements with regard to the DataMine
 
 The OpenSSL libraries used by MessageBroker (`libssl-3` and `libcrypto-3`) have been updated from version 3.5.0 to version 3.5.4.
 
-#### DataAPI 1.5.3 [ID 47151] [ID 47254] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
+#### DataAPI 1.5.4 [ID 47151] [ID 47254] [ID 47362] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 
-The Data API module included in this DataMiner version has been upgraded to version 1.5.3. This module is currently still in preview.
+The Data API module included in this DataMiner version has been upgraded to version 1.5.4. This module is currently still in preview.
 
-Version 1.5.3 includes a fix for auto-generated connectors with mixed-up parameters in multi-instance Data API deployments. In addition, connector creations and updates are now logged in *SLDataApi.txt* with the connector name and checksum, and up to 10 snapshots of previous *protocol.xml* versions per connector are saved locally and included in DataMiner Log Collector packages.
+Version 1.5.4 includes fixes for auto-generated connectors with mixed-up parameters in multi-instance Data API deployments and for excessive memory consumption in DataMiner Systems with many large auto-generated connectors. In addition, connector creations and updates are now logged in *SLDataApi.txt* with the connector name and checksum, and up to 10 snapshots of previous *protocol.xml* versions per connector are saved locally and included in DataMiner Log Collector packages.
 
 For details, please refer to the [Data API change log](xref:DataAPI_change_log).
 

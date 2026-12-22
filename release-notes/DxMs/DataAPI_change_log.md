@@ -7,6 +7,12 @@ uid: DataAPI_change_log
 > [!IMPORTANT]
 > At present, the Data API feature is only available in preview, if the soft-launch option *DataAPI* is enabled. For more information, see [Getting started with the Data Sources module](xref:Data_Sources_Setup).
 
+### 22 December 2026 - Fix - DataAPI 1.5.4 - Data API could consume excessive memory with many large auto-generated connectors [ID 47362]
+
+When a DataMiner System contained many large auto-generated connectors, Data API could consume several gigabytes of memory because it kept fully parsed copies of those connector definitions in memory indefinitely.
+
+Now, Data API keeps only the connector XML and minimal metadata in its cache, and parses a connector only while processing an active request.
+
 ### 17 December 2026 - Enhancement - DataAPI 1.5.3 - Connector uploads are now logged and previous connector versions are saved [ID 47254]
 
 Data API now logs an entry in *SLDataApi.txt* whenever it creates or updates a connector in DataMiner, including the connector name and checksum.
