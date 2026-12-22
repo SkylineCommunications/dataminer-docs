@@ -26,8 +26,6 @@ Specific to the Dashboards app, the header bar contains the following items:
 
 - WebSocket connection status: Available from DataMiner 10.3.0 [CU13]/10.4.0 [CU1]/10.4.4<!--RN 38676--> up to DataMiner 10.4.0 [CU10]/10.5.1. This indicator shows the current status of your WebSocket connection. The available statuses include:
 
-  - ![Successful connection](~/dataminer/images/WebSocket_Success.png) : A stable connection with instant updates.
-
   - ![Offline](~/dataminer/images/WebSocket_No_Connection.png) : An offline connection.
 
   - ![No real-time connection](~/dataminer/images/WebSocket_No_Real-Time_Connection.png) : No real-time connection could be established. Updates will happen more slowly than usual.
