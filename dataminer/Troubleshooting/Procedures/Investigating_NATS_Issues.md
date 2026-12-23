@@ -117,6 +117,8 @@ Check the following log files in the order listed:
 
   To resolve this issue, [Repair the NATS cluster](#resettingrepairing-the-brokergateway-nats-cluster).
 
+- **DirResolver merge errors**, such as `DirResolver - Merging resulted in error: invalid public key` or `DirResolver - Merging resulted in error: jwt: unknown issuer: jwt: issuer public key required`, can occur when NATS servers in the cluster run different versions. Check the NATS server version on every Agent in its startup log. If versions differ, complete the supported upgrade so all nodes run the same version, then check whether the errors stop. If the errors persist, contact Skyline Communications for further investigation. Successful message delivery alone does not confirm that account information is synchronized across the cluster.
+
 - If the logging for processes includes the line `Failed setting up NATS session: Exception caught in fields fetching: Failed to fetch fields: Remote SSL certificate error. Does the hostname and SSL certificate match?: SSL peer certificate or SSH remote key was not OK"`, this indicates that the certificate used by the site binding of IIS is invalid. Make sure the correct certificate is used by IIS. For more information on how to check and set the IIS HTTPS certificate, see [Setting up HTTPS on a DMA](xref:Setting_up_HTTPS_on_a_DMA#configuring-the-https-binding-in-iis).
 
 - The line `can't listen to the '****' port` indicates that a NATS-related port is in use by another process. This is often due to the legacy NATS/NAS services running together with the BrokerGateway-managed NATS.
