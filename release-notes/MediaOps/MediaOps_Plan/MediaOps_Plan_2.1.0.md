@@ -120,3 +120,27 @@ Where supported, you can also filter and sort the results, limit the number of r
 Up to now, when the element of a booked resource was not active, the reservation's start actions did not run. The job remained in the *Confirmed* state, and the system only raised a generic alarm indicating that no start-failure event was configured.
 
 Now the scheduling actions assign error code `J107` to the job and flag the failing resource nodes. The job state remains unchanged. A failure on one reservation does not prevent other reservations from being handled. Failures that are not linked to a reservation, or that belong to reservations that are not MediaOps jobs, are only logged.
+
+### Scheduled and manual job state reconciliation [ID 47527]
+
+Job states are now automatically reconciled with their underlying data, preventing jobs from remaining in an outdated state after an outage or missed update.
+
+### Resource pool orchestration settings now optional in the API [ID 47531]
+
+Retrieving resource pools through the MediaOps Plan API is now much faster on systems with many pools. Previously, `GET mediaops/plan/v1/resource-pools` could time out with a 504 error on systems with around 100 pools because the orchestration settings for each pool were loaded individually.
+
+The pool `configuration`, which contains the orchestration settings, is now returned only when the new query parameter `includeOrchestrationSettings` is set to `true`. By default, this parameter is set to `false`, and `configuration` is omitted from the response.
+
+The parameter is supported for the following API calls:
+
+- `GET resource-pools`, including with `?resourceId=`
+- `GET resource-pools/{resourcePoolId}`
+- `GET resource-pools/{resourcePoolId}/parent-pools`
+- `POST resource-pools/parent-pools`
+- `POST resources/pools-per-resource`
+
+If you specify a value other than `true` or `false`, the API returns a `400 InvalidRequest` error.
+
+For `GET resource-pools/{resourcePoolId}` an `ETag` is only returned when orchestration settings are included, because the response is otherwise not a complete representation of the pool.
+
+The two parent-pool routes retrieve settings internally in a single batch, so their cost does not increase with the number of pools. Create, update, complete, and deprecate operations return the full pool with its `ETag`.
