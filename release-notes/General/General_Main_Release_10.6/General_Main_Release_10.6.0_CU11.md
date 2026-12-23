@@ -105,13 +105,13 @@ CloudGateway 4.3.0 includes a number of enhancements with regard to the DataMine
 
 The OpenSSL libraries used by MessageBroker (`libssl-3` and `libcrypto-3`) have been updated from version 3.5.0 to version 3.5.4.
 
-#### DataAPI 1.5.3 [ID 47151] [ID 47254] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### DataAPI 1.5.4 [ID 47151] [ID 47254] [ID 47362] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 
-The Data API module included in this DataMiner version has been upgraded to version 1.5.3. This module is currently still in preview.
+The Data API module included in this DataMiner version has been upgraded to version 1.5.4. This module is currently still in preview.
 
-Version 1.5.3 includes a fix for auto-generated connectors with mixed-up parameters in multi-instance Data API deployments. In addition, connector creations and updates are now logged in *SLDataApi.txt* with the connector name and checksum, and up to 10 snapshots of previous *protocol.xml* versions per connector are saved locally and included in DataMiner Log Collector packages.
+Version 1.5.4 includes fixes for auto-generated connectors with mixed-up parameters in multi-instance Data API deployments and for excessive memory consumption in DataMiner Systems with many large auto-generated connectors. In addition, connector creations and updates are now logged in *SLDataApi.txt* with the connector name and checksum, and up to 10 snapshots of previous *protocol.xml* versions per connector are saved locally and included in DataMiner Log Collector packages.
 
 For details, please refer to the [Data API change log](xref:DataAPI_change_log).
 
@@ -121,7 +121,7 @@ For details, please refer to the [Data API change log](xref:DataAPI_change_log).
 
 A number of security enhancements have been made.
 
-#### Edge Nodes: New user permissions [ID 47227] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### Edge Nodes: New user permissions [ID 47227] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 - FR 10.7.2 -->
 
@@ -218,7 +218,7 @@ When SLDMS, SLDataMiner, or SLElement stopped the queue for asynchronous notific
 
 From now on, stopping the queue will also stop its processing thread. DataMiner will wait up to 10 seconds for the thread to stop and discard any notifications still in the queue.
 
-#### Edge Nodes: First scheduled execution of newly deployed scripted connectors could fail [ID 47161] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### Edge Nodes: First scheduled execution of newly deployed scripted connectors could fail [ID 47161] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 
@@ -309,6 +309,14 @@ SupportAssistant has been upgraded to version 1.10.1, which updates a dependency
 During long-running batches of actions, such as starting elements during DataMiner startup or a Failover switch, or loading protocols, elements, or services, *SLDataMiner.txt* logged progress every 30 seconds as `Waiting for completion of <stage> : X/Y completed`. However, `X` always remained zero while `Y` decreased, making it impossible to follow progress.
 
 These messages will now show the actual number of completed actions against a fixed total, for example `350/1200 completed` followed by `900/1200 completed`.
+
+#### CoreGateway: Outdated SLNetTypes.dll remained loaded after an upgrade [ID 47446]
+
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
+
+After a DataMiner upgrade, the *DataMiner CoreGateway* service could continue using the previous version of *SLNetTypes.dll* because the loaded assembly remained in memory.
+
+DataMiner upgrades will now restart the service to ensure that it loads the updated DLL.
 
 #### STaaS: Agents could get stuck in file offload when configuring Failover [ID 47468]
 

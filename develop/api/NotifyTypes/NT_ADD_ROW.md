@@ -58,6 +58,16 @@ int result = (int)protocol.NotifyDataMiner(149, ids, rowData);
   protocol.NotifyProtocol(149 /* NT_ADD_ROW */, tableId, new object[] { rowData, timeStamp });
   ```
 
+## Executing NT_ADD_ROW from outside the element
+
+When NT_ADD_ROW is executed on an element from outside that element (e.g., from an automation script using `IDmsTable.AddRow`, from another element using `protocol.NotifyDataMiner`, or via an SLNet `SetDataMinerInfoMessage`), the QActions triggered by the row addition (e.g., a QAction with `row="true"` on the table) are executed immediately as part of the call. They are **not** queued until the QAction currently running on the main protocol thread has finished. As a result, these QActions can run in parallel with other QActions of the element.
+
+To avoid this:
+
+- Instead of adding the row from outside the element, set a standalone parameter in the connector of which the value contains all information needed to add the row (e.g., the primary key and the row data, serialized as JSON), and let the QAction triggered by that parameter add the row. This way, the row addition is processed by the connector itself, and the external code is no longer coupled to the table implementation of the connector.
+
+- If the row has to be added directly, make sure the QActions that access the same table can handle concurrent execution: only update the rows or cells that changed instead of writing back a full copy of the table using `FillArray`, and avoid read-modify-write sequences unless you implement your own synchronization.
+
 ## See also
 
 - [AddRow(Int32, Object[])](xref:Skyline.DataMiner.Scripting.SLProtocol.AddRow(System.Int32,System.Object[]))

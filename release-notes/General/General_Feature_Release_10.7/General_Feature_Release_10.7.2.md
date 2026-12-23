@@ -205,13 +205,13 @@ During a DataMiner upgrade, the following folders used by DIS Inject will now be
 - `Scripts\DISInject`, which contains injected automation script assemblies.
 - `ProtocolScripts\DISInject`, which contains injected protocol QActions.
 
-#### DataAPI 1.5.3 [ID 47151] [ID 47254] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### DataAPI 1.5.4 [ID 47151] [ID 47254] [ID 47362] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 
-The Data API module included in this DataMiner version has been upgraded to version 1.5.3. This module is currently still in preview.
+The Data API module included in this DataMiner version has been upgraded to version 1.5.4. This module is currently still in preview.
 
-Version 1.5.3 includes a fix for auto-generated connectors with mixed-up parameters in multi-instance Data API deployments. In addition, connector creations and updates are now logged in *SLDataApi.txt* with the connector name and checksum, and up to 10 snapshots of previous *protocol.xml* versions per connector are saved locally and included in DataMiner Log Collector packages.
+Version 1.5.4 includes fixes for auto-generated connectors with mixed-up parameters in multi-instance Data API deployments and for excessive memory consumption in DataMiner Systems with many large auto-generated connectors. In addition, connector creations and updates are now logged in *SLDataApi.txt* with the connector name and checksum, and up to 10 snapshots of previous *protocol.xml* versions per connector are saved locally and included in DataMiner Log Collector packages.
 
 For details, please refer to the [Data API change log](xref:DataAPI_change_log).
 
@@ -247,7 +247,7 @@ You cannot combine complete-reservation and node-specific exclusions in the same
 
 A number of security enhancements have been made.
 
-#### Edge Nodes: New user permissions [ID 47227] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### Edge Nodes: New user permissions [ID 47227] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 - FR 10.7.2 -->
 
@@ -329,7 +329,7 @@ Header names are case-insensitive. Use `TryGetValue` to retrieve a header value.
 
 The endpoint does not pass the `Authorization` or `Cookie` headers to the script. It also filters out headers such as `Host` and `Connection`, as well as specific headers used by API Gateway and IIS.
 
-#### Edge Nodes: Available nodes filtered by protocol compatibility and state [ID 47334] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### Edge Nodes: Available nodes filtered by protocol compatibility and state [ID 47334] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.8.0 - FR 10.7.2 -->
 
@@ -424,7 +424,7 @@ When SLAnalytics received a DVE child element before its parent element, it woul
 
 This could happen, for example, during the weekly alarm template cache cleanup.
 
-#### Edge Nodes: First scheduled execution of newly deployed scripted connectors could fail [ID 47161] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### Edge Nodes: First scheduled execution of newly deployed scripted connectors could fail [ID 47161] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 
@@ -580,7 +580,7 @@ These messages will now show the actual number of completed actions against a fi
 
 #### CoreGateway: Outdated SLNetTypes.dll remained loaded after an upgrade [ID 47446]
 
-<!-- MR 10.8.0 - FR 10.7.2 -->
+<!-- MR 10.6.0 [CU11] - FR 10.7.2 -->
 
 After a DataMiner upgrade, the *DataMiner CoreGateway* service could continue using the previous version of *SLNetTypes.dll* because the loaded assembly remained in memory.
 

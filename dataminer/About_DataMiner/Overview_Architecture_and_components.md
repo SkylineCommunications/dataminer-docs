@@ -96,23 +96,7 @@ To choose an architecture for your DataMiner setup, start from your operation ra
 
 The following chart suggests a starting point. Keep in mind that you do not need to match every criterion of an example architecture for it to be a good fit.
 
-```mermaid
-flowchart TD
-    A([Start from your equipment and operation]) --> B{Do several sites need data<br/>collection close to the equipment?}
-    B -- Yes --> C[Distributed multi-site system]
-    B -- No --> D{Do the workload or availability needs<br/>require more than one DMA?}
-    D -- Yes --> E[Centralized cluster]
-    D -- No --> F[One-box system]
-    C --> G{Must regions or security zones<br/>operate independently?}
-    E --> G
-    F --> G
-    G -- Yes --> H[Independent systems, each designed<br/>with this chart, optionally federated]
-    G -- No --> I{Must the system survive the<br/>loss of its hosting site?}
-    H --> I
-    I -- Yes --> J[Add a geo-redundant design]
-    I -- No --> K[Choose hosting and storage]
-    J --> K
-```
+![Flowchart for choosing an architecture. Step 1, system layout: if several sites need data collection close to the equipment, choose a distributed multi-site system. If not, choose a centralized cluster when workload or availability requires more than one DMA, or else a one-box system. Step 2: if regions or security zones must operate independently, use independent, optionally federated systems. Step 3: if the system must survive the loss of its hosting site, add a geo-redundant design. Finally, choose hosting and storage.](~/dataminer/images/Choosing_Architecture.png)
 
 | Example architecture | Situation it addresses |
 |--|--|

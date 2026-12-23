@@ -1292,13 +1292,13 @@ During a DataMiner upgrade, the following folders used by DIS Inject will now be
 - `Scripts\DISInject`, which contains injected automation script assemblies.
 - `ProtocolScripts\DISInject`, which contains injected protocol QActions.
 
-#### DataAPI 1.5.3 [ID 47151] [ID 47254] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### DataAPI 1.5.4 [ID 47151] [ID 47254] [ID 47362] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 
-The Data API module included in this DataMiner version has been upgraded to version 1.5.3. This module is currently still in preview.
+The Data API module included in this DataMiner version has been upgraded to version 1.5.4. This module is currently still in preview.
 
-Version 1.5.3 includes a fix for auto-generated connectors with mixed-up parameters in multi-instance Data API deployments. In addition, connector creations and updates are now logged in *SLDataApi.txt* with the connector name and checksum, and up to 10 snapshots of previous *protocol.xml* versions per connector are saved locally and included in DataMiner Log Collector packages.
+Version 1.5.4 includes fixes for auto-generated connectors with mixed-up parameters in multi-instance Data API deployments and for excessive memory consumption in DataMiner Systems with many large auto-generated connectors. In addition, connector creations and updates are now logged in *SLDataApi.txt* with the connector name and checksum, and up to 10 snapshots of previous *protocol.xml* versions per connector are saved locally and included in DataMiner Log Collector packages.
 
 For details, please refer to the [Data API change log](xref:DataAPI_change_log).
 
@@ -1320,7 +1320,7 @@ After an upgrade, the DataMiner Orchestrator service could fail to start because
 
 Several improvements have been implemented to support the [new upgrades flow](xref:General_Feature_Release_10.7.1#new-upgrades-flow-id-46556-id-46961-id-47017-id-47251).
 
-#### Edge Nodes: New user permissions [ID 47227] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### Edge Nodes: New user permissions [ID 47227] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 - FR 10.7.2 -->
 
@@ -1728,7 +1728,7 @@ If you move a scripted connector to another Edge Node while the original Edge No
 > [!IMPORTANT]
 > At present, the Edge Nodes feature is only available in preview, if the [DataAPI](xref:Overview_of_Soft_Launch_Options#dataapi)soft-launch option is enabled. For more information, see [Soft-launch options](xref:SoftLaunchOptions).
 
-#### Edge Nodes: First scheduled execution of newly deployed scripted connectors could fail [ID 47161] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### Edge Nodes: First scheduled execution of newly deployed scripted connectors could fail [ID 47161] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.6.0 [CU11] / 10.7.0 [CU0] - FR 10.7.2 -->
 

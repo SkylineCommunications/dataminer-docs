@@ -107,7 +107,7 @@ SLScheduler now runs as a 64-bit Windows service.
 
 Existing 32-bit COM clients remain supported, and the schedule format is unchanged.
 
-#### Edge Nodes: Available nodes filtered by protocol compatibility and state [ID 47334] <span style="display: inline-block; vertical-align: middle; background-color: #d4a017; border: 1px solid #b38600; color: #1a1a1a; padding: 0.1em 0.4em; border-radius: 0.2em; font-size: 0.75em;">Preview</span>
+#### Edge Nodes: Available nodes filtered by protocol compatibility and state [ID 47334] [![Preview](~/release-notes/images/Preview.png)](xref:Preview_and_experimental_features)
 
 <!-- MR 10.8.0 - FR 10.7.2 -->
 
@@ -157,11 +157,3 @@ Service startup has also been corrected in all configuration plans:
 - DataMiner services will start automatically, with Orchestrator started first. FirstStartupChoice will not start StorageModule.
 - Running services that depend on registration will be restarted.
 - The startup type of SLDataMiner and SLWatchDog will be set to *Automatic (Delayed Start)*.
-
-#### CoreGateway: Outdated SLNetTypes.dll remained loaded after an upgrade [ID 47446]
-
-<!-- MR 10.8.0 - FR 10.7.2 -->
-
-After a DataMiner upgrade, the *DataMiner CoreGateway* service could continue using the previous version of *SLNetTypes.dll* because the loaded assembly remained in memory.
-
-DataMiner upgrades will now restart the service to ensure that it loads the updated DLL.

@@ -13,5 +13,8 @@ description: "Learn how to quickly delete local and manually added domain users 
 
 1. In the confirmation window, click *OK*.
 
+> [!IMPORTANT]
+> Deleting a user in DataMiner does not revoke their access to [dataminer.services features](xref:Giving_users_access_to_cloud_features), such as remote access to web apps. When a user leaves your organization, also [revoke their access on dataminer.services](xref:Giving_users_access_to_cloud_features#revoking-access-to-dataminerservices-features).
+
 > [!NOTE]
 > If you want to delete an [automatically added domain user](xref:Types_of_users#automatically-added-domain-users), you will need to remove that user from the domain group outside of DataMiner.
