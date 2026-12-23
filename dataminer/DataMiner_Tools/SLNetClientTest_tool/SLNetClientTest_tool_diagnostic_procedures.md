@@ -21,6 +21,7 @@ The procedures below can be used to retrieve data from a DataMiner System. Howev
 - [Creating a dump file for a particular process](xref:SLNetClientTest_creating_dump_for_process)
 - [Debugging callback timeout errors](xref:SLNetClientTest_debugging_callback_timeout_errors)
 - [Exporting data to a CSV file](xref:SLNetClientTest_exporting_data_to_csv)
+- [Inspecting loaded services](xref:SLNetClientTest_Inspecting_loaded_services)
 - [Inspecting parameter table rows in SLProtocol and SLElement](xref:SLNetClientTest_Inspecting_parameter_table_rows)
 - [Inspecting the contents of a table parameter](xref:SLNetClientTest_Inspecting_the_contents_of_a_table_parameter)
 - [Inspecting the parameter notification queue](xref:SLNetClientTest_Inspecting_the_parameter_notification_queue)
