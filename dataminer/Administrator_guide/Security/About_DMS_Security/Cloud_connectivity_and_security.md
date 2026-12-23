@@ -25,10 +25,10 @@ At present, the following IP addresses are used to connect to dataminer.services
 
 - 52.149.106.174
 - 20.50.217.191
+
+In addition, the following reserved addresses should also be accessible, as these may be required in the future:
+
 - 20.31.240.20
-
-In addition, the following backup address should also be accessible, as this may be required in the future:
-
 - 20.103.147.5
 
 If you install your DataMiner System with the [DataMiner Installer](xref:Installing_DM_using_the_DM_installer) or by using the [pre-installed DataMiner Virtual Hard Disk](xref:Using_a_pre_installed_DataMiner_Virtual_Hard_Disk) to deploy DataMiner in subscription mode with a Community Edition license, make sure the following IP address is accessible to enable activation, registration, and licensing:
