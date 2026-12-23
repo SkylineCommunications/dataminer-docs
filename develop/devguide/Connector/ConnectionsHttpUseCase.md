@@ -90,6 +90,8 @@ Imagine that a GET request must be executed to retrieve an XML file:
 </Session>
 ```
 
+If the request uses a dynamic URL specified with `Request@pid` instead of the static `url` shown above, DataMiner reads that parameter when the group executes the session. The parameter value is not captured when the group is added to the protocol queue. See the [request pid attribute](xref:Protocol.HTTP.Session.Connection.Request-pid) for the effect on queued groups.
+
 The request will be passed to SLPort where it is added to a queue that handles all the requests for a specific IP and port combination.
 
 > [!NOTE]
