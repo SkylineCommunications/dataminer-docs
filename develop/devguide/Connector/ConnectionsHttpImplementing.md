@@ -116,6 +116,10 @@ The [url](xref:Protocol.HTTP.Session.Connection.Request-url) attribute defines t
 
 However, this should be used only when there is no other option, because when the specified host becomes unavailable, the element will go into timeout, giving the impression that the host specified in the element wizard is no longer available.
 
+#### Dynamic URL timing
+
+When you use `Request@pid`, DataMiner reads the parameter value when the group executes the session, not when the group is added to the protocol queue. If you set different URLs and queue multiple groups using the same session before any of them executes, they use the last value set if it remains unchanged. See the [request pid attribute](xref:Protocol.HTTP.Session.Connection.Request-pid) for an example and a way to sequence distinct requests.
+
 #### Request headers
 
 Including a request header (e.g., "Accept" or "Content-Type") is possible by defining a header under `Request/Headers`. The request `Header@key` is an [HTTP request header](xref:Protocol.HTTP.Session.Connection.Request.Headers.Header-key), and its `pid` attribute can provide a dynamic value; without `pid`, the element content is used as a fixed value. See [Protocol.HTTP.Session.Connection.Request.Headers.Header](xref:Protocol.HTTP.Session.Connection.Request.Headers.Header).
