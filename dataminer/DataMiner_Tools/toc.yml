@@ -238,6 +238,8 @@ items:
             topicUid: SLNetClientTest_debugging_callback_timeout_errors
           - name: Exporting data to a CSV file
             topicUid: SLNetClientTest_exporting_data_to_csv
+          - name: Inspecting loaded services
+            topicUid: SLNetClientTest_Inspecting_loaded_services
           - name: Inspecting parameter table rows in SLProtocol and SLElement
             topicUid: SLNetClientTest_Inspecting_parameter_table_rows
           - name: Inspecting the contents of a table parameter
