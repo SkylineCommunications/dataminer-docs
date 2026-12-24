@@ -32,14 +32,32 @@ For a self-managed DataMiner System, follow the steps below to set up STaaS.
 
 - Your system must be connected to dataminer.services. See [Connecting your DataMiner System to dataminer.services](xref:Connecting_your_DataMiner_System_to_the_cloud).
 
-- All Agents in your DataMiner System must have internet access, either directly or through a proxy.
-
-  If a firewall restricts outbound traffic, you can whitelist STaaS based on hostnames or based on IP addresses. See [Hostnames and IP addresses to whitelist](#hostnames-and-ip-addresses-to-whitelist).
-
-  > [!NOTE]
-  > All communication for STaaS happens through HTTPS. The DataMiner System initiates all outbound connections.
+- All Agents in your DataMiner System must have internet access, either directly or through a proxy. DMZ setups are not supported. See [Networking](#networking).
 
 - DataMiner CloudGateway version 2.8.0 or higher. See [Upgrading nodes to the latest DxM versions](xref:Managing_cloud-connected_nodes#upgrading-nodes-to-the-latest-dxm-versions).
+
+## Networking
+
+
+Every DataMiner Agent in the cluster must be able to reach STaaS, either directly or [through a proxy](#using-a-proxy). All communication for STaaS happens through HTTPS, and the DataMiner System initiates all connections, so only outbound traffic needs to be allowed.
+
+If a firewall restricts outbound traffic, see [Hostnames and IP addresses to whitelist](#hostnames-and-ip-addresses-to-whitelist).
+
+### DMZ setups
+
+DMZ setups are **not supported** for STaaS. [Connecting to dataminer.services with a DMZ setup](xref:Connect_to_cloud_with_DMZ) does not remove the requirement that every DataMiner Agent must be able to reach STaaS itself.
+
+If your Agents cannot have direct internet access, use a proxy instead.
+
+### Using a proxy
+
+From DataMiner 10.4.5/10.5.0 onwards<!-- RN 39221 -->, STaaS traffic can go through a proxy. You configure this proxy in the `<Proxy>` tag in *DB.xml*. See [Configuring STaaS](#configuring-staas).
+
+- **Separate proxy per Agent**: The `<Proxy>` settings are not synced between the Agents in the cluster. This means that each Agent can use its own proxy, but also that you need to configure the proxy on every Agent that needs one.
+
+- **Separate from the general proxy**: The proxy for STaaS is independent of the [proxy for general dataminer.services traffic](xref:Connect_to_cloud_via_proxy) (such as DataMiner CloudGateway). Configuring one does not configure the other. This makes it possible to use different proxies for general and storage traffic, route only one of the two through a proxy, or have a node that only uses STaaS without general dataminer.services connectivity.
+
+- **Migration**: [Migrating existing data to STaaS](xref:Migrating_existing_data_to_STaaS) through a proxy is supported from DataMiner 10.4.6/10.5.0 onwards<!-- RN 39313 -->.
 
 ## Hostnames and IP addresses to whitelist
 
@@ -115,7 +133,7 @@ If the IP address for your region or geo-redundancy pair region is not listed ab
       </DataBases>
       ```
 
-   - For setups **with proxy** (this **requires DataMiner 10.4.5 or higher**<!-- RN 39221 -->), use the following configuration, filling in the fields as required. Make sure to configure the proxy for storage here even if a [general proxy](xref:Connect_to_cloud_via_proxy) is already active for dataminer.services:
+   - For setups **with proxy** (this **requires DataMiner 10.4.5 or higher**<!-- RN 39221 -->), use the following configuration, filling in the fields as required. Make sure to configure the proxy for storage here even if a [general proxy](xref:Connect_to_cloud_via_proxy) is already active for dataminer.services. For more information, see [Using a proxy](#using-a-proxy).
 
       ```xml
       <?xml version="1.0"?>
@@ -132,9 +150,9 @@ If the IP address for your region or geo-redundancy pair region is not listed ab
       ```
 
       > [!NOTE]
-      >
-      > - Proxy handling for STaaS storage traffic is separate from proxy handling for general dataminer.services traffic (such as DataMiner CloudGateway). Even if a general proxy is already active for dataminer.services, those proxy settings are not automatically filled in for STaaS (or vice versa), so you must still configure the proxy for storage in *DB.xml*. This makes it possible to use independent proxies for general and storage traffic, route only storage traffic or only general traffic through a proxy, or have a node that only uses STaaS without general dataminer.services connectivity. To set up a proxy for general dataminer.services traffic, see [Connecting to dataminer.services via proxy server](xref:Connect_to_cloud_via_proxy).
-      > - If the proxy does not require authentication, you can leave the *UserName* and *Password* fields blank or remove them.
+      > If the proxy does not require authentication, you can leave the *UserName* and *Password* fields blank or remove them.
+
+
 
 1. Restart DataMiner to begin using STaaS.
 
