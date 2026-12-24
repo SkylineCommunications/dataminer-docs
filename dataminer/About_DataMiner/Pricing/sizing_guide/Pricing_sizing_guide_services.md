@@ -1,6 +1,6 @@
 ---
 uid: Pricing_sizing_guide_services
-description: "Use these sizing guides to size Automation, Data Plane, Data Sources, DaaS, STaaS, and collaboration costs for your deployment."
+description: "Use these sizing guides to size Automation, Data Plane, Data Sources, DaaS, STaaS, Intelligence, and collaboration costs for your deployment."
 ---
 
 # Sizing guide: Services
@@ -14,5 +14,5 @@ The service guides below will help you size individual DataMiner service categor
 | [Data Plane](xref:Pricing_sizing_guide_services_data_plane) | Standard Managed Objects, Light Managed Objects, Unmanaged Objects |
 | [Data Sources](xref:Pricing_sizing_guide_services_data_sources) | Connector Services |
 | [DataMiner as a Service](xref:Pricing_sizing_guide_services_DaaS) | Hosted Managed Objects, Hosted Nodes |
-| [DataMiner Intelligence](xref:Pricing_sizing_guide_services_DataMiner_Intelligence) | Document Intelligence |
+| [DataMiner Intelligence](xref:Pricing_sizing_guide_services_DataMiner_Intelligence) | Model Consumption, Intelligence Fabric |
 | [Storage as a Service](xref:Pricing_sizing_guide_services_StaaS) | Alarm Updates, Information Events, Trend Data Points, Element Data |
