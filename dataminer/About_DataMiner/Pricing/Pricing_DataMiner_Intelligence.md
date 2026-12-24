@@ -1,6 +1,6 @@
 ---
 uid: Pricing_DataMiner_Intelligence
-description: "Learn how DataMiner Intelligence usage is metered, with Model Consumption Units and Intelligence Fabric tool calls, and what the Community Edition includes."
+description: "Learn how DataMiner Intelligence usage is metered with Model Consumption Units and Intelligence Fabric tool calls, and what the Community Edition includes."
 ---
 
 # DataMiner Intelligence pricing

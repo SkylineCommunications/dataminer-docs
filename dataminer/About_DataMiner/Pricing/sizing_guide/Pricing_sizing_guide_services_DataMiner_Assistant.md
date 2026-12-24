@@ -1,6 +1,6 @@
 ---
 uid: Pricing_sizing_guide_services_DataMiner_Intelligence
-description: "Use this DataMiner Intelligence sizing guide to estimate Model Consumption Units and Intelligence Fabric tool calls, then choose monthly volumes based on your workload."
+description: "Use this sizing guide to estimate Model Consumption Units and Intelligence Fabric tool calls for DataMiner Intelligence and choose your monthly volumes."
 ---
 
 # Sizing guide: DataMiner Intelligence
@@ -13,8 +13,8 @@ For more information, see [DataMiner Intelligence pricing](xref:Pricing_DataMine
 
 | Category | Service | Metering unit | Estimation method |
 |----------|---------|:-------------:|---------------------|
-| Intelligence | Model Consumption | `Model Consumption Units (MCU)` | Sum of the MCU consumed by all requests to the language models in a month. More capable models consume more MCU for the same request. |
-| Intelligence | Intelligence Fabric | `Tool calls`, priced per 1,000 | Number of data and action tool calls in a month, such as querying data or running an Automation script. Supporting calls, such as loading a skill or reading documentation, are not counted. |
+| Intelligence | Model Consumption | Model Consumption Units (MCU) | Sum of the MCU consumed by all requests to the language models in a month. More capable models consume more MCU for the same request. |
+| Intelligence | Intelligence Fabric | Tool calls, priced per 1,000 | Number of data and action tool calls in a month, such as querying data or running an Automation script. Supporting calls, such as loading a skill or reading documentation, are not counted. |
 
 ## Sizing by workload
 
