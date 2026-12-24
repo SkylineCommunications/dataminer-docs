@@ -7,7 +7,7 @@ description: "Retrieve data in a DataMiner app so you can show current system in
 
 You can load the elements in a view with an HTTP request and keep the display current with a WebSocket subscription. Both go through the DataMiner network bridge, which uses the existing signed-in session. The iframe does not connect to the API directly or handle sign-in credentials.
 
-The bridge accepts same-origin endpoints under `/API/v1/`, so a path such as `/API/v1/Json.asmx/GetElementsLiteForView` works without a hostname. You can look up endpoints in the [Web Services API v1 method overview](xref:WS_Methods_v1_overview) or in the [OpenAPI and AsyncAPI specifications](xref:Using_the_Web_Services_v1#openapi-and-asyncapi-specifications) on your DataMiner System at `/API/docs/http.json` and `/API/docs/ws.json`.
+For DataMiner requests, use same-origin endpoints under `/API/v1/`. A path such as `/API/v1/Json.asmx/GetElementsLiteForView` works without a hostname. You can look up endpoints in the [Web Services API v1 method overview](xref:WS_Methods_v1_overview) or in the [OpenAPI and AsyncAPI specifications](xref:Using_the_Web_Services_v1#openapi-and-asyncapi-specifications) on your DataMiner System at `/API/docs/http.json` and `/API/docs/ws.json`.
 
 ## Connecting to the bridge
 
@@ -45,14 +45,11 @@ function connectBridge(onReady) {
 }
 
 // Replace 42 with your view ID. loadElements is defined in the HTTP example below.
-const start = () => connectBridge(port => loadElements(port, 42));
-// Defer the connection until the host finishes handling the iframe's load event.
-if (document.readyState === "complete") {
-    setTimeout(start, 0);
-} else {
-    window.addEventListener("load", () => setTimeout(start, 0), { once: true });
-}
+connectBridge(port => loadElements(port, 42));
 ```
+
+> [!NOTE]
+> On web app versions earlier than 10.6.0 [CU11] (Main Release) or 10.7.2 (Feature Release), the host resets the bridge when the iframe finishes loading. On those versions, schedule `connectBridge` with `setTimeout(..., 0)` from the window's `load` handler. If `document.readyState` is already `"complete"`, schedule it immediately instead of waiting for `load`.
 
 ## Making an HTTP request
 
@@ -135,6 +132,87 @@ function loadElements(port, viewID) {
 
 To cancel a pending request, send `{ network: { id, action: "abort" } }`.
 
+## Loading third-party resources
+
+From DataMiner web apps 10.6.0 [CU11] (Main Release) and 10.7.2 (Feature Release), you can use the same `fetch` command to read data from an external HTTPS API or retrieve a file such as an image. Send the full HTTPS URL through the bridge. Requests made directly by your app or a library are not routed through the bridge automatically.
+
+External requests must use `GET` (the default) and cannot include app-supplied headers or a body. The bridge does not send credentials or follow redirects. The service must allow cross-origin requests from the DataMiner host under its CORS policy. External WebSocket connections are not supported.
+
+The reply has the same format as a DataMiner `fetch` response, with the body returned as an `ArrayBuffer`. Both examples below use this helper with a connected port that has received `ready`. Replace the example URLs with endpoints that meet the requirements above.
+
+```javascript
+let nextExternalRequestID = 0;
+
+function fetchExternal(port, url) {
+    const id = `external-${++nextExternalRequestID}`;
+    return new Promise((resolve, reject) => {
+        function onReply(event) {
+            const result = event.data?.network;
+            if (result?.type === "reset") {
+                port.removeEventListener("message", onReply);
+                reject(new Error("The DataMiner network bridge connection closed."));
+                return;
+            }
+            if (result?.id !== id || !["fetch", "error"].includes(result.type)) return;
+            port.removeEventListener("message", onReply);
+
+            if (result.type === "error") {
+                reject(new Error(`${result.name}: ${result.message}`));
+            } else if (result.status < 200 || result.status >= 300) {
+                reject(new Error(`External request failed: HTTP ${result.status}.`));
+            } else {
+                resolve(result);
+            }
+        }
+
+        port.addEventListener("message", onReply);
+        port.postMessage({ network: { id, action: "fetch", url } });
+    });
+}
+```
+
+### Reading a JSON response
+
+Decode the response bytes as text before parsing the JSON.
+
+```javascript
+fetchExternal(port, "https://api.example.com/status.json")
+    .then(({ body }) => JSON.parse(new TextDecoder().decode(body)))
+    .then(data => console.log(data))
+    .catch(error => console.error(error));
+```
+
+### Displaying an image
+
+To display the returned image without requesting it again, create a `blob:` URL from the response bytes and use it as the image source. Call the returned cleanup function when you no longer need the image.
+
+```javascript
+async function showImage(port) {
+    const { body, headers } = await fetchExternal(port, "https://images.example.com/logo.png");
+    const url = URL.createObjectURL(new Blob([body], { type: headers["content-type"] }));
+    const image = new Image();
+    image.alt = "Example logo";
+    image.src = url;
+
+    try {
+        await image.decode();
+        document.body.append(image);
+    } catch (error) {
+        URL.revokeObjectURL(url);
+        throw error;
+    }
+
+    return () => {
+        image.remove();
+        URL.revokeObjectURL(url);
+    };
+}
+
+// Run in an async function after the document body is available.
+const removeImage = await showImage(port);
+// Call removeImage() when removing the image from your app.
+```
+
 ## Opening a WebSocket for live updates
 
 WebSocket commands use the same `{ network: command }` envelope as HTTP requests:
@@ -214,6 +292,12 @@ function openDataSocket(port) {
 
 Multiple subscriptions can share one socket.
 
+## Closing the bridge connection
+
+From DataMiner web apps 10.6.0 [CU11] (Main Release) and 10.7.2 (Feature Release), same-document navigation, such as switching hash routes or using Back and Forward between them, does not interrupt the connection. To close the bridge explicitly, send `{ network: { id, action: "disconnect" } }` on the connected port.
+
+The host sends `{ network: { type: "reset" } }` on the old port when it closes or replaces the connection. Pending requests are canceled and sockets are closed. Clear any pending request and socket state when you receive this notification. If the app needs the bridge again, transfer a fresh port and wait for `ready`.
+
 ## Error messages
 
 If the app sends an invalid handshake or sends another network command to `window.parent`, the host sends a window message with `type: "error"`. Its message is `Network commands require a connected MessagePort. Transfer one port with { network: { action: "connect" } }.` All network commands other than the handshake go to the connected port.
@@ -236,8 +320,11 @@ For the thresholds behind `QuotaExceededError` and `TimeoutError`, see [Network 
 | `TimeoutError` | `The HTTP request timed out.` | The request did not finish within the allowed time, including time spent waiting in the queue. |
 | `TimeoutError` | `The WebSocket connection timed out.` | The connection did not open within the allowed time. |
 | `InvalidStateError` | `A WebSocket for this API endpoint already exists. Reuse its handle through one shared client.` | The app already has a socket opening or open for this endpoint. |
-| `SecurityError` | `Only same-origin API URLs are allowed.` | The destination does not match the host origin. |
-| `SecurityError` | `The API URL is not registered.` | The path is not under an API prefix the bridge serves. |
+| `SecurityError` | `Only same-origin API URLs are allowed.` | On versions before external resource support, the destination does not match the host origin. |
+| `SecurityError` | `The API URL is not registered.` | The URL does not match a destination served by the bridge. |
+| `SecurityError` | `External requests require GET.` | An external request used a method other than `GET`. |
+| `SecurityError` | `External requests cannot have a body.` | An external request included a body. |
+| `SecurityError` | `External requests cannot have headers.` | An external request included headers supplied by the app. |
 | `SecurityError` | `Ambiguous API paths are not allowed.` | The URL path could not be interpreted unambiguously. Use the documented path. |
 | `SecurityError` | `This API method is not allowed.` | The method cannot be called through the bridge. |
 | `SecurityError` | `ASMX calls require an explicit method URL; SOAP is not supported.`<br>`SOAP requests are not supported.` | Use the JSON endpoint and include the method name in the URL. |

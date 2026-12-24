@@ -8,6 +8,8 @@ items:
       topicUid: Develop_DataMiner_Apps
     - name: Adding controls to the header bar
       topicUid: DataMiner_Apps_Header
+    - name: Styling the app frame
+      topicUid: DataMiner_Apps_Frame_Style
     - name: Storing app preferences
       topicUid: DataMiner_Apps_Storage
     - name: Working with URLs and navigation
