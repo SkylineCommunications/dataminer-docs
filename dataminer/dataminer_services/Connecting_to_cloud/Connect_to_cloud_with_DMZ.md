@@ -9,6 +9,9 @@ reviewer: Cloud Ecosystem
 
 From version 2.7.0 of the CloudGateway DxM onwards, you can connect a DMS to dataminer.services using a DMZ (i.e., a perimeter network acting as an intermediate between the DMS and the internet). This way, the DMS can be connected to dataminer.services without exposing the entire DMS network to the public internet.
 
+> [!IMPORTANT]
+> DMZ setups are not supported for [Storage as a Service (STaaS)](xref:STaaS). If your system uses STaaS, every DataMiner Agent must be able to reach STaaS itself, either directly or through a proxy. See [Networking](xref:Setting_up_StaaS#networking).
+
 ![DMZ](~/dataminer/images/DMZ_CloudGateway.svg)
 
 1. Verify that your DataMiner System meets all [requirements](xref:Connect_to_cloud_requirements).

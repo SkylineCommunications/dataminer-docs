@@ -39,7 +39,7 @@ description: "Make sure to apply these additional steps when adding a node to a 
          </DataBases>
          ```
 
-      - For setups **with proxy** (this **requires DataMiner 10.4.5/10.5.0 or higher**<!-- RN 39221 -->), use the following configuration, filling in the fields as required:
+      - For setups **with proxy** (this **requires DataMiner 10.4.5/10.5.0 or higher**<!-- RN 39221 -->), use the following configuration, filling in the fields as required. The proxy settings are not synced from the other Agents in the cluster, so you need to configure them on the new DMA. See [Using a proxy](xref:Setting_up_StaaS#using-a-proxy).
 
          ```xml
          <?xml version="1.0"?>
