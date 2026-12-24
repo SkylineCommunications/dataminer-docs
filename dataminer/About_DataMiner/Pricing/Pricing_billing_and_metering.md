@@ -96,7 +96,7 @@ Consumption above the contracted Monthly Utilization Allowance (MUA) is possible
 > [!TIP]
 > For detailed information on these services and how to size these, refer to the [sizing guide](xref:Pricing_sizing_guide).
 
-## Metering Period
+## Metering period
 
 Metering works in monthly cycles, starting on the first day of each month. The units above reflect the base credit rates per month; metering is pro-rated per day. Model Consumption and Intelligence Fabric are the exception: they are counted as monthly totals.
 
